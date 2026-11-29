@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Khám phá quán · Saigon Food Decision</title>
+    <link rel="stylesheet" href="assets/style.css" />
+    <script src="assets/app.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header"><div class="container nav-wrap">
+      <a class="brand" href="index.html"><span class="brand-mark">🍜</span> Saigon Food Decision</a>
+      <nav class="nav-links" aria-label="Điều hướng chính">
+        <a href="index.html">Trang chủ</a><a href="discover.html" aria-current="page">Khám phá</a><a href="menu.html">Thực đơn</a><a href="budget.html">Ngân sách</a><a href="about.html">Dự án</a>
+      </nav>
+    </div></header>
+    <main class="section">
+      <div class="container">
+        <p class="eyebrow">Gợi ý tại Sài Gòn</p>
+        <h1>Chọn đúng khẩu vị</h1>
+        <p class="lead">Dữ liệu minh họa hoạt động hoàn toàn trên trình duyệt, không cần API hoặc tài khoản.</p>
+        <div class="filters" aria-label="Lọc loại món">
+          <button class="filter-button active" data-filter="all">Tất cả</button>
+          <button class="filter-button" data-filter="vietnamese">Món Việt</button>
+          <button class="filter-button" data-filter="vegetarian">Món chay</button>
+          <button class="filter-button" data-filter="international">Quốc tế</button>
+        </div>
+        <div class="grid section" aria-live="polite">
+          <article class="card" data-cuisine="vietnamese"><span class="tag">Món Việt</span><h3>Bếp Nhà Sài Gòn</h3><p>Cơm tấm, canh chua và các món gia đình.</p><p class="meta">Quận 1 · 45–120k · ★ 4.8</p><a class="button secondary" href="menu.html">Xem thực đơn</a></article>
+          <article class="card" data-cuisine="vietnamese"><span class="tag">Món Việt</span><h3>Phở Buổi Sáng</h3><p>Phở bò truyền thống với nước dùng ninh chậm.</p><p class="meta">Quận 3 · 55–90k · ★ 4.7</p><a class="button secondary" href="menu.html">Xem thực đơn</a></article>
+          <article class="card" data-cuisine="vegetarian"><span class="tag">Món chay</span><h3>Lá Xanh</h3><p>Thực đơn rau củ theo mùa, nhẹ nhàng và đủ vị.</p><p class="meta">Bình Thạnh · 60–140k · ★ 4.6</p><a class="button secondary" href="menu.html">Xem thực đơn</a></article>
+          <article class="card" data-cuisine="international"><span class="tag">Quốc tế</span><h3>Little Napoli</h3><p>Pizza đế mỏng và pasta làm tại bếp.</p><p class="meta">Quận 2 · 120–280k · ★ 4.5</p><a class="button secondary" href="menu.html">Xem thực đơn</a></article>
+          <article class="card" data-cuisine="vegetarian"><span class="tag">Món chay</span><h3>An Nhiên</h3><p>Bún Huế chay, cơm sen và trà thảo mộc.</p><p class="meta">Quận 5 · 40–100k · ★ 4.7</p><a class="button secondary" href="menu.html">Xem thực đơn</a></article>
+          <article class="card" data-cuisine="international"><span class="tag">Quốc tế</span><h3>Seoul Corner</h3><p>Cơm trộn, kimbap và gà sốt cay.</p><p class="meta">Phú Nhuận · 80–190k · ★ 4.4</p><a class="button secondary" href="menu.html">Xem thực đơn</a></article>
+        </div>
+      </div>
+    </main>
+    <footer class="site-footer"><div class="container">© <span data-year></span> Saigon Food Decision</div></footer>
+  </body>
+</html>
+
