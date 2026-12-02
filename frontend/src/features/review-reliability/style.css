@@ -506,3 +506,9 @@
     align-items: stretch;
   }
 }
+
+.review-section :focus-visible { outline-color: var(--color-accent-strong); }
+.review-scenario-btn, .review-state-chip { min-height: 44px; }
+.review-content, .review-analysis-card, .review-signal-overview, .review-evidence { min-width: 0; overflow-wrap: anywhere; }
+.review-badge { max-width: 100%; flex-wrap: wrap; white-space: normal; }
+@media (max-width: 560px) { .review-analysis-grid, .review-signal-overview { grid-template-columns: minmax(0, 1fr); } .review-method-row__heading, .review-anomaly-item__heading { flex-wrap: wrap; } }
