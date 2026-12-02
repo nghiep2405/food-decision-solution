@@ -537,3 +537,8 @@
     min-width: 0;
   }
 }
+
+.recommendation-form-panel, .recommendation-summary-panel, .recommendation-field, .recommendation-presets { min-width: 0; }
+.recommendation-summary-list strong { overflow-wrap: anywhere; }
+.recommendation-field__label { flex-wrap: wrap; }
+@media (max-width: 560px) { .recommendation-section { width: 100%; } .recommendation-hero { padding: var(--space-4); } .recommendation-workspace, .recommendation-cuisine-grid { grid-template-columns: minmax(0, 1fr); } }

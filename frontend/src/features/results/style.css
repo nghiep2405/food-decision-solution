@@ -723,3 +723,8 @@
     align-items: flex-start;
   }
 }
+
+.results-card, .results-fact, .results-compare-card { min-width: 0; overflow-wrap: anywhere; }
+.results-state-chip, .results-btn--text { min-height: 44px; }
+.results-skeleton-grid { grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr)); }
+@media (max-width: 560px) { .results-section { width: 100%; } .results-grid { grid-template-columns: minmax(0, 1fr); } .results-hero, .results-toolbar, .results-card, .results-compare-panel, .results-system-state { padding: var(--space-4); } }

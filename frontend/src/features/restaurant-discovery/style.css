@@ -85,3 +85,9 @@
     align-items: stretch;
   }
 }
+
+
+.restaurant-button:focus-visible {
+  outline: 3px solid var(--color-accent-strong);
+  outline-offset: 2px;
+}

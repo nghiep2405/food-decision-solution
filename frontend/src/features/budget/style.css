@@ -54,3 +54,9 @@
 @media(max-width:850px) { .budget-layout { grid-template-columns:1fr; } .budget-panel--summary { position:static; } }
 @media(max-width:560px) { .budget-page { padding:20px 12px 40px; } .budget-panel { padding:16px; } .budget-menu-item { grid-template-columns:1fr; } .budget-menu-item__actions { flex-direction:row; align-items:center; justify-content:space-between; flex-wrap:wrap; } .budget-fields { grid-template-columns:1fr; } }
 @media(prefers-reduced-motion:reduce) { .budget-page * { transition:none!important; } }
+
+.budget-page { --budget-accent: var(--color-accent-strong); }
+.budget-panel__heading, .budget-summary__row, .budget-summary__items li { flex-wrap: wrap; }
+.budget-menu-item__info, .budget-menu-item__actions { min-width: 0; overflow-wrap: anywhere; }
+.budget-page h1 { overflow-wrap: anywhere; }
+@media (max-width: 560px) { .budget-page { padding-inline: 0; } .budget-layout, .budget-menu-item, .budget-fields { grid-template-columns: minmax(0, 1fr); } .budget-summary__row strong { overflow-wrap: anywhere; } }

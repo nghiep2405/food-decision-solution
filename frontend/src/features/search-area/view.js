@@ -1,3 +1,4 @@
+
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 import { APP_CONFIG } from '../../core/config.js';
@@ -80,6 +81,7 @@ export function mountSearchArea(formContainer, mapContainer, options = {}) {
   const appliedLayer = L.layerGroup().addTo(map);
   const userLayer = L.layerGroup().addTo(map);
   const restaurantLayer = L.layerGroup().addTo(map);
+  const routeLayer = L.layerGroup().addTo(map);
 
   async function enableFallback() {
     fallbackAttempted = true;
@@ -259,7 +261,21 @@ export function mountSearchArea(formContainer, mapContainer, options = {}) {
     button.type = 'button';
     button.textContent = 'Xem chi tiết';
     button.addEventListener('click', () => options.onOpenDetail?.(restaurant));
-    wrapper.append(heading, facts, note, button);
+    const routeButton = document.createElement('button');
+    routeButton.className = 'search-area-outline';
+    routeButton.type = 'button';
+    routeButton.textContent = 'Chỉ đường';
+    routeButton.addEventListener('click', () => {
+      options.onRequestRoute?.(restaurant);
+    });
+    const mapsButton = document.createElement('button');
+    mapsButton.className = 'search-area-outline';
+    mapsButton.type = 'button';
+    mapsButton.textContent = 'Mở Google Maps';
+    mapsButton.addEventListener('click', () => {
+      options.onOpenGoogleMaps?.(restaurant);
+    });
+    wrapper.append(heading, facts, note, button, routeButton, mapsButton);
     return wrapper;
   }
 
@@ -293,7 +309,6 @@ export function mountSearchArea(formContainer, mapContainer, options = {}) {
     if (entry) {
       entry.marker.getPopup().options.maxWidth = Math.max(140, Math.min(260, map.getSize().x - 60));
       entry.marker.getPopup().options.maxHeight = Math.max(120, map.getSize().y - 100);
-      // Keep the popup inside the map without treating this programmatic pan as a new search area.
       moveMap(() => {
         if (pan) {
           const popupCenter = map.unproject(map.project(entry.marker.getLatLng()).subtract([0, map.getSize().y * 0.25]));

@@ -114,3 +114,7 @@
     transform: none;
   }
 }
+
+.home-mode-card:has(input:focus-visible) { outline-color: var(--color-accent-strong); }
+.home-mode-card__body { min-width: 0; overflow-wrap: anywhere; }
+@media (max-width: 560px) { .home-mode-card__body { padding-right: 1.7rem; } .home-mode-actions__continue { min-width: 0; } }

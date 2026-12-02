@@ -1,7 +1,7 @@
-"""Recommendation service orchestrating candidate generation, hard filtering, agent ranking, and decision logging."""
 
 from __future__ import annotations
 
+import os
 import sqlite3
 import time
 import uuid
@@ -23,23 +23,28 @@ from app.data.contracts import (
     SearchFilters,
     SearchMode,
 )
+
 from app.data.database import connect_database, initialize_database
 from app.data.repositories import DecisionRepository
 from app.data.seed_db import seed_database
+from app.features.recommendation.decision_storage import build_persistable_ranked_result
 from app.features.recommendation.agent import (
     FacultyRecommendationAgent,
     RecommendationAgentError,
     RecommendationAgentProtocol,
     validate_and_merge_agent_rankings,
 )
+
 from app.features.recommendation.algorithm import (
     evaluate_hard_filters,
     rank_candidates_deterministically,
 )
+
 from app.features.recommendation.prompts import (
     FALLBACK_MODEL_VERSION,
     PROMPT_VERSION,
 )
+
 from app.features.recommendation.provider import (
     CandidateFetchBundle,
     CandidateProviderProtocol,
@@ -47,6 +52,11 @@ from app.features.recommendation.provider import (
     ExternalPlacesCandidateProvider,
     LocalDatabaseCandidateProvider,
 )
+
+from app.features.recommendation.google_places_provider import (
+    GooglePlacesCandidateProvider,
+)
+
 from app.features.recommendation.schemas import (
     RecommendationEnvelope,
     RecommendationMetadata,
@@ -56,8 +66,6 @@ from app.features.recommendation.schemas import (
 
 
 class RecommendationService:
-    """Orchestrates MVP-05 candidate generation, deterministic hard filters, AI agent ranking, and persistence."""
-
     def __init__(
         self,
         *,
@@ -74,19 +82,147 @@ class RecommendationService:
             connection=connection,
             database_path=database_path,
         )
-        self._external_provider = external_provider or ExternalPlacesCandidateProvider()
+
+        self._selected_provider = os.getenv(
+            "RESTAURANT_PROVIDER", "local"
+        ).strip().lower()
+
+        self._google_ready = (
+            os.getenv("ENABLE_GOOGLE_PLACES", "false")
+            .strip().lower() == "true"
+            and bool(os.getenv("GOOGLE_MAPS_API_KEY", "").strip())
+        )
+
+        if external_provider is not None:
+            self._external_provider = external_provider
+        elif self._selected_provider == "google":
+            self._external_provider = GooglePlacesCandidateProvider()
+        elif self._selected_provider == "auto" and self._google_ready:
+            self._external_provider = GooglePlacesCandidateProvider()
+        else:
+            self._external_provider = ExternalPlacesCandidateProvider()
+
         self._agent = agent or FacultyRecommendationAgent()
         self._allow_local_fallback = allow_local_fallback_on_external_error
 
     def _acquire_connection(self) -> tuple[sqlite3.Connection, bool]:
         if self._external_connection is not None:
             return self._external_connection, False
+
         initialize_database(self._database_path)
         connection = connect_database(self._database_path)
-        count = connection.execute("SELECT COUNT(*) FROM restaurants").fetchone()[0]
+        count = connection.execute(
+            "SELECT COUNT(*) FROM restaurants"
+        ).fetchone()[0]
+
         if count == 0:
             seed_database(connection)
+
         return connection, True
+
+    def _enrich_google_candidates(
+        self,
+        bundle: CandidateFetchBundle,
+        search_context: SearchContext,
+    ) -> CandidateFetchBundle:
+        google_candidates = [
+            candidate
+            for candidate in bundle.candidates
+            if candidate.id.startswith("google:")
+        ]
+
+        if not google_candidates:
+            return bundle
+
+        connection, should_close = self._acquire_connection()
+
+        try:
+            records = connection.execute(
+                """
+                SELECT id, external_id
+                FROM restaurants
+                WHERE is_active = 1
+                  AND LOWER(external_provider) IN (
+                      'google', 'google_places', 'google-places'
+                  )
+                  AND external_id IS NOT NULL
+                """
+            ).fetchall()
+        finally:
+            if should_close:
+                connection.close()
+
+        identities = {}
+
+        for record in records:
+            identities.setdefault(
+                record["external_id"], []
+            ).append(record["id"])
+
+        matched_ids = {}
+
+        for candidate in google_candidates:
+            place_id = candidate.id.split(":", 1)[1]
+            matches = identities.get(place_id, [])
+
+            if len(matches) == 1:
+                matched_ids[candidate.id] = matches[0]
+
+        if not matched_ids:
+            return bundle
+
+        local_bundle = self._local_provider.fetch_candidates(
+            search_context
+        )
+
+        local_candidates = {
+            candidate.id: candidate
+            for candidate in local_bundle.candidates
+        }
+
+        candidates = []
+        tags = dict(bundle.tags_by_restaurant_id)
+        menus = dict(bundle.has_active_menu_by_id)
+        warnings = list(bundle.warnings)
+        seen = set()
+
+        for candidate in bundle.candidates:
+            local_id = matched_ids.get(candidate.id)
+            local = local_candidates.get(local_id)
+
+            if local is not None:
+                candidate = local.model_copy(
+                    update={
+                        "warnings": list(dict.fromkeys([
+                            *local.warnings,
+                            "Đã đối chiếu định danh Google Places với dữ liệu SQLite.",
+                        ]))
+                    }
+                )
+
+                tags[candidate.id] = (
+                    local_bundle.tags_by_restaurant_id.get(
+                        candidate.id, []
+                    )
+                )
+
+                menus[candidate.id] = (
+                    local_bundle.has_active_menu_by_id.get(
+                        candidate.id, False
+                    )
+                )
+
+            if candidate.id not in seen:
+                candidates.append(candidate)
+                seen.add(candidate.id)
+
+        return CandidateFetchBundle(
+            source=bundle.source,
+            candidates=candidates,
+            tags_by_restaurant_id=tags,
+            has_active_menu_by_id=menus,
+            warnings=warnings,
+        )
 
     def _fetch_candidate_bundle(
         self,
@@ -95,43 +231,123 @@ class RecommendationService:
         requested = search_context.candidate_source
         warnings: list[str] = []
 
-        if requested == CandidateSource.EXTERNAL:
-            try:
-                bundle = self._external_provider.fetch_candidates(search_context)
-                warnings.extend(bundle.warnings)
-                return bundle, CandidateSource.EXTERNAL, warnings
-            except ExternalCandidateProviderError as exc:
-                warnings.append(
-                    f"Nguồn ứng viên bên ngoài (external) gặp lỗi: {exc}."
+        if requested == CandidateSource.LOCAL:
+            use_external = False
+
+        elif requested == CandidateSource.EXTERNAL:
+            use_external = True
+
+        else:
+            use_external = (
+                self._selected_provider == "overpass"
+                or (
+                    self._selected_provider in {"google", "auto"}
+                    and self._google_ready
                 )
-                if self._allow_local_fallback:
-                    warnings.append(
-                        "Hệ thống đã tự động chuyển sang nguồn dữ liệu cục bộ (local fallback) để đảm bảo kết quả."
-                    )
-                    bundle = self._local_provider.fetch_candidates(search_context)
-                    warnings.extend(bundle.warnings)
-                    return bundle, CandidateSource.LOCAL, warnings
+            )
+
+        if not use_external:
+            bundle = self._local_provider.fetch_candidates(
+                search_context
+            )
+
+            warnings.extend(bundle.warnings)
+
+            return bundle, CandidateSource.LOCAL, warnings
+
+        try:
+            if (
+                self._selected_provider == "google"
+                and not self._google_ready
+            ):
+                raise ExternalCandidateProviderError(
+                    "Google Places is disabled or missing an API key."
+                )
+
+            bundle = self._external_provider.fetch_candidates(
+                search_context
+            )
+
+            if isinstance(
+                self._external_provider,
+                GooglePlacesCandidateProvider,
+            ):
+                bundle = self._enrich_google_candidates(
+                    bundle,
+                    search_context,
+                )
+
+            warnings.extend(bundle.warnings)
+
+            if (
+                requested == CandidateSource.AUTO
+                and isinstance(
+                    self._external_provider,
+                    GooglePlacesCandidateProvider,
+                )
+                and not bundle.candidates
+                and self._allow_local_fallback
+            ):
+                warnings.append(
+                    "Google Places không tìm thấy quán trong vùng đã chọn."
+                )
+
+                warnings.append(
+                    "Đã chuyển sang nguồn dữ liệu cục bộ (SQLite)."
+                )
+
+                local_bundle = self._local_provider.fetch_candidates(
+                    search_context
+                )
+
+                warnings.extend(local_bundle.warnings)
+
                 return (
-                    CandidateFetchBundle(source=CandidateSource.EXTERNAL, candidates=[]),
+                    local_bundle,
+                    CandidateSource.LOCAL,
+                    warnings,
+                )
+
+            return bundle, CandidateSource.EXTERNAL, warnings
+
+        except ExternalCandidateProviderError as exc:
+            warnings.append(
+                f"Nguồn dữ liệu bên ngoài không khả dụng: {exc}"
+            )
+
+            if not self._allow_local_fallback:
+                return (
+                    CandidateFetchBundle(
+                        source=CandidateSource.EXTERNAL,
+                        candidates=[],
+                    ),
                     CandidateSource.EXTERNAL,
                     warnings,
                 )
 
-        # CandidateSource.LOCAL or CandidateSource.AUTO (default to local-first)
-        bundle = self._local_provider.fetch_candidates(search_context)
-        warnings.extend(bundle.warnings)
-        return bundle, CandidateSource.LOCAL, warnings
+            warnings.append(
+                "Đã chuyển sang nguồn dữ liệu cục bộ (SQLite)."
+            )
+
+            bundle = self._local_provider.fetch_candidates(
+                search_context
+            )
+
+            warnings.extend(bundle.warnings)
+
+            return bundle, CandidateSource.LOCAL, warnings
 
     def recommend_with_metadata(
         self,
         search_context: SearchContext,
     ) -> RecommendationEnvelope:
-        """Run full recommendation pipeline and return RankedResult + diagnostic metadata."""
-
         start_ns = time.perf_counter_ns()
         decision_run_id = f"decision-{uuid.uuid4().hex[:12]}"
 
-        bundle, effective_source, pipeline_warnings = self._fetch_candidate_bundle(search_context)
+        bundle, effective_source, pipeline_warnings = (
+            self._fetch_candidate_bundle(search_context)
+        )
+
         total_fetched = len(bundle.candidates)
 
         filtered_candidates: list[RestaurantCandidate] = []
@@ -142,20 +358,26 @@ class RecommendationService:
                 candidate.id,
                 bool(candidate.matching_dishes),
             )
+
             decision = evaluate_hard_filters(
                 candidate,
                 search_context,
                 tags=bundle.tags_by_restaurant_id.get(candidate.id),
                 has_active_menu=has_menu,
             )
+
             if not decision.passed:
                 continue
 
             updated_candidate = candidate.model_copy(
                 update={"warnings": decision.warnings}
             )
+
             filtered_candidates.append(updated_candidate)
-            unverified_flags[candidate.id] = decision.is_unverified_alternative
+
+            unverified_flags[candidate.id] = (
+                decision.is_unverified_alternative
+            )
 
         used_agent = False
         fallback_reason: str | None = None
@@ -165,9 +387,11 @@ class RecommendationService:
 
         if not filtered_candidates:
             ranked_items = []
+
             pipeline_warnings.append(
                 "Không tìm thấy quán ăn thỏa mãn các bộ lọc cứng hiện tại."
             )
+
         else:
             try:
                 agent_response = self._agent.rank_candidates(
@@ -175,6 +399,7 @@ class RecommendationService:
                     filtered_candidates,
                     tags_by_restaurant_id=bundle.tags_by_restaurant_id,
                 )
+
                 validation = validate_and_merge_agent_rankings(
                     agent_response,
                     filtered_candidates,
@@ -182,28 +407,49 @@ class RecommendationService:
                     tags_by_restaurant_id=bundle.tags_by_restaurant_id,
                     unverified_flags=unverified_flags,
                 )
+
                 ranked_items = validation.ranked_items
-                rejected_hallucinated_ids = validation.rejected_hallucinated_ids
+
+                rejected_hallucinated_ids = (
+                    validation.rejected_hallucinated_ids
+                )
+
                 pipeline_warnings.extend(validation.warnings)
+
                 used_agent = True
-                model_version = agent_response.model_version or self._agent.model_version
-                prompt_version = agent_response.prompt_version or self._agent.prompt_version
+
+                model_version = (
+                    agent_response.model_version
+                    or self._agent.model_version
+                )
+
+                prompt_version = (
+                    agent_response.prompt_version
+                    or self._agent.prompt_version
+                )
+
             except RecommendationAgentError as exc:
                 fallback_reason = str(exc)
+
                 pipeline_warnings.append(
                     f"AI Recommendation Agent không khả dụng ({exc}); đã sử dụng thuật toán xếp hạng xác định (deterministic fallback)."
                 )
+
                 ranked_items = rank_candidates_deterministically(
                     filtered_candidates,
                     search_context,
                     tags_by_restaurant_id=bundle.tags_by_restaurant_id,
                     unverified_flags=unverified_flags,
                 )
+
                 used_agent = False
                 model_version = FALLBACK_MODEL_VERSION
                 prompt_version = PROMPT_VERSION
 
-        elapsed_ms = max(1, int((time.perf_counter_ns() - start_ns) / 1_000_000))
+        elapsed_ms = max(
+            1,
+            int((time.perf_counter_ns() - start_ns) / 1_000_000),
+        )
 
         ranked_result = RankedResult(
             decision_run_id=decision_run_id,
@@ -241,10 +487,12 @@ class RecommendationService:
             metadata=metadata,
         )
 
-    def recommend(self, search_context: SearchContext) -> RankedResult:
-        """Execute recommendation pipeline and return the canonical RankedResult contract."""
-
+    def recommend(
+        self,
+        search_context: SearchContext,
+    ) -> RankedResult:
         envelope = self.recommend_with_metadata(search_context)
+
         return RankedResult(
             decision_run_id=envelope.decision_run_id,
             items=envelope.items,
@@ -262,8 +510,10 @@ class RecommendationService:
         latency_ms: int,
     ) -> None:
         connection, should_close = self._acquire_connection()
+
         try:
             decision_repo = DecisionRepository(connection)
+
             decision_repo.save(
                 DecisionRunCreate(
                     id=decision_run_id,
@@ -271,7 +521,7 @@ class RecommendationService:
                     search_context=search_context,
                     candidate_source=search_context.candidate_source,
                     candidate_ids=candidate_ids,
-                    ranked_result=ranked_result.model_dump(mode="json", by_alias=True),
+                    ranked_result=build_persistable_ranked_result(ranked_result),
                     model_version=model_version,
                     prompt_version=prompt_version,
                     latency_ms=latency_ms,
@@ -287,9 +537,10 @@ class RecommendationService:
         self,
         queries: list[tuple[str, str, SearchContext]] | None = None,
     ) -> StrategyComparisonReport:
-        """Evaluate Local-first vs. External-first across the standard MVP-05 test query suite."""
+        benchmark_queries = (
+            queries or build_default_evaluation_queries()
+        )
 
-        benchmark_queries = queries or build_default_evaluation_queries()
         local_metrics: list[SourceStrategyMetrics] = []
         external_metrics: list[SourceStrategyMetrics] = []
 
@@ -298,20 +549,42 @@ class RecommendationService:
                 ("local", CandidateSource.LOCAL, local_metrics),
                 ("external", CandidateSource.EXTERNAL, external_metrics),
             ):
-                ctx = base_context.model_copy(update={"candidate_source": source_enum})
+                ctx = base_context.model_copy(
+                    update={"candidate_source": source_enum}
+                )
+
                 envelope = self.recommend_with_metadata(ctx)
                 items = envelope.items
                 meta = envelope.metadata
 
-                verified_count = sum(1 for item in items if not item.is_unverified_alternative)
-                unverified_count = sum(1 for item in items if item.is_unverified_alternative)
+                verified_count = sum(
+                    1
+                    for item in items
+                    if not item.is_unverified_alternative
+                )
+
+                unverified_count = sum(
+                    1
+                    for item in items
+                    if item.is_unverified_alternative
+                )
+
                 avg_used = (
-                    round(sum(len(item.signals_used) for item in items) / len(items), 2)
+                    round(
+                        sum(len(item.signals_used) for item in items)
+                        / len(items),
+                        2,
+                    )
                     if items
                     else 0.0
                 )
+
                 avg_missing = (
-                    round(sum(len(item.missing_signals) for item in items) / len(items), 2)
+                    round(
+                        sum(len(item.missing_signals) for item in items)
+                        / len(items),
+                        2,
+                    )
                     if items
                     else 0.0
                 )
@@ -324,12 +597,16 @@ class RecommendationService:
                         candidate_count=len(items),
                         verified_candidate_count=verified_count,
                         unverified_alternative_count=unverified_count,
-                        top_restaurant_ids=[item.restaurant.id for item in items[:3]],
+                        top_restaurant_ids=[
+                            item.restaurant.id for item in items[:3]
+                        ],
                         top_score=items[0].score if items else None,
                         avg_available_signals=avg_used,
                         avg_missing_signals=avg_missing,
                         latency_ms=meta.latency_ms if meta else 1,
-                        used_fallback=bool(meta and not meta.used_agent),
+                        used_fallback=bool(
+                            meta and not meta.used_agent
+                        ),
                         warnings=list(meta.warnings) if meta else [],
                     )
                 )
@@ -349,10 +626,13 @@ class RecommendationService:
 
 
 def build_default_evaluation_queries() -> list[tuple[str, str, SearchContext]]:
-    """Build the 5 mandatory test query scenarios specified in MVP-05."""
-
     center = GeoPoint(lat=10.7693, lng=106.6992)
-    default_area = SearchArea(mode=AreaMode.CIRCLE, radius_km=6.0)
+
+    default_area = SearchArea(
+        mode=AreaMode.CIRCLE,
+        radius_km=6.0,
+    )
+
     default_consent = Consent(
         location_gps=True,
         preferences=True,
@@ -375,7 +655,11 @@ def build_default_evaluation_queries() -> list[tuple[str, str, SearchContext]]:
                     total_budget=180_000,
                 ),
                 diner_count=2,
-                filters=SearchFilters(min_rating=4.0, open_now=False, sort_by="recommended"),
+                filters=SearchFilters(
+                    min_rating=4.0,
+                    open_now=False,
+                    sort_by="recommended",
+                ),
                 consent=default_consent,
             ),
         ),
@@ -401,7 +685,11 @@ def build_default_evaluation_queries() -> list[tuple[str, str, SearchContext]]:
                     total_budget=200_000,
                 ),
                 diner_count=2,
-                filters=SearchFilters(min_rating=4.0, open_now=False, sort_by="recommended"),
+                filters=SearchFilters(
+                    min_rating=4.0,
+                    open_now=False,
+                    sort_by="recommended",
+                ),
                 consent=default_consent,
             ),
         ),
@@ -426,7 +714,11 @@ def build_default_evaluation_queries() -> list[tuple[str, str, SearchContext]]:
                     total_budget=70_000,
                 ),
                 diner_count=1,
-                filters=SearchFilters(min_rating=4.0, open_now=False, sort_by="recommended"),
+                filters=SearchFilters(
+                    min_rating=4.0,
+                    open_now=False,
+                    sort_by="recommended",
+                ),
                 consent=default_consent,
             ),
         ),
@@ -451,7 +743,11 @@ def build_default_evaluation_queries() -> list[tuple[str, str, SearchContext]]:
                     total_budget=200_000,
                 ),
                 diner_count=2,
-                filters=SearchFilters(min_rating=4.5, open_now=False, sort_by="recommended"),
+                filters=SearchFilters(
+                    min_rating=4.5,
+                    open_now=False,
+                    sort_by="recommended",
+                ),
                 consent=default_consent,
             ),
         ),
@@ -468,7 +764,10 @@ def build_default_evaluation_queries() -> list[tuple[str, str, SearchContext]]:
                     is_cold_start=False,
                 ),
                 search_center=center,
-                search_area=SearchArea(mode=AreaMode.CIRCLE, radius_km=8.0),
+                search_area=SearchArea(
+                    mode=AreaMode.CIRCLE,
+                    radius_km=8.0,
+                ),
                 budget=BudgetInput(
                     mode=BudgetMode.PER_PERSON,
                     amount=120_000,
@@ -476,7 +775,11 @@ def build_default_evaluation_queries() -> list[tuple[str, str, SearchContext]]:
                     total_budget=480_000,
                 ),
                 diner_count=4,
-                filters=SearchFilters(min_rating=4.0, open_now=False, sort_by="recommended"),
+                filters=SearchFilters(
+                    min_rating=4.0,
+                    open_now=False,
+                    sort_by="recommended",
+                ),
                 consent=default_consent,
             ),
         ),
