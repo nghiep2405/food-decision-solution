@@ -1,4 +1,4 @@
-"""Pydantic schemas for MVP-05 Recommendation Agent and Ranking."""
+"""Pydantic schemas for MVP-05 & FINAL-05 Recommendation Agent and Ranking."""
 
 from __future__ import annotations
 
@@ -14,6 +14,7 @@ from app.data.contracts import (
     RankingSignal,
     RestaurantCandidate,
     SearchContext,
+    SearchMode,
 )
 
 
@@ -53,12 +54,15 @@ class RecommendationMetadata(ApiModel):
     """Traceability and execution metadata for a recommendation run."""
 
     decision_run_id: str = Field(min_length=1)
+    mode: SearchMode = SearchMode.RECOMMENDATION
     requested_source: CandidateSource
     effective_source: CandidateSource
+    scoring_mode: Literal["deterministic", "agent_only", "hybrid"] = "hybrid"
     used_agent: bool
     fallback_reason: str | None = None
     model_version: str | None = None
     prompt_version: str | None = None
+    weight_version: str | None = None
     latency_ms: int = Field(ge=0)
     total_fetched: int = Field(ge=0)
     total_after_hard_filter: int = Field(ge=0)

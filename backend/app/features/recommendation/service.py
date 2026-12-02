@@ -1,3 +1,4 @@
+"""Recommendation service orchestrating candidate generation, hard filtering, versioned weight ranking, and decision logging."""
 
 from __future__ import annotations
 
@@ -63,9 +64,16 @@ from app.features.recommendation.schemas import (
     SourceStrategyMetrics,
     StrategyComparisonReport,
 )
+from app.features.recommendation.weights import (
+    ScoringMode,
+    WeightProfile,
+    resolve_weight_profile,
+)
 
 
 class RecommendationService:
+    """Orchestrates candidate generation, deterministic hard filters, versioned weight + AI ranking, and persistence."""
+
     def __init__(
         self,
         *,
@@ -75,6 +83,10 @@ class RecommendationService:
         external_provider: CandidateProviderProtocol | None = None,
         agent: RecommendationAgentProtocol | None = None,
         allow_local_fallback_on_external_error: bool = True,
+        weight_version: str | None = None,
+        custom_weight_profile: WeightProfile | None = None,
+        scoring_mode: ScoringMode = "hybrid",
+        persist_runs: bool = True,
     ) -> None:
         self._external_connection = connection
         self._database_path = database_path
@@ -104,6 +116,10 @@ class RecommendationService:
 
         self._agent = agent or FacultyRecommendationAgent()
         self._allow_local_fallback = allow_local_fallback_on_external_error
+        self._weight_version = weight_version
+        self._custom_weight_profile = custom_weight_profile
+        self._scoring_mode: ScoringMode = scoring_mode
+        self._persist_runs = persist_runs
 
     def _acquire_connection(self) -> tuple[sqlite3.Connection, bool]:
         if self._external_connection is not None:
@@ -344,10 +360,14 @@ class RecommendationService:
         start_ns = time.perf_counter_ns()
         decision_run_id = f"decision-{uuid.uuid4().hex[:12]}"
 
+        active_profile = self._custom_weight_profile or resolve_weight_profile(
+            self._weight_version,
+            search_context.mode,
+        )
+
         bundle, effective_source, pipeline_warnings = (
             self._fetch_candidate_bundle(search_context)
         )
-
         total_fetched = len(bundle.candidates)
 
         filtered_candidates: list[RestaurantCandidate] = []
@@ -391,13 +411,24 @@ class RecommendationService:
             pipeline_warnings.append(
                 "Không tìm thấy quán ăn thỏa mãn các bộ lọc cứng hiện tại."
             )
-
+        elif self._scoring_mode == "deterministic":
+            ranked_items = rank_candidates_deterministically(
+                filtered_candidates,
+                search_context,
+                tags_by_restaurant_id=bundle.tags_by_restaurant_id,
+                unverified_flags=unverified_flags,
+                weight_profile=active_profile,
+            )
+            used_agent = False
+            model_version = FALLBACK_MODEL_VERSION
+            prompt_version = PROMPT_VERSION
         else:
             try:
                 agent_response = self._agent.rank_candidates(
                     search_context,
                     filtered_candidates,
                     tags_by_restaurant_id=bundle.tags_by_restaurant_id,
+                    weight_version=active_profile.weight_version,
                 )
 
                 validation = validate_and_merge_agent_rankings(
@@ -406,6 +437,8 @@ class RecommendationService:
                     search_context,
                     tags_by_restaurant_id=bundle.tags_by_restaurant_id,
                     unverified_flags=unverified_flags,
+                    weight_profile=active_profile,
+                    scoring_mode=self._scoring_mode,
                 )
 
                 ranked_items = validation.ranked_items
@@ -440,6 +473,7 @@ class RecommendationService:
                     search_context,
                     tags_by_restaurant_id=bundle.tags_by_restaurant_id,
                     unverified_flags=unverified_flags,
+                    weight_profile=active_profile,
                 )
 
                 used_agent = False
@@ -456,24 +490,29 @@ class RecommendationService:
             items=ranked_items,
         )
 
-        self._persist_decision_run(
-            decision_run_id=decision_run_id,
-            search_context=search_context,
-            candidate_ids=[c.id for c in filtered_candidates],
-            ranked_result=ranked_result,
-            model_version=model_version,
-            prompt_version=prompt_version,
-            latency_ms=elapsed_ms,
-        )
+        if self._persist_runs:
+            self._persist_decision_run(
+                decision_run_id=decision_run_id,
+                search_context=search_context,
+                candidate_ids=[c.id for c in filtered_candidates],
+                ranked_result=ranked_result,
+                model_version=model_version,
+                prompt_version=prompt_version,
+                weight_version=active_profile.weight_version,
+                latency_ms=elapsed_ms,
+            )
 
         metadata = RecommendationMetadata(
             decision_run_id=decision_run_id,
+            mode=search_context.mode,
             requested_source=search_context.candidate_source,
             effective_source=effective_source,
+            scoring_mode=self._scoring_mode,
             used_agent=used_agent,
             fallback_reason=fallback_reason,
             model_version=model_version,
             prompt_version=prompt_version,
+            weight_version=active_profile.weight_version,
             latency_ms=elapsed_ms,
             total_fetched=total_fetched,
             total_after_hard_filter=len(filtered_candidates),
@@ -507,6 +546,7 @@ class RecommendationService:
         ranked_result: RankedResult,
         model_version: str,
         prompt_version: str,
+        weight_version: str,
         latency_ms: int,
     ) -> None:
         connection, should_close = self._acquire_connection()
@@ -524,6 +564,7 @@ class RecommendationService:
                     ranked_result=build_persistable_ranked_result(ranked_result),
                     model_version=model_version,
                     prompt_version=prompt_version,
+                    weight_version=weight_version,
                     latency_ms=latency_ms,
                     status="completed",
                     created_at=datetime.now(timezone.utc),
@@ -537,6 +578,7 @@ class RecommendationService:
         self,
         queries: list[tuple[str, str, SearchContext]] | None = None,
     ) -> StrategyComparisonReport:
+        """Evaluate Local-first vs. External-first across the standard test query suite."""
         benchmark_queries = (
             queries or build_default_evaluation_queries()
         )
@@ -616,16 +658,16 @@ class RecommendationService:
             external_runs=external_metrics,
             recommended_default="local",
             summary=(
-                "Local-first (CandidateSource.LOCAL) được chọn làm mặc định cho MVP vì cung cấp đầy đủ "
-                "dữ liệu menu, giá món ăn theo người, trạng thái xác minh và tín hiệu độ tin cậy đánh giá "
-                "(trung bình 5.0–6.0/6 tín hiệu khả dụng, độ trễ < 5ms, không tốn quota ngoài). "
-                "External-first chỉ cung cấp tọa độ/tên quán từ bản đồ nên thiếu giá món và review chi tiết "
-                "(mọi ứng viên đều rơi vào trạng thái unverified alternative)."
+                "Local-first (CandidateSource.LOCAL) được chọn làm mặc định vì cung cấp đầy đủ "
+                "dữ liệu menu, giá món ăn theo người, trạng thái xác minh và tín hiệu độ tin cậy đánh giá. "
+                "External-first chỉ cung cấp tọa độ/tên quán từ bản đồ nên thiếu giá món và review chi tiết."
             ),
         )
 
 
 def build_default_evaluation_queries() -> list[tuple[str, str, SearchContext]]:
+    """Build balanced test query scenarios covering both Direct Search and Recommendation."""
+
     center = GeoPoint(lat=10.7693, lng=106.6992)
 
     default_area = SearchArea(
@@ -664,11 +706,30 @@ def build_default_evaluation_queries() -> list[tuple[str, str, SearchContext]]:
             ),
         ),
         (
-            "Q2-cold-start",
-            "Cold start: Gợi ý quán ăn khi người dùng mới chưa có lịch sử và sở thích",
+            "Q2-direct-com-tam",
+            "Direct search: Tìm món 'cơm tấm' bữa trưa nhanh ngân sách 75,000đ",
+            SearchContext(
+                mode=SearchMode.DIRECT,
+                query="cơm tấm",
+                search_center=center,
+                search_area=default_area,
+                budget=BudgetInput(
+                    mode=BudgetMode.PER_PERSON,
+                    amount=75_000,
+                    per_person_budget=75_000,
+                    total_budget=75_000,
+                ),
+                diner_count=1,
+                filters=SearchFilters(min_rating=4.0, open_now=False, sort_by="recommended"),
+                consent=default_consent,
+            ),
+        ),
+        (
+            "Q3-cold-start",
+            "Cold start: Gợi ý quán ăn khi người dùng mới xác nhận chưa có ưu tiên",
             SearchContext(
                 mode=SearchMode.RECOMMENDATION,
-                query="",
+                query=None,
                 preferences=Preferences(
                     cuisines=[],
                     flavors=[],
@@ -690,7 +751,11 @@ def build_default_evaluation_queries() -> list[tuple[str, str, SearchContext]]:
                     open_now=False,
                     sort_by="recommended",
                 ),
-                consent=default_consent,
+                consent=Consent(
+                    location_gps=True,
+                    preferences=False,
+                    eating_history=False,
+                ),
             ),
         ),
         (
@@ -724,14 +789,14 @@ def build_default_evaluation_queries() -> list[tuple[str, str, SearchContext]]:
         ),
         (
             "Q4-missing-menu-vegetarian",
-            "Missing menu & rating: Tìm quán chay yên tĩnh (bao gồm quán thiếu menu/rating)",
+            "Recommendation: Tìm quán chay yên tĩnh (bao gồm quán thiếu menu/rating)",
             SearchContext(
                 mode=SearchMode.RECOMMENDATION,
                 query="chay",
                 preferences=Preferences(
-                    cuisines=["vegetarian"],
-                    flavors=[],
-                    occasion="quiet",
+                    cuisines=["mon-chay"],
+                    flavors=["khong-gian-yen-tinh"],
+                    occasion="gap-go-lich-su",
                     is_cold_start=False,
                 ),
                 search_center=center,
@@ -753,14 +818,14 @@ def build_default_evaluation_queries() -> list[tuple[str, str, SearchContext]]:
         ),
         (
             "Q5-seafood-group-missing-data",
-            "Group dining & unverified menu: Tìm quán nhóm / hải sản (kiểm tra cảnh báo thiếu menu)",
+            "Recommendation: Đi ăn nhóm / hải sản (kiểm tra cảnh báo thiếu menu & review bất thường)",
             SearchContext(
                 mode=SearchMode.RECOMMENDATION,
-                query="",
+                query=None,
                 preferences=Preferences(
-                    cuisines=["seafood", "vietnamese"],
+                    cuisines=["mon-nuong-lau", "com-viet"],
                     flavors=[],
-                    occasion="group",
+                    occasion="hop-nhom-ban",
                     is_cold_start=False,
                 ),
                 search_center=center,

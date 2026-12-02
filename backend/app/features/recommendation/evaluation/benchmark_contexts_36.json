@@ -1,0 +1,1850 @@
+[
+  {
+    "id": "DIR-DEV-01",
+    "split": "dev",
+    "mode": "direct",
+    "label": "Bún bò Huế quanh Q1 ngân sách 85k (ưu tiên verified & review sạch)",
+    "searchContext": {
+      "mode": "direct",
+      "query": "bún bò Huế",
+      "preferences": {
+        "cuisines": [],
+        "flavors": [],
+        "occasion": null,
+        "historyItems": null,
+        "isColdStart": false
+      },
+      "searchCenter": {
+        "lat": 10.7698,
+        "lng": 106.6995
+      },
+      "searchArea": {
+        "mode": "circle",
+        "radiusKm": 5.0,
+        "bounds": null
+      },
+      "budget": {
+        "mode": "perPerson",
+        "amount": 85000,
+        "perPersonBudget": 85000,
+        "totalBudget": 170000
+      },
+      "dinerCount": 2,
+      "time": "lunch",
+      "filters": {
+        "minRating": 4.0,
+        "openNow": false,
+        "sortBy": "recommended"
+      },
+      "consent": {
+        "locationGps": false,
+        "preferences": false,
+        "eatingHistory": false
+      },
+      "candidateSource": "local"
+    },
+    "relevance": {
+      "quan-goc-hue": 3,
+      "eval-bun-bo-hem-nho": 2,
+      "bun-bo-ba-nam": 1,
+      "eval-bun-bo-co-lan": 0
+    }
+  },
+  {
+    "id": "DIR-DEV-02",
+    "split": "dev",
+    "mode": "direct",
+    "label": "Bún bò tiết kiệm dưới 60k gần Q3",
+    "searchContext": {
+      "mode": "direct",
+      "query": "bún bò",
+      "preferences": {
+        "cuisines": [],
+        "flavors": [],
+        "occasion": null,
+        "historyItems": null,
+        "isColdStart": false
+      },
+      "searchCenter": {
+        "lat": 10.7755,
+        "lng": 106.69
+      },
+      "searchArea": {
+        "mode": "circle",
+        "radiusKm": 5.0,
+        "bounds": null
+      },
+      "budget": {
+        "mode": "perPerson",
+        "amount": 60000,
+        "perPersonBudget": 60000,
+        "totalBudget": 120000
+      },
+      "dinerCount": 2,
+      "time": "lunch",
+      "filters": {
+        "minRating": 4.0,
+        "openNow": false,
+        "sortBy": "recommended"
+      },
+      "consent": {
+        "locationGps": false,
+        "preferences": false,
+        "eatingHistory": false
+      },
+      "candidateSource": "local"
+    },
+    "relevance": {
+      "eval-bun-bo-hem-nho": 3,
+      "bun-bo-ba-nam": 1
+    }
+  },
+  {
+    "id": "DIR-DEV-03",
+    "split": "dev",
+    "mode": "direct",
+    "label": "Bún bò ngân sách rộng 120k nhưng cần tránh quán spam review",
+    "searchContext": {
+      "mode": "direct",
+      "query": "bún bò",
+      "preferences": {
+        "cuisines": [],
+        "flavors": [],
+        "occasion": null,
+        "historyItems": null,
+        "isColdStart": false
+      },
+      "searchCenter": {
+        "lat": 10.7698,
+        "lng": 106.6995
+      },
+      "searchArea": {
+        "mode": "circle",
+        "radiusKm": 6.0,
+        "bounds": null
+      },
+      "budget": {
+        "mode": "perPerson",
+        "amount": 120000,
+        "perPersonBudget": 120000,
+        "totalBudget": 240000
+      },
+      "dinerCount": 2,
+      "time": "lunch",
+      "filters": {
+        "minRating": 4.0,
+        "openNow": false,
+        "sortBy": "recommended"
+      },
+      "consent": {
+        "locationGps": false,
+        "preferences": false,
+        "eatingHistory": false
+      },
+      "candidateSource": "local"
+    },
+    "relevance": {
+      "quan-goc-hue": 3,
+      "eval-bun-bo-hem-nho": 2,
+      "eval-bun-bo-co-lan": 2,
+      "bun-bo-ba-nam": 1
+    }
+  },
+  {
+    "id": "DIR-DEV-04",
+    "split": "dev",
+    "mode": "direct",
+    "label": "Cơm tấm ăn trưa đang mở cửa ở Q3 (12:00)",
+    "searchContext": {
+      "mode": "direct",
+      "query": "cơm tấm",
+      "preferences": {
+        "cuisines": [],
+        "flavors": [],
+        "occasion": null,
+        "historyItems": null,
+        "isColdStart": false
+      },
+      "searchCenter": {
+        "lat": 10.7755,
+        "lng": 106.69
+      },
+      "searchArea": {
+        "mode": "circle",
+        "radiusKm": 4.0,
+        "bounds": null
+      },
+      "budget": {
+        "mode": "perPerson",
+        "amount": 80000,
+        "perPersonBudget": 80000,
+        "totalBudget": 160000
+      },
+      "dinerCount": 2,
+      "time": "12:00",
+      "filters": {
+        "minRating": 4.0,
+        "openNow": true,
+        "sortBy": "recommended"
+      },
+      "consent": {
+        "locationGps": false,
+        "preferences": false,
+        "eatingHistory": false
+      },
+      "candidateSource": "local"
+    },
+    "relevance": {
+      "com-tam-pho": 3,
+      "eval-com-tam-dem-sg": 0
+    }
+  },
+  {
+    "id": "DIR-DEV-05",
+    "split": "dev",
+    "mode": "direct",
+    "label": "Cơm tấm ăn tối/khuya đang mở cửa ở Q3 (21:30)",
+    "searchContext": {
+      "mode": "direct",
+      "query": "cơm tấm",
+      "preferences": {
+        "cuisines": [],
+        "flavors": [],
+        "occasion": null,
+        "historyItems": null,
+        "isColdStart": false
+      },
+      "searchCenter": {
+        "lat": 10.7755,
+        "lng": 106.69
+      },
+      "searchArea": {
+        "mode": "circle",
+        "radiusKm": 4.0,
+        "bounds": null
+      },
+      "budget": {
+        "mode": "perPerson",
+        "amount": 90000,
+        "perPersonBudget": 90000,
+        "totalBudget": 180000
+      },
+      "dinerCount": 2,
+      "time": "21:30",
+      "filters": {
+        "minRating": 4.0,
+        "openNow": true,
+        "sortBy": "recommended"
+      },
+      "consent": {
+        "locationGps": false,
+        "preferences": false,
+        "eatingHistory": false
+      },
+      "candidateSource": "local"
+    },
+    "relevance": {
+      "eval-com-tam-dem-sg": 3,
+      "com-tam-pho": 0
+    }
+  },
+  {
+    "id": "DIR-DEV-06",
+    "split": "dev",
+    "mode": "direct",
+    "label": "Phở buổi sáng quanh Q1 dưới 80k",
+    "searchContext": {
+      "mode": "direct",
+      "query": "phở",
+      "preferences": {
+        "cuisines": [],
+        "flavors": [],
+        "occasion": null,
+        "historyItems": null,
+        "isColdStart": false
+      },
+      "searchCenter": {
+        "lat": 10.7698,
+        "lng": 106.6995
+      },
+      "searchArea": {
+        "mode": "circle",
+        "radiusKm": 5.0,
+        "bounds": null
+      },
+      "budget": {
+        "mode": "perPerson",
+        "amount": 80000,
+        "perPersonBudget": 80000,
+        "totalBudget": 160000
+      },
+      "dinerCount": 2,
+      "time": "08:00",
+      "filters": {
+        "minRating": 4.0,
+        "openNow": true,
+        "sortBy": "recommended"
+      },
+      "consent": {
+        "locationGps": false,
+        "preferences": false,
+        "eatingHistory": false
+      },
+      "candidateSource": "local"
+    },
+    "relevance": {
+      "eval-pho-gia-truyen-q1": 3,
+      "pho-sang-mai": 2
+    }
+  },
+  {
+    "id": "DIR-DEV-07",
+    "split": "dev",
+    "mode": "direct",
+    "label": "Phở buổi sáng ngay tâm Q5 tiết kiệm",
+    "searchContext": {
+      "mode": "direct",
+      "query": "phở",
+      "preferences": {
+        "cuisines": [],
+        "flavors": [],
+        "occasion": null,
+        "historyItems": null,
+        "isColdStart": false
+      },
+      "searchCenter": {
+        "lat": 10.7588,
+        "lng": 106.6808
+      },
+      "searchArea": {
+        "mode": "circle",
+        "radiusKm": 4.0,
+        "bounds": null
+      },
+      "budget": {
+        "mode": "perPerson",
+        "amount": 75000,
+        "perPersonBudget": 75000,
+        "totalBudget": 150000
+      },
+      "dinerCount": 2,
+      "time": "08:00",
+      "filters": {
+        "minRating": 4.0,
+        "openNow": true,
+        "sortBy": "recommended"
+      },
+      "consent": {
+        "locationGps": false,
+        "preferences": false,
+        "eatingHistory": false
+      },
+      "candidateSource": "local"
+    },
+    "relevance": {
+      "pho-sang-mai": 3,
+      "eval-pho-gia-truyen-q1": 2
+    }
+  },
+  {
+    "id": "DIR-DEV-08",
+    "split": "dev",
+    "mode": "direct",
+    "label": "Mì Quảng ở Q5 (so sánh quán verified đủ giá vs unverified thiếu giá)",
+    "searchContext": {
+      "mode": "direct",
+      "query": "mì Quảng",
+      "preferences": {
+        "cuisines": [],
+        "flavors": [],
+        "occasion": null,
+        "historyItems": null,
+        "isColdStart": false
+      },
+      "searchCenter": {
+        "lat": 10.7588,
+        "lng": 106.6808
+      },
+      "searchArea": {
+        "mode": "circle",
+        "radiusKm": 4.0,
+        "bounds": null
+      },
+      "budget": {
+        "mode": "perPerson",
+        "amount": 80000,
+        "perPersonBudget": 80000,
+        "totalBudget": 160000
+      },
+      "dinerCount": 2,
+      "time": "lunch",
+      "filters": {
+        "minRating": 4.0,
+        "openNow": false,
+        "sortBy": "recommended"
+      },
+      "consent": {
+        "locationGps": false,
+        "preferences": false,
+        "eatingHistory": false
+      },
+      "candidateSource": "local"
+    },
+    "relevance": {
+      "eval-mi-quang-hoi-pho": 3,
+      "mi-quang-song-thu": 1
+    }
+  },
+  {
+    "id": "DIR-DEV-09",
+    "split": "dev",
+    "mode": "direct",
+    "label": "Cơm chay ở Q1 dưới 95k (ưu tiên review sạch & giá tốt)",
+    "searchContext": {
+      "mode": "direct",
+      "query": "cơm chay",
+      "preferences": {
+        "cuisines": [],
+        "flavors": [],
+        "occasion": null,
+        "historyItems": null,
+        "isColdStart": false
+      },
+      "searchCenter": {
+        "lat": 10.7698,
+        "lng": 106.6995
+      },
+      "searchArea": {
+        "mode": "circle",
+        "radiusKm": 4.0,
+        "bounds": null
+      },
+      "budget": {
+        "mode": "perPerson",
+        "amount": 95000,
+        "perPersonBudget": 95000,
+        "totalBudget": 190000
+      },
+      "dinerCount": 2,
+      "time": "lunch",
+      "filters": {
+        "minRating": 4.0,
+        "openNow": false,
+        "sortBy": "recommended"
+      },
+      "consent": {
+        "locationGps": false,
+        "preferences": false,
+        "eatingHistory": false
+      },
+      "candidateSource": "local"
+    },
+    "relevance": {
+      "eval-chay-tinh-tam": 3,
+      "la-xanh-bistro": 2,
+      "chay-an-lac": 1
+    }
+  },
+  {
+    "id": "DIR-DEV-10",
+    "split": "dev",
+    "mode": "direct",
+    "label": "Bún Huế chay ở Q1 ngân sách 85k",
+    "searchContext": {
+      "mode": "direct",
+      "query": "bún Huế chay",
+      "preferences": {
+        "cuisines": [],
+        "flavors": [],
+        "occasion": null,
+        "historyItems": null,
+        "isColdStart": false
+      },
+      "searchCenter": {
+        "lat": 10.7698,
+        "lng": 106.6995
+      },
+      "searchArea": {
+        "mode": "circle",
+        "radiusKm": 4.0,
+        "bounds": null
+      },
+      "budget": {
+        "mode": "perPerson",
+        "amount": 85000,
+        "perPersonBudget": 85000,
+        "totalBudget": 170000
+      },
+      "dinerCount": 2,
+      "time": "lunch",
+      "filters": {
+        "minRating": 4.0,
+        "openNow": false,
+        "sortBy": "recommended"
+      },
+      "consent": {
+        "locationGps": false,
+        "preferences": false,
+        "eatingHistory": false
+      },
+      "candidateSource": "local"
+    },
+    "relevance": {
+      "eval-chay-tinh-tam": 3,
+      "la-xanh-bistro": 1
+    }
+  },
+  {
+    "id": "DIR-DEV-11",
+    "split": "dev",
+    "mode": "direct",
+    "label": "Lẩu hải sản Bình Thạnh cho nhóm 4 người ngân sách 150k/người",
+    "searchContext": {
+      "mode": "direct",
+      "query": "lẩu hải sản",
+      "preferences": {
+        "cuisines": [],
+        "flavors": [],
+        "occasion": null,
+        "historyItems": null,
+        "isColdStart": false
+      },
+      "searchCenter": {
+        "lat": 10.8015,
+        "lng": 106.715
+      },
+      "searchArea": {
+        "mode": "circle",
+        "radiusKm": 5.0,
+        "bounds": null
+      },
+      "budget": {
+        "mode": "perPerson",
+        "amount": 150000,
+        "perPersonBudget": 150000,
+        "totalBudget": 600000
+      },
+      "dinerCount": 4,
+      "time": "lunch",
+      "filters": {
+        "minRating": 4.0,
+        "openNow": false,
+        "sortBy": "recommended"
+      },
+      "consent": {
+        "locationGps": false,
+        "preferences": false,
+        "eatingHistory": false
+      },
+      "candidateSource": "local"
+    },
+    "relevance": {
+      "eval-lau-nuong-hoi-ngo": 3,
+      "quan-nho-ven-song": 1
+    }
+  },
+  {
+    "id": "DIR-DEV-12",
+    "split": "dev",
+    "mode": "direct",
+    "label": "Gỏi cuốn ăn nhẹ quanh Q3 dưới 60k",
+    "searchContext": {
+      "mode": "direct",
+      "query": "gỏi cuốn",
+      "preferences": {
+        "cuisines": [],
+        "flavors": [],
+        "occasion": null,
+        "historyItems": null,
+        "isColdStart": false
+      },
+      "searchCenter": {
+        "lat": 10.7755,
+        "lng": 106.69
+      },
+      "searchArea": {
+        "mode": "circle",
+        "radiusKm": 4.0,
+        "bounds": null
+      },
+      "budget": {
+        "mode": "perPerson",
+        "amount": 60000,
+        "perPersonBudget": 60000,
+        "totalBudget": 120000
+      },
+      "dinerCount": 2,
+      "time": "lunch",
+      "filters": {
+        "minRating": 4.0,
+        "openNow": false,
+        "sortBy": "recommended"
+      },
+      "consent": {
+        "locationGps": false,
+        "preferences": false,
+        "eatingHistory": false
+      },
+      "candidateSource": "local"
+    },
+    "relevance": {
+      "eval-goi-cuon-thanh-xuan": 3
+    }
+  },
+  {
+    "id": "DIR-TEST-01",
+    "split": "test",
+    "mode": "direct",
+    "label": "Holdout: Bún bò quanh Q1 buổi tối 19:30 dưới 90k",
+    "searchContext": {
+      "mode": "direct",
+      "query": "bún bò",
+      "preferences": {
+        "cuisines": [],
+        "flavors": [],
+        "occasion": null,
+        "historyItems": null,
+        "isColdStart": false
+      },
+      "searchCenter": {
+        "lat": 10.7698,
+        "lng": 106.6995
+      },
+      "searchArea": {
+        "mode": "circle",
+        "radiusKm": 6.0,
+        "bounds": null
+      },
+      "budget": {
+        "mode": "perPerson",
+        "amount": 90000,
+        "perPersonBudget": 90000,
+        "totalBudget": 180000
+      },
+      "dinerCount": 2,
+      "time": "19:30",
+      "filters": {
+        "minRating": 4.0,
+        "openNow": true,
+        "sortBy": "recommended"
+      },
+      "consent": {
+        "locationGps": false,
+        "preferences": false,
+        "eatingHistory": false
+      },
+      "candidateSource": "local"
+    },
+    "relevance": {
+      "quan-goc-hue": 3,
+      "bun-bo-ba-nam": 1,
+      "eval-bun-bo-hem-nho": 0
+    }
+  },
+  {
+    "id": "DIR-TEST-02",
+    "split": "test",
+    "mode": "direct",
+    "label": "Holdout: Phở mở cửa buổi trưa 12:30 quanh Q1",
+    "searchContext": {
+      "mode": "direct",
+      "query": "phở",
+      "preferences": {
+        "cuisines": [],
+        "flavors": [],
+        "occasion": null,
+        "historyItems": null,
+        "isColdStart": false
+      },
+      "searchCenter": {
+        "lat": 10.7698,
+        "lng": 106.6995
+      },
+      "searchArea": {
+        "mode": "circle",
+        "radiusKm": 5.0,
+        "bounds": null
+      },
+      "budget": {
+        "mode": "perPerson",
+        "amount": 85000,
+        "perPersonBudget": 85000,
+        "totalBudget": 170000
+      },
+      "dinerCount": 2,
+      "time": "12:30",
+      "filters": {
+        "minRating": 4.0,
+        "openNow": true,
+        "sortBy": "recommended"
+      },
+      "consent": {
+        "locationGps": false,
+        "preferences": false,
+        "eatingHistory": false
+      },
+      "candidateSource": "local"
+    },
+    "relevance": {
+      "eval-pho-gia-truyen-q1": 3,
+      "pho-sang-mai": 0
+    }
+  },
+  {
+    "id": "DIR-TEST-03",
+    "split": "test",
+    "mode": "direct",
+    "label": "Holdout: Cơm gà / cơm sườn Q3 ngân sách 100k",
+    "searchContext": {
+      "mode": "direct",
+      "query": "cơm sườn",
+      "preferences": {
+        "cuisines": [],
+        "flavors": [],
+        "occasion": null,
+        "historyItems": null,
+        "isColdStart": false
+      },
+      "searchCenter": {
+        "lat": 10.7755,
+        "lng": 106.69
+      },
+      "searchArea": {
+        "mode": "circle",
+        "radiusKm": 4.0,
+        "bounds": null
+      },
+      "budget": {
+        "mode": "perPerson",
+        "amount": 100000,
+        "perPersonBudget": 100000,
+        "totalBudget": 200000
+      },
+      "dinerCount": 2,
+      "time": "lunch",
+      "filters": {
+        "minRating": 4.0,
+        "openNow": false,
+        "sortBy": "recommended"
+      },
+      "consent": {
+        "locationGps": false,
+        "preferences": false,
+        "eatingHistory": false
+      },
+      "candidateSource": "local"
+    },
+    "relevance": {
+      "com-tam-pho": 3,
+      "eval-com-tam-dem-sg": 3,
+      "bep-nha-an": 2
+    }
+  },
+  {
+    "id": "DIR-TEST-04",
+    "split": "test",
+    "mode": "direct",
+    "label": "Holdout: Cơm chay không giới hạn ngân sách ở Q1 từ 4.5 sao",
+    "searchContext": {
+      "mode": "direct",
+      "query": "cơm chay",
+      "preferences": {
+        "cuisines": [],
+        "flavors": [],
+        "occasion": null,
+        "historyItems": null,
+        "isColdStart": false
+      },
+      "searchCenter": {
+        "lat": 10.7698,
+        "lng": 106.6995
+      },
+      "searchArea": {
+        "mode": "circle",
+        "radiusKm": 5.0,
+        "bounds": null
+      },
+      "budget": null,
+      "dinerCount": 2,
+      "time": "lunch",
+      "filters": {
+        "minRating": 4.5,
+        "openNow": false,
+        "sortBy": "recommended"
+      },
+      "consent": {
+        "locationGps": false,
+        "preferences": false,
+        "eatingHistory": false
+      },
+      "candidateSource": "local"
+    },
+    "relevance": {
+      "eval-chay-tinh-tam": 3,
+      "la-xanh-bistro": 2,
+      "chay-an-lac": 1
+    }
+  },
+  {
+    "id": "DIR-TEST-05",
+    "split": "test",
+    "mode": "direct",
+    "label": "Holdout: Mì Quảng gà quanh Q5 ngân sách 75k",
+    "searchContext": {
+      "mode": "direct",
+      "query": "mì Quảng gà",
+      "preferences": {
+        "cuisines": [],
+        "flavors": [],
+        "occasion": null,
+        "historyItems": null,
+        "isColdStart": false
+      },
+      "searchCenter": {
+        "lat": 10.7588,
+        "lng": 106.6808
+      },
+      "searchArea": {
+        "mode": "circle",
+        "radiusKm": 5.0,
+        "bounds": null
+      },
+      "budget": {
+        "mode": "perPerson",
+        "amount": 75000,
+        "perPersonBudget": 75000,
+        "totalBudget": 150000
+      },
+      "dinerCount": 2,
+      "time": "lunch",
+      "filters": {
+        "minRating": 4.0,
+        "openNow": false,
+        "sortBy": "recommended"
+      },
+      "consent": {
+        "locationGps": false,
+        "preferences": false,
+        "eatingHistory": false
+      },
+      "candidateSource": "local"
+    },
+    "relevance": {
+      "eval-mi-quang-hoi-pho": 3,
+      "mi-quang-song-thu": 1
+    }
+  },
+  {
+    "id": "DIR-TEST-06",
+    "split": "test",
+    "mode": "direct",
+    "label": "Holdout: Bánh bèo / món Huế ở Q1 dưới 70k",
+    "searchContext": {
+      "mode": "direct",
+      "query": "bánh bèo",
+      "preferences": {
+        "cuisines": [],
+        "flavors": [],
+        "occasion": null,
+        "historyItems": null,
+        "isColdStart": false
+      },
+      "searchCenter": {
+        "lat": 10.7698,
+        "lng": 106.6995
+      },
+      "searchArea": {
+        "mode": "circle",
+        "radiusKm": 4.0,
+        "bounds": null
+      },
+      "budget": {
+        "mode": "perPerson",
+        "amount": 70000,
+        "perPersonBudget": 70000,
+        "totalBudget": 140000
+      },
+      "dinerCount": 2,
+      "time": "lunch",
+      "filters": {
+        "minRating": 4.0,
+        "openNow": false,
+        "sortBy": "recommended"
+      },
+      "consent": {
+        "locationGps": false,
+        "preferences": false,
+        "eatingHistory": false
+      },
+      "candidateSource": "local"
+    },
+    "relevance": {
+      "quan-goc-hue": 3
+    }
+  },
+  {
+    "id": "REC-DEV-01",
+    "split": "dev",
+    "mode": "recommendation",
+    "label": "Trưa ăn nhanh cơm Việt ở Q3 dưới 75k",
+    "searchContext": {
+      "mode": "recommendation",
+      "query": null,
+      "preferences": {
+        "cuisines": [
+          "com-viet"
+        ],
+        "flavors": [],
+        "occasion": "an-trua-nhanh",
+        "historyItems": null,
+        "isColdStart": false
+      },
+      "searchCenter": {
+        "lat": 10.7755,
+        "lng": 106.69
+      },
+      "searchArea": {
+        "mode": "circle",
+        "radiusKm": 4.0,
+        "bounds": null
+      },
+      "budget": {
+        "mode": "perPerson",
+        "amount": 75000,
+        "perPersonBudget": 75000,
+        "totalBudget": 150000
+      },
+      "dinerCount": 2,
+      "time": "12:00",
+      "filters": {
+        "minRating": 4.0,
+        "openNow": true,
+        "sortBy": "recommended"
+      },
+      "consent": {
+        "locationGps": false,
+        "preferences": true,
+        "eatingHistory": false
+      },
+      "candidateSource": "local"
+    },
+    "relevance": {
+      "com-tam-pho": 3,
+      "eval-goi-cuon-thanh-xuan": 2,
+      "quan-goc-hue": 2
+    }
+  },
+  {
+    "id": "REC-DEV-02",
+    "split": "dev",
+    "mode": "recommendation",
+    "label": "Quán chay yên tĩnh lịch sự ở Q1 dưới 100k",
+    "searchContext": {
+      "mode": "recommendation",
+      "query": null,
+      "preferences": {
+        "cuisines": [
+          "mon-chay"
+        ],
+        "flavors": [
+          "khong-gian-yen-tinh",
+          "thanh-dam"
+        ],
+        "occasion": "gap-go-lich-su",
+        "historyItems": null,
+        "isColdStart": false
+      },
+      "searchCenter": {
+        "lat": 10.7698,
+        "lng": 106.6995
+      },
+      "searchArea": {
+        "mode": "circle",
+        "radiusKm": 5.0,
+        "bounds": null
+      },
+      "budget": {
+        "mode": "perPerson",
+        "amount": 100000,
+        "perPersonBudget": 100000,
+        "totalBudget": 200000
+      },
+      "dinerCount": 2,
+      "time": "lunch",
+      "filters": {
+        "minRating": 4.0,
+        "openNow": false,
+        "sortBy": "recommended"
+      },
+      "consent": {
+        "locationGps": false,
+        "preferences": true,
+        "eatingHistory": false
+      },
+      "candidateSource": "local"
+    },
+    "relevance": {
+      "eval-chay-tinh-tam": 3,
+      "la-xanh-bistro": 2,
+      "chay-an-lac": 1
+    }
+  },
+  {
+    "id": "REC-DEV-03",
+    "split": "dev",
+    "mode": "recommendation",
+    "label": "Đi nhóm 4 người nướng & lẩu ở Bình Thạnh 150k/người",
+    "searchContext": {
+      "mode": "recommendation",
+      "query": null,
+      "preferences": {
+        "cuisines": [
+          "mon-nuong-lau"
+        ],
+        "flavors": [
+          "dam-da"
+        ],
+        "occasion": "hop-nhom-ban",
+        "historyItems": null,
+        "isColdStart": false
+      },
+      "searchCenter": {
+        "lat": 10.8015,
+        "lng": 106.715
+      },
+      "searchArea": {
+        "mode": "circle",
+        "radiusKm": 5.0,
+        "bounds": null
+      },
+      "budget": {
+        "mode": "perPerson",
+        "amount": 150000,
+        "perPersonBudget": 150000,
+        "totalBudget": 600000
+      },
+      "dinerCount": 4,
+      "time": "lunch",
+      "filters": {
+        "minRating": 4.0,
+        "openNow": false,
+        "sortBy": "recommended"
+      },
+      "consent": {
+        "locationGps": false,
+        "preferences": true,
+        "eatingHistory": false
+      },
+      "candidateSource": "local"
+    },
+    "relevance": {
+      "eval-lau-nuong-hoi-ngo": 3,
+      "bep-nha-an": 2,
+      "quan-nho-ven-song": 1
+    }
+  },
+  {
+    "id": "REC-DEV-04",
+    "split": "dev",
+    "mode": "recommendation",
+    "label": "Bữa sáng món nước không cay ở Q1 dưới 80k",
+    "searchContext": {
+      "mode": "recommendation",
+      "query": null,
+      "preferences": {
+        "cuisines": [
+          "mon-nuoc"
+        ],
+        "flavors": [
+          "khong-cay"
+        ],
+        "occasion": "an-mot-minh",
+        "historyItems": null,
+        "isColdStart": false
+      },
+      "searchCenter": {
+        "lat": 10.7698,
+        "lng": 106.6995
+      },
+      "searchArea": {
+        "mode": "circle",
+        "radiusKm": 4.0,
+        "bounds": null
+      },
+      "budget": {
+        "mode": "perPerson",
+        "amount": 80000,
+        "perPersonBudget": 80000,
+        "totalBudget": 160000
+      },
+      "dinerCount": 2,
+      "time": "08:00",
+      "filters": {
+        "minRating": 4.0,
+        "openNow": true,
+        "sortBy": "recommended"
+      },
+      "consent": {
+        "locationGps": false,
+        "preferences": true,
+        "eatingHistory": false
+      },
+      "candidateSource": "local"
+    },
+    "relevance": {
+      "eval-pho-gia-truyen-q1": 3,
+      "pho-sang-mai": 2,
+      "quan-goc-hue": 1
+    }
+  },
+  {
+    "id": "REC-DEV-05",
+    "split": "dev",
+    "mode": "recommendation",
+    "label": "Món nước đậm đà vị Huế ở Q1 dưới 85k",
+    "searchContext": {
+      "mode": "recommendation",
+      "query": null,
+      "preferences": {
+        "cuisines": [
+          "mon-nuoc"
+        ],
+        "flavors": [
+          "dam-da"
+        ],
+        "occasion": null,
+        "historyItems": null,
+        "isColdStart": false
+      },
+      "searchCenter": {
+        "lat": 10.7698,
+        "lng": 106.6995
+      },
+      "searchArea": {
+        "mode": "circle",
+        "radiusKm": 4.0,
+        "bounds": null
+      },
+      "budget": {
+        "mode": "perPerson",
+        "amount": 85000,
+        "perPersonBudget": 85000,
+        "totalBudget": 170000
+      },
+      "dinerCount": 2,
+      "time": "lunch",
+      "filters": {
+        "minRating": 4.0,
+        "openNow": false,
+        "sortBy": "recommended"
+      },
+      "consent": {
+        "locationGps": false,
+        "preferences": true,
+        "eatingHistory": false
+      },
+      "candidateSource": "local"
+    },
+    "relevance": {
+      "quan-goc-hue": 3,
+      "eval-pho-gia-truyen-q1": 2,
+      "eval-bun-bo-hem-nho": 2
+    }
+  },
+  {
+    "id": "REC-DEV-06",
+    "split": "dev",
+    "mode": "recommendation",
+    "label": "Ăn vặt gỏi cuốn thanh đạm ít dầu mỡ ở Q3 dưới 65k",
+    "searchContext": {
+      "mode": "recommendation",
+      "query": null,
+      "preferences": {
+        "cuisines": [
+          "an-vat-cuon"
+        ],
+        "flavors": [
+          "thanh-dam",
+          "it-dau-mo"
+        ],
+        "occasion": "an-trua-nhanh",
+        "historyItems": null,
+        "isColdStart": false
+      },
+      "searchCenter": {
+        "lat": 10.7755,
+        "lng": 106.69
+      },
+      "searchArea": {
+        "mode": "circle",
+        "radiusKm": 4.0,
+        "bounds": null
+      },
+      "budget": {
+        "mode": "perPerson",
+        "amount": 65000,
+        "perPersonBudget": 65000,
+        "totalBudget": 130000
+      },
+      "dinerCount": 2,
+      "time": "lunch",
+      "filters": {
+        "minRating": 4.0,
+        "openNow": false,
+        "sortBy": "recommended"
+      },
+      "consent": {
+        "locationGps": false,
+        "preferences": true,
+        "eatingHistory": false
+      },
+      "candidateSource": "local"
+    },
+    "relevance": {
+      "eval-goi-cuon-thanh-xuan": 3,
+      "com-tam-pho": 2,
+      "eval-bun-bo-hem-nho": 2
+    }
+  },
+  {
+    "id": "REC-DEV-07",
+    "split": "dev",
+    "mode": "recommendation",
+    "label": "Cold-start xác nhận ở Q1 bán kính 3km dưới 85k",
+    "searchContext": {
+      "mode": "recommendation",
+      "query": null,
+      "preferences": {
+        "cuisines": [],
+        "flavors": [],
+        "occasion": null,
+        "historyItems": null,
+        "isColdStart": true
+      },
+      "searchCenter": {
+        "lat": 10.7698,
+        "lng": 106.6995
+      },
+      "searchArea": {
+        "mode": "circle",
+        "radiusKm": 3.0,
+        "bounds": null
+      },
+      "budget": {
+        "mode": "perPerson",
+        "amount": 85000,
+        "perPersonBudget": 85000,
+        "totalBudget": 170000
+      },
+      "dinerCount": 2,
+      "time": "lunch",
+      "filters": {
+        "minRating": 4.0,
+        "openNow": false,
+        "sortBy": "recommended"
+      },
+      "consent": {
+        "locationGps": false,
+        "preferences": false,
+        "eatingHistory": false
+      },
+      "candidateSource": "local"
+    },
+    "relevance": {
+      "quan-goc-hue": 3,
+      "eval-pho-gia-truyen-q1": 3,
+      "eval-chay-tinh-tam": 3,
+      "com-tam-pho": 2,
+      "eval-com-tam-dem-sg": 2
+    }
+  },
+  {
+    "id": "REC-DEV-08",
+    "split": "dev",
+    "mode": "recommendation",
+    "label": "Cold-start ở Q5 bán kính 3km dưới 75k",
+    "searchContext": {
+      "mode": "recommendation",
+      "query": null,
+      "preferences": {
+        "cuisines": [],
+        "flavors": [],
+        "occasion": null,
+        "historyItems": null,
+        "isColdStart": true
+      },
+      "searchCenter": {
+        "lat": 10.7588,
+        "lng": 106.6808
+      },
+      "searchArea": {
+        "mode": "circle",
+        "radiusKm": 3.0,
+        "bounds": null
+      },
+      "budget": {
+        "mode": "perPerson",
+        "amount": 75000,
+        "perPersonBudget": 75000,
+        "totalBudget": 150000
+      },
+      "dinerCount": 2,
+      "time": "lunch",
+      "filters": {
+        "minRating": 4.0,
+        "openNow": false,
+        "sortBy": "recommended"
+      },
+      "consent": {
+        "locationGps": false,
+        "preferences": false,
+        "eatingHistory": false
+      },
+      "candidateSource": "local"
+    },
+    "relevance": {
+      "eval-mi-quang-hoi-pho": 3,
+      "pho-sang-mai": 3,
+      "com-tam-pho": 2,
+      "mi-quang-song-thu": 1
+    }
+  },
+  {
+    "id": "REC-DEV-09",
+    "split": "dev",
+    "mode": "recommendation",
+    "label": "Bữa tối nhóm bạn ăn cơm Việt ở Q3 ngân sách 110k (cân nhắc review nghi vấn)",
+    "searchContext": {
+      "mode": "recommendation",
+      "query": null,
+      "preferences": {
+        "cuisines": [
+          "com-viet"
+        ],
+        "flavors": [],
+        "occasion": "hop-nhom-ban",
+        "historyItems": null,
+        "isColdStart": false
+      },
+      "searchCenter": {
+        "lat": 10.7755,
+        "lng": 106.69
+      },
+      "searchArea": {
+        "mode": "circle",
+        "radiusKm": 4.0,
+        "bounds": null
+      },
+      "budget": {
+        "mode": "perPerson",
+        "amount": 110000,
+        "perPersonBudget": 110000,
+        "totalBudget": 440000
+      },
+      "dinerCount": 4,
+      "time": "19:00",
+      "filters": {
+        "minRating": 4.0,
+        "openNow": true,
+        "sortBy": "recommended"
+      },
+      "consent": {
+        "locationGps": false,
+        "preferences": true,
+        "eatingHistory": false
+      },
+      "candidateSource": "local"
+    },
+    "relevance": {
+      "eval-com-tam-dem-sg": 3,
+      "com-tam-pho": 3,
+      "bep-nha-an": 2
+    }
+  },
+  {
+    "id": "REC-DEV-10",
+    "split": "dev",
+    "mode": "recommendation",
+    "label": "Soft query 'mì' kết hợp món nước ở Q5 dưới 80k",
+    "searchContext": {
+      "mode": "recommendation",
+      "query": "mì",
+      "preferences": {
+        "cuisines": [
+          "mon-nuoc"
+        ],
+        "flavors": [
+          "khong-cay"
+        ],
+        "occasion": null,
+        "historyItems": null,
+        "isColdStart": false
+      },
+      "searchCenter": {
+        "lat": 10.7588,
+        "lng": 106.6808
+      },
+      "searchArea": {
+        "mode": "circle",
+        "radiusKm": 4.0,
+        "bounds": null
+      },
+      "budget": {
+        "mode": "perPerson",
+        "amount": 80000,
+        "perPersonBudget": 80000,
+        "totalBudget": 160000
+      },
+      "dinerCount": 2,
+      "time": "lunch",
+      "filters": {
+        "minRating": 4.0,
+        "openNow": false,
+        "sortBy": "recommended"
+      },
+      "consent": {
+        "locationGps": false,
+        "preferences": true,
+        "eatingHistory": false
+      },
+      "candidateSource": "local"
+    },
+    "relevance": {
+      "eval-mi-quang-hoi-pho": 3,
+      "pho-sang-mai": 2,
+      "mi-quang-song-thu": 1
+    }
+  },
+  {
+    "id": "REC-DEV-11",
+    "split": "dev",
+    "mode": "recommendation",
+    "label": "Ăn khuya 22:00 đang mở cửa quanh Q3 dưới 90k",
+    "searchContext": {
+      "mode": "recommendation",
+      "query": null,
+      "preferences": {
+        "cuisines": [
+          "com-viet",
+          "mon-nuoc"
+        ],
+        "flavors": [],
+        "occasion": null,
+        "historyItems": null,
+        "isColdStart": false
+      },
+      "searchCenter": {
+        "lat": 10.7755,
+        "lng": 106.69
+      },
+      "searchArea": {
+        "mode": "circle",
+        "radiusKm": 5.0,
+        "bounds": null
+      },
+      "budget": {
+        "mode": "perPerson",
+        "amount": 90000,
+        "perPersonBudget": 90000,
+        "totalBudget": 180000
+      },
+      "dinerCount": 2,
+      "time": "22:00",
+      "filters": {
+        "minRating": 4.0,
+        "openNow": true,
+        "sortBy": "recommended"
+      },
+      "consent": {
+        "locationGps": false,
+        "preferences": true,
+        "eatingHistory": false
+      },
+      "candidateSource": "local"
+    },
+    "relevance": {
+      "eval-com-tam-dem-sg": 3,
+      "eval-pho-gia-truyen-q1": 3
+    }
+  },
+  {
+    "id": "REC-DEV-12",
+    "split": "dev",
+    "mode": "recommendation",
+    "label": "Không gian yên tĩnh có món chay từ 4.5 sao ở Q1",
+    "searchContext": {
+      "mode": "recommendation",
+      "query": null,
+      "preferences": {
+        "cuisines": [
+          "mon-chay"
+        ],
+        "flavors": [
+          "co-mon-chay",
+          "khong-gian-yen-tinh"
+        ],
+        "occasion": null,
+        "historyItems": null,
+        "isColdStart": false
+      },
+      "searchCenter": {
+        "lat": 10.7698,
+        "lng": 106.6995
+      },
+      "searchArea": {
+        "mode": "circle",
+        "radiusKm": 5.0,
+        "bounds": null
+      },
+      "budget": {
+        "mode": "perPerson",
+        "amount": 110000,
+        "perPersonBudget": 110000,
+        "totalBudget": 220000
+      },
+      "dinerCount": 2,
+      "time": "lunch",
+      "filters": {
+        "minRating": 4.5,
+        "openNow": false,
+        "sortBy": "recommended"
+      },
+      "consent": {
+        "locationGps": false,
+        "preferences": true,
+        "eatingHistory": false
+      },
+      "candidateSource": "local"
+    },
+    "relevance": {
+      "eval-chay-tinh-tam": 3,
+      "la-xanh-bistro": 2,
+      "chay-an-lac": 1
+    }
+  },
+  {
+    "id": "REC-TEST-01",
+    "split": "test",
+    "mode": "recommendation",
+    "label": "Holdout: Ăn trưa văn phòng nhanh gọn dưới 70k ở Q3",
+    "searchContext": {
+      "mode": "recommendation",
+      "query": null,
+      "preferences": {
+        "cuisines": [
+          "com-viet",
+          "an-vat-cuon"
+        ],
+        "flavors": [
+          "thanh-dam"
+        ],
+        "occasion": "an-trua-nhanh",
+        "historyItems": null,
+        "isColdStart": false
+      },
+      "searchCenter": {
+        "lat": 10.7755,
+        "lng": 106.69
+      },
+      "searchArea": {
+        "mode": "circle",
+        "radiusKm": 3.5,
+        "bounds": null
+      },
+      "budget": {
+        "mode": "perPerson",
+        "amount": 70000,
+        "perPersonBudget": 70000,
+        "totalBudget": 140000
+      },
+      "dinerCount": 2,
+      "time": "12:00",
+      "filters": {
+        "minRating": 4.0,
+        "openNow": true,
+        "sortBy": "recommended"
+      },
+      "consent": {
+        "locationGps": false,
+        "preferences": true,
+        "eatingHistory": false
+      },
+      "candidateSource": "local"
+    },
+    "relevance": {
+      "eval-goi-cuon-thanh-xuan": 3,
+      "com-tam-pho": 3,
+      "eval-bun-bo-hem-nho": 2
+    }
+  },
+  {
+    "id": "REC-TEST-02",
+    "split": "test",
+    "mode": "recommendation",
+    "label": "Holdout: Tối hẹn gặp lịch sự món chay thanh đạm Q1 dưới 95k",
+    "searchContext": {
+      "mode": "recommendation",
+      "query": null,
+      "preferences": {
+        "cuisines": [
+          "mon-chay"
+        ],
+        "flavors": [
+          "thanh-dam",
+          "khong-gian-yen-tinh"
+        ],
+        "occasion": "gap-go-lich-su",
+        "historyItems": null,
+        "isColdStart": false
+      },
+      "searchCenter": {
+        "lat": 10.7698,
+        "lng": 106.6995
+      },
+      "searchArea": {
+        "mode": "circle",
+        "radiusKm": 4.5,
+        "bounds": null
+      },
+      "budget": {
+        "mode": "perPerson",
+        "amount": 95000,
+        "perPersonBudget": 95000,
+        "totalBudget": 190000
+      },
+      "dinerCount": 2,
+      "time": "19:00",
+      "filters": {
+        "minRating": 4.0,
+        "openNow": true,
+        "sortBy": "recommended"
+      },
+      "consent": {
+        "locationGps": false,
+        "preferences": true,
+        "eatingHistory": false
+      },
+      "candidateSource": "local"
+    },
+    "relevance": {
+      "eval-chay-tinh-tam": 3,
+      "la-xanh-bistro": 2,
+      "chay-an-lac": 1
+    }
+  },
+  {
+    "id": "REC-TEST-03",
+    "split": "test",
+    "mode": "recommendation",
+    "label": "Holdout: Cold-start xác nhận buổi tối 19:30 quanh Q3 dưới 90k",
+    "searchContext": {
+      "mode": "recommendation",
+      "query": null,
+      "preferences": {
+        "cuisines": [],
+        "flavors": [],
+        "occasion": null,
+        "historyItems": null,
+        "isColdStart": true
+      },
+      "searchCenter": {
+        "lat": 10.7755,
+        "lng": 106.69
+      },
+      "searchArea": {
+        "mode": "circle",
+        "radiusKm": 3.5,
+        "bounds": null
+      },
+      "budget": {
+        "mode": "perPerson",
+        "amount": 90000,
+        "perPersonBudget": 90000,
+        "totalBudget": 180000
+      },
+      "dinerCount": 2,
+      "time": "19:30",
+      "filters": {
+        "minRating": 4.0,
+        "openNow": true,
+        "sortBy": "recommended"
+      },
+      "consent": {
+        "locationGps": false,
+        "preferences": false,
+        "eatingHistory": false
+      },
+      "candidateSource": "local"
+    },
+    "relevance": {
+      "eval-com-tam-dem-sg": 3,
+      "com-tam-pho": 3,
+      "eval-pho-gia-truyen-q1": 3,
+      "quan-goc-hue": 3,
+      "eval-chay-tinh-tam": 2
+    }
+  },
+  {
+    "id": "REC-TEST-04",
+    "split": "test",
+    "mode": "recommendation",
+    "label": "Holdout: Món nước buổi sáng quanh Q5 không cay dưới 70k",
+    "searchContext": {
+      "mode": "recommendation",
+      "query": null,
+      "preferences": {
+        "cuisines": [
+          "mon-nuoc"
+        ],
+        "flavors": [
+          "khong-cay"
+        ],
+        "occasion": null,
+        "historyItems": null,
+        "isColdStart": false
+      },
+      "searchCenter": {
+        "lat": 10.7588,
+        "lng": 106.6808
+      },
+      "searchArea": {
+        "mode": "circle",
+        "radiusKm": 4.5,
+        "bounds": null
+      },
+      "budget": {
+        "mode": "perPerson",
+        "amount": 70000,
+        "perPersonBudget": 70000,
+        "totalBudget": 140000
+      },
+      "dinerCount": 2,
+      "time": "08:00",
+      "filters": {
+        "minRating": 4.0,
+        "openNow": true,
+        "sortBy": "recommended"
+      },
+      "consent": {
+        "locationGps": false,
+        "preferences": true,
+        "eatingHistory": false
+      },
+      "candidateSource": "local"
+    },
+    "relevance": {
+      "pho-sang-mai": 3,
+      "eval-mi-quang-hoi-pho": 3,
+      "eval-pho-gia-truyen-q1": 2
+    }
+  },
+  {
+    "id": "REC-TEST-05",
+    "split": "test",
+    "mode": "recommendation",
+    "label": "Holdout: Liên hoan nhóm 6 người lẩu hải sản đậm đà Bình Thạnh 150k/người",
+    "searchContext": {
+      "mode": "recommendation",
+      "query": "lẩu",
+      "preferences": {
+        "cuisines": [
+          "mon-nuong-lau"
+        ],
+        "flavors": [
+          "dam-da"
+        ],
+        "occasion": "hop-nhom-ban",
+        "historyItems": null,
+        "isColdStart": false
+      },
+      "searchCenter": {
+        "lat": 10.8015,
+        "lng": 106.715
+      },
+      "searchArea": {
+        "mode": "circle",
+        "radiusKm": 6.0,
+        "bounds": null
+      },
+      "budget": {
+        "mode": "perPerson",
+        "amount": 150000,
+        "perPersonBudget": 150000,
+        "totalBudget": 900000
+      },
+      "dinerCount": 6,
+      "time": "19:30",
+      "filters": {
+        "minRating": 4.0,
+        "openNow": true,
+        "sortBy": "recommended"
+      },
+      "consent": {
+        "locationGps": false,
+        "preferences": true,
+        "eatingHistory": false
+      },
+      "candidateSource": "local"
+    },
+    "relevance": {
+      "eval-lau-nuong-hoi-ngo": 3,
+      "bep-nha-an": 2,
+      "quan-nho-ven-song": 1
+    }
+  },
+  {
+    "id": "REC-TEST-06",
+    "split": "test",
+    "mode": "recommendation",
+    "label": "Holdout: Món nước đậm vị ở Q1 ngân sách rộng 110k từ 4.5 sao",
+    "searchContext": {
+      "mode": "recommendation",
+      "query": null,
+      "preferences": {
+        "cuisines": [
+          "mon-nuoc"
+        ],
+        "flavors": [
+          "dam-da"
+        ],
+        "occasion": null,
+        "historyItems": null,
+        "isColdStart": false
+      },
+      "searchCenter": {
+        "lat": 10.7698,
+        "lng": 106.6995
+      },
+      "searchArea": {
+        "mode": "circle",
+        "radiusKm": 5.0,
+        "bounds": null
+      },
+      "budget": {
+        "mode": "perPerson",
+        "amount": 110000,
+        "perPersonBudget": 110000,
+        "totalBudget": 220000
+      },
+      "dinerCount": 2,
+      "time": "lunch",
+      "filters": {
+        "minRating": 4.5,
+        "openNow": false,
+        "sortBy": "recommended"
+      },
+      "consent": {
+        "locationGps": false,
+        "preferences": true,
+        "eatingHistory": false
+      },
+      "candidateSource": "local"
+    },
+    "relevance": {
+      "quan-goc-hue": 3,
+      "eval-pho-gia-truyen-q1": 2,
+      "eval-mi-quang-hoi-pho": 2,
+      "eval-bun-bo-co-lan": 1
+    }
+  }
+]

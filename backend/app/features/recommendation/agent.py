@@ -1,4 +1,4 @@
-"""Recommendation Agent implementation, FakeAgent for tests, and anti-hallucination validator."""
+"""Recommendation Agent implementation, FakeAgent for tests/eval, and anti-hallucination validator."""
 
 from __future__ import annotations
 
@@ -29,6 +29,12 @@ from app.features.recommendation.schemas import (
     AgentCandidateRanking,
     AgentRankingResponse,
 )
+from app.features.recommendation.weights import (
+    ScoringMode,
+    WEIGHT_PROFILES,
+    WeightProfile,
+    resolve_weight_profile,
+)
 
 
 class RecommendationAgentError(RuntimeError):
@@ -52,6 +58,7 @@ class RecommendationAgentProtocol(Protocol):
         candidates: list[RestaurantCandidate],
         *,
         tags_by_restaurant_id: dict[str, list[str]] | None = None,
+        weight_version: str | None = None,
     ) -> AgentRankingResponse:
         ...
 
@@ -108,6 +115,7 @@ class FacultyRecommendationAgent:
         candidates: list[RestaurantCandidate],
         *,
         tags_by_restaurant_id: dict[str, list[str]] | None = None,
+        weight_version: str | None = None,
     ) -> AgentRankingResponse:
         if not candidates:
             return AgentRankingResponse(
@@ -125,6 +133,7 @@ class FacultyRecommendationAgent:
             search_context,
             candidates,
             tags_by_restaurant_id=tags_by_restaurant_id,
+            weight_version=weight_version,
         )
         endpoint = (
             self._api_base_url
@@ -173,12 +182,16 @@ class FacultyRecommendationAgent:
 
 
 class FakeRecommendationAgent:
-    """Deterministic fake/mock Recommendation Agent for unit tests and offline execution."""
+    """Deterministic fake/mock Recommendation Agent for unit tests and offline evaluation.
+
+    Uses a distinct holistic context-prioritizing heuristic by default so `agent_only` and
+    `hybrid` can be meaningfully compared against tuned deterministic profiles in FINAL-05.
+    """
 
     def __init__(
         self,
         *,
-        model_version: str = "fake-recommendation-agent-v1",
+        model_version: str = "fake-recommendation-agent-v2",
         prompt_version: str = PROMPT_VERSION,
         injected_rankings: list[AgentCandidateRanking | dict[str, Any]] | None = None,
         hallucinate_ids: list[str] | None = None,
@@ -208,12 +221,14 @@ class FakeRecommendationAgent:
         candidates: list[RestaurantCandidate],
         *,
         tags_by_restaurant_id: dict[str, list[str]] | None = None,
+        weight_version: str | None = None,
     ) -> AgentRankingResponse:
         self.call_count += 1
         self.last_prompt = build_agent_user_prompt(
             search_context,
             candidates,
             tags_by_restaurant_id=tags_by_restaurant_id,
+            weight_version=weight_version,
         )
 
         if self._should_fail:
@@ -235,6 +250,19 @@ class FakeRecommendationAgent:
         tags_lookup = tags_by_restaurant_id or {}
         rankings: list[AgentCandidateRanking] = []
 
+        # Simulated LLM heuristic: tends to weight popularity/rating & relevance heavily,
+        # slightly under-weighting distance/budget compared to calibrated deterministic weights.
+        agent_heuristic_profile = WeightProfile(
+            weight_version="agent_heuristic_internal",
+            relevance=0.38,
+            distance=0.10,
+            rating=0.28,
+            price_fit=0.08,
+            menu_confidence=0.08,
+            review_reliability=0.08,
+            agent_blend_alpha=1.0,
+        )
+
         for fake_id in self._hallucinate_ids:
             rankings.append(
                 AgentCandidateRanking(
@@ -251,6 +279,7 @@ class FakeRecommendationAgent:
                 candidate,
                 search_context,
                 tags=tags_lookup.get(candidate.id),
+                weight_profile=agent_heuristic_profile,
             )
             rankings.append(
                 AgentCandidateRanking(
@@ -286,8 +315,15 @@ def validate_and_merge_agent_rankings(
     *,
     tags_by_restaurant_id: dict[str, list[str]] | None = None,
     unverified_flags: dict[str, bool] | None = None,
+    weight_profile: WeightProfile | None = None,
+    scoring_mode: ScoringMode = "hybrid",
 ) -> AgentValidationOutcome:
     """Validate agent output against pre-filtered candidate facts and reject hallucinations."""
+
+    profile = weight_profile or resolve_weight_profile(None, search_context.mode)
+    alpha = 1.0 if scoring_mode == "agent_only" else profile.agent_blend_alpha
+    if scoring_mode == "deterministic":
+        alpha = 0.0
 
     tags_lookup = tags_by_restaurant_id or {}
     flags_lookup = unverified_flags or {}
@@ -313,6 +349,7 @@ def validate_and_merge_agent_rankings(
             search_context,
             tags=tags_lookup.get(rid),
             is_unverified_alternative=flags_lookup.get(rid),
+            weight_profile=profile,
         )
 
         true_available_names = {sig.key for sig in det.signals_used}
@@ -324,8 +361,8 @@ def validate_and_merge_agent_rankings(
                 f"Đã loại bỏ tín hiệu không có thật do Agent khai báo cho '{rid}': {', '.join(false_signal_claims)}."
             )
 
-        blended_score = round(0.6 * det.score + 0.4 * float(item.score), 2)
-        if det.is_unverified_alternative:
+        blended_score = round((1.0 - alpha) * det.score + alpha * float(item.score), 2)
+        if det.is_unverified_alternative and scoring_mode != "agent_only":
             blended_score = min(blended_score, max(det.score, float(item.score) - 3.0))
 
         agent_reasons = [r for r in item.reasons if r]
@@ -370,6 +407,7 @@ def validate_and_merge_agent_rankings(
             search_context,
             tags=tags_lookup.get(candidate.id),
             is_unverified_alternative=flags_lookup.get(candidate.id),
+            weight_profile=profile,
         )
         explanation = " • ".join(det.reasons) if det.reasons else "Phù hợp tiêu chí tìm kiếm."
         ranked_items.append(
