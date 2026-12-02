@@ -171,6 +171,8 @@ function renderSearchRoute() {
   const content = shell.main.querySelector('.search-workspace__content');
   const viewButtons = [...content.querySelectorAll('[data-view]')];
   let mapResizeFrame = null;
+  let routeRequestVersion = 0;
+  let searchPageActive = true;
 
   function setMobileView(view) {
     content.dataset.mobileView = view;
@@ -250,30 +252,56 @@ function renderSearchRoute() {
           return;
         }
 
+        const requestVersion = ++routeRequestVersion;
         try {
           const result = await computeRestaurantRoute(
             origin,
             restaurant.location,
           );
 
+          if (!searchPageActive || requestVersion !== routeRequestVersion) {
+            return;
+          }
 
-        if (result.status !== 'available') {
-          const message = result.status === 'unavailable'
-            ? 'Chức năng chỉ đường hiện chưa khả dụng. Vui lòng thử lại sau.'
-            : 'Không thể lấy thông tin đường đi. Vui lòng thử lại.';
+          if (result.status !== 'available') {
+            const message = result.status === 'unavailable'
+              ? 'Chức năng chỉ đường hiện chưa khả dụng. Vui lòng thử lại sau.'
+              : 'Không thể lấy thông tin đường đi. Vui lòng thử lại.';
 
-          shell.showToast(message, 'warning');
-          return;
-        }
+            shell.showToast(message, 'warning');
+            return;
+          }
 
-          const distance = (result.distance_meters / 1000).toFixed(2);
-          const minutes = Math.ceil(result.duration_seconds / 60);
+          const distanceMeters = result.distance_meters;
+          const durationSeconds = result.duration_seconds;
+
+          if (
+            typeof distanceMeters !== 'number' ||
+            !Number.isFinite(distanceMeters) ||
+            distanceMeters < 0 ||
+            typeof durationSeconds !== 'number' ||
+            !Number.isFinite(durationSeconds) ||
+            durationSeconds < 0
+          ) {
+            shell.showToast(
+              'Dữ liệu khoảng cách hoặc thời gian chưa hợp lệ.',
+              'warning',
+            );
+            return;
+          }
+
+          const distance = (distanceMeters / 1000).toFixed(2);
+          const minutes = Math.ceil(durationSeconds / 60);
 
           shell.showToast(
             `Quãng đường: ${distance} km · Khoảng ${minutes} phút.`,
             'success',
           );
         } catch {
+          if (!searchPageActive || requestVersion !== routeRequestVersion) {
+            return;
+          }
+
           shell.showToast(
             'Không thể lấy thông tin đường đi. Vui lòng thử lại.',
             'warning',
@@ -289,6 +317,8 @@ function renderSearchRoute() {
   activeFeature = {
     clearSelection: () => selectRestaurant(null, 'list'),
     unmount() {
+      searchPageActive = false;
+      routeRequestVersion += 1;
       window.cancelAnimationFrame(mapResizeFrame);
       discovery.destroy();
       searchArea.destroy();
