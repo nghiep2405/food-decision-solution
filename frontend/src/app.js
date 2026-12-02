@@ -1,3 +1,4 @@
+
 import './styles/global.css';
 import { createAppShell } from './core/ui/app-shell.js';
 import { mountHome } from './features/home/index.js';
@@ -16,6 +17,7 @@ import { mountReviewReliability } from './features/review-reliability/index.js';
 import { analyzeReviews } from './features/review-reliability/api.js';
 import { mountAdminOcr } from './features/admin-ocr/index.js';
 import { computeRestaurantRoute } from './features/search-area/routes-api.js';
+import { distanceKm, isValidPoint } from './core/geo.js';
 
 const appRoot = document.querySelector('#app');
 
@@ -224,6 +226,7 @@ function renderSearchRoute() {
     onReset: () => searchArea.reset(),
     onSwitchMode: () => navigate('/recommendation'),
   });
+
   const searchArea = mountSearchArea(
     shell.main.querySelector('[data-role="search-area"]'),
     content.querySelector('[data-role="map-area"]'),
@@ -243,8 +246,9 @@ function renderSearchRoute() {
       onOpenDetail: openDetail,
       onRequestRoute: async (restaurant) => {
         const origin = currentSearchContext?.routeOrigin;
+        const requestVersion = ++routeRequestVersion;
 
-        if (!origin) {
+        if (!isValidPoint(origin)) {
           shell.showToast(
             'Vui lòng bật GPS để xác định điểm xuất phát.',
             'warning',
@@ -252,7 +256,16 @@ function renderSearchRoute() {
           return;
         }
 
-        const requestVersion = ++routeRequestVersion;
+        const showFallback = () => {
+          const km = distanceKm(origin, restaurant.location);
+          shell.showToast(
+            km == null
+              ? 'Không xác định được khoảng cách đến quán.'
+              : `Chưa có tuyến đường thực tế. Khoảng cách đường chim bay: ${km.toFixed(2)} km.`,
+            'warning',
+          );
+        };
+
         try {
           const result = await computeRestaurantRoute(
             origin,
@@ -264,11 +277,7 @@ function renderSearchRoute() {
           }
 
           if (result.status !== 'available') {
-            const message = result.status === 'unavailable'
-              ? 'Chức năng chỉ đường hiện chưa khả dụng. Vui lòng thử lại sau.'
-              : 'Không thể lấy thông tin đường đi. Vui lòng thử lại.';
-
-            shell.showToast(message, 'warning');
+            showFallback();
             return;
           }
 
@@ -283,10 +292,7 @@ function renderSearchRoute() {
             !Number.isFinite(durationSeconds) ||
             durationSeconds < 0
           ) {
-            shell.showToast(
-              'Dữ liệu khoảng cách hoặc thời gian chưa hợp lệ.',
-              'warning',
-            );
+            showFallback();
             return;
           }
 
@@ -302,11 +308,33 @@ function renderSearchRoute() {
             return;
           }
 
-          shell.showToast(
-            'Không thể lấy thông tin đường đi. Vui lòng thử lại.',
-            'warning',
-          );
+          showFallback();
         }
+      },
+      onOpenGoogleMaps: (restaurant) => {
+        const origin = currentSearchContext?.routeOrigin;
+        const destination = restaurant?.location;
+
+        if (!isValidPoint(destination)) {
+          shell.showToast('Tọa độ quán không hợp lệ.', 'warning');
+          return;
+        }
+
+        const params = new URLSearchParams({
+          api: '1',
+          destination: `${destination.lat},${destination.lng}`,
+          travelmode: 'driving',
+        });
+
+        if (isValidPoint(origin)) {
+          params.set('origin', `${origin.lat},${origin.lng}`);
+        }
+
+        window.open(
+          `https://www.google.com/maps/dir/?${params.toString()}`,
+          '_blank',
+          'noopener,noreferrer',
+        );
       },
     },
   );
@@ -314,6 +342,7 @@ function renderSearchRoute() {
   for (const button of viewButtons) {
     button.addEventListener('click', () => setMobileView(button.dataset.view));
   }
+
   activeFeature = {
     clearSelection: () => selectRestaurant(null, 'list'),
     unmount() {

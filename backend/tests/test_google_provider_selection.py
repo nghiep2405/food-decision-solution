@@ -1,13 +1,22 @@
 
+import sqlite3
+from datetime import datetime, timezone
+
+import httpx
 import pytest
 
 from app.data.contracts import (
     AreaMode,
     CandidateSource,
     GeoPoint,
+    RestaurantCandidate,
     SearchArea,
     SearchContext,
     SearchMode,
+    SourceInfo,
+)
+from app.features.recommendation.google_places_provider import (
+    GooglePlacesCandidateProvider,
 )
 from app.features.recommendation.provider import (
     CandidateFetchBundle,
@@ -190,12 +199,217 @@ def test_fallback_can_be_disabled(monkeypatch):
         error=True,
     )
 
-    service = make_service(local, external, fallback=False)
-    bundle, source, warnings = service._fetch_candidate_bundle(
-        make_context(CandidateSource.AUTO)
+    service = make_service(
+        local,
+        external,
+        fallback=False,
+    )
+
+    bundle, source, warnings = (
+        service._fetch_candidate_bundle(
+            make_context(CandidateSource.AUTO)
+        )
     )
 
     assert source == CandidateSource.EXTERNAL
     assert bundle.candidates == []
     assert local.calls == 0
     assert warnings
+
+
+@pytest.mark.parametrize("fallback", [True, False])
+@pytest.mark.parametrize(
+    "source",
+    [CandidateSource.AUTO, CandidateSource.EXTERNAL],
+)
+def test_google_empty_result(monkeypatch, fallback, source):
+    monkeypatch.setenv("RESTAURANT_PROVIDER", "auto")
+    monkeypatch.setenv("ENABLE_GOOGLE_PLACES", "true")
+    monkeypatch.setenv("GOOGLE_MAPS_API_KEY", "fake-key")
+
+    local = FakeProvider(CandidateSource.LOCAL)
+
+    def handler(request):
+        return httpx.Response(
+            200,
+            json={"places": []},
+        )
+
+    with httpx.Client(
+        transport=httpx.MockTransport(handler)
+    ) as client:
+        external = GooglePlacesCandidateProvider(
+            api_key="fake-key",
+            client=client,
+        )
+
+        service = make_service(
+            local,
+            external,
+            fallback=fallback,
+        )
+
+        bundle, effective_source, warnings = (
+            service._fetch_candidate_bundle(
+                make_context(source)
+            )
+        )
+
+    if fallback and source == CandidateSource.AUTO:
+        assert effective_source == CandidateSource.LOCAL
+        assert local.calls == 1
+        assert warnings
+    else:
+        assert effective_source == CandidateSource.EXTERNAL
+        assert local.calls == 0
+
+    assert bundle.candidates == []
+
+
+@pytest.mark.parametrize(
+    "records,expected_id",
+    [
+        (
+            [],
+            "google:test-place",
+        ),
+        (
+            [
+                ("local-test", "google", "test-place", 1),
+            ],
+            "local-test",
+        ),
+        (
+            [
+                ("local-test", "google", "test-place", 1),
+                ("duplicate", "google", "test-place", 1),
+            ],
+            "google:test-place",
+        ),
+        (
+            [
+                ("local-test", "synthetic", "test-place", 1),
+            ],
+            "google:test-place",
+        ),
+        (
+            [
+                ("local-test", "google", "test-place", 0),
+            ],
+            "google:test-place",
+        ),
+    ],
+)
+def test_google_local_enrichment(records, expected_id):
+    connection = sqlite3.connect(":memory:")
+    connection.row_factory = sqlite3.Row
+
+    try:
+        connection.execute(
+            """
+            CREATE TABLE restaurants (
+                id TEXT,
+                external_provider TEXT,
+                external_id TEXT,
+                is_active INTEGER
+            )
+            """
+        )
+
+        connection.executemany(
+            """
+            INSERT INTO restaurants
+            VALUES (?, ?, ?, ?)
+            """,
+            records,
+        )
+
+        now = datetime.now(timezone.utc)
+
+        google_candidate = RestaurantCandidate(
+            id="google:test-place",
+            name="Google Restaurant",
+            source=SourceInfo(
+                name="Google Places",
+                collected_at=now,
+            ),
+        )
+
+        local_candidate = RestaurantCandidate(
+            id="local-test",
+            name="Local Restaurant",
+            estimated_price_per_person=50000,
+            source=SourceInfo(
+                name="Local SQLite",
+                collected_at=now,
+            ),
+        )
+
+        class LocalProvider:
+            def fetch_candidates(self, context):
+                return CandidateFetchBundle(
+                    source=CandidateSource.LOCAL,
+                    candidates=[local_candidate],
+                    tags_by_restaurant_id={
+                        "local-test": ["vietnamese"],
+                    },
+                    has_active_menu_by_id={
+                        "local-test": True,
+                    },
+                )
+
+        service = RecommendationService(
+            connection=connection,
+            local_provider=LocalProvider(),
+            external_provider=FakeProvider(
+                CandidateSource.EXTERNAL
+            ),
+        )
+
+        bundle = CandidateFetchBundle(
+            source=CandidateSource.EXTERNAL,
+            candidates=[google_candidate],
+        )
+
+        result = service._enrich_google_candidates(
+            bundle,
+            make_context(CandidateSource.AUTO),
+        )
+
+        assert len(result.candidates) == 1
+        assert result.candidates[0].id == expected_id
+
+        if expected_id == "local-test":
+            assert (
+                result.candidates[0].estimated_price_per_person
+                == 50000
+            )
+
+            assert (
+                result.has_active_menu_by_id["local-test"]
+                is True
+            )
+
+            assert (
+                result.tags_by_restaurant_id["local-test"]
+                == ["vietnamese"]
+            )
+
+            assert (
+                result.candidates[0].source.name
+                == "Local SQLite"
+            )
+
+        else:
+            assert (
+                result.candidates[0].estimated_price_per_person
+                is None
+            )
+
+            assert (
+                result.candidates[0].source.name
+                == "Google Places"
+            )
+
+    finally:
+        connection.close()

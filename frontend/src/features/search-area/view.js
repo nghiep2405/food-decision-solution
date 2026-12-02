@@ -1,3 +1,4 @@
+
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 import { APP_CONFIG } from '../../core/config.js';
@@ -383,9 +384,15 @@ export function mountSearchArea(formContainer, mapContainer, options = {}) {
     routeButton.addEventListener('click', () => {
       options.onRequestRoute?.(restaurant);
     });
-    wrapper.append(heading, facts, note, button, routeButton);
+    const mapsButton = document.createElement('button');
+    mapsButton.className = 'search-area-outline';
+    mapsButton.type = 'button';
+    mapsButton.textContent = 'Mở Google Maps';
+    mapsButton.addEventListener('click', () => {
+      options.onOpenGoogleMaps?.(restaurant);
+    });
+    wrapper.append(heading, facts, note, button, routeButton, mapsButton);
     return wrapper;
-
   }
 
   function setRestaurants(restaurants) {

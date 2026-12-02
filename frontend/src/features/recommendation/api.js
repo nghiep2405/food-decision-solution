@@ -1,6 +1,6 @@
+
 import { postJson } from '../../core/api-client.js';
 import { APP_CONFIG } from '../../core/config.js';
-
 const ALLOWED_CANDIDATE_SOURCES = new Set(['local', 'external', 'auto']);
 
 function normalizeQuery(value) {
