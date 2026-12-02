@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Thực đơn · Saigon Food Decision</title>
+    <link rel="stylesheet" href="assets/style.css" />
+    <script src="assets/app.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header"><div class="container nav-wrap">
+      <a class="brand" href="index.html"><span class="brand-mark">🍜</span> Saigon Food Decision</a>
+      <nav class="nav-links" aria-label="Điều hướng chính">
+        <a href="index.html">Trang chủ</a><a href="discover.html">Khám phá</a><a href="menu.html" aria-current="page">Thực đơn</a><a href="budget.html">Ngân sách</a><a href="about.html">Dự án</a>
+      </nav>
+    </div></header>
+    <main class="section">
+      <div class="container">
+        <p class="eyebrow">Bếp Nhà Sài Gòn</p><h1>Chọn món cho bàn ăn</h1>
+        <div class="two-column">
+          <section class="card" aria-label="Danh sách món">
+            <label class="menu-row"><span><strong>Cơm tấm sườn bì</strong><br /><small class="muted">Sườn nướng, bì, đồ chua</small></span><span class="price">65.000₫</span><input type="checkbox" data-menu-price="65000" /></label>
+            <label class="menu-row"><span><strong>Gỏi cuốn tôm thịt</strong><br /><small class="muted">Phần 4 cuốn, sốt đậu phộng</small></span><span class="price">48.000₫</span><input type="checkbox" data-menu-price="48000" /></label>
+            <label class="menu-row"><span><strong>Canh chua cá</strong><br /><small class="muted">Khẩu phần 2–3 người</small></span><span class="price">110.000₫</span><input type="checkbox" data-menu-price="110000" /></label>
+            <label class="menu-row"><span><strong>Rau muống xào tỏi</strong><br /><small class="muted">Rau xanh theo ngày</small></span><span class="price">55.000₫</span><input type="checkbox" data-menu-price="55000" /></label>
+            <label class="menu-row"><span><strong>Trà tắc</strong><br /><small class="muted">Ít ngọt, nhiều tắc</small></span><span class="price">25.000₫</span><input type="checkbox" data-menu-price="25000" /></label>
+          </section>
+          <aside class="card sticky-card">
+            <p class="eyebrow">Món đã chọn</p><p data-menu-count>0 món</p><p class="total" data-menu-total>0₫</p>
+            <p class="muted">Tổng tiền được lưu trên trình duyệt để dùng ở trang ngân sách.</p>
+            <a class="button" href="budget.html">Tính cho cả nhóm</a>
+          </aside>
+        </div>
+      </div>
+    </main>
+    <footer class="site-footer"><div class="container">© <span data-year></span> Saigon Food Decision</div></footer>
+  </body>
+</html>
+

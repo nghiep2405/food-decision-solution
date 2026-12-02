@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ngân sách · Saigon Food Decision</title>
+    <link rel="stylesheet" href="assets/style.css" />
+    <script src="assets/app.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header"><div class="container nav-wrap">
+      <a class="brand" href="index.html"><span class="brand-mark">🍜</span> Saigon Food Decision</a>
+      <nav class="nav-links" aria-label="Điều hướng chính">
+        <a href="index.html">Trang chủ</a><a href="discover.html">Khám phá</a><a href="menu.html">Thực đơn</a><a href="budget.html" aria-current="page">Ngân sách</a><a href="about.html">Dự án</a>
+      </nav>
+    </div></header>
+    <main class="section">
+      <div class="container">
+        <p class="eyebrow">Chia tiền rõ ràng</p><h1>Tính ngân sách bữa ăn</h1>
+        <div class="two-column">
+          <form class="card" data-budget-form>
+            <label>Tiền món ăn (VND)<input name="meal" type="number" min="0" step="1000" value="300000" /></label>
+            <label>Chi phí khác: nước, gửi xe… (VND)<input name="extra" type="number" min="0" step="1000" value="50000" /></label>
+            <label>Số người<input name="people" type="number" min="1" max="30" value="4" /></label>
+            <button type="submit">Tính lại</button>
+          </form>
+          <aside class="card sticky-card">
+            <p class="eyebrow">Kết quả</p>
+            <div class="summary-row"><span>Tổng hóa đơn</span><strong data-budget-total>0₫</strong></div>
+            <div class="summary-row"><span>Mỗi người</span><strong class="price" data-budget-person>0₫</strong></div>
+            <p class="notice">Mẹo: nên dự phòng thêm 5–10% khi đi nhóm đông.</p>
+          </aside>
+        </div>
+      </div>
+    </main>
+    <footer class="site-footer"><div class="container">© <span data-year></span> Saigon Food Decision</div></footer>
+  </body>
+</html>
+
