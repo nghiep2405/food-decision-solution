@@ -1,12 +1,12 @@
 
-"""Google Places (New) candidate provider for FINAL-02."""
-
 import os
 from datetime import datetime, timezone
+from urllib.parse import urlsplit
 
 import httpx
 
 from app.data.contracts import (
+    AreaMode,
     CandidateSource,
     EvidenceStatus,
     GeoPoint,
@@ -18,7 +18,10 @@ from app.data.contracts import (
     SourceInfo,
     VerificationStatus,
 )
-from app.features.recommendation.algorithm import haversine_distance_km
+from app.features.recommendation.algorithm import (
+    haversine_distance_km,
+    is_within_search_area,
+)
 from app.features.recommendation.provider import (
     CandidateFetchBundle,
     ExternalCandidateProviderError,
@@ -26,20 +29,13 @@ from app.features.recommendation.provider import (
 
 
 class GooglePlacesCandidateProvider:
-    def __init__(
-        self,
-        *,
-        api_key=None,
-        client=None,
-        base_url=None,
-    ):
+    def __init__(self, *, api_key=None, client=None, base_url=None):
         self.api_key = api_key if api_key is not None else os.getenv(
             "GOOGLE_MAPS_API_KEY", ""
         )
         self.client = client
         self.base_url = (
-            base_url
-            or os.getenv(
+            base_url or os.getenv(
                 "GOOGLE_PLACES_API_URL",
                 "https://places.googleapis.com/v1",
             )
@@ -51,16 +47,56 @@ class GooglePlacesCandidateProvider:
                 "Google Places API key is not configured."
             )
 
+        area = search_context.search_area
         center = search_context.search_center
-        radius = min(
-            (search_context.search_area.radius_km or 3.0) * 1000,
-            50000,
-        )
+
+        if area.mode == AreaMode.BBOX:
+            bounds = area.bounds
+            search_center = GeoPoint(
+                lat=(bounds.south + bounds.north) / 2,
+                lng=(bounds.west + bounds.east) / 2,
+            )
+
+            corners = (
+                GeoPoint(lat=bounds.south, lng=bounds.west),
+                GeoPoint(lat=bounds.south, lng=bounds.east),
+                GeoPoint(lat=bounds.north, lng=bounds.west),
+                GeoPoint(lat=bounds.north, lng=bounds.east),
+            )
+
+            radius = min(
+                50000,
+                max(
+                    100,
+                    max(
+                        haversine_distance_km(search_center, point)
+                        for point in corners
+                    ) * 1000,
+                ),
+            )
+
+            rectangle = {
+                "low": {
+                    "latitude": bounds.south,
+                    "longitude": bounds.west,
+                },
+                "high": {
+                    "latitude": bounds.north,
+                    "longitude": bounds.east,
+                },
+            }
+        else:
+            search_center = center
+            radius = min(
+                50000,
+                (area.radius_km or 3.0) * 1000,
+            )
+            rectangle = None
 
         circle = {
             "center": {
-                "latitude": center.lat,
-                "longitude": center.lng,
+                "latitude": search_center.lat,
+                "longitude": search_center.lng,
             },
             "radius": radius,
         }
@@ -72,14 +108,24 @@ class GooglePlacesCandidateProvider:
             body = {
                 "textQuery": query,
                 "languageCode": "vi",
-                "locationBias": {"circle": circle},
                 "pageSize": 20,
             }
+
+            if rectangle:
+                body["locationBias"] = {
+                    "rectangle": rectangle
+                }
+            else:
+                body["locationBias"] = {
+                    "circle": circle
+                }
         else:
             endpoint = "/places:searchNearby"
             body = {
                 "includedTypes": ["restaurant"],
-                "locationRestriction": {"circle": circle},
+                "locationRestriction": {
+                    "circle": circle
+                },
                 "maxResultCount": 20,
                 "languageCode": "vi",
             }
@@ -90,7 +136,11 @@ class GooglePlacesCandidateProvider:
             "places.formattedAddress,"
             "places.location,"
             "places.rating,"
-            "places.userRatingCount"
+            "places.userRatingCount,"
+            "places.types,"
+            "places.websiteUri,"
+            "places.currentOpeningHours.openNow,"
+            "places.priceLevel"
         )
 
         headers = {
@@ -110,6 +160,7 @@ class GooglePlacesCandidateProvider:
                 timeout = float(
                     os.getenv("GOOGLE_API_TIMEOUT_SECONDS", "6")
                 )
+
                 with httpx.Client(timeout=timeout) as client:
                     response = client.post(
                         self.base_url + endpoint,
@@ -118,7 +169,12 @@ class GooglePlacesCandidateProvider:
                     )
 
             response.raise_for_status()
-            places = response.json().get("places", [])
+            payload = response.json()
+
+            if not isinstance(payload, dict):
+                raise ValueError("Invalid Places response.")
+
+            places = payload.get("places", [])
 
             if not isinstance(places, list):
                 raise ValueError("Invalid Places response.")
@@ -133,15 +189,26 @@ class GooglePlacesCandidateProvider:
         has_menu_by_id = {}
 
         for place in places:
-            location_data = place.get("location") or {}
-            place_id = place.get("id")
-            name = (place.get("displayName") or {}).get("text")
+            if not isinstance(place, dict):
+                continue
+
+            location_data = place.get("location")
+            display_name = place.get("displayName")
 
             if (
-                not place_id
-                or not name
-                or "latitude" not in location_data
-                or "longitude" not in location_data
+                not isinstance(location_data, dict)
+                or not isinstance(display_name, dict)
+            ):
+                continue
+
+            place_id = place.get("id")
+            name = display_name.get("text")
+
+            if (
+                not isinstance(place_id, str)
+                or not place_id
+                or not isinstance(name, str)
+                or not name.strip()
             ):
                 continue
 
@@ -150,24 +217,95 @@ class GooglePlacesCandidateProvider:
                     lat=location_data["latitude"],
                     lng=location_data["longitude"],
                 )
-            except ValueError:
+            except (KeyError, TypeError, ValueError):
                 continue
 
-            distance = haversine_distance_km(center, location)
+            inside, distance = is_within_search_area(
+                location,
+                search_context,
+            )
 
-            if distance > radius / 1000:
+            if not inside:
                 continue
+
+            rating = place.get("rating")
+
+            if (
+                isinstance(rating, bool)
+                or not isinstance(rating, (int, float))
+                or not 0 <= rating <= 5
+            ):
+                rating = None
+
+            review_count = place.get("userRatingCount")
+
+            if (
+                isinstance(review_count, bool)
+                or not isinstance(review_count, int)
+                or review_count < 0
+            ):
+                review_count = None
+
+            opening_data = place.get("currentOpeningHours")
+            open_now = (
+                opening_data.get("openNow")
+                if isinstance(opening_data, dict)
+                else None
+            )
+
+            if isinstance(open_now, bool):
+                opening_status = (
+                    OpeningStatus.OPEN
+                    if open_now
+                    else OpeningStatus.CLOSED
+                )
+            else:
+                opening_status = OpeningStatus.UNKNOWN
+
+            website = place.get("websiteUri")
+
+            if (
+                not isinstance(website, str)
+                or urlsplit(website).scheme not in ("http", "https")
+            ):
+                website = None
+
+            warnings = [
+                "Chưa có menu và giá món được xác minh.",
+                "Chưa có tuyến đường thực tế.",
+            ]
+
+            price_levels = {
+                "PRICE_LEVEL_FREE": "Miễn phí",
+                "PRICE_LEVEL_INEXPENSIVE": "Bình dân",
+                "PRICE_LEVEL_MODERATE": "Trung bình",
+                "PRICE_LEVEL_EXPENSIVE": "Cao",
+                "PRICE_LEVEL_VERY_EXPENSIVE": "Rất cao",
+            }
+
+            price_level = price_levels.get(
+                place.get("priceLevel")
+            )
+
+            if price_level:
+                warnings.append(
+                    f"Mức giá tương đối theo Google: {price_level}; không phải giá món."
+                )
 
             candidate_id = f"google:{place_id}"
 
             candidate = RestaurantCandidate(
                 id=candidate_id,
-                name=name,
-                address=place.get("formattedAddress"),
+                name=name.strip(),
+                address=(
+                    place.get("formattedAddress")
+                    if isinstance(place.get("formattedAddress"), str)
+                    else None
+                ),
                 location=location,
-                rating=place.get("rating"),
-                review_count=place.get("userRatingCount"),
-                opening_status=OpeningStatus.UNKNOWN,
+                rating=rating,
+                review_count=review_count,
+                opening_status=opening_status,
                 distance_km=distance,
                 travel_minutes=None,
                 route_status=RouteStatus.UNAVAILABLE,
@@ -187,17 +325,26 @@ class GooglePlacesCandidateProvider:
                 ),
                 source=SourceInfo(
                     name="Google Places",
-                    url=None,
+                    url=website,
                     collected_at=datetime.now(timezone.utc),
                 ),
-                warnings=[
-                    "Chưa có menu và giá món được xác minh.",
-                    "Chưa có tuyến đường thực tế.",
-                ],
+                warnings=warnings,
             )
 
             candidates.append(candidate)
-            tags_by_id[candidate_id] = []
+
+            types = place.get("types")
+
+            tags_by_id[candidate_id] = (
+                [
+                    value
+                    for value in types
+                    if isinstance(value, str)
+                ]
+                if isinstance(types, list)
+                else []
+            )
+
             has_menu_by_id[candidate_id] = False
 
         return CandidateFetchBundle(

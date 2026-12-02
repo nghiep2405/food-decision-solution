@@ -1,6 +1,5 @@
 
-"""Google Routes API provider for FINAL-02."""
-
+import math
 import os
 import re
 
@@ -92,9 +91,12 @@ class GoogleRoutesProvider:
             response.raise_for_status()
             payload = response.json()
 
+            if not isinstance(payload, dict):
+                raise ValueError("Invalid Routes response.")
+
             routes = payload.get("routes", [])
             if not isinstance(routes, list):
-                raise ValueError("Invalid routes response.")
+                raise ValueError("Invalid routes list.")
 
             if not routes:
                 return RouteResponse(
@@ -103,35 +105,46 @@ class GoogleRoutesProvider:
                 )
 
             route = routes[0]
-            distance = route["distanceMeters"]
-            duration_text = route["duration"]
-            encoded_polyline = route["polyline"]["encodedPolyline"]
+            if not isinstance(route, dict):
+                raise ValueError("Invalid route data.")
+
+            polyline_data = route.get("polyline")
+            if not isinstance(polyline_data, dict):
+                raise ValueError("Invalid polyline data.")
+
+            distance = route.get("distanceMeters")
+            duration_text = route.get("duration")
+            encoded_polyline = polyline_data.get("encodedPolyline")
 
             if (
                 isinstance(distance, bool)
                 or not isinstance(distance, int)
+                or distance < 0
                 or not isinstance(duration_text, str)
                 or not re.fullmatch(r"\d+(?:\.\d+)?s", duration_text)
                 or not isinstance(encoded_polyline, str)
-                or not encoded_polyline
+                or not encoded_polyline.strip()
             ):
                 raise ValueError("Invalid route fields.")
 
-            duration_seconds = round(float(duration_text[:-1]))
+            duration = float(duration_text[:-1])
+
+            if not math.isfinite(duration):
+                raise ValueError("Invalid route duration.")
 
             return RouteResponse(
                 status="available",
                 distance_meters=distance,
-                duration_seconds=duration_seconds,
+                duration_seconds=round(duration),
                 encoded_polyline=encoded_polyline,
                 travel_mode=request.travel_mode,
             )
 
         except (
             httpx.HTTPError,
-            KeyError,
-            TypeError,
             ValueError,
+            TypeError,
+            OverflowError,
         ):
             return RouteResponse(
                 status="error",

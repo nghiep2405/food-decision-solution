@@ -1,4 +1,6 @@
+
 import { postJson } from '../../core/api-client.js';
+import { APP_CONFIG } from '../../core/config.js';
 
 export function toRecommendationRequest(searchContext) {
   const coordinates = searchContext?.searchCenter ?? searchContext?.location?.coordinates;
@@ -28,6 +30,7 @@ export function toRecommendationRequest(searchContext) {
     : null;
   const area = searchContext?.searchArea ?? {};
   const areaMode = area.mode ?? (area.type === 'radius' ? 'circle' : area.type) ?? 'circle';
+
   return {
     mode: searchContext.mode ?? 'recommendation',
     query: searchContext.query ?? null,
@@ -60,7 +63,9 @@ export function toRecommendationRequest(searchContext) {
       eatingHistory: Boolean(searchContext?.consent?.eatingHistory),
       ...searchContext.consent,
     },
-    candidateSource: 'local',
+    candidateSource: ['local', 'external', 'auto'].includes(searchContext.candidateSource)
+      ? searchContext.candidateSource
+      : APP_CONFIG.restaurantCandidateSource,
   };
 }
 
