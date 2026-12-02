@@ -538,7 +538,6 @@
   }
 }
 
-
 /* FINAL-01 Conversational input, suggestion chips, preview card & collapsible advanced settings */
 .recommendation-nl-box {
   display: grid;
@@ -744,3 +743,7 @@
   padding: var(--space-4);
   border-top: 1px solid var(--color-line);
 }
+.recommendation-form-panel, .recommendation-summary-panel, .recommendation-field, .recommendation-presets { min-width: 0; }
+.recommendation-summary-list strong { overflow-wrap: anywhere; }
+.recommendation-field__label { flex-wrap: wrap; }
+@media (max-width: 560px) { .recommendation-section { width: 100%; } .recommendation-hero { padding: var(--space-4); } .recommendation-workspace, .recommendation-cuisine-grid { grid-template-columns: minmax(0, 1fr); } }

@@ -354,3 +354,9 @@
 .ocr-verify-form input:not([type="checkbox"]) { display: block; box-sizing: border-box; width: 100%; padding: .45rem; }
 .ocr-verify-variant { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem; margin-bottom: .7rem; }
 .ocr-verify-form [role="alert"] { margin-top: .5rem; }
+.admin-ocr-methods input:focus-visible + span, .admin-ocr-dropzone:has(input:focus-visible) { outline: 3px solid var(--color-accent-strong); outline-offset: 3px; }
+.admin-ocr-dropzone { position: relative; }
+.admin-ocr-form, .admin-ocr-guide, .admin-ocr-result, .admin-ocr-menu-item, .admin-ocr-field, .admin-ocr-run-meta > div { min-width: 0; overflow-wrap: anywhere; }
+.admin-ocr-config { flex-wrap: wrap; }
+.admin-ocr-preview button { min-height: 44px; max-width: 100%; }
+@media (max-width: 560px) { .admin-ocr-workspace, .admin-ocr-methods, .admin-ocr-run-meta { grid-template-columns: minmax(0, 1fr); } .admin-ocr-config .ui-button { width: 100%; margin-left: 0; } }
