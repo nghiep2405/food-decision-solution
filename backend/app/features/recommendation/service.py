@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import os
 import sqlite3
 import time
 import uuid
@@ -47,6 +48,12 @@ from app.features.recommendation.provider import (
     ExternalPlacesCandidateProvider,
     LocalDatabaseCandidateProvider,
 )
+
+
+from app.features.recommendation.google_places_provider import (
+    GooglePlacesCandidateProvider,
+)
+
 from app.features.recommendation.schemas import (
     RecommendationEnvelope,
     RecommendationMetadata,
@@ -74,7 +81,27 @@ class RecommendationService:
             connection=connection,
             database_path=database_path,
         )
-        self._external_provider = external_provider or ExternalPlacesCandidateProvider()
+
+        self._selected_provider = os.getenv(
+            "RESTAURANT_PROVIDER", "local"
+        ).strip().lower()
+
+        self._google_ready = (
+            os.getenv("ENABLE_GOOGLE_PLACES", "false")
+            .strip().lower() == "true"
+            and bool(os.getenv("GOOGLE_MAPS_API_KEY", "").strip())
+        )
+
+        if external_provider is not None:
+            self._external_provider = external_provider
+        elif self._selected_provider == "google":
+            self._external_provider = GooglePlacesCandidateProvider()
+        elif self._selected_provider == "auto" and self._google_ready:
+            self._external_provider = GooglePlacesCandidateProvider()
+        else:
+            self._external_provider = ExternalPlacesCandidateProvider()
+
+
         self._agent = agent or FacultyRecommendationAgent()
         self._allow_local_fallback = allow_local_fallback_on_external_error
 
@@ -95,32 +122,71 @@ class RecommendationService:
         requested = search_context.candidate_source
         warnings: list[str] = []
 
-        if requested == CandidateSource.EXTERNAL:
-            try:
-                bundle = self._external_provider.fetch_candidates(search_context)
-                warnings.extend(bundle.warnings)
-                return bundle, CandidateSource.EXTERNAL, warnings
-            except ExternalCandidateProviderError as exc:
-                warnings.append(
-                    f"Nguồn ứng viên bên ngoài (external) gặp lỗi: {exc}."
+        if requested == CandidateSource.LOCAL:
+            use_external = False
+
+        elif requested == CandidateSource.EXTERNAL:
+            use_external = True
+
+        else:
+            use_external = (
+                self._selected_provider == "overpass"
+                or (
+                    self._selected_provider in {"google", "auto"}
+                    and self._google_ready
                 )
-                if self._allow_local_fallback:
-                    warnings.append(
-                        "Hệ thống đã tự động chuyển sang nguồn dữ liệu cục bộ (local fallback) để đảm bảo kết quả."
-                    )
-                    bundle = self._local_provider.fetch_candidates(search_context)
-                    warnings.extend(bundle.warnings)
-                    return bundle, CandidateSource.LOCAL, warnings
+            )
+
+        if not use_external:
+            bundle = self._local_provider.fetch_candidates(
+                search_context
+            )
+            warnings.extend(bundle.warnings)
+            return bundle, CandidateSource.LOCAL, warnings
+
+        try:
+            if (
+                self._selected_provider == "google"
+                and not self._google_ready
+            ):
+                raise ExternalCandidateProviderError(
+                    "Google Places is disabled or missing an API key."
+                )
+
+            bundle = self._external_provider.fetch_candidates(
+                search_context
+            )
+            warnings.extend(bundle.warnings)
+
+            return bundle, CandidateSource.EXTERNAL, warnings
+
+        except ExternalCandidateProviderError as exc:
+            warnings.append(
+                f"Nguồn dữ liệu bên ngoài không khả dụng: {exc}"
+            )
+
+            if not self._allow_local_fallback:
                 return (
-                    CandidateFetchBundle(source=CandidateSource.EXTERNAL, candidates=[]),
+                    CandidateFetchBundle(
+                        source=CandidateSource.EXTERNAL,
+                        candidates=[],
+                    ),
                     CandidateSource.EXTERNAL,
                     warnings,
                 )
 
-        # CandidateSource.LOCAL or CandidateSource.AUTO (default to local-first)
-        bundle = self._local_provider.fetch_candidates(search_context)
-        warnings.extend(bundle.warnings)
-        return bundle, CandidateSource.LOCAL, warnings
+            warnings.append(
+                "Đã chuyển sang nguồn dữ liệu cục bộ (SQLite)."
+            )
+
+            bundle = self._local_provider.fetch_candidates(
+                search_context
+            )
+            warnings.extend(bundle.warnings)
+
+            return bundle, CandidateSource.LOCAL, warnings
+
+
 
     def recommend_with_metadata(
         self,

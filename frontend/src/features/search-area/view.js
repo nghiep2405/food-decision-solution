@@ -104,6 +104,7 @@ export function mountSearchArea(formContainer, mapContainer, options = {}) {
   const appliedLayer = L.layerGroup().addTo(map);
   const userLayer = L.layerGroup().addTo(map);
   const restaurantLayer = L.layerGroup().addTo(map);
+  const routeLayer = L.layerGroup().addTo(map);
 
   async function enableFallback() {
     fallbackAttempted = true;
