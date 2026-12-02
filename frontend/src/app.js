@@ -15,6 +15,7 @@ import { mountBudget } from './features/budget/index.js';
 import { mountReviewReliability } from './features/review-reliability/index.js';
 import { analyzeReviews } from './features/review-reliability/api.js';
 import { mountAdminOcr } from './features/admin-ocr/index.js';
+import { computeRestaurantRoute } from './features/search-area/routes-api.js';
 
 const appRoot = document.querySelector('#app');
 
@@ -238,6 +239,47 @@ function renderSearchRoute() {
       },
       onSelectRestaurant: (restaurant) => selectRestaurant(restaurant, 'map'),
       onOpenDetail: openDetail,
+      onRequestRoute: async (restaurant) => {
+        const origin = currentSearchContext?.routeOrigin;
+
+        if (!origin) {
+          shell.showToast(
+            'Vui lòng bật GPS để xác định điểm xuất phát.',
+            'warning',
+          );
+          return;
+        }
+
+        try {
+          const result = await computeRestaurantRoute(
+            origin,
+            restaurant.location,
+          );
+
+
+        if (result.status !== 'available') {
+          const message = result.status === 'unavailable'
+            ? 'Chức năng chỉ đường hiện chưa khả dụng. Vui lòng thử lại sau.'
+            : 'Không thể lấy thông tin đường đi. Vui lòng thử lại.';
+
+          shell.showToast(message, 'warning');
+          return;
+        }
+
+          const distance = (result.distance_meters / 1000).toFixed(2);
+          const minutes = Math.ceil(result.duration_seconds / 60);
+
+          shell.showToast(
+            `Quãng đường: ${distance} km · Khoảng ${minutes} phút.`,
+            'success',
+          );
+        } catch {
+          shell.showToast(
+            'Không thể lấy thông tin đường đi. Vui lòng thử lại.',
+            'warning',
+          );
+        }
+      },
     },
   );
 
