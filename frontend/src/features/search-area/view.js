@@ -260,8 +260,16 @@ export function mountSearchArea(formContainer, mapContainer, options = {}) {
     button.type = 'button';
     button.textContent = 'Xem chi tiết';
     button.addEventListener('click', () => options.onOpenDetail?.(restaurant));
-    wrapper.append(heading, facts, note, button);
+    const routeButton = document.createElement('button');
+    routeButton.className = 'search-area-outline';
+    routeButton.type = 'button';
+    routeButton.textContent = 'Chỉ đường';
+    routeButton.addEventListener('click', () => {
+      options.onRequestRoute?.(restaurant);
+    });
+    wrapper.append(heading, facts, note, button, routeButton);
     return wrapper;
+
   }
 
   function setRestaurants(restaurants) {
