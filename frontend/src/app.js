@@ -3,8 +3,11 @@ import { createAppShell } from './core/ui/app-shell.js';
 import { mountHome } from './features/home/index.js';
 import { mountRestaurantDiscovery } from './features/restaurant-discovery/index.js';
 import { mountSearchArea } from './features/search-area/index.js';
-import { mountRecommendation } from './features/recommendation/index.js';
-import { fetchRecommendations } from './features/recommendation/api.js';
+import {
+  fetchRecommendations,
+   mountRecommendation,
+  parseNaturalRequest,
+} from './features/recommendation/index.js';
 import { mountResults } from './features/results/index.js';
 import { mountMenu } from './features/menu/index.js';
 import { fetchRestaurantMenu } from './features/menu/api.js';
@@ -31,6 +34,8 @@ let currentResultsError = null;
 let currentMenuState = 'idle';
 let currentMenuError = null;
 let restaurantReturnRoute = '/search';
+let pendingDirectDraft = null;
+let pendingRecommendationDraft = null;
 
 function currentRoute() {
   const route = window.location.hash.replace(/^#/, '') || '/';
@@ -201,21 +206,35 @@ function renderSearchRoute() {
     navigate('/restaurant-detail');
   }
 
+  const initialDirectDraft = pendingDirectDraft;
+  pendingDirectDraft = null;
+
   const discovery = mountRestaurantDiscovery(content.querySelector('[data-role="discovery"]'), {
     showSelectionBar: false,
     onResultsChange: (restaurants) => searchArea.setRestaurants(restaurants),
+    onDecisionRunChange: (decisionRunId, metadata) => {
+      currentRankedResult = decisionRunId ? { decisionRunId, metadata, items: [] } : null;
+    },
     onBusyChange: (busy) => searchArea.setBusy(busy),
     onSelectRestaurant: (restaurant) => selectRestaurant(restaurant, 'list'),
     onOpenDetail: openDetail,
     onReset: () => searchArea.reset(),
+    onSwitchMode: () => navigate('/recommendation'),
   });
   const searchArea = mountSearchArea(
     shell.main.querySelector('[data-role="search-area"]'),
     content.querySelector('[data-role="map-area"]'),
     {
+      initialDraft: initialDirectDraft,
+      onParseRequest: parseNaturalRequest,
       onSearch: (context) => {
         currentSearchContext = context;
         return discovery.search(context);
+      },
+      onClearResults: () => discovery.clearResults(),
+      onSwitchMode: (_targetMode, parsedDraft = null) => {
+        pendingRecommendationDraft = parsedDraft ?? null;
+        navigate('/recommendation');
       },
       onSelectRestaurant: (restaurant) => selectRestaurant(restaurant, 'map'),
       onOpenDetail: openDetail,
@@ -233,7 +252,9 @@ function renderSearchRoute() {
       searchArea.destroy();
     },
   };
-  searchArea.search();
+  if (initialDirectDraft?.query) {
+    searchArea.search();
+  }
 }
 
 function renderRecommendationRoute() {
@@ -241,7 +262,12 @@ function renderRecommendationRoute() {
   selectedRestaurant = null;
   shell.setSelection(null);
   shell.setBackAction({ visible: true, label: 'Trang chủ' });
+  const initialDraft = pendingRecommendationDraft;
+  pendingRecommendationDraft = null;
+
   activeFeature = mountRecommendation(shell.main, {
+    initialDraft,
+    onParseRequest: parseNaturalRequest,
     async onSubmit(searchContext) {
       currentSearchContext = searchContext;
       currentRankedResult = null;
@@ -259,7 +285,8 @@ function renderRecommendationRoute() {
         shell.setLoading(false);
       }
     },
-    onSwitchMode() {
+    onSwitchMode(_targetMode, directDraft = null) {
+      pendingDirectDraft = directDraft ?? null;
       navigate('/search');
     },
   });

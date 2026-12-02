@@ -33,5 +33,29 @@ export const AREA_OPTIONS = Object.freeze([
   { id: 'all', label: 'Trung tâm TP.HCM', lat: 10.7731, lng: 106.698 },
   { id: 'Quận 1', label: 'Quận 1', lat: 10.7718, lng: 106.6983 },
   { id: 'Quận 3', label: 'Quận 3', lat: 10.7765, lng: 106.6902 },
+  { id: 'Quận 5', label: 'Quận 5', lat: 10.7585, lng: 106.6808 },
   { id: 'Bình Thạnh', label: 'Bình Thạnh', lat: 10.8015, lng: 106.7148 },
+]);
+
+export const SUGGESTION_CHIPS = Object.freeze([
+  {
+    id: 'quick-lunch',
+    label: 'Trưa ăn nhanh Quận 3 dưới 75k',
+    text: 'Trưa nay ăn nhanh một mình quanh Quận 3, thích cơm Việt dưới 75k',
+  },
+  {
+    id: 'group-dinner',
+    label: 'Nhóm 4 người, 120k/người',
+    text: 'Tối nay đi ăn nhóm 4 người, thích món Việt đậm đà khoảng 120k mỗi người',
+  },
+  {
+    id: 'quiet-vegetarian',
+    label: 'Đồ chay yên tĩnh',
+    text: 'Gợi ý quán chay thanh đạm, không gian yên tĩnh quanh Quận 1 dưới 100k',
+  },
+  {
+    id: 'cold-start',
+    label: 'Chưa có ưu tiên (Cold-start)',
+    text: 'Mình chưa có ưu tiên gì, ăn gì cũng được quanh bán kính 5km',
+  },
 ]);

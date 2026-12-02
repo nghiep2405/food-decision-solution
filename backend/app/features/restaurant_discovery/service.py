@@ -1,3 +1,10 @@
+"""LEGACY COMPATIBILITY MODULE ONLY (P1-03).
+
+Do NOT add new business rules, ranking signals, or filtering rules here.
+Both Direct Search and Personalized Recommendation use the shared pipeline in
+`app.features.recommendation` (`POST /api/v1/recommendations/detailed`).
+"""
+
 from app.features.restaurant_discovery.algorithm import filter_and_sort_restaurants
 from app.features.restaurant_discovery.provider import MockRestaurantProvider
 from app.features.restaurant_discovery.schemas import (

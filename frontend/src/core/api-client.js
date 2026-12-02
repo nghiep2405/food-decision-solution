@@ -29,7 +29,16 @@ export async function requestJson(url, options = {}) {
       let detail = null;
       try {
         const payload = await response.json();
-        detail = typeof payload?.detail === 'string' ? payload.detail : null;
+        if (typeof payload?.error?.message === 'string' && payload.error.message.trim()) {
+          detail = payload.error.message.trim();
+        } else if (typeof payload?.detail === 'string' && payload.detail.trim()) {
+          detail = payload.detail.trim();
+        } else if (Array.isArray(payload?.detail)) {
+          const messages = payload.detail
+            .map((item) => String(item?.msg ?? '').replace(/^Value error,\s*/i, '').trim())
+            .filter(Boolean);
+          if (messages.length) detail = [...new Set(messages)].join(' ');
+        }
       } catch {
         // The status code remains useful when the server does not return JSON.
       }

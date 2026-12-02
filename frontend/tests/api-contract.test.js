@@ -70,3 +70,33 @@ test('direct search context preserves map bounds, GPS consent and per-person bud
   assert.equal(request.consent.locationGps, true);
   assert.equal(request.filters.sortBy, 'distance');
 });
+
+test('direct search rejects empty or whitespace query before network call (P0-01, P0-02)', () => {
+  for (const badQuery of [null, '', '   ']) {
+    assert.throws(
+      () =>
+        toRecommendationRequest({
+          mode: 'direct',
+          query: badQuery,
+          searchCenter: { lat: 10.77, lng: 106.7 },
+          searchArea: { mode: 'circle', radiusKm: 5 },
+        }),
+      /Tìm theo món/,
+    );
+  }
+});
+
+test('candidateSource and optional budget work consistently across both modes (P1-04)', () => {
+  const req = toRecommendationRequest({
+    mode: 'direct',
+    query: '  cơm   tấm  ',
+    searchCenter: { lat: 10.77, lng: 106.7 },
+    searchArea: { mode: 'circle', radiusKm: 4 },
+    budgetPerPerson: null,
+    candidateSource: 'auto',
+  });
+
+  assert.equal(req.query, 'cơm tấm');
+  assert.equal(req.budget, null);
+  assert.equal(req.candidateSource, 'auto');
+});

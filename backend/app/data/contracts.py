@@ -4,7 +4,7 @@ from datetime import datetime
 from enum import Enum
 from typing import Any
 
-from pydantic import BaseModel, ConfigDict, Field, model_validator
+from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
 
 def to_camel(value: str) -> str:
@@ -138,6 +138,25 @@ class Preferences(ApiModel):
     history_items: list[str] | None = None
     is_cold_start: bool = True
 
+    @field_validator("cuisines", "flavors", mode="before")
+    @classmethod
+    def clean_string_list(cls, value: Any) -> list[str]:
+        if value is None:
+            return []
+        if isinstance(value, (list, tuple)):
+            return [str(item).strip() for item in value if str(item).strip()]
+        return value
+
+    @field_validator("history_items", mode="before")
+    @classmethod
+    def clean_history_items(cls, value: Any) -> list[str] | None:
+        if value is None:
+            return None
+        if isinstance(value, (list, tuple)):
+            cleaned = [str(item).strip() for item in value if str(item).strip()]
+            return cleaned or None
+        return value
+
 
 class SearchContext(ApiModel):
     mode: SearchMode
@@ -154,16 +173,34 @@ class SearchContext(ApiModel):
     consent: Consent = Field(default_factory=Consent)
     candidate_source: CandidateSource = CandidateSource.LOCAL
 
+    @field_validator("query", mode="before")
+    @classmethod
+    def normalize_query_whitespace(cls, value: Any) -> str | None:
+        if value is None:
+            return None
+        if isinstance(value, str):
+            collapsed = " ".join(value.strip().split())
+            return collapsed if collapsed else None
+        return value
+
     @model_validator(mode="after")
     def validate_consent(self) -> "SearchContext":
+        if self.mode == SearchMode.DIRECT and not self.query:
+            raise ValueError(
+                "Chế độ Tìm theo món (direct) yêu cầu nhập tên món hoặc loại món cần tìm."
+            )
         if self.user_location and self.user_location.source == "gps" and not self.consent.location_gps:
             raise ValueError("GPS location requires locationGps consent")
-        if (
-            self.preferences
-            and self.preferences.history_items
-            and not self.consent.eating_history
-        ):
-            raise ValueError("historyItems require eatingHistory consent")
+        if self.preferences:
+            has_explicit_preferences = bool(
+                self.preferences.cuisines or self.preferences.flavors
+            )
+            if has_explicit_preferences and not self.consent.preferences:
+                raise ValueError(
+                    "Sử dụng sở thích (cuisines/flavors) yêu cầu xác nhận quyền consent.preferences."
+                )
+            if self.preferences.history_items and not self.consent.eating_history:
+                raise ValueError("historyItems require eatingHistory consent")
         return self
 
 
@@ -341,6 +378,56 @@ class RankedResult(ApiModel):
     items: list[RankedRestaurant] = Field(default_factory=list)
 
 
+class SearchContextDraft(ApiModel):
+    """Draft fields extracted from natural language before user confirmation."""
+
+    mode: SearchMode | None = None
+    query: str | None = Field(default=None, max_length=100)
+    cuisines: list[str] = Field(default_factory=list)
+    flavors: list[str] = Field(default_factory=list)
+    occasion: str | None = None
+    time: str | None = None
+    area_preference: str | None = None
+    radius_km: float | None = Field(default=None, gt=0, le=20)
+    budget_amount: int | None = Field(default=None, ge=0)
+    budget_mode: BudgetMode | None = None
+    per_person_budget: int | None = Field(default=None, ge=0)
+    total_budget: int | None = Field(default=None, ge=0)
+    diner_count: int | None = Field(default=None, ge=1, le=50)
+    min_rating: float | None = Field(default=None, ge=0, le=5)
+    open_now: bool | None = None
+    is_cold_start_candidate: bool = False
+    negated_terms: list[str] = Field(default_factory=list)
+
+    @field_validator("query", mode="before")
+    @classmethod
+    def normalize_draft_query(cls, value: Any) -> str | None:
+        if value is None:
+            return None
+        if isinstance(value, str):
+            collapsed = " ".join(value.strip().split())
+            return collapsed if collapsed else None
+        return value
+
+
+class ParsedRequestDraft(ApiModel):
+    """Contract returned by POST /api/v1/requests/parse before user confirmation."""
+
+    parse_run_id: str = Field(min_length=1)
+    original_text: str
+    search_context_draft: SearchContextDraft
+    extracted_fields: list[str] = Field(default_factory=list)
+    missing_fields: list[str] = Field(default_factory=list)
+    clarification_questions: list[str] = Field(default_factory=list, max_length=3)
+    confidence: float = Field(ge=0, le=1)
+    parse_status: str = Field(pattern="^(ready|needs_clarification|fallback)$")
+    used_agent: bool = False
+    model_version: str
+    prompt_version: str
+    latency_ms: int = Field(ge=0)
+    warnings: list[str] = Field(default_factory=list)
+
+
 class DecisionRunCreate(ApiModel):
     id: str
     mode: SearchMode
@@ -350,6 +437,7 @@ class DecisionRunCreate(ApiModel):
     ranked_result: dict[str, Any] | None = None
     model_version: str | None = None
     prompt_version: str | None = None
+    weight_version: str | None = None
     latency_ms: int | None = Field(default=None, ge=0)
     status: str = Field(pattern="^(pending|completed|failed)$")
     created_at: datetime
