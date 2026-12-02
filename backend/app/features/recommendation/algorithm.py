@@ -1,4 +1,4 @@
-"""Deterministic filtering, distance calculation, budget evaluation, and fallback ranking for MVP-05."""
+"""Deterministic filtering, distance calculation, budget evaluation, and mode-aware signal ranking for FINAL-05."""
 
 from __future__ import annotations
 
@@ -23,22 +23,15 @@ from app.data.contracts import (
     SearchMode,
     VerificationStatus,
 )
+from app.features.recommendation.weights import WeightProfile, resolve_weight_profile
 
 
 EARTH_RADIUS_KM = 6371.0088
 DEFAULT_RADIUS_KM = 5.0
 
-SIGNAL_WEIGHTS: dict[str, float] = {
-    "preferenceMatch": 0.28,
-    "distance": 0.22,
-    "rating": 0.18,
-    "priceFit": 0.16,
-    "menuConfidence": 0.08,
-    "reviewReliability": 0.08,
-}
-
 SIGNAL_LABELS: dict[str, str] = {
-    "preferenceMatch": "Độ khớp món & sở thích",
+    "dishRelevance": "Mức khớp & xác minh món ăn",
+    "preferenceMatch": "Độ khớp sở thích & ngữ cảnh",
     "distance": "Khoảng cách di chuyển",
     "rating": "Điểm đánh giá",
     "priceFit": "Độ phù hợp ngân sách",
@@ -46,7 +39,44 @@ SIGNAL_LABELS: dict[str, str] = {
     "reviewReliability": "Độ tin cậy đánh giá",
 }
 
-ALL_SIGNAL_NAMES: tuple[str, ...] = tuple(SIGNAL_WEIGHTS.keys())
+ALL_SIGNAL_NAMES: tuple[str, ...] = (
+    "dishRelevance",
+    "preferenceMatch",
+    "distance",
+    "rating",
+    "priceFit",
+    "menuConfidence",
+    "reviewReliability",
+)
+
+# Canonical synonym expansion bridging Vietnamese UI option IDs and English DB tags/dish tokens
+CONCEPT_SYNONYMS: dict[str, tuple[str, ...]] = {
+    "mon-nuoc": ("mon nuoc", "noodle", "bun", "pho", "mi", "banh canh", "hu tieu"),
+    "noodle": ("noodle", "mon nuoc", "bun", "pho", "mi", "banh canh"),
+    "com-viet": ("com viet", "rice", "vietnamese", "com", "com tam", "com ga", "com suon"),
+    "rice": ("rice", "com", "com tam", "com ga", "com suon"),
+    "vietnamese": ("vietnamese", "central-vietnam", "mon viet", "com", "bun", "pho", "banh"),
+    "central-vietnam": ("central-vietnam", "hue", "quang", "hoi an"),
+    "mon-chay": ("mon chay", "vegetarian", "vegan-friendly", "vegan", "chay"),
+    "vegetarian": ("vegetarian", "vegan-friendly", "vegan", "mon chay", "chay"),
+    "mon-nuong-lau": ("mon nuong lau", "seafood", "lau", "nuong", "hai san", "group"),
+    "seafood": ("seafood", "hai san", "ven song"),
+    "an-vat-cuon": ("an vat cuon", "banh beo", "goi cuon", "quick-lunch"),
+    "thanh-dam": ("thanh dam", "vegetarian", "vegan-friendly", "chay", "nhe"),
+    "dam-da": ("dam da", "spicy", "central-vietnam", "hue"),
+    "spicy": ("spicy", "dam da", "cay", "hue"),
+    "it-dau-mo": ("it dau mo", "vegetarian", "vegan-friendly", "pho", "chay"),
+    "co-mon-chay": ("co mon chay", "vegetarian", "vegan-friendly", "chay"),
+    "khong-gian-yen-tinh": ("khong gian yen tinh", "quiet", "bistro"),
+    "quiet": ("quiet", "khong gian yen tinh", "gap-go-lich-su"),
+    "an-mot-minh": ("an mot minh", "quick-lunch", "breakfast", "noodle", "rice"),
+    "an-trua-nhanh": ("an trua nhanh", "quick-lunch"),
+    "quick-lunch": ("quick-lunch", "an trua nhanh"),
+    "hop-nhom-ban": ("hop nhom ban", "group"),
+    "group": ("group", "hop nhom ban"),
+    "gap-go-lich-su": ("gap go lich su", "quiet"),
+    "breakfast": ("breakfast", "sang", "pho", "banh mi"),
+}
 
 
 def normalize_text(value: str | None) -> str:
@@ -58,6 +88,35 @@ def normalize_text(value: str | None) -> str:
     decomposed = unicodedata.normalize("NFD", lowered)
     stripped = "".join(ch for ch in decomposed if unicodedata.category(ch) != "Mn")
     return " ".join(stripped.split())
+
+
+def _expand_synonyms(raw_term: str) -> tuple[str, ...]:
+    norm = normalize_text(raw_term)
+    hyphen_key = norm.replace(" ", "-")
+    expanded: list[str] = []
+    for candidate_key in (raw_term.strip().lower(), hyphen_key, norm):
+        if candidate_key in CONCEPT_SYNONYMS:
+            for syn in CONCEPT_SYNONYMS[candidate_key]:
+                ns = normalize_text(syn)
+                if ns and ns not in expanded:
+                    expanded.append(ns)
+    if norm and norm not in expanded:
+        expanded.append(norm)
+    return tuple(expanded)
+
+
+def _matches_any_synonym(
+    raw_term: str,
+    haystacks: list[str],
+) -> bool:
+    synonyms = _expand_synonyms(raw_term)
+    for syn in synonyms:
+        for hay in haystacks:
+            if not hay:
+                continue
+            if syn in hay or hay in syn:
+                return True
+    return False
 
 
 def haversine_distance_km(origin: GeoPoint, target: GeoPoint) -> float:
@@ -167,7 +226,7 @@ def compute_budget_summary(
     candidate: RestaurantCandidate,
     search_context: SearchContext,
 ) -> BudgetSummary:
-    """Build an honest BudgetSummary (from app.data.contracts) without inventing missing prices."""
+    """Build an honest BudgetSummary without inventing missing prices."""
 
     diner_count = max(1, search_context.diner_count)
     per_person_budget = resolve_per_person_budget(search_context.budget, diner_count)
@@ -268,7 +327,7 @@ def _matches_direct_query(
     *,
     tags: list[str] | None = None,
 ) -> tuple[bool, bool]:
-    """Return (has_direct_dish_or_name_match, has_partial_tag_or_token_match)."""
+    """Return (has_direct_dish_or_name_match, has_partial_tag_or_synonym_match)."""
 
     if not normalized_query:
         return True, True
@@ -292,8 +351,8 @@ def _matches_direct_query(
             if all(tok in norm_dish for tok in query_tokens):
                 return True, True
 
-    norm_tags = [normalize_text(tag) for tag in (tags or [])]
-    if any(normalized_query in tag or tag in normalized_query for tag in norm_tags if tag):
+    norm_tags = [normalize_text(tag) for tag in (tags or []) if tag]
+    if _matches_any_synonym(normalized_query, norm_tags):
         return False, True
 
     return False, False
@@ -306,18 +365,7 @@ def evaluate_hard_filters(
     tags: list[str] | None = None,
     has_active_menu: bool = True,
 ) -> HardFilterDecision:
-    """Apply deterministic hard filters before passing candidates to the Recommendation Agent.
-
-    Business rules enforced:
-    - BR-02: Missing price/menu is never treated as 0 VND; unverified/missing-data items are
-      flagged as `is_unverified_alternative=True` with explicit warnings.
-    - BR-03: Budget filtering rejects candidates whose known price exceeds budget tolerance,
-      while keeping missing-price candidates as unverified alternatives with warnings.
-    - BR-05: Missing rating is never treated as 0; `min_rating` rejects only when `rating` is known
-      and below threshold.
-    - BR-07: Deterministic hard filters (area, direct dish, budget, min_rating, open_now) execute
-      strictly in code before the agent.
-    """
+    """Apply deterministic hard filters before passing candidates to the Recommendation Agent."""
 
     warnings: list[str] = list(candidate.warnings)
     is_unverified_alternative = candidate.verification_status != VerificationStatus.VERIFIED
@@ -330,7 +378,7 @@ def evaluate_hard_filters(
             rejection_reason="outside_search_area",
         )
 
-    # 2. Direct dish query filter (when mode == DIRECT and query is non-empty)
+    # 2. Direct dish query filter (ONLY when mode == DIRECT; never a hard filter in RECOMMENDATION)
     normalized_query = normalize_text(search_context.query)
     if search_context.mode == SearchMode.DIRECT and normalized_query:
         exact_match, partial_match = _matches_direct_query(
@@ -356,7 +404,7 @@ def evaluate_hard_filters(
         if msg not in warnings:
             warnings.append(msg)
 
-    # 3. Minimum rating filter (only reject when rating is actually present and < min_rating)
+    # 3. Minimum rating filter (only reject when rating is present and < min_rating)
     min_rating = search_context.filters.min_rating
     if min_rating is not None:
         if candidate.rating is not None:
@@ -395,7 +443,6 @@ def evaluate_hard_filters(
             else budget_summary.cost_per_person_min
         )
         if representative_price is not None:
-            # Reject when verified price exceeds per_person_budget, or unverified price exceeds 115% tolerance
             threshold = (
                 per_person_budget
                 if candidate.verification_status == VerificationStatus.VERIFIED
@@ -436,21 +483,83 @@ class DeterministicScoreResult:
     is_unverified_alternative: bool
 
 
+def _compute_direct_dish_relevance_signal(
+    candidate: RestaurantCandidate,
+    search_context: SearchContext,
+    *,
+    tags: list[str] | None = None,
+) -> tuple[float | None, str | None]:
+    """Compute fine-grained dishRelevance for Direct Search without binary double-counting (P0-05).
+
+    Candidates here have ALREADY passed mandatory dish eligibility in `evaluate_hard_filters`.
+    This signal differentiates dish evidence specificity & verification status:
+    - Exact phrase match on a verified menu dish -> 0.98
+    - Token/variant match on a verified menu dish -> 0.88
+    - Dish match on an unverified/outdated menu -> 0.74
+    - Restaurant name match only (no menu dish match) -> 0.62
+    - Tag-only unverified alternative (missing menu) -> 0.42
+    """
+
+    norm_query = normalize_text(search_context.query)
+    if not norm_query:
+        return None, None
+
+    query_tokens = [tok for tok in norm_query.split() if len(tok) >= 2]
+    best_score = 0.42
+    best_note = f"Giữ theo nhãn liên quan đến '{search_context.query}' (chưa có thực đơn xác minh)"
+
+    for dish in candidate.matching_dishes:
+        norm_dish = normalize_text(dish.name)
+        is_verified = dish.verification_status == VerificationStatus.VERIFIED
+        if norm_query == norm_dish or norm_query in norm_dish:
+            score_val = 0.98 if is_verified else 0.76
+            note = (
+                f"Có món '{dish.name}' khớp trực tiếp (đã xác minh)"
+                if is_verified
+                else f"Có món '{dish.name}' khớp nhưng menu {dish.verification_status.value}"
+            )
+            if score_val > best_score:
+                best_score = score_val
+                best_note = note
+        elif query_tokens and all(tok in norm_dish for tok in query_tokens):
+            score_val = 0.88 if is_verified else 0.70
+            note = f"Có biến thể món '{dish.name}' khớp từ khóa"
+            if score_val > best_score:
+                best_score = score_val
+                best_note = note
+
+    if best_score < 0.62:
+        norm_name = normalize_text(candidate.name)
+        if norm_query in norm_name or (query_tokens and all(tok in norm_name for tok in query_tokens)):
+            best_score = 0.62
+            best_note = f"Tên quán khớp '{search_context.query}' (chưa có món chi tiết xác minh)"
+
+    return round(best_score, 4), best_note
+
+
 def _compute_preference_match_signal(
     candidate: RestaurantCandidate,
     search_context: SearchContext,
     *,
     tags: list[str] | None = None,
 ) -> tuple[float | None, str | None]:
-    """Compute preferenceMatch in [0.0, 1.0], or None if no query/preferences exist."""
+    """Compute preferenceMatch in [0.0, 1.0] for Recommendation mode, or None on pure Cold-start."""
 
     norm_query = normalize_text(search_context.query)
     prefs = search_context.preferences or Preferences()
-    wanted_cuisines = [normalize_text(c) for c in prefs.cuisines if c.strip()]
-    wanted_flavors = [normalize_text(f) for f in prefs.flavors if f.strip()]
-    wanted_occasion = normalize_text(prefs.occasion)
+    wanted_cuisines = (
+        [c.strip() for c in prefs.cuisines if c.strip()]
+        if search_context.consent.preferences
+        else []
+    )
+    wanted_flavors = (
+        [f.strip() for f in prefs.flavors if f.strip()]
+        if search_context.consent.preferences
+        else []
+    )
+    wanted_occasion = (prefs.occasion or "").strip() if not prefs.is_cold_start else ""
     history_items = (
-        [normalize_text(h) for h in (prefs.history_items or []) if h.strip()]
+        [h.strip() for h in (prefs.history_items or []) if h.strip()]
         if search_context.consent.eating_history
         else []
     )
@@ -458,80 +567,71 @@ def _compute_preference_match_signal(
     norm_tags = [normalize_text(t) for t in (tags or []) if t]
     norm_name = normalize_text(candidate.name)
     norm_dishes = [normalize_text(d.name) for d in candidate.matching_dishes]
+    all_haystacks = [*norm_tags, norm_name, *norm_dishes]
 
     has_explicit_intent = bool(
         norm_query or wanted_cuisines or wanted_flavors or wanted_occasion or history_items
     )
 
     if not has_explicit_intent:
-        if prefs.is_cold_start:
-            if norm_dishes or norm_tags:
-                return 0.72, "Gợi ý khởi đầu (cold-start) dựa trên danh mục món phổ biến"
-            return None, None
+        # P0-04: Pure cold-start does NOT fabricate preference scores; leave in missingSignals
         return None, None
 
     matched_points = 0.0
     total_possible = 0.0
     matched_notes: list[str] = []
 
+    # Soft intent query in Recommendation mode (optional, lower weight than cuisines/flavors)
     if norm_query:
-        total_possible += 1.5
-        if any(norm_query in d or d in norm_query for d in norm_dishes):
-            matched_points += 1.5
-            matched_notes.append(f"có món khớp '{search_context.query}'")
-        elif norm_query in norm_name or any(
-            all(tok in d for tok in norm_query.split()) for d in norm_dishes
-        ):
-            matched_points += 1.25
-            matched_notes.append(f"tên quán/món khớp '{search_context.query}'")
-        elif any(norm_query in t or t in norm_query for t in norm_tags):
-            matched_points += 0.85
-            matched_notes.append(f"nhãn quán liên quan '{search_context.query}'")
+        total_possible += 1.0
+        if _matches_any_synonym(norm_query, [*norm_dishes, norm_name]):
+            matched_points += 1.0
+            matched_notes.append(f"gần với gợi ý mềm '{search_context.query}'")
+        elif _matches_any_synonym(norm_query, norm_tags):
+            matched_points += 0.75
+            matched_notes.append(f"nhãn liên quan '{search_context.query}'")
 
     if wanted_cuisines:
-        total_possible += 1.0
-        cuisine_hits = [
-            c for c in wanted_cuisines if any(c in t or t in c for t in norm_tags) or c in norm_name
-        ]
+        total_possible += 1.4
+        cuisine_hits = [c for c in wanted_cuisines if _matches_any_synonym(c, all_haystacks)]
         if cuisine_hits:
-            matched_points += 1.0
+            matched_points += 1.4
             matched_notes.append(f"hợp ẩm thực ({', '.join(cuisine_hits)})")
 
     if wanted_flavors:
-        total_possible += 0.8
-        flavor_hits = [
-            f
-            for f in wanted_flavors
-            if any(f in t or t in f for t in norm_tags)
-            or any(f in d for d in norm_dishes)
-        ]
+        total_possible += 1.0
+        flavor_hits: list[str] = []
+        for flav in wanted_flavors:
+            norm_flav = normalize_text(flav).replace(" ", "-")
+            if norm_flav in {"khong-cay", "no-spicy"}:
+                if "spicy" not in norm_tags:
+                    flavor_hits.append(flav)
+            elif _matches_any_synonym(flav, all_haystacks):
+                flavor_hits.append(flav)
         if flavor_hits:
-            matched_points += 0.8
+            matched_points += 1.0 * (len(flavor_hits) / len(wanted_flavors))
             matched_notes.append(f"hợp khẩu vị ({', '.join(flavor_hits)})")
 
     if wanted_occasion:
-        total_possible += 0.7
-        if any(wanted_occasion in t or t in wanted_occasion for t in norm_tags):
-            matched_points += 0.7
-            matched_notes.append(f"phù hợp dịp '{prefs.occasion}'")
+        total_possible += 0.8
+        if _matches_any_synonym(wanted_occasion, all_haystacks):
+            matched_points += 0.8
+            matched_notes.append(f"phù hợp dịp '{wanted_occasion}'")
 
     if history_items:
         total_possible += 0.6
-        if any(
-            any(h in d or d in h for d in norm_dishes) or any(h in t for t in norm_tags)
-            for h in history_items
-        ):
+        if any(_matches_any_synonym(h, all_haystacks) for h in history_items):
             matched_points += 0.6
-            matched_notes.append("gần với lịch sử món từng chọn")
+            matched_notes.append("gần với lịch sử món từng thích")
 
     if total_possible <= 0:
         return None, None
 
-    ratio = min(1.0, max(0.15, matched_points / total_possible))
+    ratio = min(1.0, max(0.12, matched_points / total_possible))
     reason = (
-        "Khớp nhu cầu tìm kiếm: " + ", ".join(matched_notes)
+        "Khớp sở thích & bối cảnh: " + ", ".join(matched_notes)
         if matched_notes
-        else "Khớp một phần ngữ cảnh tìm kiếm"
+        else "Ít trùng khớp trực tiếp với sở thích ưu tiên"
     )
     return round(ratio, 4), reason
 
@@ -542,26 +642,43 @@ def score_candidate_deterministically(
     *,
     tags: list[str] | None = None,
     is_unverified_alternative: bool | None = None,
+    weight_profile: WeightProfile | None = None,
 ) -> DeterministicScoreResult:
-    """Compute normalized score across available signals without treating missing data as 0."""
+    """Compute normalized score across available signals using a versioned WeightProfile."""
+
+    profile = weight_profile or resolve_weight_profile(None, search_context.mode)
+    signal_weights = profile.signal_weights_for_mode(search_context.mode)
+    ordered_keys = tuple(signal_weights.keys())
 
     raw_signals: dict[str, tuple[float, str]] = {}
     missing_signals: list[str] = []
     reasons: list[str] = []
 
-    # 1. preferenceMatch
-    pref_score, pref_reason = _compute_preference_match_signal(
-        candidate,
-        search_context,
-        tags=tags,
-    )
-    if pref_score is not None:
-        detail = pref_reason or f"Độ khớp sở thích {pref_score:.0%}"
-        raw_signals["preferenceMatch"] = (pref_score, detail)
-        if pref_reason:
-            reasons.append(pref_reason)
+    # 1. Mode-specific primary relevance signal (dishRelevance vs preferenceMatch)
+    if search_context.mode == SearchMode.DIRECT:
+        dish_score, dish_reason = _compute_direct_dish_relevance_signal(
+            candidate,
+            search_context,
+            tags=tags,
+        )
+        if dish_score is not None:
+            detail = dish_reason or f"Mức khớp món {dish_score:.0%}"
+            raw_signals["dishRelevance"] = (dish_score, detail)
+            reasons.append(detail)
+        else:
+            missing_signals.append("dishRelevance")
     else:
-        missing_signals.append("preferenceMatch")
+        pref_score, pref_reason = _compute_preference_match_signal(
+            candidate,
+            search_context,
+            tags=tags,
+        )
+        if pref_score is not None:
+            detail = pref_reason or f"Độ khớp sở thích {pref_score:.0%}"
+            raw_signals["preferenceMatch"] = (pref_score, detail)
+            reasons.append(detail)
+        else:
+            missing_signals.append("preferenceMatch")
 
     # 2. distance
     if candidate.distance_km is not None:
@@ -668,16 +785,18 @@ def score_candidate_deterministically(
         missing_signals.append("reviewReliability")
 
     # Normalize weights across ONLY available signals
-    available_weight_sum = sum(SIGNAL_WEIGHTS[name] for name in raw_signals)
+    available_weight_sum = sum(
+        signal_weights[name] for name in raw_signals if name in signal_weights
+    )
     signals_used: list[RankingSignal] = []
     weighted_sum = 0.0
 
     if available_weight_sum > 0:
-        for name in ALL_SIGNAL_NAMES:
+        for name in ordered_keys:
             if name not in raw_signals:
                 continue
             raw_val, detail_text = raw_signals[name]
-            norm_weight = SIGNAL_WEIGHTS[name] / available_weight_sum
+            norm_weight = signal_weights[name] / available_weight_sum
             weighted_sum += raw_val * norm_weight * 100.0
             signals_used.append(
                 RankingSignal(
@@ -700,7 +819,7 @@ def score_candidate_deterministically(
         )
     )
 
-    completeness_ratio = len(raw_signals) / len(ALL_SIGNAL_NAMES)
+    completeness_ratio = len(raw_signals) / len(ordered_keys)
     adjusted_score = weighted_sum * (0.92 + 0.08 * completeness_ratio)
     if unverified_flag:
         adjusted_score = max(0.0, adjusted_score - 3.5)
@@ -788,6 +907,7 @@ def rank_candidates_deterministically(
     *,
     tags_by_restaurant_id: dict[str, list[str]] | None = None,
     unverified_flags: dict[str, bool] | None = None,
+    weight_profile: WeightProfile | None = None,
 ) -> list[RankedRestaurant]:
     """Deterministically score, explain, and rank pre-filtered candidates."""
 
@@ -801,6 +921,7 @@ def rank_candidates_deterministically(
             search_context,
             tags=tags_lookup.get(candidate.id),
             is_unverified_alternative=flags_lookup.get(candidate.id),
+            weight_profile=weight_profile,
         )
         explanation = " • ".join(det.reasons) if det.reasons else "Phù hợp với tiêu chí tìm kiếm hiện tại."
         ranked_items.append(
