@@ -2,8 +2,9 @@
 
 - **Phụ trách:** Nguyễn Trọng Trực (`25127535`)
 - **Package:** `app/features/recommendation/`
-- **Prompt Version:** `mvp05-rec-v1`
-- **Fallback Model Version:** `deterministic-fallback-v1`
+- **Prompt Version:** `final05-rec-v2`
+- **Weight Strategy:** `mode_adaptive_v1` (`direct_v1` cho Direct Search, `recommendation_v1` cho Personalized Recommendation)
+- **Fallback Model Version:** `deterministic-fallback-v2`
 
 ---
 

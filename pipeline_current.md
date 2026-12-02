@@ -29,20 +29,20 @@ The two entry modes share the same result, restaurant-detail, menu, budget and r
 
 ### Direct search
 
-1. The user enters a dish, budget and filters, then chooses a radius or visible map area.
-2. The UI maps the request to the shared `SearchContext` and calls `POST /api/v1/recommendations/detailed`, the same backend pipeline used by Recommendation.
-3. The backend calculates distances, applies hard filters and ranks candidates. Candidates with missing data remain visible as pending/unverified when appropriate.
+1. The user enters a mandatory dish or dish category (or uses the quick natural-language bar via `POST /api/v1/requests/parse` to pre-fill draft fields), optional maximum budget, and map area (radius `0.2–20 km` or visible bounding box). Direct Search never auto-submits an empty query on page load; users without a dish in mind can switch directly to Recommendation.
+2. The UI maps the confirmed request to the shared `SearchContext` (`mode="direct"`, non-empty `query`) and calls `POST /api/v1/recommendations/detailed`, the same backend pipeline used by Recommendation.
+3. The backend calculates distances, applies mandatory dish and area/budget hard filters, and scores surviving candidates using `dishRelevance` (avoiding binary double-counting) under `weightVersion="direct_v1"`. Candidates with missing data remain visible as pending/unverified with explicit warnings, preserving `decisionRunId`, score, and explanation.
 4. Selecting a restaurant opens its detail and menu flow.
 
 `GET /api/v1/restaurants/search` belongs to the first demo, is marked deprecated in OpenAPI and is not used by the current frontend. New discovery, provider and filtering rules must be implemented only in the shared recommendation pipeline.
 
 ### Recommendation
 
-1. The UI validates preferences, location, radius, budget, diner count and consent.
-2. It converts the UI context to the shared `SearchContext` contract and calls `POST /api/v1/recommendations/detailed`.
-3. The backend loads candidates from SQLite, calculates current distance, applies reliable hard filters and builds available signals.
-4. The recommendation agent may rank only the supplied candidate IDs. Invalid or invented IDs are rejected.
-5. If the AI API is missing or fails, deterministic ranking returns a valid result instead of breaking the flow.
+1. The user can type a natural-language Vietnamese request (or pick one of 4 suggestion chips) parsed via `POST /api/v1/requests/parse`, review/edit extracted chips, answer clarification questions if the mode is ambiguous, or explicitly confirm Cold-start ("chưa có ưu tiên"). Consent checkboxes remain explicit and are never auto-checked by the parser.
+2. Once confirmed, the UI converts the state to the shared `SearchContext` contract (`mode="recommendation"`) and calls `POST /api/v1/recommendations/detailed`.
+3. The backend loads candidates from SQLite (or configured `candidateSource`), calculates current distance, applies reliable hard filters, and scores `preferenceMatch` + context signals under `weightVersion="recommendation_v1"` (`promptVersion="final05-rec-v2"`).
+4. The recommendation agent may rank only the supplied candidate IDs. Invalid or invented IDs and false signal claims are rejected.
+5. If the AI API is missing or fails, deterministic ranking returns a valid result instead of breaking the flow, logging `mode`, `weightVersion`, `modelVersion`, and `promptVersion` in `decision_runs`.
 6. Results preserve the backend ranking and show its reasons, used signals, missing signals and data warnings.
 
 Local-first is the default and reproducible source. Live external discovery is opt-in with `ENABLE_EXTERNAL_PLACES=true` and `EXTERNAL_PLACES_API_URL`; otherwise the comparison uses deterministic external sample candidates.
@@ -70,6 +70,7 @@ OCR upload is available in the backend contract but does not yet have an upload 
 | Endpoint | Purpose |
 |---|---|
 | `GET /api/v1/restaurants/search` | Deprecated compatibility endpoint for the first demo; do not add new business rules. |
+| `POST /api/v1/requests/parse` | Parse natural-language Vietnamese requests into `ParsedRequestDraft` with decision-table mode classification and clarification questions. |
 | `POST /api/v1/recommendations` | Return the canonical ranked result. |
 | `POST /api/v1/recommendations/detailed` | Return ranking plus execution/fallback metadata. |
 | `GET /api/v1/recommendations/comparison` | Compare local-first and external-first strategies. |

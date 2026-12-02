@@ -24,6 +24,8 @@ from app.data.contracts import (
 )
 from app.data.database import connect_database, initialize_database
 from app.data.seed_db import seed_database
+from pydantic import ValidationError
+
 from app.features.recommendation import (
     AgentCandidateRanking,
     ExternalPlacesCandidateProvider,
@@ -31,6 +33,7 @@ from app.features.recommendation import (
     FakeRecommendationAgent,
     PROMPT_VERSION,
     RecommendationService,
+    WeightProfile,
 )
 from app.features.recommendation.router import (
     create_recommendations,
@@ -395,3 +398,77 @@ def test_strategy_comparison_and_router_handlers(tmp_path):
     assert comparison.recommended_default == "local"
     assert len(comparison.local_runs) == 5
     assert len(comparison.external_runs) == 5
+
+
+def test_paired_direct_vs_recommendation_on_same_candidate_pool(seeded_connection):
+    """P0-05, P1-01, P1-02, P1-06: Same candidate pool & query 'bún bò' behaves as hard filter in Direct vs soft intent in Recommendation."""
+
+    agent = FakeRecommendationAgent()
+    service = RecommendationService(
+        connection=seeded_connection,
+        agent=agent,
+    )
+
+    direct_ctx = _make_base_context(mode=SearchMode.DIRECT, query="bún bò")
+    direct_env = service.recommend_with_metadata(direct_ctx)
+    direct_prompt = agent.last_prompt or ""
+
+    rec_ctx = _make_base_context(mode=SearchMode.RECOMMENDATION, query="bún bò")
+    rec_env = service.recommend_with_metadata(rec_ctx)
+    rec_prompt = agent.last_prompt or ""
+
+    # 1. Hard filter differs: Direct keeps only dish-matched candidates; Recommendation keeps non-bún-bò restaurants too
+    direct_ids = {item.restaurant.id for item in direct_env.items}
+    rec_ids = {item.restaurant.id for item in rec_env.items}
+    assert "com-tam-pho" not in direct_ids
+    assert "com-tam-pho" in rec_ids
+    assert len(rec_ids) > len(direct_ids)
+
+    # 2. Signal separation (P0-05): Direct uses dishRelevance, Recommendation uses preferenceMatch
+    direct_top_signals = {sig.key for sig in direct_env.items[0].signals_used}
+    rec_top_signals = {sig.key for sig in rec_env.items[0].signals_used}
+    assert "dishRelevance" in direct_top_signals
+    assert "preferenceMatch" not in direct_top_signals
+    assert "preferenceMatch" in rec_top_signals
+    assert "dishRelevance" not in rec_top_signals
+
+    # 3. Mode-adaptive weightVersion & prompt policy (P1-01, P1-02)
+    assert direct_env.metadata is not None and direct_env.metadata.weight_version == "direct_v1"
+    assert rec_env.metadata is not None and rec_env.metadata.weight_version == "recommendation_v1"
+    assert "DIRECT SEARCH" in direct_prompt
+    assert "PERSONALIZED RECOMMENDATION" in rec_prompt
+
+    # 4. decision_runs persists weight_version
+    row = seeded_connection.execute(
+        "SELECT mode, weight_version, prompt_version FROM decision_runs WHERE id = ?",
+        (direct_env.decision_run_id,),
+    ).fetchone()
+    assert row["mode"] == "direct"
+    assert row["weight_version"] == "direct_v1"
+    assert row["prompt_version"] == PROMPT_VERSION
+
+
+def test_weight_profile_sum_validation_and_both_mode_fallbacks(seeded_connection):
+    with pytest.raises(ValidationError):
+        WeightProfile(
+            weight_version="invalid_sum",
+            relevance=0.5,
+            distance=0.5,
+            rating=0.2,
+            price_fit=0.1,
+            menu_confidence=0.1,
+            review_reliability=0.1,
+        )
+
+    failing_agent = FakeRecommendationAgent(should_fail=True, error_message="Timeout")
+    service = RecommendationService(connection=seeded_connection, agent=failing_agent)
+
+    for ctx in (
+        _make_base_context(mode=SearchMode.DIRECT, query="phở"),
+        _make_base_context(mode=SearchMode.RECOMMENDATION, query=None),
+    ):
+        env = service.recommend_with_metadata(ctx)
+        assert env.metadata is not None
+        assert env.metadata.used_agent is False
+        assert env.metadata.model_version == FALLBACK_MODEL_VERSION
+        assert len(env.items) >= 1
