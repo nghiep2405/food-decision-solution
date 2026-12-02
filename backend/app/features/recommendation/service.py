@@ -27,6 +27,7 @@ from app.data.contracts import (
 from app.data.database import connect_database, initialize_database
 from app.data.repositories import DecisionRepository
 from app.data.seed_db import seed_database
+from app.features.recommendation.decision_storage import build_persistable_ranked_result
 from app.features.recommendation.agent import (
     FacultyRecommendationAgent,
     RecommendationAgentError,
@@ -520,10 +521,7 @@ class RecommendationService:
                     search_context=search_context,
                     candidate_source=search_context.candidate_source,
                     candidate_ids=candidate_ids,
-                    ranked_result=ranked_result.model_dump(
-                        mode="json",
-                        by_alias=True,
-                    ),
+                    ranked_result=build_persistable_ranked_result(ranked_result),
                     model_version=model_version,
                     prompt_version=prompt_version,
                     latency_ms=latency_ms,
