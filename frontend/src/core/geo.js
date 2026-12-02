@@ -34,8 +34,8 @@ export function validateSearchArea(context) {
   if (Math.abs(context.searchCenter.lat) > 85) return 'Bản đồ hỗ trợ vĩ độ từ -85 đến 85. Hãy chọn điểm trong phạm vi này.';
   if (context.searchArea.mode === 'circle') {
     if (!Number.isFinite(context.searchArea.radiusKm)
-      || context.searchArea.radiusKm < 0.2 || context.searchArea.radiusKm > 8) {
-      return 'Bán kính cần nằm trong khoảng 0,2–8 km. Hãy chọn lại bán kính.';
+      || context.searchArea.radiusKm < 0.2 || context.searchArea.radiusKm > 20) {
+      return 'Bán kính cần nằm trong khoảng 0,2–20 km. Hãy chọn lại bán kính.';
     }
   } else if (context.searchArea.mode === 'bbox') {
     const bounds = context.searchArea.bounds;

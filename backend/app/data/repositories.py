@@ -11,6 +11,7 @@ from app.data.contracts import (
     MenuItem,
     MenuVariant,
     NormalizedMenu,
+    ParsedRequestDraft,
     PriceRange,
     RestaurantHour,
     RestaurantRecord,
@@ -436,8 +437,8 @@ class DecisionRepository:
             INSERT INTO decision_runs (
                 id, mode, search_context_json, candidate_source,
                 candidate_ids_json, ranked_result_json, model_version,
-                prompt_version, latency_ms, status, created_at
-            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                prompt_version, weight_version, latency_ms, status, created_at
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
             """,
             (
                 run.id,
@@ -448,6 +449,7 @@ class DecisionRepository:
                 _json(run.ranked_result) if run.ranked_result is not None else None,
                 run.model_version,
                 run.prompt_version,
+                run.weight_version,
                 run.latency_ms,
                 run.status,
                 run.created_at.isoformat(),
@@ -455,6 +457,46 @@ class DecisionRepository:
         )
         self.connection.commit()
         return run.id
+
+
+class RequestParseRepository:
+    def __init__(self, connection: sqlite3.Connection):
+        self.connection = connection
+
+    def save(self, draft: ParsedRequestDraft, *, created_at: str) -> str:
+        parsed_mode = (
+            draft.search_context_draft.mode.value
+            if draft.search_context_draft.mode is not None
+            else None
+        )
+        self.connection.execute(
+            """
+            INSERT INTO request_parse_runs (
+                id, original_text, parsed_mode, draft_json,
+                extracted_fields_json, missing_fields_json,
+                clarification_questions_json, confidence, parse_status,
+                used_agent, model_version, prompt_version, latency_ms, created_at
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+            """,
+            (
+                draft.parse_run_id,
+                draft.original_text,
+                parsed_mode,
+                _json(draft.search_context_draft.model_dump(mode="json", by_alias=True)),
+                _json(draft.extracted_fields),
+                _json(draft.missing_fields),
+                _json(draft.clarification_questions),
+                draft.confidence,
+                draft.parse_status,
+                1 if draft.used_agent else 0,
+                draft.model_version,
+                draft.prompt_version,
+                draft.latency_ms,
+                created_at,
+            ),
+        )
+        self.connection.commit()
+        return draft.parse_run_id
 
 
 class FeedbackRepository:

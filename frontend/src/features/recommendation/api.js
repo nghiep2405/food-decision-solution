@@ -1,9 +1,29 @@
 import { postJson } from '../../core/api-client.js';
+import { APP_CONFIG } from '../../core/config.js';
+
+const ALLOWED_CANDIDATE_SOURCES = new Set(['local', 'external', 'auto']);
+
+function normalizeQuery(value) {
+  if (typeof value !== 'string') return null;
+  const collapsed = value.trim().replace(/\s+/g, ' ');
+  return collapsed || null;
+}
+
+export function resolveCandidateSource(requestedSource) {
+  const candidate = requestedSource ?? APP_CONFIG.defaultCandidateSource ?? 'local';
+  return ALLOWED_CANDIDATE_SOURCES.has(candidate) ? candidate : 'local';
+}
 
 export function toRecommendationRequest(searchContext) {
   const coordinates = searchContext?.searchCenter ?? searchContext?.location?.coordinates;
   if (!Number.isFinite(coordinates?.lat) || !Number.isFinite(coordinates?.lng)) {
     throw new Error('Thiếu tọa độ hợp lệ để tìm quán.');
+  }
+
+  const mode = searchContext?.mode === 'direct' ? 'direct' : 'recommendation';
+  const normalizedQuery = normalizeQuery(searchContext?.query);
+  if (mode === 'direct' && !normalizedQuery) {
+    throw new Error('Chế độ Tìm theo món (direct) yêu cầu nhập tên món hoặc loại món cần tìm.');
   }
 
   const locationSource = searchContext?.location?.source === 'gps' ? 'gps' : 'map';
@@ -18,20 +38,46 @@ export function toRecommendationRequest(searchContext) {
     accuracyMeters: null,
     measuredAt: null,
   };
+
+  const dinerCount = Number.isInteger(Number(searchContext?.dinerCount))
+    && Number(searchContext.dinerCount) >= 1
+    ? Number(searchContext.dinerCount)
+    : 1;
+
   const directBudget = Number.isFinite(searchContext?.budgetPerPerson)
+    && searchContext.budgetPerPerson > 0
     ? {
         mode: 'perPerson',
-        amount: searchContext.budgetPerPerson,
-        perPersonBudget: searchContext.budgetPerPerson,
-        totalBudget: searchContext.budgetPerPerson,
+        amount: Math.round(searchContext.budgetPerPerson),
+        perPersonBudget: Math.round(searchContext.budgetPerPerson),
+        totalBudget: Math.round(searchContext.budgetPerPerson) * dinerCount,
       }
     : null;
+
   const area = searchContext?.searchArea ?? {};
   const areaMode = area.mode ?? (area.type === 'radius' ? 'circle' : area.type) ?? 'circle';
+  const minRatingRaw = searchContext?.minRating ?? searchContext?.ratingFilter ?? null;
+  const minRating = Number.isFinite(Number(minRatingRaw)) && Number(minRatingRaw) > 0
+    ? Number(minRatingRaw)
+    : null;
+
+  const rawPrefs = searchContext?.preferences ?? null;
+  const preferences = rawPrefs
+    ? {
+        cuisines: Array.isArray(rawPrefs.cuisines) ? rawPrefs.cuisines.filter(Boolean) : [],
+        flavors: Array.isArray(rawPrefs.flavors) ? rawPrefs.flavors.filter(Boolean) : [],
+        occasion: rawPrefs.occasion ?? null,
+        historyItems: Array.isArray(rawPrefs.historyItems) && rawPrefs.historyItems.length > 0
+          ? rawPrefs.historyItems.filter(Boolean)
+          : null,
+        isColdStart: Boolean(rawPrefs.isColdStart),
+      }
+    : null;
+
   return {
-    mode: searchContext.mode ?? 'recommendation',
-    query: searchContext.query ?? null,
-    preferences: searchContext.preferences ?? null,
+    mode,
+    query: normalizedQuery,
+    preferences,
     searchCenter: center,
     userLocation: {
       lat: userLocation.lat,
@@ -43,14 +89,14 @@ export function toRecommendationRequest(searchContext) {
     routeOrigin: searchContext.routeOrigin ?? center,
     searchArea: {
       mode: areaMode,
-      radiusKm: area.radiusKm ?? null,
-      bounds: area.bounds ?? null,
+      radiusKm: areaMode === 'circle' ? (area.radiusKm ?? 5) : (area.radiusKm ?? null),
+      bounds: areaMode === 'bbox' ? (area.bounds ?? null) : null,
     },
     budget: searchContext.budget ?? directBudget,
-    dinerCount: searchContext.dinerCount ?? 1,
+    dinerCount,
     time: searchContext.time ?? null,
     filters: {
-      minRating: searchContext.minRating ?? searchContext.ratingFilter ?? null,
+      minRating,
       openNow: Boolean(searchContext.openNow),
       sortBy: searchContext.sortBy ?? 'recommended',
     },
@@ -60,7 +106,7 @@ export function toRecommendationRequest(searchContext) {
       eatingHistory: Boolean(searchContext?.consent?.eatingHistory),
       ...searchContext.consent,
     },
-    candidateSource: 'local',
+    candidateSource: resolveCandidateSource(searchContext?.candidateSource),
   };
 }
 
@@ -85,6 +131,21 @@ function normalizeRankedItem(item) {
     },
     reviewSummary: item.reviewSummary ?? restaurant.reviewSummary ?? null,
   };
+}
+
+export async function parseNaturalRequest(text, { entryModeHint = null } = {}) {
+  const normalized = normalizeQuery(text);
+  if (!normalized) {
+    throw new Error('Hãy nhập câu mô tả nhu cầu ăn uống trước khi phân tích.');
+  }
+  return postJson(
+    '/api/v1/requests/parse',
+    {
+      text: normalized,
+      entryModeHint,
+    },
+    { timeoutMs: 12000 },
+  );
 }
 
 export async function fetchRecommendations(searchContext) {

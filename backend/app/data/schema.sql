@@ -188,8 +188,28 @@ CREATE TABLE IF NOT EXISTS decision_runs (
     ranked_result_json TEXT,
     model_version TEXT,
     prompt_version TEXT,
+    weight_version TEXT,
     latency_ms INTEGER CHECK (latency_ms IS NULL OR latency_ms >= 0),
     status TEXT NOT NULL CHECK (status IN ('pending', 'completed', 'failed')),
+    created_at TEXT NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS request_parse_runs (
+    id TEXT PRIMARY KEY,
+    original_text TEXT NOT NULL,
+    parsed_mode TEXT CHECK (parsed_mode IS NULL OR parsed_mode IN ('direct', 'recommendation')),
+    draft_json TEXT NOT NULL,
+    extracted_fields_json TEXT NOT NULL DEFAULT '[]',
+    missing_fields_json TEXT NOT NULL DEFAULT '[]',
+    clarification_questions_json TEXT NOT NULL DEFAULT '[]',
+    confidence REAL CHECK (confidence IS NULL OR confidence BETWEEN 0 AND 1),
+    parse_status TEXT NOT NULL CHECK (
+        parse_status IN ('ready', 'needs_clarification', 'fallback')
+    ),
+    used_agent INTEGER NOT NULL DEFAULT 0 CHECK (used_agent IN (0, 1)),
+    model_version TEXT,
+    prompt_version TEXT,
+    latency_ms INTEGER CHECK (latency_ms IS NULL OR latency_ms >= 0),
     created_at TEXT NOT NULL
 );
 

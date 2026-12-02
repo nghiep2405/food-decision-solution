@@ -1,3 +1,8 @@
+// LEGACY COMPATIBILITY HELPER ONLY (P1-03).
+// Production Direct Search and Recommendation flows MUST use the shared backend
+// recommendation pipeline (`POST /api/v1/recommendations/detailed`).
+// Do NOT add new business rules or ranking formulas here.
+
 import { containsPoint, distanceKm } from '../../core/geo.js';
 
 function normalizeText(value) {
