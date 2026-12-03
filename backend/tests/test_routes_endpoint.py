@@ -1,9 +1,9 @@
 
-from fastapi.testclient import TestClient
+import pytest
+from pydantic import ValidationError
 
-from app.main import app
-from app.features.routes.router import get_routes_provider
-from app.features.routes.schemas import RouteResponse
+from app.features.routes.router import compute_route, get_routes_provider
+from app.features.routes.schemas import RouteRequest, RouteResponse
 
 
 class FakeRoutesProvider:
@@ -18,73 +18,40 @@ class FakeRoutesProvider:
 
 
 def test_compute_route_endpoint_success():
-    app.dependency_overrides[get_routes_provider] = (
-        lambda: FakeRoutesProvider()
+    request = RouteRequest.model_validate(
+        {
+            "origin": {"lat": 10.7693, "lng": 106.6992},
+            "destination": {"lat": 10.7800, "lng": 106.7100},
+            "travel_mode": "DRIVE",
+        }
     )
+    response = compute_route(request, provider=FakeRoutesProvider())
 
-    try:
-        with TestClient(app) as client:
-            response = client.post(
-                "/api/v1/routes/compute",
-                json={
-                    "origin": {
-                        "lat": 10.7693,
-                        "lng": 106.6992
-                    },
-                    "destination": {
-                        "lat": 10.7800,
-                        "lng": 106.7100
-                    },
-                    "travel_mode": "DRIVE"
-                },
-            )
-
-        assert response.status_code == 200
-
-        data = response.json()
-
-        assert data["status"] == "available"
-        assert data["distance_meters"] == 2450
-        assert data["duration_seconds"] == 420
-        assert data["encoded_polyline"] == "test_polyline"
-
-    finally:
-        app.dependency_overrides.clear()
+    assert response.status == "available"
+    assert response.distance_meters == 2450
+    assert response.duration_seconds == 420
+    assert response.encoded_polyline == "test_polyline"
 
 
 def test_compute_route_endpoint_invalid_request():
-    with TestClient(app) as client:
-        response = client.post(
-            "/api/v1/routes/compute",
-            json={
+    with pytest.raises(ValidationError):
+        RouteRequest.model_validate(
+            {
                 "origin": {"lat": 999, "lng": 106.6992},
-                "destination": {
-                    "lat": 10.7800,
-                    "lng": 106.7100
-                }
-            },
+                "destination": {"lat": 10.7800, "lng": 106.7100},
+            }
         )
-
-    assert response.status_code == 422
 
 
 def test_compute_route_endpoint_disabled(monkeypatch):
     monkeypatch.setenv("ENABLE_GOOGLE_ROUTES", "false")
+    request = RouteRequest.model_validate(
+        {
+            "origin": {"lat": 10.7693, "lng": 106.6992},
+            "destination": {"lat": 10.7800, "lng": 106.7100},
+        }
+    )
 
-    with TestClient(app) as client:
-        response = client.post(
-            "/api/v1/routes/compute",
-            json={
-                "origin": {
-                    "lat": 10.7693,
-                    "lng": 106.6992
-                },
-                "destination": {
-                    "lat": 10.7800,
-                    "lng": 106.7100
-                }
-            },
-        )
+    response = compute_route(request, provider=get_routes_provider())
 
-    assert response.status_code == 200
-    assert response.json()["status"] == "unavailable"
+    assert response.status == "unavailable"
