@@ -396,8 +396,10 @@ def test_strategy_comparison_and_router_handlers(tmp_path):
 
     comparison = get_strategy_comparison(service)
     assert comparison.recommended_default == "local"
-    assert len(comparison.local_runs) == 5
-    assert len(comparison.external_runs) == 5
+    # The merged suite keeps the existing strict-budget scenario in addition
+    # to FINAL-05's direct, recommendation, cold-start and missing-data cases.
+    assert len(comparison.local_runs) == 6
+    assert len(comparison.external_runs) == 6
 
 
 def test_paired_direct_vs_recommendation_on_same_candidate_pool(seeded_connection):
