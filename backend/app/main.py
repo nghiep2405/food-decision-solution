@@ -6,7 +6,10 @@ from app.core.errors import register_exception_handlers
 from app.features.menu.router import router as menu_router
 from app.features.recommendation.router import router as recommendation_router
 from app.features.restaurant_discovery.router import router as restaurant_discovery_router
-from app.features.review_reliability.router import router as review_reliability_router
+from app.features.review_reliability.router import (
+    overview_router as review_overview_router,
+    router as review_reliability_router,
+)
 
 
 def create_app() -> FastAPI:
@@ -39,6 +42,10 @@ def create_app() -> FastAPI:
     application.include_router(
         review_reliability_router,
         prefix=f"{settings.api_prefix}/reviews",
+    )
+    application.include_router(
+        review_overview_router,
+        prefix=settings.api_prefix,
     )
     return application
 
