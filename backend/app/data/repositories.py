@@ -446,8 +446,10 @@ class DecisionRepository:
             INSERT INTO decision_runs (
                 id, mode, search_context_json, candidate_source,
                 candidate_ids_json, ranked_result_json, model_version,
-                prompt_version, weight_version, latency_ms, status, created_at
-            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                prompt_version, weight_version, latency_ms, status, created_at,
+                parent_decision_run_id, iteration, applied_feedback_json,
+                excluded_restaurant_ids_json
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
             """,
             (
                 run.id,
@@ -462,10 +464,33 @@ class DecisionRepository:
                 run.latency_ms,
                 run.status,
                 run.created_at.isoformat(),
+                run.parent_decision_run_id,
+                run.iteration,
+                _json(run.applied_feedback),
+                _json(run.excluded_restaurant_ids),
             ),
         )
         self.connection.commit()
         return run.id
+
+    def get(self, decision_run_id: str) -> dict[str, Any] | None:
+        row = self.connection.execute(
+            "SELECT * FROM decision_runs WHERE id = ?",
+            (decision_run_id,),
+        ).fetchone()
+        if not row:
+            return None
+        record = dict(row)
+        for column in (
+            "search_context_json",
+            "candidate_ids_json",
+            "ranked_result_json",
+            "applied_feedback_json",
+            "excluded_restaurant_ids_json",
+        ):
+            raw = record.get(column)
+            record[column.removesuffix("_json")] = json.loads(raw) if raw else None
+        return record
 
 
 class RequestParseRepository:
@@ -517,8 +542,9 @@ class FeedbackRepository:
             """
             INSERT INTO feedback_submissions (
                 id, decision_run_id, actor_type, target_type, target_id,
-                feedback_type, description, evidence_path, status, submitted_at
-            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, 'pending', ?)
+                feedback_type, description, evidence_path, status, submitted_at,
+                feedback_kind, actor_id, context_patch_json, applied_decision_run_id
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
             """,
             (
                 feedback.id,
@@ -529,8 +555,32 @@ class FeedbackRepository:
                 feedback.feedback_type,
                 feedback.description,
                 feedback.evidence_path,
+                feedback.status,
                 feedback.submitted_at.isoformat(),
+                feedback.feedback_kind,
+                feedback.actor_id,
+                _json(feedback.context_patch) if feedback.context_patch is not None else None,
+                feedback.applied_decision_run_id,
             ),
         )
         self.connection.commit()
         return feedback.id
+
+    def find_duplicate(
+        self,
+        *,
+        decision_run_id: str | None,
+        target_type: str,
+        target_id: str,
+        feedback_type: str,
+    ) -> dict[str, Any] | None:
+        row = self.connection.execute(
+            """
+            SELECT * FROM feedback_submissions
+            WHERE decision_run_id IS ? AND target_type = ? AND target_id = ?
+              AND feedback_type = ? AND status IN ('pending', 'accepted', 'merged')
+            ORDER BY submitted_at DESC LIMIT 1
+            """,
+            (decision_run_id, target_type, target_id, feedback_type),
+        ).fetchone()
+        return dict(row) if row else None

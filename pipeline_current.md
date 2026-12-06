@@ -65,6 +65,15 @@ OCR upload is available in the backend contract but does not yet have an upload 
 4. Too little evidence returns `insufficient_evidence`; other results use cautious `normal` or `potentially_suspicious` wording.
 5. The UI shows loading, result and provider-error states and supports retry.
 
+### Feedback and refinement
+
+1. Direct Search and Recommendation both retain the `decisionRunId` returned by the shared recommendation pipeline.
+2. From the result list or a restaurant card, the user can open `#/feedback` and choose session refinement or data correction.
+3. Session refinement creates a validated context patch, preserves hard filters, reruns the same pipeline and stores a child decision run with `parentDecisionRunId` and `iteration`.
+4. “Too far”, “too expensive”, or “exclude restaurant” removes the selected restaurant for the current session. A radius, budget, dish, or flavor changes only when the user supplies the new value.
+5. Menu, price, location and review-warning corrections are stored as `pending`; restaurant/menu/review records are not changed before verification.
+6. The UI displays the applied iteration and top-result changes and can restore the previous local result snapshot.
+
 ## 3. Active API endpoints
 
 | Endpoint | Purpose |
@@ -77,6 +86,8 @@ OCR upload is available in the backend contract but does not yet have an upload 
 | `GET /api/v1/restaurants/{restaurantId}/menu` | Load the active normalized menu. |
 | `POST /api/v1/menus/ocr` | Process and store a menu image. |
 | `POST /api/v1/reviews/analyze` | Run one or both review-reliability methods. |
+| `POST /api/v1/feedback` | Store a data correction as pending for verification. |
+| `POST /api/v1/recommendations/refine` | Apply session feedback and create a linked reranked decision run. |
 
 The frontend uses `VITE_API_BASE_URL` when provided and otherwise connects to `http://127.0.0.1:8000`. CORS allows the frontend development origins and the `GET`, `POST` and `OPTIONS` methods.
 
@@ -91,11 +102,11 @@ The frontend uses `VITE_API_BASE_URL` when provided and otherwise connects to `h
 | UC-05 Assess review reliability | Implemented with two methods, combined mode and safe fallback. |
 | UC-06 Rank and explain results | Implemented with candidate validation and deterministic fallback. |
 | UC-07 View and compare results | Implemented with ranked cards, comparison, menu, warnings and map in direct search. |
-| UC-08 Submit feedback and refine | The UI entry point is present, but persistence and verification workflow remain pending. |
+| UC-08 Submit feedback and refine | Implemented for session reranking and pending data corrections; administrative verification/merge remains outside this feature. |
 
 ## 5. Verified integration state
 
 - Frontend tests and production build pass.
-- Backend tests for data, discovery, OCR, recommendation and review reliability pass.
+- Backend tests for data, discovery, OCR, recommendation, review reliability and feedback/refinement pass.
 - Local smoke test confirms recommendation, normalized menu retrieval and combined review analysis through the routers registered in `main.py`.
 - Automated tests use fake/local agents and do not transmit request data to external AI services.

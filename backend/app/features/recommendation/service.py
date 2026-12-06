@@ -356,6 +356,11 @@ class RecommendationService:
     def recommend_with_metadata(
         self,
         search_context: SearchContext,
+        *,
+        excluded_restaurant_ids: list[str] | None = None,
+        parent_decision_run_id: str | None = None,
+        iteration: int = 1,
+        applied_feedback: list[str] | None = None,
     ) -> RecommendationEnvelope:
         start_ns = time.perf_counter_ns()
         decision_run_id = f"decision-{uuid.uuid4().hex[:12]}"
@@ -370,10 +375,13 @@ class RecommendationService:
         )
         total_fetched = len(bundle.candidates)
 
+        excluded_ids = set(excluded_restaurant_ids or [])
         filtered_candidates: list[RestaurantCandidate] = []
         unverified_flags: dict[str, bool] = {}
 
         for candidate in bundle.candidates:
+            if candidate.id in excluded_ids:
+                continue
             has_menu = bundle.has_active_menu_by_id.get(
                 candidate.id,
                 bool(candidate.matching_dishes),
@@ -500,6 +508,10 @@ class RecommendationService:
                 prompt_version=prompt_version,
                 weight_version=active_profile.weight_version,
                 latency_ms=elapsed_ms,
+                parent_decision_run_id=parent_decision_run_id,
+                iteration=iteration,
+                applied_feedback=applied_feedback or [],
+                excluded_restaurant_ids=sorted(excluded_ids),
             )
 
         metadata = RecommendationMetadata(
@@ -548,6 +560,10 @@ class RecommendationService:
         prompt_version: str,
         weight_version: str,
         latency_ms: int,
+        parent_decision_run_id: str | None = None,
+        iteration: int = 1,
+        applied_feedback: list[str] | None = None,
+        excluded_restaurant_ids: list[str] | None = None,
     ) -> None:
         connection, should_close = self._acquire_connection()
 
@@ -568,6 +584,10 @@ class RecommendationService:
                     latency_ms=latency_ms,
                     status="completed",
                     created_at=datetime.now(timezone.utc),
+                    parent_decision_run_id=parent_decision_run_id,
+                    iteration=iteration,
+                    applied_feedback=applied_feedback or [],
+                    excluded_restaurant_ids=excluded_restaurant_ids or [],
                 )
             )
         finally:

@@ -18,6 +18,11 @@ import { analyzeReviews } from './features/review-reliability/api.js';
 import { mountAdminOcr } from './features/admin-ocr/index.js';
 import { computeRestaurantRoute } from './features/search-area/routes-api.js';
 import { distanceKm, isValidPoint } from './core/geo.js';
+import {
+  mountFeedbackRefinement,
+  refineRecommendations,
+  refinementSummaryText,
+} from './features/feedback-refinement/index.js';
 
 const appRoot = document.querySelector('#app');
 
@@ -42,6 +47,9 @@ let pendingRecommendationDraft = null;
 let routeVersion = 0;
 let menuRequestVersion = 0;
 let navigationTimer = null;
+let currentFeedbackTarget = null;
+let refinementHistory = [];
+let currentRefinementSummary = null;
 
 function currentRoute() {
   const route = window.location.hash.replace(/^#/, '') || '/';
@@ -104,7 +112,8 @@ const shell = createAppShell(appRoot, {
     const route = currentRoute();
 
     if (route === '/search' || route === '/recommendation' || route === '/admin/ocr') navigate('/');
-    else if (route === '/results') navigate('/recommendation');
+    else if (route === '/results') navigate(currentSearchContext?.mode === 'direct' ? '/search' : '/recommendation');
+    else if (route === '/feedback') navigate('/results');
     else if (route === '/restaurant-detail' || route === '/menu') navigate(restaurantReturnRoute);
     else if (route === '/budget') navigate('/restaurant-detail');
     else if (route === '/review-reliability') navigate('/restaurant-detail');
@@ -169,7 +178,9 @@ function renderHomeRoute() {
   menuLoadAttemptedForId = null;
   currentRankedResult = null;
   currentResultsError = null;
-
+  currentFeedbackTarget = null;
+  refinementHistory = [];
+  currentRefinementSummary = null;
   shell.setSelection(null);
   shell.setBackAction({ visible: false });
 
@@ -305,6 +316,20 @@ function renderSearchRoute() {
     onOpenDetail: openDetail,
     onReset: () => searchArea.reset(),
     onSwitchMode: () => navigate('/recommendation'),
+    onResultsLoaded: (rankedResult) => {
+      currentRankedResult = rankedResult;
+      currentResultsError = null;
+      refinementHistory = [];
+      currentRefinementSummary = null;
+    },
+    onOpenFeedback: (target) => {
+      if (!currentRankedResult?.decisionRunId) {
+        shell.showToast('Chưa có phiên kết quả để gửi phản hồi.', 'warning');
+        return;
+      }
+      currentFeedbackTarget = target;
+      navigate('/feedback');
+    },
   });
 
   const searchArea = mountSearchArea(
@@ -473,7 +498,8 @@ function renderRecommendationRoute() {
       currentSearchContext = searchContext;
       currentRankedResult = null;
       currentResultsError = null;
-
+      refinementHistory = [];
+      currentRefinementSummary = null;
       shell.setLoading(true, 'Đang tìm ứng viên và xếp hạng gợi ý...');
 
       try {
@@ -548,20 +574,75 @@ function renderResultsRoute() {
       restaurantReturnRoute = '/results';
       navigate('/restaurant-detail');
     },
-
-    onOpenFeedback() {
-      shell.showToast(
-        'Feature Feedback chưa được tích hợp vào main.',
-        'info',
-      );
+    onOpenFeedback(target) {
+      if (!currentRankedResult?.decisionRunId) {
+        shell.showToast('Chưa có phiên kết quả để gửi phản hồi.', 'warning');
+        return;
+      }
+      currentFeedbackTarget = target;
+      navigate('/feedback');
     },
 
     onChangeSearchContext() {
-      navigate('/recommendation');
+      navigate(currentSearchContext?.mode === 'direct' ? '/search' : '/recommendation');
     },
 
     onRetry() {
-      navigate('/recommendation');
+      navigate(currentSearchContext?.mode === 'direct' ? '/search' : '/recommendation');
+    },
+    refinementSummary: currentRefinementSummary,
+    onUndoRefinement: refinementHistory.length ? () => {
+      const previous = refinementHistory.pop();
+      currentSearchContext = previous.searchContext;
+      currentRankedResult = previous.rankedResult;
+      currentRefinementSummary = previous.refinementSummary;
+      shell.showToast('Đã quay lại kết quả trước lần điều chỉnh gần nhất.', 'info');
+      navigate('/results');
+    } : null,
+  });
+}
+
+function renderFeedbackRoute() {
+  if (!currentRankedResult?.decisionRunId || !currentSearchContext) {
+    shell.showToast('Cần có kết quả xếp hạng trước khi gửi phản hồi.', 'warning');
+    navigate(currentSearchContext?.mode === 'direct' ? '/search' : '/recommendation');
+    return;
+  }
+  document.title = 'Food Decision - Phản hồi và tinh chỉnh';
+  shell.setSelection(null);
+  shell.setBackAction({ visible: true, label: 'Kết quả xếp hạng' });
+  activeFeature = mountFeedbackRefinement(shell.main, {
+    rankedResult: currentRankedResult,
+    searchContext: currentSearchContext,
+    initialTarget: currentFeedbackTarget,
+    onBack() {
+      navigate('/results');
+    },
+    async onRefine(payload) {
+      shell.setLoading(true, 'Đang áp dụng phản hồi và xếp hạng lại...');
+      try {
+        const previous = {
+          searchContext: structuredClone(currentSearchContext),
+          rankedResult: structuredClone(currentRankedResult),
+          refinementSummary: currentRefinementSummary,
+        };
+        const refined = await refineRecommendations(payload);
+        refinementHistory.push(previous);
+        currentSearchContext = refined.searchContext;
+        currentRankedResult = {
+          decisionRunId: refined.decisionRunId,
+          items: refined.items,
+        };
+        currentRefinementSummary = {
+          iteration: refined.iteration,
+          text: refinementSummaryText(refined.changeSummary),
+        };
+        currentFeedbackTarget = null;
+        shell.showToast('Đã áp dụng phản hồi và xếp hạng lại kết quả.', 'success');
+        navigate('/results');
+      } finally {
+        shell.setLoading(false);
+      }
     },
   });
 }
@@ -846,6 +927,7 @@ function renderRoute() {
   else if (route === '/search') renderSearchRoute();
   else if (route === '/recommendation') renderRecommendationRoute();
   else if (route === '/results') renderResultsRoute();
+  else if (route === '/feedback') renderFeedbackRoute();
   else if (route === '/restaurant-detail' || route === '/menu') renderMenuRoute();
   else if (route === '/budget') renderBudgetRoute();
   else if (route === '/review-reliability') renderReviewReliabilityRoute();

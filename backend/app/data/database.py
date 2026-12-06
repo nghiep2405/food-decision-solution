@@ -8,6 +8,7 @@ from pathlib import Path
 BACKEND_ROOT = Path(__file__).resolve().parents[2]
 DATA_ROOT = BACKEND_ROOT / "data"
 SCHEMA_PATH = Path(__file__).with_name("schema.sql")
+MIGRATIONS_PATH = Path(__file__).with_name("migrations")
 DEFAULT_DATABASE_PATH = DATA_ROOT / "food_decision.db"
 
 
@@ -71,6 +72,14 @@ def connect_database(database_path: str | Path | None = None) -> sqlite3.Connect
     connection.execute("PRAGMA foreign_keys = ON")
     connection.execute("PRAGMA journal_mode = WAL")
     _apply_safe_migrations(connection)
+    tables = {
+        row["name"]
+        for row in connection.execute(
+            "SELECT name FROM sqlite_master WHERE type = 'table'"
+        ).fetchall()
+    }
+    if {"decision_runs", "feedback_submissions"}.issubset(tables):
+        _apply_migrations(connection)
     return connection
 
 
@@ -86,4 +95,43 @@ def initialize_database(
     with connect_database(path) as connection:
         connection.executescript(SCHEMA_PATH.read_text(encoding="utf-8"))
         _apply_safe_migrations(connection)
+        _apply_migrations(connection)
     return path
+
+
+def _apply_migrations(connection: sqlite3.Connection) -> None:
+    """Apply versioned, append-only schema changes to existing databases."""
+
+    connection.execute(
+        """
+        CREATE TABLE IF NOT EXISTS schema_migrations (
+            version TEXT PRIMARY KEY,
+            applied_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+        )
+        """
+    )
+    connection.commit()
+    if not MIGRATIONS_PATH.exists():
+        return
+
+    applied = {
+        row["version"]
+        for row in connection.execute("SELECT version FROM schema_migrations")
+    }
+    for migration in sorted(MIGRATIONS_PATH.glob("*.sql")):
+        if migration.name in applied:
+            continue
+        version = migration.name.replace("'", "''")
+        script = migration.read_text(encoding="utf-8")
+        try:
+            connection.executescript(
+                "BEGIN IMMEDIATE;\n"
+                f"{script}\n"
+                "INSERT INTO schema_migrations(version) "
+                f"VALUES ('{version}');\n"
+                "COMMIT;"
+            )
+        except Exception:
+            if connection.in_transaction:
+                connection.rollback()
+            raise

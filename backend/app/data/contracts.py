@@ -441,6 +441,10 @@ class DecisionRunCreate(ApiModel):
     latency_ms: int | None = Field(default=None, ge=0)
     status: str = Field(pattern="^(pending|completed|failed)$")
     created_at: datetime
+    parent_decision_run_id: str | None = None
+    iteration: int = Field(default=1, ge=1)
+    applied_feedback: list[str] = Field(default_factory=list)
+    excluded_restaurant_ids: list[str] = Field(default_factory=list)
 
 
 class FeedbackSubmissionCreate(ApiModel):
@@ -454,4 +458,12 @@ class FeedbackSubmissionCreate(ApiModel):
     feedback_type: str
     description: str | None = None
     evidence_path: str | None = None
+    feedback_kind: str = Field(
+        default="data_correction",
+        pattern="^(session_refinement|data_correction)$",
+    )
+    actor_id: str | None = None
+    context_patch: dict[str, Any] | None = None
+    status: str = Field(default="pending", pattern="^(pending|accepted|rejected|merged)$")
+    applied_decision_run_id: str | None = None
     submitted_at: datetime

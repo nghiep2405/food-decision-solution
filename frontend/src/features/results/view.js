@@ -273,6 +273,14 @@ function renderRestaurantCard(item, { selectedId, comparedIds }) {
         >
           ${isSelected ? 'Đã chọn quán' : 'Chọn quán'}
         </button>
+        <button
+          type="button"
+          class="results-btn results-btn--text"
+          data-action="feedback-restaurant"
+          data-restaurant-id="${escapeHtml(r.id)}"
+        >
+          Điều chỉnh / báo dữ liệu
+        </button>
       </div>
     </article>
   `;
@@ -287,6 +295,8 @@ export function createResultsView({
   onOpenFeedback,
   onChangeSearchContext,
   onRetry,
+  refinementSummary = null,
+  onUndoRefinement,
 } = {}) {
   let root = null;
   let searchContext = initialSearchContext ?? {};
@@ -402,16 +412,21 @@ export function createResultsView({
               Thứ hạng chỉ tính trên các tín hiệu có thật; dữ liệu thiếu được giữ minh bạch.
             </p>
           </div>
-          ${
-            onChangeSearchContext
-              ? `
-                <button type="button" class="results-btn results-btn--outline" data-action="edit-context">
-                  ← Điều chỉnh sở thích / vùng tìm kiếm
-                </button>
-              `
-              : ''
-          }
+          <div class="results-hero__actions">
+            ${onOpenFeedback ? `<button type="button" class="results-btn results-btn--secondary" data-action="report-ranking">Tinh chỉnh kết quả</button>` : ''}
+            ${onChangeSearchContext ? `<button type="button" class="results-btn results-btn--outline" data-action="edit-context">← Điều chỉnh sở thích / vùng tìm kiếm</button>` : ''}
+          </div>
         </header>
+
+        ${refinementSummary ? `
+          <div class="results-notice results-notice--success" role="status">
+            <div>
+              <strong>Đã áp dụng phản hồi · lần điều chỉnh ${refinementSummary.iteration}</strong>
+              <div>${escapeHtml(refinementSummary.text)}</div>
+            </div>
+            ${onUndoRefinement ? `<button type="button" class="results-btn results-btn--outline" data-action="undo-refinement">Xem lại kết quả trước</button>` : ''}
+          </div>
+        ` : ''}
 
         <section class="results-toolbar" aria-label="Thanh công cụ lọc và sắp xếp">
           <div class="results-toolbar__controls">
@@ -586,6 +601,19 @@ export function createResultsView({
 
     if (action === 'edit-context') {
       onChangeSearchContext?.(searchContext);
+      return;
+    }
+
+    if (action === 'undo-refinement') {
+      onUndoRefinement?.();
+      return;
+    }
+
+    if (action === 'feedback-restaurant') {
+      onOpenFeedback?.({
+        targetType: 'restaurant',
+        targetId: button.dataset.restaurantId,
+      });
       return;
     }
 

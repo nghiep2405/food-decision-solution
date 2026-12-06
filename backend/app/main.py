@@ -4,6 +4,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from app.core.config import get_settings
 from app.core.errors import register_exception_handlers
 from app.features.menu.router import router as menu_router
+from app.features.feedback_refinement.router import router as feedback_refinement_router
 from app.features.recommendation.router import router as recommendation_router
 from app.features.request_parser.router import router as request_parser_router
 from app.features.routes.router import router as routes_router
@@ -43,6 +44,7 @@ def create_app() -> FastAPI:
     application.include_router(recommendation_router, prefix=settings.api_prefix)
     application.include_router(request_parser_router, prefix=settings.api_prefix)
     application.include_router(routes_router, prefix=settings.api_prefix)
+    application.include_router(feedback_refinement_router, prefix=settings.api_prefix)
     application.include_router(
         review_reliability_router,
         prefix=f"{settings.api_prefix}/reviews",

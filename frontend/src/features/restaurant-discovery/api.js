@@ -30,5 +30,6 @@ export async function fetchRestaurants(searchContext) {
     restaurants: result.items.map(toDiscoveryCandidate),
     decisionRunId: result.decisionRunId,
     metadata: result.metadata ?? null,
+    rankedResult: result,
   };
 }

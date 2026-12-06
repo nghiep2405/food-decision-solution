@@ -22,6 +22,7 @@ Các URL dưới đây dùng cổng mặc định `5173`. Nếu Vite báo cổng
 | Budget Planner | <http://127.0.0.1:5173/#/budget> | UC-04: tính tổng, chi phí mỗi người và độ phù hợp ngân sách. Khi đi từ Menu, danh sách món được giữ lại. |
 | Review Reliability | <http://127.0.0.1:5173/#/review-reliability> | UC-05: xem mức rủi ro, confidence, tín hiệu giải thích hoặc trạng thái chưa đủ bằng chứng. Khi đi từ Ranked Results, summary của quán được truyền sang màn hình này. |
 | Admin Menu OCR | <http://127.0.0.1:5173/#/admin/ocr> | Chọn quán từ database, chọn Visual AI hoặc Text Pipeline, tải ảnh menu và xem menu JSON đã chuẩn hóa. OCR thành công sẽ lưu và kích hoạt menu mới cho quán. |
+| Feedback & Refinement | <http://127.0.0.1:5173/#/feedback> | UC-08: mở từ Results hoặc danh sách Direct Search sau khi có `decisionRunId`; refinement chạy lại kết quả, data correction ở trạng thái chờ xác minh. |
 
 Luồng nên review:
 
@@ -30,6 +31,7 @@ Home -> Search -> Menu -> Budget
 Home -> Search -> Menu -> Review Reliability
 Home -> Recommendation -> Ranked Results -> Menu -> Budget
 Home -> Recommendation -> Ranked Results -> Menu -> Review Reliability
+Home -> Search/Recommendation -> Results -> Feedback -> Refined Results
 Admin OCR -> Upload menu image -> Normalized menu + JSON -> Restaurant active menu
 ```
 

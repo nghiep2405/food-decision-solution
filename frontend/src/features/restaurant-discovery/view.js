@@ -133,6 +133,9 @@ export function createRestaurantDiscoveryView(options = {}) {
       }
       options.onDecisionRunChange?.(currentDecisionRunId, result.metadata ?? null);
       options.onResultsChange?.(candidates);
+      options.onResultsLoaded?.(result.rankedResult);
+      const feedbackButton = element('feedback');
+      if (feedbackButton) feedbackButton.hidden = !result.decisionRunId;
     } catch (error) {
       if (destroyed || generation !== requestGeneration) return;
       element('count').textContent = 'Không tải được';
@@ -149,7 +152,7 @@ export function createRestaurantDiscoveryView(options = {}) {
 
   function mount(container) {
     root = container;
-    root.innerHTML = `<div class="restaurant-heading"><div><p class="restaurant-kicker">03 / Kết quả xếp hạng theo món</p><h2 id="restaurant-result-title">Chọn nơi cho bữa ăn của bạn</h2></div><span class="restaurant-count" data-role="count" role="status">Chờ nhập món</span></div>
+    root.innerHTML = `<div class="restaurant-heading"><div><p class="restaurant-kicker">03 / Kết quả xếp hạng theo món</p><h2 id="restaurant-result-title">Chọn nơi cho bữa ăn của bạn</h2></div><div><span class="restaurant-count" data-role="count" role="status">Chờ nhập món</span><button class="restaurant-button restaurant-button--outline" type="button" data-role="feedback" data-action="feedback" hidden>Tinh chỉnh kết quả</button></div></div>
       <p class="restaurant-summary" data-role="summary"></p>
       <p class="restaurant-meta">Khoảng cách tính từ tâm tìm. Cùng sử dụng pipeline xếp hạng chung và giữ mã phiên quyết định (decisionRunId).</p>
       <p class="restaurant-warning" data-role="partial-notice" role="status" hidden></p>
@@ -179,6 +182,7 @@ export function createRestaurantDiscoveryView(options = {}) {
       if (action === 'reset') options.onReset?.();
       if (action === 'switch-recommendation') options.onSwitchMode?.('recommendation');
       if (action === 'retry' && currentContext) search(currentContext);
+      if (action === 'feedback') options.onOpenFeedback?.({ targetType: 'result_relevance', targetId: 'ranked-list' });
     });
   }
 

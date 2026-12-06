@@ -1,0 +1,191 @@
+import { escapeHtml } from '../../core/dom.js';
+import {
+  buildFeedbackSubmission,
+  buildRefinementRequest,
+  feedbackOptionsForTarget,
+} from './algorithm.js';
+
+function extraField(feedbackType) {
+  const fields = {
+    change_dish: ['Món muốn tìm', 'Ví dụ: cơm tấm', 'text', ''],
+    change_flavor: ['Khẩu vị muốn thêm', 'Ví dụ: ít cay', 'text', ''],
+    too_far: ['Bán kính mới (không bắt buộc)', 'Bỏ trống để chỉ loại quán này', 'number', '0.1'],
+    too_expensive: ['Ngân sách mới (không bắt buộc)', 'Bỏ trống để chỉ loại quán này', 'number', '1000'],
+  }[feedbackType];
+  if (!fields) return '';
+  const [label, placeholder, type, step] = fields;
+  return `
+    <label class="feedback-field">
+      <span>${label}</span>
+      <input name="extraValue" type="${type}" ${step ? `step="${step}" min="0"` : ''} placeholder="${placeholder}" />
+    </label>`;
+}
+
+export function createFeedbackRefinementView({
+  rankedResult,
+  searchContext,
+  initialTarget = null,
+  onRefine,
+  onSubmitCorrection,
+  onBack,
+} = {}) {
+  let root = null;
+  let targetId = initialTarget?.targetId ?? 'ranked-list';
+  let feedbackType = feedbackOptionsForTarget(targetId)[0].value;
+  let state = 'default';
+  let message = '';
+
+  const restaurants = rankedResult?.items?.map((item) => item.restaurant) ?? [];
+
+  function render() {
+    const options = feedbackOptionsForTarget(targetId);
+    if (!options.some((item) => item.value === feedbackType)) feedbackType = options[0].value;
+    const selectedOption = options.find((item) => item.value === feedbackType);
+    const isCorrection = selectedOption?.kind === 'data_correction';
+    const targetName = targetId === 'ranked-list'
+      ? 'Toàn bộ kết quả xếp hạng'
+      : restaurants.find((item) => item.id === targetId)?.name ?? targetId;
+
+    root.innerHTML = `
+      <section class="feedback-page" aria-labelledby="feedback-title">
+        <header class="feedback-hero">
+          <div>
+            <p class="feedback-kicker">FINAL-06 · Feedback & Refinement Loop</p>
+            <h1 id="feedback-title">Điều chỉnh kết quả hoặc báo dữ liệu chưa đúng</h1>
+            <p>Điều chỉnh phiên được áp dụng ngay cho lần xếp hạng kế tiếp. Phản hồi sửa dữ liệu chỉ được lưu để xác minh và chưa thay đổi dữ liệu dùng chung.</p>
+          </div>
+          <button class="ui-button ui-button--outline" type="button" data-action="back">← Quay lại kết quả</button>
+        </header>
+
+        <form class="feedback-form" data-role="form" aria-busy="${state === 'loading'}">
+          <div class="feedback-form__summary">
+            <span>Đối tượng phản hồi</span>
+            <strong>${escapeHtml(targetName)}</strong>
+          </div>
+
+          <label class="feedback-field">
+            <span>Chọn kết quả hoặc quán</span>
+            <select name="targetId" data-role="target">
+              <option value="ranked-list" ${targetId === 'ranked-list' ? 'selected' : ''}>Toàn bộ kết quả xếp hạng</option>
+              ${restaurants.map((restaurant) => `<option value="${escapeHtml(restaurant.id)}" ${targetId === restaurant.id ? 'selected' : ''}>${escapeHtml(restaurant.name)}</option>`).join('')}
+            </select>
+          </label>
+
+          <label class="feedback-field">
+            <span>Loại phản hồi</span>
+            <select name="feedbackType" data-role="feedback-type">
+              ${options.map((option) => `<option value="${option.value}" ${feedbackType === option.value ? 'selected' : ''}>${escapeHtml(option.label)}</option>`).join('')}
+            </select>
+          </label>
+
+          ${extraField(feedbackType)}
+
+          <label class="feedback-field feedback-field--full">
+            <span>Mô tả ${isCorrection ? '(bắt buộc)' : '(không bắt buộc)'}</span>
+            <textarea name="description" rows="4" ${isCorrection ? 'required' : ''} placeholder="Nêu ngắn gọn điều bạn muốn hệ thống điều chỉnh hoặc thông tin cần xác minh."></textarea>
+          </label>
+
+          ${isCorrection ? `
+            <label class="feedback-field feedback-field--full">
+              <span>Đường dẫn bằng chứng (không bắt buộc)</span>
+              <input name="evidencePath" type="url" placeholder="https://..." />
+            </label>
+          ` : ''}
+
+          <div class="feedback-notice feedback-notice--${isCorrection ? 'warning' : 'info'} feedback-field--full">
+            <strong>${isCorrection ? 'Đang chờ xác minh sau khi gửi' : 'Chỉ điều chỉnh phiên hiện tại'}</strong>
+            <p>${isCorrection
+              ? 'Nhóm quản trị cần kiểm tra bằng chứng trước khi cập nhật menu, giá, vị trí hoặc cảnh báo review.'
+              : 'Hệ thống giữ nguyên bộ lọc cứng, tạo một decision run mới và ghi lại quan hệ với phiên trước.'}</p>
+          </div>
+
+          ${message ? `<p class="feedback-status feedback-status--${state}" role="status" aria-live="polite">${escapeHtml(message)}</p>` : ''}
+
+          <div class="feedback-form__actions feedback-field--full">
+            <button class="ui-button ui-button--outline" type="button" data-action="back">Hủy</button>
+            <button class="ui-button ui-button--primary" type="submit" ${state === 'loading' ? 'disabled' : ''}>
+              ${state === 'loading' ? 'Đang xử lý…' : (isCorrection ? 'Gửi để xác minh' : 'Áp dụng và xếp hạng lại')}
+            </button>
+          </div>
+        </form>
+      </section>`;
+  }
+
+  async function handleSubmit(event) {
+    event.preventDefault();
+    if (state === 'loading') return;
+    const form = new FormData(event.currentTarget);
+    const data = Object.fromEntries(form.entries());
+    state = 'loading';
+    message = 'Đang gửi phản hồi…';
+    render();
+    try {
+      const option = feedbackOptionsForTarget(targetId).find((item) => item.value === feedbackType);
+      if (option.kind === 'data_correction') {
+        const payload = buildFeedbackSubmission({
+          decisionRunId: rankedResult?.decisionRunId,
+          targetId,
+          feedbackType,
+          description: data.description,
+          evidencePath: data.evidencePath,
+        });
+        const receipt = await onSubmitCorrection(payload);
+        state = 'success';
+        message = receipt.message ?? 'Đã ghi nhận và đang chờ xác minh.';
+        render();
+      } else {
+        const payload = buildRefinementRequest({
+          decisionRunId: rankedResult?.decisionRunId,
+          targetId,
+          feedbackType,
+          description: data.description,
+          extraValue: data.extraValue,
+          searchContext,
+        });
+        await onRefine(payload);
+      }
+    } catch (error) {
+      state = 'error';
+      message = error.message;
+      render();
+    }
+  }
+
+  function handleChange(event) {
+    if (event.target.matches('[data-role="target"]')) {
+      targetId = event.target.value;
+      feedbackType = feedbackOptionsForTarget(targetId)[0].value;
+      message = '';
+      render();
+    } else if (event.target.matches('[data-role="feedback-type"]')) {
+      feedbackType = event.target.value;
+      message = '';
+      render();
+    }
+  }
+
+  function handleClick(event) {
+    if (event.target.closest('[data-action="back"]')) onBack?.();
+  }
+
+  return {
+    mount(container) {
+      if (!rankedResult?.decisionRunId) {
+        throw new Error('Không có decisionRunId để gắn phản hồi.');
+      }
+      root = container;
+      render();
+      root.addEventListener('submit', handleSubmit);
+      root.addEventListener('change', handleChange);
+      root.addEventListener('click', handleClick);
+    },
+    unmount() {
+      if (!root) return;
+      root.removeEventListener('submit', handleSubmit);
+      root.removeEventListener('change', handleChange);
+      root.removeEventListener('click', handleClick);
+      root.replaceChildren();
+      root = null;
+    },
+  };
+}
