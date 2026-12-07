@@ -1,0 +1,330 @@
+{
+  "image_file": "images/10_rotated.png",
+  "configuration": "text-crop",
+  "group": "rotated",
+  "split": "test",
+  "crop": {
+    "x": 35,
+    "y": 35,
+    "width": 1226,
+    "height": 930,
+    "imageWidth": 1296,
+    "imageHeight": 1000
+  },
+  "status": "ok",
+  "items": [
+    {
+      "id": "0765e7c8-0787-47bd-8a23-cf1c94dd7b10",
+      "category": null,
+      "name": "Banh can",
+      "normalizedName": "Bánh căn",
+      "description": null,
+      "availability": "unknown",
+      "confidence": null,
+      "verificationStatus": "unverified",
+      "variants": [
+        {
+          "id": "32c428c5-38e4-43be-a0dd-cfb568cffb3d",
+          "name": "Mặc định",
+          "price": 40000,
+          "priceRange": null,
+          "currency": "VND",
+          "confidence": null,
+          "verificationStatus": "unverified"
+        }
+      ]
+    },
+    {
+      "id": "6a144b44-7810-423b-82f6-90fd46c04be0",
+      "category": null,
+      "name": "Bánh ướt lòng gà",
+      "normalizedName": "Bánh ướt lòng gà",
+      "description": null,
+      "availability": "unknown",
+      "confidence": null,
+      "verificationStatus": "unverified",
+      "variants": [
+        {
+          "id": "77e1942a-9c59-40ef-834d-ce33208f7011",
+          "name": "Mặc định",
+          "price": 45000,
+          "priceRange": null,
+          "currency": "VND",
+          "confidence": null,
+          "verificationStatus": "unverified"
+        }
+      ]
+    },
+    {
+      "id": "9ecb6f9d-2ba4-4090-b308-3040abc84013",
+      "category": null,
+      "name": "Bánh mì XÍu mại",
+      "normalizedName": "Bánh mì xíu mại",
+      "description": null,
+      "availability": "unknown",
+      "confidence": null,
+      "verificationStatus": "unverified",
+      "variants": [
+        {
+          "id": "6f553ec4-a432-4454-b3f6-32de8695dcb8",
+          "name": "Mặc định",
+          "price": 30000,
+          "priceRange": null,
+          "currency": "VND",
+          "confidence": null,
+          "verificationStatus": "unverified"
+        }
+      ]
+    },
+    {
+      "id": "e25e8390-786f-46f5-914d-1903dd5203d4",
+      "category": null,
+      "name": "Sữa nóng",
+      "normalizedName": "Sữa nóng",
+      "description": null,
+      "availability": "unknown",
+      "confidence": null,
+      "verificationStatus": "unverified",
+      "variants": [
+        {
+          "id": "d6b925ab-8fc5-465d-957b-0dea10cc49f3",
+          "name": "Mặc định",
+          "price": 15000,
+          "priceRange": null,
+          "currency": "VND",
+          "confidence": null,
+          "verificationStatus": "unverified"
+        }
+      ]
+    },
+    {
+      "id": "46c27304-0dfa-4461-b155-bef483446e24",
+      "category": null,
+      "name": "Yaourt",
+      "normalizedName": "Yaourt",
+      "description": null,
+      "availability": "unknown",
+      "confidence": null,
+      "verificationStatus": "unverified",
+      "variants": [
+        {
+          "id": "30ba3b78-f832-4be4-a0ba-afb6602688a6",
+          "name": "Mặc định",
+          "price": 18000,
+          "priceRange": null,
+          "currency": "VND",
+          "confidence": null,
+          "verificationStatus": "unverified"
+        }
+      ]
+    },
+    {
+      "id": "602bcc2a-300d-4f78-ac31-7e33336cdcb9",
+      "category": null,
+      "name": "Dâu tươi",
+      "normalizedName": "Dâu tươi",
+      "description": null,
+      "availability": "unknown",
+      "confidence": null,
+      "verificationStatus": "unverified",
+      "variants": [
+        {
+          "id": "62b8dbdd-1379-482d-bbfa-52ce1556dba4",
+          "name": "Mặc định",
+          "price": 35000,
+          "priceRange": null,
+          "currency": "VND",
+          "confidence": null,
+          "verificationStatus": "unverified"
+        }
+      ]
+    }
+  ],
+  "capture": {
+    "raw_text": "Góc Đà Lat\nTHUC DON . GIA VND\nBanh can 40.000 q\n\nBánh ướt lòng gà 45.000 ¢\nBánh mì XÍu mại 30.000 q\nSữa nóng 15.000 ¢\nYaourt 18.000 ¢\n\nDâu tươi\n\n35.000 q",
+    "raw_response": {
+      "id": "chatcmpl-a7cce92572ecc441",
+      "created": 1796651129,
+      "model": "Qwen-27B",
+      "object": "chat.completion",
+      "system_fingerprint": "vllm-0.28.0-tp2-ef742475",
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "content": "{\n  \"items\": [\n    {\n      \"dishName\": \"Banh can\",\n      \"normalizedName\": \"Bánh căn\",\n      \"category\": null,\n      \"description\": null,\n      \"confidence\": null,\n      \"variants\": [\n        {\n          \"name\": \"Mặc định\",\n          \"price\": 40000,\n          \"priceMin\": null,\n          \"priceMax\": null,\n          \"currency\": \"VND\",\n          \"confidence\": null\n        }\n      ]\n    },\n    {\n      \"dishName\": \"Bánh ướt lòng gà\",\n      \"normalizedName\": \"Bánh ướt lòng gà\",\n      \"category\": null,\n      \"description\": null,\n      \"confidence\": null,\n      \"variants\": [\n        {\n          \"name\": \"Mặc định\",\n          \"price\": 45000,\n          \"priceMin\": null,\n          \"priceMax\": null,\n          \"currency\": \"VND\",\n          \"confidence\": null\n        }\n      ]\n    },\n    {\n      \"dishName\": \"Bánh mì XÍu mại\",\n      \"normalizedName\": \"Bánh mì xíu mại\",\n      \"category\": null,\n      \"description\": null,\n      \"confidence\": null,\n      \"variants\": [\n        {\n          \"name\": \"Mặc định\",\n          \"price\": 30000,\n          \"priceMin\": null,\n          \"priceMax\": null,\n          \"currency\": \"VND\",\n          \"confidence\": null\n        }\n      ]\n    },\n    {\n      \"dishName\": \"Sữa nóng\",\n      \"normalizedName\": \"Sữa nóng\",\n      \"category\": null,\n      \"description\": null,\n      \"confidence\": null,\n      \"variants\": [\n        {\n          \"name\": \"Mặc định\",\n          \"price\": 15000,\n          \"priceMin\": null,\n          \"priceMax\": null,\n          \"currency\": \"VND\",\n          \"confidence\": null\n        }\n      ]\n    },\n    {\n      \"dishName\": \"Yaourt\",\n      \"normalizedName\": \"Yaourt\",\n      \"category\": null,\n      \"description\": null,\n      \"confidence\": null,\n      \"variants\": [\n        {\n          \"name\": \"Mặc định\",\n          \"price\": 18000,\n          \"priceMin\": null,\n          \"priceMax\": null,\n          \"currency\": \"VND\",\n          \"confidence\": null\n        }\n      ]\n    },\n    {\n      \"dishName\": \"Dâu tươi\",\n      \"normalizedName\": \"Dâu tươi\",\n      \"category\": null,\n      \"description\": null,\n      \"confidence\": null,\n      \"variants\": [\n        {\n          \"name\": \"Mặc định\",\n          \"price\": 35000,\n          \"priceMin\": null,\n          \"priceMax\": null,\n          \"currency\": \"VND\",\n          \"confidence\": null\n        }\n      ]\n    }\n  ]\n}",
+            "role": "assistant",
+            "provider_specific_fields": {
+              "reasoning": null,
+              "refusal": null
+            }
+          },
+          "provider_specific_fields": {
+            "token_ids": null,
+            "routed_experts": null,
+            "stop_reason": null
+          }
+        }
+      ],
+      "usage": {
+        "completion_tokens": 726,
+        "prompt_tokens": 299,
+        "total_tokens": 1025
+      }
+    },
+    "structured": {
+      "items": [
+        {
+          "dishName": "Banh can",
+          "normalizedName": "Bánh căn",
+          "category": null,
+          "description": null,
+          "confidence": null,
+          "variants": [
+            {
+              "name": "Mặc định",
+              "price": 40000,
+              "priceMin": null,
+              "priceMax": null,
+              "currency": "VND",
+              "confidence": null
+            }
+          ]
+        },
+        {
+          "dishName": "Bánh ướt lòng gà",
+          "normalizedName": "Bánh ướt lòng gà",
+          "category": null,
+          "description": null,
+          "confidence": null,
+          "variants": [
+            {
+              "name": "Mặc định",
+              "price": 45000,
+              "priceMin": null,
+              "priceMax": null,
+              "currency": "VND",
+              "confidence": null
+            }
+          ]
+        },
+        {
+          "dishName": "Bánh mì XÍu mại",
+          "normalizedName": "Bánh mì xíu mại",
+          "category": null,
+          "description": null,
+          "confidence": null,
+          "variants": [
+            {
+              "name": "Mặc định",
+              "price": 30000,
+              "priceMin": null,
+              "priceMax": null,
+              "currency": "VND",
+              "confidence": null
+            }
+          ]
+        },
+        {
+          "dishName": "Sữa nóng",
+          "normalizedName": "Sữa nóng",
+          "category": null,
+          "description": null,
+          "confidence": null,
+          "variants": [
+            {
+              "name": "Mặc định",
+              "price": 15000,
+              "priceMin": null,
+              "priceMax": null,
+              "currency": "VND",
+              "confidence": null
+            }
+          ]
+        },
+        {
+          "dishName": "Yaourt",
+          "normalizedName": "Yaourt",
+          "category": null,
+          "description": null,
+          "confidence": null,
+          "variants": [
+            {
+              "name": "Mặc định",
+              "price": 18000,
+              "priceMin": null,
+              "priceMax": null,
+              "currency": "VND",
+              "confidence": null
+            }
+          ]
+        },
+        {
+          "dishName": "Dâu tươi",
+          "normalizedName": "Dâu tươi",
+          "category": null,
+          "description": null,
+          "confidence": null,
+          "variants": [
+            {
+              "name": "Mặc định",
+              "price": 35000,
+              "priceMin": null,
+              "priceMax": null,
+              "currency": "VND",
+              "confidence": null
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "timestamp_utc": "2026-12-07T13:45:29.064319+00:00",
+  "model": "Qwen-27B",
+  "prompt_version": "text-v1",
+  "input": {
+    "image_file": "images/10_rotated.png",
+    "crop": {
+      "x": 35,
+      "y": 35,
+      "width": 1226,
+      "height": 930
+    }
+  },
+  "expected": [
+    {
+      "dishName": "Bánh căn",
+      "price": 40000,
+      "currency": "VND"
+    },
+    {
+      "dishName": "Bánh ướt lòng gà",
+      "price": 45000,
+      "currency": "VND"
+    },
+    {
+      "dishName": "Bánh mì xíu mại",
+      "price": 30000,
+      "currency": "VND"
+    },
+    {
+      "dishName": "Sữa nóng",
+      "price": 15000,
+      "currency": "VND"
+    },
+    {
+      "dishName": "Yaourt",
+      "price": 18000,
+      "currency": "VND"
+    },
+    {
+      "dishName": "Dâu tươi",
+      "price": 35000,
+      "currency": "VND"
+    }
+  ],
+  "fallback_used": false,
+  "latency_ms": 29222.31,
+  "valid_json": true
+}

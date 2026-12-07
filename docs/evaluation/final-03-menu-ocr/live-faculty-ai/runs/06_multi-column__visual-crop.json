@@ -1,0 +1,329 @@
+{
+  "image_file": "images/06_multi-column.png",
+  "configuration": "visual-crop",
+  "group": "multi-column",
+  "split": "test",
+  "crop": {
+    "x": 80,
+    "y": 65,
+    "width": 1040,
+    "height": 730,
+    "imageWidth": 1200,
+    "imageHeight": 860
+  },
+  "status": "ok",
+  "items": [
+    {
+      "id": "f5dc4c40-e88a-4e49-9a0e-1ea4ba81cda3",
+      "category": "Món miền Trung",
+      "name": "Mì Quảng gà",
+      "normalizedName": "Mì Quảng gà",
+      "description": null,
+      "availability": "unknown",
+      "confidence": 1.0,
+      "verificationStatus": "unverified",
+      "variants": [
+        {
+          "id": "9148a7a2-b66d-4710-b6c4-56b61098274e",
+          "name": "Mặc định",
+          "price": 45000,
+          "priceRange": null,
+          "currency": "VND",
+          "confidence": 1.0,
+          "verificationStatus": "unverified"
+        }
+      ]
+    },
+    {
+      "id": "a379eed2-2726-4325-b050-2feb1e7f3e25",
+      "category": "Món miền Trung",
+      "name": "Mì Quảng tôm",
+      "normalizedName": "Mì Quảng tôm",
+      "description": null,
+      "availability": "unknown",
+      "confidence": 1.0,
+      "verificationStatus": "unverified",
+      "variants": [
+        {
+          "id": "f962fef4-252c-4d06-a354-34ead7a01835",
+          "name": "Mặc định",
+          "price": 55000,
+          "priceRange": null,
+          "currency": "VND",
+          "confidence": 1.0,
+          "verificationStatus": "unverified"
+        }
+      ]
+    },
+    {
+      "id": "53787e85-2657-453c-943d-df2ce13f9d21",
+      "category": "Món miền Trung",
+      "name": "Cao lầu",
+      "normalizedName": "Cao lầu",
+      "description": null,
+      "availability": "unknown",
+      "confidence": 1.0,
+      "verificationStatus": "unverified",
+      "variants": [
+        {
+          "id": "dedc7b74-ba0d-46d7-b54d-192017dc0f09",
+          "name": "Mặc định",
+          "price": 50000,
+          "priceRange": null,
+          "currency": "VND",
+          "confidence": 1.0,
+          "verificationStatus": "unverified"
+        }
+      ]
+    },
+    {
+      "id": "76402cd7-7ec4-4359-89b2-68766282c907",
+      "category": "Món miền Trung",
+      "name": "Bánh bèo",
+      "normalizedName": "Bánh bèo",
+      "description": null,
+      "availability": "unknown",
+      "confidence": 1.0,
+      "verificationStatus": "unverified",
+      "variants": [
+        {
+          "id": "61a4528b-23ea-47fa-8301-21a6e28e3fb6",
+          "name": "Mặc định",
+          "price": 25000,
+          "priceRange": null,
+          "currency": "VND",
+          "confidence": 1.0,
+          "verificationStatus": "unverified"
+        }
+      ]
+    },
+    {
+      "id": "492e21d0-ab42-44d7-882d-7e198e17982e",
+      "category": "Món miền Trung",
+      "name": "Bánh nậm",
+      "normalizedName": "Bánh nậm",
+      "description": null,
+      "availability": "unknown",
+      "confidence": 1.0,
+      "verificationStatus": "unverified",
+      "variants": [
+        {
+          "id": "b6eb2a65-eaea-4714-aef6-5978e8d3f156",
+          "name": "Mặc định",
+          "price": 30000,
+          "priceRange": null,
+          "currency": "VND",
+          "confidence": 1.0,
+          "verificationStatus": "unverified"
+        }
+      ]
+    },
+    {
+      "id": "fd27ac4d-9fe9-4e77-a9f6-73234964ea07",
+      "category": "Món miền Trung",
+      "name": "Trà gừng",
+      "normalizedName": "Trà gừng",
+      "description": null,
+      "availability": "unknown",
+      "confidence": 1.0,
+      "verificationStatus": "unverified",
+      "variants": [
+        {
+          "id": "4271390c-463a-49ef-87f4-ae1b02ce63c5",
+          "name": "Mặc định",
+          "price": 15000,
+          "priceRange": null,
+          "currency": "VND",
+          "confidence": 1.0,
+          "verificationStatus": "unverified"
+        }
+      ]
+    }
+  ],
+  "capture": {
+    "raw_response": {
+      "id": "chatcmpl-a62fcce9f09bce48",
+      "created": 1796650744,
+      "model": "Qwen-27B",
+      "object": "chat.completion",
+      "system_fingerprint": "vllm-0.28.0-tp2-ef742475",
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "content": "{\n  \"items\": [\n    {\n      \"dishName\": \"Mì Quảng gà\",\n      \"normalizedName\": \"Mì Quảng gà\",\n      \"category\": \"Món miền Trung\",\n      \"description\": null,\n      \"confidence\": 1.0,\n      \"variants\": [\n        {\n          \"name\": \"Mặc định\",\n          \"price\": 45000,\n          \"priceMin\": null,\n          \"priceMax\": null,\n          \"currency\": \"VND\",\n          \"confidence\": 1.0\n        }\n      ]\n    },\n    {\n      \"dishName\": \"Mì Quảng tôm\",\n      \"normalizedName\": \"Mì Quảng tôm\",\n      \"category\": \"Món miền Trung\",\n      \"description\": null,\n      \"confidence\": 1.0,\n      \"variants\": [\n        {\n          \"name\": \"Mặc định\",\n          \"price\": 55000,\n          \"priceMin\": null,\n          \"priceMax\": null,\n          \"currency\": \"VND\",\n          \"confidence\": 1.0\n        }\n      ]\n    },\n    {\n      \"dishName\": \"Cao lầu\",\n      \"normalizedName\": \"Cao lầu\",\n      \"category\": \"Món miền Trung\",\n      \"description\": null,\n      \"confidence\": 1.0,\n      \"variants\": [\n        {\n          \"name\": \"Mặc định\",\n          \"price\": 50000,\n          \"priceMin\": null,\n          \"priceMax\": null,\n          \"currency\": \"VND\",\n          \"confidence\": 1.0\n        }\n      ]\n    },\n    {\n      \"dishName\": \"Bánh bèo\",\n      \"normalizedName\": \"Bánh bèo\",\n      \"category\": \"Món miền Trung\",\n      \"description\": null,\n      \"confidence\": 1.0,\n      \"variants\": [\n        {\n          \"name\": \"Mặc định\",\n          \"price\": 25000,\n          \"priceMin\": null,\n          \"priceMax\": null,\n          \"currency\": \"VND\",\n          \"confidence\": 1.0\n        }\n      ]\n    },\n    {\n      \"dishName\": \"Bánh nậm\",\n      \"normalizedName\": \"Bánh nậm\",\n      \"category\": \"Món miền Trung\",\n      \"description\": null,\n      \"confidence\": 1.0,\n      \"variants\": [\n        {\n          \"name\": \"Mặc định\",\n          \"price\": 30000,\n          \"priceMin\": null,\n          \"priceMax\": null,\n          \"currency\": \"VND\",\n          \"confidence\": 1.0\n        }\n      ]\n    },\n    {\n      \"dishName\": \"Trà gừng\",\n      \"normalizedName\": \"Trà gừng\",\n      \"category\": \"Món miền Trung\",\n      \"description\": null,\n      \"confidence\": 1.0,\n      \"variants\": [\n        {\n          \"name\": \"Mặc định\",\n          \"price\": 15000,\n          \"priceMin\": null,\n          \"priceMax\": null,\n          \"currency\": \"VND\",\n          \"confidence\": 1.0\n        }\n      ]\n    }\n  ]\n}",
+            "role": "assistant",
+            "provider_specific_fields": {
+              "reasoning": null,
+              "refusal": null
+            }
+          },
+          "provider_specific_fields": {
+            "token_ids": null,
+            "routed_experts": null,
+            "stop_reason": null
+          }
+        }
+      ],
+      "usage": {
+        "completion_tokens": 783,
+        "prompt_tokens": 937,
+        "total_tokens": 1720
+      }
+    },
+    "structured": {
+      "items": [
+        {
+          "dishName": "Mì Quảng gà",
+          "normalizedName": "Mì Quảng gà",
+          "category": "Món miền Trung",
+          "description": null,
+          "confidence": 1.0,
+          "variants": [
+            {
+              "name": "Mặc định",
+              "price": 45000,
+              "priceMin": null,
+              "priceMax": null,
+              "currency": "VND",
+              "confidence": 1.0
+            }
+          ]
+        },
+        {
+          "dishName": "Mì Quảng tôm",
+          "normalizedName": "Mì Quảng tôm",
+          "category": "Món miền Trung",
+          "description": null,
+          "confidence": 1.0,
+          "variants": [
+            {
+              "name": "Mặc định",
+              "price": 55000,
+              "priceMin": null,
+              "priceMax": null,
+              "currency": "VND",
+              "confidence": 1.0
+            }
+          ]
+        },
+        {
+          "dishName": "Cao lầu",
+          "normalizedName": "Cao lầu",
+          "category": "Món miền Trung",
+          "description": null,
+          "confidence": 1.0,
+          "variants": [
+            {
+              "name": "Mặc định",
+              "price": 50000,
+              "priceMin": null,
+              "priceMax": null,
+              "currency": "VND",
+              "confidence": 1.0
+            }
+          ]
+        },
+        {
+          "dishName": "Bánh bèo",
+          "normalizedName": "Bánh bèo",
+          "category": "Món miền Trung",
+          "description": null,
+          "confidence": 1.0,
+          "variants": [
+            {
+              "name": "Mặc định",
+              "price": 25000,
+              "priceMin": null,
+              "priceMax": null,
+              "currency": "VND",
+              "confidence": 1.0
+            }
+          ]
+        },
+        {
+          "dishName": "Bánh nậm",
+          "normalizedName": "Bánh nậm",
+          "category": "Món miền Trung",
+          "description": null,
+          "confidence": 1.0,
+          "variants": [
+            {
+              "name": "Mặc định",
+              "price": 30000,
+              "priceMin": null,
+              "priceMax": null,
+              "currency": "VND",
+              "confidence": 1.0
+            }
+          ]
+        },
+        {
+          "dishName": "Trà gừng",
+          "normalizedName": "Trà gừng",
+          "category": "Món miền Trung",
+          "description": null,
+          "confidence": 1.0,
+          "variants": [
+            {
+              "name": "Mặc định",
+              "price": 15000,
+              "priceMin": null,
+              "priceMax": null,
+              "currency": "VND",
+              "confidence": 1.0
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "timestamp_utc": "2026-12-07T13:39:03.922673+00:00",
+  "model": "Qwen-27B",
+  "prompt_version": "visual-v1",
+  "input": {
+    "image_file": "images/06_multi-column.png",
+    "crop": {
+      "x": 80,
+      "y": 65,
+      "width": 1040,
+      "height": 730
+    }
+  },
+  "expected": [
+    {
+      "dishName": "Mì Quảng gà",
+      "price": 45000,
+      "currency": "VND"
+    },
+    {
+      "dishName": "Mì Quảng tôm",
+      "price": 55000,
+      "currency": "VND"
+    },
+    {
+      "dishName": "Cao lầu",
+      "price": 50000,
+      "currency": "VND"
+    },
+    {
+      "dishName": "Bánh bèo",
+      "price": 25000,
+      "currency": "VND"
+    },
+    {
+      "dishName": "Bánh nậm",
+      "price": 30000,
+      "currency": "VND"
+    },
+    {
+      "dishName": "Trà gừng",
+      "price": 15000,
+      "currency": "VND"
+    }
+  ],
+  "fallback_used": false,
+  "latency_ms": 31821.25,
+  "valid_json": true
+}

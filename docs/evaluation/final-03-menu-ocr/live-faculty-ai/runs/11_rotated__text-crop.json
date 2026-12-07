@@ -1,0 +1,65 @@
+{
+  "image_file": "images/11_rotated.png",
+  "configuration": "text-crop",
+  "group": "rotated",
+  "split": "test",
+  "crop": {
+    "x": 35,
+    "y": 35,
+    "width": 1250,
+    "height": 968,
+    "imageWidth": 1320,
+    "imageHeight": 1038
+  },
+  "status": "error",
+  "items": [],
+  "capture": {},
+  "timestamp_utc": "2026-12-07T13:46:58.197887+00:00",
+  "model": "Qwen-27B",
+  "prompt_version": "text-v1",
+  "input": {
+    "image_file": "images/11_rotated.png",
+    "crop": {
+      "x": 35,
+      "y": 35,
+      "width": 1250,
+      "height": 968
+    }
+  },
+  "expected": [
+    {
+      "dishName": "Cơm bò lúc lắc",
+      "price": 65000,
+      "currency": "VND"
+    },
+    {
+      "dishName": "Cơm thịt kho",
+      "price": 45000,
+      "currency": "VND"
+    },
+    {
+      "dishName": "Cơm gà xối mỡ",
+      "price": 50000,
+      "currency": "VND"
+    },
+    {
+      "dishName": "Cơm cá chiên",
+      "price": 45000,
+      "currency": "VND"
+    },
+    {
+      "dishName": "Canh bí đỏ",
+      "price": 20000,
+      "currency": "VND"
+    },
+    {
+      "dishName": "Trà chanh",
+      "price": 18000,
+      "currency": "VND"
+    }
+  ],
+  "fallback_used": false,
+  "error_type": "ValueError",
+  "latency_ms": 375.89,
+  "valid_json": false
+}

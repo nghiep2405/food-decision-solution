@@ -1,0 +1,65 @@
+{
+  "image_file": "images/12_rotated.png",
+  "configuration": "text-crop",
+  "group": "rotated",
+  "split": "test",
+  "crop": {
+    "x": 35,
+    "y": 35,
+    "width": 1262,
+    "height": 986,
+    "imageWidth": 1332,
+    "imageHeight": 1056
+  },
+  "status": "error",
+  "items": [],
+  "capture": {},
+  "timestamp_utc": "2026-12-07T13:47:57.874111+00:00",
+  "model": "Qwen-27B",
+  "prompt_version": "text-v1",
+  "input": {
+    "image_file": "images/12_rotated.png",
+    "crop": {
+      "x": 35,
+      "y": 35,
+      "width": 1262,
+      "height": 986
+    }
+  },
+  "expected": [
+    {
+      "dishName": "Mực xào",
+      "price": 85000,
+      "currency": "VND"
+    },
+    {
+      "dishName": "Tôm rang",
+      "price": 90000,
+      "currency": "VND"
+    },
+    {
+      "dishName": "Cá hấp",
+      "price": 75000,
+      "currency": "VND"
+    },
+    {
+      "dishName": "Nghêu sả",
+      "price": 55000,
+      "currency": "VND"
+    },
+    {
+      "dishName": "Cháo hàu",
+      "price": 50000,
+      "currency": "VND"
+    },
+    {
+      "dishName": "Nước cam",
+      "price": 30000,
+      "currency": "VND"
+    }
+  ],
+  "fallback_used": false,
+  "error_type": "ValueError",
+  "latency_ms": 371.02,
+  "valid_json": false
+}
