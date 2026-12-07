@@ -1,0 +1,295 @@
+{
+  "evaluated_at": "2026-12-06T16:45:13.265150",
+  "split": "test",
+  "sample_count": 42,
+  "config": {
+    "similarity_threshold": 0.85,
+    "burst_window_minutes": 10.0,
+    "burst_min_count": 3,
+    "use_isolation_forest": true
+  },
+  "iaa": {
+    "annotated_overlap_count": 0,
+    "message": "Chưa có dòng nào được điền annotator_2_sentiment trong CSV."
+  },
+  "sentiment": {
+    "accuracy": 1.0,
+    "macro_precision": 1.0,
+    "macro_recall": 1.0,
+    "macro_f1": 1.0,
+    "per_class": {
+      "positive": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 23
+      },
+      "negative": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 8
+      },
+      "neutral": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 11
+      }
+    },
+    "confusion_matrix_labels": [
+      "positive",
+      "negative",
+      "neutral"
+    ],
+    "confusion_matrix": [
+      [
+        23,
+        0,
+        0
+      ],
+      [
+        0,
+        8,
+        0
+      ],
+      [
+        0,
+        0,
+        11
+      ]
+    ],
+    "errors": []
+  },
+  "reliability": {
+    "per_signal": {
+      "duplicateContent": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "tn": 40,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "fpr": 0.0
+      },
+      "textRatingConflict": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "tn": 40,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "fpr": 0.0
+      },
+      "postingBurst": {
+        "tp": 3,
+        "fp": 8,
+        "fn": 0,
+        "tn": 31,
+        "precision": 0.2727,
+        "recall": 1.0,
+        "f1": 0.4286,
+        "fpr": 0.2051
+      },
+      "extremeRating": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "tn": 38,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "fpr": 0.0
+      },
+      "metadataOutlier": {
+        "tp": 1,
+        "fp": 6,
+        "fn": 0,
+        "tn": 35,
+        "precision": 0.1429,
+        "recall": 1.0,
+        "f1": 0.25,
+        "fpr": 0.1463
+      }
+    },
+    "mode_comparison": {
+      "textSimilarity": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 7,
+        "tn": 33,
+        "precision": 1.0,
+        "recall": 0.2222,
+        "f1": 0.3636,
+        "fpr": 0.0
+      },
+      "metadataAnomaly": {
+        "tp": 8,
+        "fp": 13,
+        "fn": 1,
+        "tn": 20,
+        "precision": 0.381,
+        "recall": 0.8889,
+        "f1": 0.5333,
+        "fpr": 0.3939
+      },
+      "combined": {
+        "tp": 9,
+        "fp": 13,
+        "fn": 0,
+        "tn": 20,
+        "precision": 0.4091,
+        "recall": 1.0,
+        "f1": 0.5806,
+        "fpr": 0.3939
+      }
+    },
+    "false_positives": [
+      {
+        "review_id": "eval-test-01-r01",
+        "restaurant_id": "eval-test-01",
+        "rating": 5.0,
+        "text": "Nước lèo ngọt thanh từ xương hầm, tôm tươi bóc vỏ sẵn và gan heo làm sạch không hôi.",
+        "gold_flags": [],
+        "unexpected_pred_flags": [
+          "metadataOutlier"
+        ]
+      },
+      {
+        "review_id": "eval-test-01-r07",
+        "restaurant_id": "eval-test-01",
+        "rating": 4.0,
+        "text": "Rất vừa miệng",
+        "gold_flags": [],
+        "unexpected_pred_flags": [
+          "metadataOutlier"
+        ]
+      },
+      {
+        "review_id": "eval-test-02-r03",
+        "restaurant_id": "eval-test-02",
+        "rating": 5.0,
+        "text": "Quán bánh xèo ngon xuất sắc nhất Sài Gòn, giòn rụm tuyệt vời sẽ ủng hộ dài dài.",
+        "gold_flags": [
+          "duplicateContent"
+        ],
+        "unexpected_pred_flags": [
+          "metadataOutlier"
+        ]
+      },
+      {
+        "review_id": "eval-test-03-r02",
+        "restaurant_id": "eval-test-03",
+        "rating": 4.0,
+        "text": "Mắm tôm đánh bông thơm lừng, thịt chân giò luộc mềm ngọt.",
+        "gold_flags": [],
+        "unexpected_pred_flags": [
+          "metadataOutlier"
+        ]
+      },
+      {
+        "review_id": "eval-test-03-r06",
+        "restaurant_id": "eval-test-03",
+        "rating": 4.0,
+        "text": "Trà tắc tặng kèm mát lạnh, khẩu phần hai người ăn vừa đủ no.",
+        "gold_flags": [],
+        "unexpected_pred_flags": [
+          "metadataOutlier"
+        ]
+      },
+      {
+        "review_id": "eval-test-04-r06",
+        "restaurant_id": "eval-test-04",
+        "rating": 3.0,
+        "text": "Gà nướng ngon nhưng phần gỏi đi kèm hơi ít.",
+        "gold_flags": [],
+        "unexpected_pred_flags": [
+          "metadataOutlier"
+        ]
+      },
+      {
+        "review_id": "eval-test-05-r01",
+        "restaurant_id": "eval-test-05",
+        "rating": 4.0,
+        "text": "Ốc hương rang muối ớt thơm lừng, ốc tươi giòn và làm sạch cát kỹ.",
+        "gold_flags": [],
+        "unexpected_pred_flags": [
+          "postingBurst"
+        ]
+      },
+      {
+        "review_id": "eval-test-05-r02",
+        "restaurant_id": "eval-test-05",
+        "rating": 4.0,
+        "text": "Quán buổi tối rất đông khách nhưng bếp ra món vẫn khá đều tay.",
+        "gold_flags": [],
+        "unexpected_pred_flags": [
+          "postingBurst"
+        ]
+      },
+      {
+        "review_id": "eval-test-05-r03",
+        "restaurant_id": "eval-test-05",
+        "rating": 4.0,
+        "text": "Sò điệp nướng mỡ hành béo ngậy, nước chấm tắc sả ớt đậm đà.",
+        "gold_flags": [],
+        "unexpected_pred_flags": [
+          "postingBurst"
+        ]
+      },
+      {
+        "review_id": "eval-test-05-r04",
+        "restaurant_id": "eval-test-05",
+        "rating": 3.0,
+        "text": "Ốc tươi ngon nhưng không gian ngoài trời hơi ồn và khói bếp.",
+        "gold_flags": [],
+        "unexpected_pred_flags": [
+          "postingBurst"
+        ]
+      },
+      {
+        "review_id": "eval-test-05-r05",
+        "restaurant_id": "eval-test-05",
+        "rating": 4.0,
+        "text": "Càng cúm rang me chua ngọt vừa miệng, ăn kèm bánh mì rất hợp.",
+        "gold_flags": [],
+        "unexpected_pred_flags": [
+          "postingBurst"
+        ]
+      },
+      {
+        "review_id": "eval-test-05-r06",
+        "restaurant_id": "eval-test-05",
+        "rating": 4.0,
+        "text": "Nhân viên nhiệt tình, thay vỏ ốc và châm trà đá liên tục.",
+        "gold_flags": [],
+        "unexpected_pred_flags": [
+          "postingBurst"
+        ]
+      },
+      {
+        "review_id": "eval-test-05-r07",
+        "restaurant_id": "eval-test-05",
+        "rating": 4.0,
+        "text": "Giá bình dân so với chất lượng hải sản tươi sống trong khu vực.",
+        "gold_flags": [],
+        "unexpected_pred_flags": [
+          "postingBurst"
+        ]
+      },
+      {
+        "review_id": "eval-test-05-r08",
+        "restaurant_id": "eval-test-05",
+        "rating": 3.0,
+        "text": "Đi nhóm bạn buổi tối gọi nhiều món chia ra mỗi người rất rẻ.",
+        "gold_flags": [],
+        "unexpected_pred_flags": [
+          "postingBurst"
+        ]
+      }
+    ],
+    "false_negatives": []
+  }
+}

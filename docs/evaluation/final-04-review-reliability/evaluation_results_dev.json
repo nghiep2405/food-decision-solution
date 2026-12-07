@@ -1,0 +1,328 @@
+{
+  "evaluated_at": "2026-12-06T16:45:13.267715",
+  "split": "dev",
+  "sample_count": 42,
+  "config": {
+    "similarity_threshold": 0.85,
+    "burst_window_minutes": 10.0,
+    "burst_min_count": 3,
+    "use_isolation_forest": true
+  },
+  "iaa": {
+    "annotated_overlap_count": 0,
+    "message": "Chưa có dòng nào được điền annotator_2_sentiment trong CSV."
+  },
+  "sentiment": {
+    "accuracy": 0.9286,
+    "macro_precision": 0.9286,
+    "macro_recall": 0.9583,
+    "macro_f1": 0.9378,
+    "per_class": {
+      "positive": {
+        "precision": 1.0,
+        "recall": 0.875,
+        "f1": 0.9333,
+        "support": 24
+      },
+      "negative": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 7
+      },
+      "neutral": {
+        "precision": 0.7857,
+        "recall": 1.0,
+        "f1": 0.88,
+        "support": 11
+      }
+    },
+    "confusion_matrix_labels": [
+      "positive",
+      "negative",
+      "neutral"
+    ],
+    "confusion_matrix": [
+      [
+        21,
+        0,
+        3
+      ],
+      [
+        0,
+        7,
+        0
+      ],
+      [
+        0,
+        0,
+        11
+      ]
+    ],
+    "errors": [
+      {
+        "review_id": "eval-dev-01-r01",
+        "rating": 5.0,
+        "text": "Nước dùng bún bò thơm mùi sả và mắm ruốc nhẹ, thịt nạm mềm, chả cua dai ngon.",
+        "gold": "positive",
+        "pred": "neutral"
+      },
+      {
+        "review_id": "eval-dev-03-r03",
+        "rating": 5.0,
+        "text": "Lẩu gà đậm đà tuyệt vời, không gian sạch đẹp và giá cả cực kỳ hợp lý.",
+        "gold": "positive",
+        "pred": "neutral"
+      },
+      {
+        "review_id": "eval-dev-05-r01",
+        "rating": 4.0,
+        "text": "Bánh canh cua sệt vừa phải, thịt cua tươi và chả cá dai ngon.",
+        "gold": "positive",
+        "pred": "neutral"
+      }
+    ]
+  },
+  "reliability": {
+    "per_signal": {
+      "duplicateContent": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "tn": 40,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "fpr": 0.0
+      },
+      "textRatingConflict": {
+        "tp": 2,
+        "fp": 2,
+        "fn": 0,
+        "tn": 38,
+        "precision": 0.5,
+        "recall": 1.0,
+        "f1": 0.6667,
+        "fpr": 0.05
+      },
+      "postingBurst": {
+        "tp": 3,
+        "fp": 8,
+        "fn": 0,
+        "tn": 31,
+        "precision": 0.2727,
+        "recall": 1.0,
+        "f1": 0.4286,
+        "fpr": 0.2051
+      },
+      "extremeRating": {
+        "tp": 4,
+        "fp": 0,
+        "fn": 0,
+        "tn": 38,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "fpr": 0.0
+      },
+      "metadataOutlier": {
+        "tp": 1,
+        "fp": 6,
+        "fn": 0,
+        "tn": 35,
+        "precision": 0.1429,
+        "recall": 1.0,
+        "f1": 0.25,
+        "fpr": 0.1463
+      }
+    },
+    "mode_comparison": {
+      "textSimilarity": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 7,
+        "tn": 33,
+        "precision": 1.0,
+        "recall": 0.2222,
+        "f1": 0.3636,
+        "fpr": 0.0
+      },
+      "metadataAnomaly": {
+        "tp": 8,
+        "fp": 14,
+        "fn": 1,
+        "tn": 19,
+        "precision": 0.3636,
+        "recall": 0.8889,
+        "f1": 0.5161,
+        "fpr": 0.4242
+      },
+      "combined": {
+        "tp": 9,
+        "fp": 14,
+        "fn": 0,
+        "tn": 19,
+        "precision": 0.3913,
+        "recall": 1.0,
+        "f1": 0.5625,
+        "fpr": 0.4242
+      }
+    },
+    "false_positives": [
+      {
+        "review_id": "eval-dev-01-r01",
+        "restaurant_id": "eval-dev-01",
+        "rating": 5.0,
+        "text": "Nước dùng bún bò thơm mùi sả và mắm ruốc nhẹ, thịt nạm mềm, chả cua dai ngon.",
+        "gold_flags": [],
+        "unexpected_pred_flags": [
+          "textRatingConflict"
+        ]
+      },
+      {
+        "review_id": "eval-dev-01-r03",
+        "restaurant_id": "eval-dev-01",
+        "rating": 2.0,
+        "text": "Hôm mình đi nước lèo hơi mặn và nguội, phải đợi lên món gần 25 phút.",
+        "gold_flags": [],
+        "unexpected_pred_flags": [
+          "metadataOutlier"
+        ]
+      },
+      {
+        "review_id": "eval-dev-01-r07",
+        "restaurant_id": "eval-dev-01",
+        "rating": 4.0,
+        "text": "Ngon lắm",
+        "gold_flags": [],
+        "unexpected_pred_flags": [
+          "metadataOutlier"
+        ]
+      },
+      {
+        "review_id": "eval-dev-02-r03",
+        "restaurant_id": "eval-dev-02",
+        "rating": 1.0,
+        "text": "Món ăn ở đây rất tệ, cơm khô cứng, sườn nguội và nhân viên phục vụ quá chậm.",
+        "gold_flags": [
+          "duplicateContent"
+        ],
+        "unexpected_pred_flags": [
+          "metadataOutlier"
+        ]
+      },
+      {
+        "review_id": "eval-dev-03-r05",
+        "restaurant_id": "eval-dev-03",
+        "rating": 2.0,
+        "text": "Trời mưa quán đông nên hết bàn nhanh, nhân viên dọn bàn hơi chậm.",
+        "gold_flags": [],
+        "unexpected_pred_flags": [
+          "metadataOutlier"
+        ]
+      },
+      {
+        "review_id": "eval-dev-04-r06",
+        "restaurant_id": "eval-dev-04",
+        "rating": 3.0,
+        "text": "Vị mì ổn áp nhưng khẩu phần hơi ít so với mức giá.",
+        "gold_flags": [],
+        "unexpected_pred_flags": [
+          "metadataOutlier"
+        ]
+      },
+      {
+        "review_id": "eval-dev-05-r01",
+        "restaurant_id": "eval-dev-05",
+        "rating": 4.0,
+        "text": "Bánh canh cua sệt vừa phải, thịt cua tươi và chả cá dai ngon.",
+        "gold_flags": [],
+        "unexpected_pred_flags": [
+          "postingBurst",
+          "textRatingConflict"
+        ]
+      },
+      {
+        "review_id": "eval-dev-05-r02",
+        "restaurant_id": "eval-dev-05",
+        "rating": 4.0,
+        "text": "Giờ tan tầm khách ra vào liên tục nhưng phục vụ vẫn nhanh nhẹn.",
+        "gold_flags": [],
+        "unexpected_pred_flags": [
+          "postingBurst"
+        ]
+      },
+      {
+        "review_id": "eval-dev-05-r03",
+        "restaurant_id": "eval-dev-05",
+        "rating": 4.0,
+        "text": "Nước dùng ngọt thanh tự nhiên, quẩy giòn không bị hôi dầu.",
+        "gold_flags": [],
+        "unexpected_pred_flags": [
+          "postingBurst"
+        ]
+      },
+      {
+        "review_id": "eval-dev-05-r04",
+        "restaurant_id": "eval-dev-05",
+        "rating": 3.0,
+        "text": "Món ăn ngon nhưng giờ cao điểm phải xếp hàng đợi bàn hơi lâu.",
+        "gold_flags": [],
+        "unexpected_pred_flags": [
+          "postingBurst"
+        ]
+      },
+      {
+        "review_id": "eval-dev-05-r05",
+        "restaurant_id": "eval-dev-05",
+        "rating": 4.0,
+        "text": "Tô đặc biệt nhiều topping, trứng cút và tôm tươi chắc thịt.",
+        "gold_flags": [],
+        "unexpected_pred_flags": [
+          "postingBurst"
+        ]
+      },
+      {
+        "review_id": "eval-dev-05-r06",
+        "restaurant_id": "eval-dev-05",
+        "rating": 4.0,
+        "text": "Quán sạch sẽ, nhân viên dọn bàn gọn gàng và tính tiền nhanh.",
+        "gold_flags": [],
+        "unexpected_pred_flags": [
+          "postingBurst"
+        ]
+      },
+      {
+        "review_id": "eval-dev-05-r07",
+        "restaurant_id": "eval-dev-05",
+        "rating": 4.0,
+        "text": "Giá cả hợp lý cho một tô bánh canh chất lượng ngay trung tâm.",
+        "gold_flags": [],
+        "unexpected_pred_flags": [
+          "postingBurst"
+        ]
+      },
+      {
+        "review_id": "eval-dev-05-r08",
+        "restaurant_id": "eval-dev-05",
+        "rating": 3.0,
+        "text": "Hương vị ổn định qua nhiều lần ghé ăn cùng đồng nghiệp buổi trưa.",
+        "gold_flags": [],
+        "unexpected_pred_flags": [
+          "postingBurst"
+        ]
+      },
+      {
+        "review_id": "eval-dev-06-r05",
+        "restaurant_id": "eval-dev-06",
+        "rating": 3.0,
+        "text": "Phở ăn tạm ổn, giá bình dân khu vực văn phòng.",
+        "gold_flags": [],
+        "unexpected_pred_flags": [
+          "metadataOutlier"
+        ]
+      }
+    ],
+    "false_negatives": []
+  }
+}

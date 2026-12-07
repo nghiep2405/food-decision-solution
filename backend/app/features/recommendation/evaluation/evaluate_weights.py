@@ -33,7 +33,9 @@ from app.features.recommendation.weights import (
 EVAL_DIR = Path(__file__).resolve().parent
 RESULTS_JSON_PATH = EVAL_DIR / "evaluation_results.json"
 REPO_ROOT = Path(__file__).resolve().parents[5]
-REPORT_MD_PATH = REPO_ROOT / "docs" / "FINAL05_Recommendation_Weight_Evaluation.md"
+REPORT_MD_PATH = (
+    REPO_ROOT / "docs" / "evaluation" / "FINAL05_Recommendation_Weight_Evaluation.md"
+)
 
 
 def dcg_at_k(relevances: list[int], k: int = 5) -> float:

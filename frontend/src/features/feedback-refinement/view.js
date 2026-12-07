@@ -5,6 +5,14 @@ import {
   feedbackOptionsForTarget,
 } from './algorithm.js';
 
+export function resolveSubmittedForm(event) {
+  const form = event?.target?.closest?.('form');
+  if (!form) {
+    throw new Error('Không tìm thấy biểu mẫu phản hồi để gửi.');
+  }
+  return form;
+}
+
 function extraField(feedbackType) {
   const fields = {
     change_dish: ['Món muốn tìm', 'Ví dụ: cơm tấm', 'text', ''],
@@ -114,12 +122,15 @@ export function createFeedbackRefinementView({
   async function handleSubmit(event) {
     event.preventDefault();
     if (state === 'loading') return;
-    const form = new FormData(event.currentTarget);
-    const data = Object.fromEntries(form.entries());
-    state = 'loading';
-    message = 'Đang gửi phản hồi…';
-    render();
     try {
+      // The listener is delegated from `root`, so currentTarget is the
+      // container. The submit event target is the actual form.
+      const form = new FormData(resolveSubmittedForm(event));
+      const data = Object.fromEntries(form.entries());
+      state = 'loading';
+      message = 'Đang gửi phản hồi…';
+      render();
+
       const option = feedbackOptionsForTarget(targetId).find((item) => item.value === feedbackType);
       if (option.kind === 'data_correction') {
         const payload = buildFeedbackSubmission({

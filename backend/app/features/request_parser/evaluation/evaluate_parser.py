@@ -20,7 +20,9 @@ EVAL_DIR = Path(__file__).resolve().parent
 DATASET_PATH = EVAL_DIR / "dataset_vi_45.json"
 RESULTS_JSON_PATH = EVAL_DIR / "evaluation_results.json"
 REPO_ROOT = Path(__file__).resolve().parents[5]
-REPORT_MD_PATH = REPO_ROOT / "docs" / "FINAL01_Conversational_Parser_Evaluation.md"
+REPORT_MD_PATH = (
+    REPO_ROOT / "docs" / "evaluation" / "FINAL01_Conversational_Parser_Evaluation.md"
+)
 
 TRACKED_FIELDS: tuple[str, ...] = (
     "query",

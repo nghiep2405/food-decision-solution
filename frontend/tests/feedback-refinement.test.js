@@ -7,6 +7,7 @@ import {
   feedbackOptionsForTarget,
   refinementSummaryText,
 } from '../src/features/feedback-refinement/algorithm.js';
+import { resolveSubmittedForm } from '../src/features/feedback-refinement/view.js';
 
 const searchContext = {
   mode: 'recommendation',
@@ -58,6 +59,25 @@ test('explicit budget and flavor values become controlled context patches', () =
     searchContext,
   });
   assert.deepEqual(flavorPayload.contextPatch.preferences.flavors, ['spicy', 'ít cay']);
+});
+
+test('change dish submits the form target and builds a query patch', () => {
+  const form = { closest: (selector) => (selector === 'form' ? form : null) };
+  const delegatedContainer = { closest: () => null };
+  assert.equal(resolveSubmittedForm({
+    target: form,
+    currentTarget: delegatedContainer,
+  }), form);
+
+  const payload = buildRefinementRequest({
+    decisionRunId: 'decision-1',
+    targetId: 'ranked-list',
+    feedbackType: 'change_dish',
+    extraValue: 'bánh canh',
+    searchContext,
+  });
+  assert.equal(payload.contextPatch.query, 'bánh canh');
+  assert.equal(payload.feedback.targetType, 'result_relevance');
 });
 
 test('data correction remains separate and requires a verification description', () => {
