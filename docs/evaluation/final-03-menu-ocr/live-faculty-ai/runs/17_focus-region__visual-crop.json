@@ -1,0 +1,200 @@
+{
+  "image_file": "images/17_focus-region.png",
+  "configuration": "visual-crop",
+  "group": "focus-region",
+  "split": "dev",
+  "crop": {
+    "x": 115,
+    "y": 245,
+    "width": 475,
+    "height": 490,
+    "imageWidth": 1200,
+    "imageHeight": 860
+  },
+  "status": "ok",
+  "items": [
+    {
+      "id": "fae8820d-216f-4b59-a770-9e84e2bf2991",
+      "category": "VÙNG A",
+      "name": "Trà đào",
+      "normalizedName": "Trà đào",
+      "description": null,
+      "availability": "unknown",
+      "confidence": 1.0,
+      "verificationStatus": "unverified",
+      "variants": [
+        {
+          "id": "713efdb3-ff93-4223-8b9f-53ef62f3abcd",
+          "name": "Mặc định",
+          "price": 35000,
+          "priceRange": null,
+          "currency": "VND",
+          "confidence": 1.0,
+          "verificationStatus": "unverified"
+        }
+      ]
+    },
+    {
+      "id": "d50694b2-1bf4-45b8-9d02-02c1b2dd721c",
+      "category": "VÙNG A",
+      "name": "Trà vải",
+      "normalizedName": "Trà vải",
+      "description": null,
+      "availability": "unknown",
+      "confidence": 1.0,
+      "verificationStatus": "unverified",
+      "variants": [
+        {
+          "id": "8c2d912a-ebd9-490e-b41f-9ca94d59dbc5",
+          "name": "Mặc định",
+          "price": 40000,
+          "priceRange": null,
+          "currency": "VND",
+          "confidence": 1.0,
+          "verificationStatus": "unverified"
+        }
+      ]
+    },
+    {
+      "id": "cb2e8601-3a23-4e0e-9e08-38cc768edf3b",
+      "category": "VÙNG A",
+      "name": "Trà sen",
+      "normalizedName": "Trà sen",
+      "description": null,
+      "availability": "unknown",
+      "confidence": 1.0,
+      "verificationStatus": "unverified",
+      "variants": [
+        {
+          "id": "9c5d06d8-22d7-4b7f-9b2d-e77a4f7582e0",
+          "name": "Mặc định",
+          "price": 45000,
+          "priceRange": null,
+          "currency": "VND",
+          "confidence": 1.0,
+          "verificationStatus": "unverified"
+        }
+      ]
+    }
+  ],
+  "capture": {
+    "raw_response": {
+      "id": "chatcmpl-bf47f4c58939ad43",
+      "created": 1796649756,
+      "model": "Qwen-27B",
+      "object": "chat.completion",
+      "system_fingerprint": "vllm-0.28.0-tp2-ef742475",
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "content": "{\n  \"items\": [\n    {\n      \"dishName\": \"Trà đào\",\n      \"normalizedName\": \"Trà đào\",\n      \"category\": \"VÙNG A\",\n      \"description\": null,\n      \"confidence\": 1.0,\n      \"variants\": [\n        {\n          \"name\": \"Mặc định\",\n          \"price\": 35000,\n          \"priceMin\": null,\n          \"priceMax\": null,\n          \"currency\": \"VND\",\n          \"confidence\": 1.0\n        }\n      ]\n    },\n    {\n      \"dishName\": \"Trà vải\",\n      \"normalizedName\": \"Trà vải\",\n      \"category\": \"VÙNG A\",\n      \"description\": null,\n      \"confidence\": 1.0,\n      \"variants\": [\n        {\n          \"name\": \"Mặc định\",\n          \"price\": 40000,\n          \"priceMin\": null,\n          \"priceMax\": null,\n          \"currency\": \"VND\",\n          \"confidence\": 1.0\n        }\n      ]\n    },\n    {\n      \"dishName\": \"Trà sen\",\n      \"normalizedName\": \"Trà sen\",\n      \"category\": \"VÙNG A\",\n      \"description\": null,\n      \"confidence\": 1.0,\n      \"variants\": [\n        {\n          \"name\": \"Mặc định\",\n          \"price\": 45000,\n          \"priceMin\": null,\n          \"priceMax\": null,\n          \"currency\": \"VND\",\n          \"confidence\": 1.0\n        }\n      ]\n    }\n  ]\n}",
+            "role": "assistant",
+            "provider_specific_fields": {
+              "reasoning": null,
+              "refusal": null
+            }
+          },
+          "provider_specific_fields": {
+            "token_ids": null,
+            "routed_experts": null,
+            "stop_reason": null
+          }
+        }
+      ],
+      "usage": {
+        "completion_tokens": 391,
+        "prompt_tokens": 426,
+        "total_tokens": 817
+      }
+    },
+    "structured": {
+      "items": [
+        {
+          "dishName": "Trà đào",
+          "normalizedName": "Trà đào",
+          "category": "VÙNG A",
+          "description": null,
+          "confidence": 1.0,
+          "variants": [
+            {
+              "name": "Mặc định",
+              "price": 35000,
+              "priceMin": null,
+              "priceMax": null,
+              "currency": "VND",
+              "confidence": 1.0
+            }
+          ]
+        },
+        {
+          "dishName": "Trà vải",
+          "normalizedName": "Trà vải",
+          "category": "VÙNG A",
+          "description": null,
+          "confidence": 1.0,
+          "variants": [
+            {
+              "name": "Mặc định",
+              "price": 40000,
+              "priceMin": null,
+              "priceMax": null,
+              "currency": "VND",
+              "confidence": 1.0
+            }
+          ]
+        },
+        {
+          "dishName": "Trà sen",
+          "normalizedName": "Trà sen",
+          "category": "VÙNG A",
+          "description": null,
+          "confidence": 1.0,
+          "variants": [
+            {
+              "name": "Mặc định",
+              "price": 45000,
+              "priceMin": null,
+              "priceMax": null,
+              "currency": "VND",
+              "confidence": 1.0
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "timestamp_utc": "2026-12-07T13:22:36.343562+00:00",
+  "model": "Qwen-27B",
+  "prompt_version": "visual-v1",
+  "input": {
+    "image_file": "images/17_focus-region.png",
+    "crop": {
+      "x": 115,
+      "y": 245,
+      "width": 475,
+      "height": 490
+    }
+  },
+  "expected": [
+    {
+      "dishName": "Trà đào",
+      "price": 35000,
+      "currency": "VND"
+    },
+    {
+      "dishName": "Trà vải",
+      "price": 40000,
+      "currency": "VND"
+    },
+    {
+      "dishName": "Trà sen",
+      "price": 45000,
+      "currency": "VND"
+    }
+  ],
+  "fallback_used": false,
+  "latency_ms": 15826.62,
+  "valid_json": true
+}

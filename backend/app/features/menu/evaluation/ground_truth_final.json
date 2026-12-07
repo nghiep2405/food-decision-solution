@@ -1,6 +1,6 @@
 {
   "dataset": "final03_synthetic_v1",
-  "annotation_status": "human_reviewed"
+  "annotation_status": "human_reviewed",
   "samples": [
     {
       "image_file": "images/01_clear.png",

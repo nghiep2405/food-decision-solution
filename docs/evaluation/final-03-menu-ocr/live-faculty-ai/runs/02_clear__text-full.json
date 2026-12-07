@@ -1,0 +1,318 @@
+{
+  "image_file": "images/02_clear.png",
+  "configuration": "text-full",
+  "group": "clear",
+  "split": "test",
+  "crop": null,
+  "status": "ok",
+  "items": [
+    {
+      "id": "6da073fe-a30e-4867-8255-291b51e61c2a",
+      "category": null,
+      "name": "Bún bò Huế",
+      "normalizedName": "Bún bò Huế",
+      "description": null,
+      "availability": "unknown",
+      "confidence": null,
+      "verificationStatus": "unverified",
+      "variants": [
+        {
+          "id": "d6a2f34d-dbd7-4095-af08-e70e9202e67c",
+          "name": "Mặc định",
+          "price": 50000,
+          "priceRange": null,
+          "currency": "VND",
+          "confidence": null,
+          "verificationStatus": "unverified"
+        }
+      ]
+    },
+    {
+      "id": "2af76d6d-7556-4b4d-87b8-daaff6dea244",
+      "category": null,
+      "name": "Bún riêu",
+      "normalizedName": "Bún riêu",
+      "description": null,
+      "availability": "unknown",
+      "confidence": null,
+      "verificationStatus": "unverified",
+      "variants": [
+        {
+          "id": "cb8c8b65-1a60-474d-b981-91384c11a3bc",
+          "name": "Mặc định",
+          "price": 40000,
+          "priceRange": null,
+          "currency": "VND",
+          "confidence": null,
+          "verificationStatus": "unverified"
+        }
+      ]
+    },
+    {
+      "id": "483f8901-9226-4caa-bc32-f4108f769fa3",
+      "category": null,
+      "name": "Bún chả",
+      "normalizedName": "Bún chả",
+      "description": null,
+      "availability": "unknown",
+      "confidence": null,
+      "verificationStatus": "unverified",
+      "variants": [
+        {
+          "id": "68dac2ce-a4af-46bd-8ec3-71f771104109",
+          "name": "Mặc định",
+          "price": 55000,
+          "priceRange": null,
+          "currency": "VND",
+          "confidence": null,
+          "verificationStatus": "unverified"
+        }
+      ]
+    },
+    {
+      "id": "d8bba925-7e21-4b68-befd-31043b666861",
+      "category": null,
+      "name": "Bún mắm",
+      "normalizedName": "Bún mắm",
+      "description": null,
+      "availability": "unknown",
+      "confidence": null,
+      "verificationStatus": "unverified",
+      "variants": [
+        {
+          "id": "3bd34a8a-83da-411e-80fe-b8d000feb4ce",
+          "name": "Mặc định",
+          "price": 60000,
+          "priceRange": null,
+          "currency": "VND",
+          "confidence": null,
+          "verificationStatus": "unverified"
+        }
+      ]
+    },
+    {
+      "id": "9eda9388-8c0d-442b-825a-c76851b71cd0",
+      "category": null,
+      "name": "Bún mọc",
+      "normalizedName": "Bún mọc",
+      "description": null,
+      "availability": "unknown",
+      "confidence": null,
+      "verificationStatus": "unverified",
+      "variants": [
+        {
+          "id": "bfdb7a87-6a03-41c0-a082-327ef797b4d9",
+          "name": "Mặc định",
+          "price": 45000,
+          "priceRange": null,
+          "currency": "VND",
+          "confidence": null,
+          "verificationStatus": "unverified"
+        }
+      ]
+    },
+    {
+      "id": "f540e887-1932-4b07-b19b-308d308beeef",
+      "category": null,
+      "name": "Nước sả",
+      "normalizedName": "Nước sả",
+      "description": null,
+      "availability": "unknown",
+      "confidence": null,
+      "verificationStatus": "unverified",
+      "variants": [
+        {
+          "id": "00793d62-e4b2-452f-94e1-ce36017c7717",
+          "name": "Mặc định",
+          "price": 15000,
+          "priceRange": null,
+          "currency": "VND",
+          "confidence": null,
+          "verificationStatus": "unverified"
+        }
+      ]
+    }
+  ],
+  "capture": {
+    "raw_text": "Bún phố\n\nTHỰC DON + GIÁ VND\n\nBún bò Huế\nBún riêu\nBún chả\n\nBún mắm\n\nBún mọc\n\nNước sả\n\n50.000 đ\n40.000 đ\n55.000 đ\n60.000 đ\n45.000 đ\n\n15.000 đ",
+    "raw_response": {
+      "id": "chatcmpl-871cc2d11d42648e",
+      "created": 1796650436,
+      "model": "Qwen-27B",
+      "object": "chat.completion",
+      "system_fingerprint": "vllm-0.28.0-tp2-ef742475",
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "content": "{\n  \"items\": [\n    {\n      \"dishName\": \"Bún bò Huế\",\n      \"normalizedName\": \"Bún bò Huế\",\n      \"category\": null,\n      \"description\": null,\n      \"confidence\": null,\n      \"variants\": [\n        {\n          \"name\": \"Mặc định\",\n          \"price\": 50000,\n          \"priceMin\": null,\n          \"priceMax\": null,\n          \"currency\": \"VND\",\n          \"confidence\": null\n        }\n      ]\n    },\n    {\n      \"dishName\": \"Bún riêu\",\n      \"normalizedName\": \"Bún riêu\",\n      \"category\": null,\n      \"description\": null,\n      \"confidence\": null,\n      \"variants\": [\n        {\n          \"name\": \"Mặc định\",\n          \"price\": 40000,\n          \"priceMin\": null,\n          \"priceMax\": null,\n          \"currency\": \"VND\",\n          \"confidence\": null\n        }\n      ]\n    },\n    {\n      \"dishName\": \"Bún chả\",\n      \"normalizedName\": \"Bún chả\",\n      \"category\": null,\n      \"description\": null,\n      \"confidence\": null,\n      \"variants\": [\n        {\n          \"name\": \"Mặc định\",\n          \"price\": 55000,\n          \"priceMin\": null,\n          \"priceMax\": null,\n          \"currency\": \"VND\",\n          \"confidence\": null\n        }\n      ]\n    },\n    {\n      \"dishName\": \"Bún mắm\",\n      \"normalizedName\": \"Bún mắm\",\n      \"category\": null,\n      \"description\": null,\n      \"confidence\": null,\n      \"variants\": [\n        {\n          \"name\": \"Mặc định\",\n          \"price\": 60000,\n          \"priceMin\": null,\n          \"priceMax\": null,\n          \"currency\": \"VND\",\n          \"confidence\": null\n        }\n      ]\n    },\n    {\n      \"dishName\": \"Bún mọc\",\n      \"normalizedName\": \"Bún mọc\",\n      \"category\": null,\n      \"description\": null,\n      \"confidence\": null,\n      \"variants\": [\n        {\n          \"name\": \"Mặc định\",\n          \"price\": 45000,\n          \"priceMin\": null,\n          \"priceMax\": null,\n          \"currency\": \"VND\",\n          \"confidence\": null\n        }\n      ]\n    },\n    {\n      \"dishName\": \"Nước sả\",\n      \"normalizedName\": \"Nước sả\",\n      \"category\": null,\n      \"description\": null,\n      \"confidence\": null,\n      \"variants\": [\n        {\n          \"name\": \"Mặc định\",\n          \"price\": 15000,\n          \"priceMin\": null,\n          \"priceMax\": null,\n          \"currency\": \"VND\",\n          \"confidence\": null\n        }\n      ]\n    }\n  ]\n}",
+            "role": "assistant",
+            "provider_specific_fields": {
+              "reasoning": null,
+              "refusal": null
+            }
+          },
+          "provider_specific_fields": {
+            "token_ids": null,
+            "routed_experts": null,
+            "stop_reason": null
+          }
+        }
+      ],
+      "usage": {
+        "completion_tokens": 721,
+        "prompt_tokens": 292,
+        "total_tokens": 1013
+      }
+    },
+    "structured": {
+      "items": [
+        {
+          "dishName": "Bún bò Huế",
+          "normalizedName": "Bún bò Huế",
+          "category": null,
+          "description": null,
+          "confidence": null,
+          "variants": [
+            {
+              "name": "Mặc định",
+              "price": 50000,
+              "priceMin": null,
+              "priceMax": null,
+              "currency": "VND",
+              "confidence": null
+            }
+          ]
+        },
+        {
+          "dishName": "Bún riêu",
+          "normalizedName": "Bún riêu",
+          "category": null,
+          "description": null,
+          "confidence": null,
+          "variants": [
+            {
+              "name": "Mặc định",
+              "price": 40000,
+              "priceMin": null,
+              "priceMax": null,
+              "currency": "VND",
+              "confidence": null
+            }
+          ]
+        },
+        {
+          "dishName": "Bún chả",
+          "normalizedName": "Bún chả",
+          "category": null,
+          "description": null,
+          "confidence": null,
+          "variants": [
+            {
+              "name": "Mặc định",
+              "price": 55000,
+              "priceMin": null,
+              "priceMax": null,
+              "currency": "VND",
+              "confidence": null
+            }
+          ]
+        },
+        {
+          "dishName": "Bún mắm",
+          "normalizedName": "Bún mắm",
+          "category": null,
+          "description": null,
+          "confidence": null,
+          "variants": [
+            {
+              "name": "Mặc định",
+              "price": 60000,
+              "priceMin": null,
+              "priceMax": null,
+              "currency": "VND",
+              "confidence": null
+            }
+          ]
+        },
+        {
+          "dishName": "Bún mọc",
+          "normalizedName": "Bún mọc",
+          "category": null,
+          "description": null,
+          "confidence": null,
+          "variants": [
+            {
+              "name": "Mặc định",
+              "price": 45000,
+              "priceMin": null,
+              "priceMax": null,
+              "currency": "VND",
+              "confidence": null
+            }
+          ]
+        },
+        {
+          "dishName": "Nước sả",
+          "normalizedName": "Nước sả",
+          "category": null,
+          "description": null,
+          "confidence": null,
+          "variants": [
+            {
+              "name": "Mặc định",
+              "price": 15000,
+              "priceMin": null,
+              "priceMax": null,
+              "currency": "VND",
+              "confidence": null
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "timestamp_utc": "2026-12-07T13:33:56.099340+00:00",
+  "model": "Qwen-27B",
+  "prompt_version": "text-v1",
+  "input": {
+    "image_file": "images/02_clear.png",
+    "crop": null
+  },
+  "expected": [
+    {
+      "dishName": "Bún bò Huế",
+      "price": 50000,
+      "currency": "VND"
+    },
+    {
+      "dishName": "Bún riêu",
+      "price": 40000,
+      "currency": "VND"
+    },
+    {
+      "dishName": "Bún chả",
+      "price": 55000,
+      "currency": "VND"
+    },
+    {
+      "dishName": "Bún mắm",
+      "price": 60000,
+      "currency": "VND"
+    },
+    {
+      "dishName": "Bún mọc",
+      "price": 45000,
+      "currency": "VND"
+    },
+    {
+      "dishName": "Nước sả",
+      "price": 15000,
+      "currency": "VND"
+    }
+  ],
+  "fallback_used": false,
+  "latency_ms": 28992.63,
+  "valid_json": true
+}

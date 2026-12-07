@@ -1,0 +1,329 @@
+{
+  "image_file": "images/14_low-light.png",
+  "configuration": "visual-crop",
+  "group": "low-light",
+  "split": "test",
+  "crop": {
+    "x": 80,
+    "y": 65,
+    "width": 1040,
+    "height": 730,
+    "imageWidth": 1200,
+    "imageHeight": 860
+  },
+  "status": "ok",
+  "items": [
+    {
+      "id": "89c81ed5-8501-4305-b8a5-ea364ce80e3b",
+      "category": "Món nướng",
+      "name": "Gà nướng",
+      "normalizedName": "ga nuong",
+      "description": null,
+      "availability": "unknown",
+      "confidence": 1.0,
+      "verificationStatus": "unverified",
+      "variants": [
+        {
+          "id": "1d49118b-23d3-4565-95b3-c31d7953c5da",
+          "name": "Mặc định",
+          "price": 80000,
+          "priceRange": null,
+          "currency": "VND",
+          "confidence": 1.0,
+          "verificationStatus": "unverified"
+        }
+      ]
+    },
+    {
+      "id": "3476a348-a7fa-4586-b2c6-137a064e323e",
+      "category": "Món nướng",
+      "name": "Sườn nướng",
+      "normalizedName": "suan nuong",
+      "description": null,
+      "availability": "unknown",
+      "confidence": 1.0,
+      "verificationStatus": "unverified",
+      "variants": [
+        {
+          "id": "c357fdac-974e-4187-a6fb-211f203a7a5b",
+          "name": "Mặc định",
+          "price": 85000,
+          "priceRange": null,
+          "currency": "VND",
+          "confidence": 1.0,
+          "verificationStatus": "unverified"
+        }
+      ]
+    },
+    {
+      "id": "65b8840d-4981-49de-b2b7-bcf5224b921d",
+      "category": "Món nướng",
+      "name": "Bò nướng",
+      "normalizedName": "bo nuong",
+      "description": null,
+      "availability": "unknown",
+      "confidence": 1.0,
+      "verificationStatus": "unverified",
+      "variants": [
+        {
+          "id": "a09d82ca-76a0-45db-b040-38afae482482",
+          "name": "Mặc định",
+          "price": 95000,
+          "priceRange": null,
+          "currency": "VND",
+          "confidence": 1.0,
+          "verificationStatus": "unverified"
+        }
+      ]
+    },
+    {
+      "id": "72dd68a1-eb14-42b3-aa0a-c7a5cac0b7c9",
+      "category": "Món nướng",
+      "name": "Bắp nướng",
+      "normalizedName": "bap nuong",
+      "description": null,
+      "availability": "unknown",
+      "confidence": 1.0,
+      "verificationStatus": "unverified",
+      "variants": [
+        {
+          "id": "494d8185-432a-4587-87fa-eff433afe201",
+          "name": "Mặc định",
+          "price": 20000,
+          "priceRange": null,
+          "currency": "VND",
+          "confidence": 1.0,
+          "verificationStatus": "unverified"
+        }
+      ]
+    },
+    {
+      "id": "2e73546b-a9a3-4004-9a6d-923b2c7560c0",
+      "category": "Món nướng",
+      "name": "Nấm nướng",
+      "normalizedName": "nam nuong",
+      "description": null,
+      "availability": "unknown",
+      "confidence": 1.0,
+      "verificationStatus": "unverified",
+      "variants": [
+        {
+          "id": "d48b1180-a914-4702-b0b8-abe87be00f57",
+          "name": "Mặc định",
+          "price": 35000,
+          "priceRange": null,
+          "currency": "VND",
+          "confidence": 1.0,
+          "verificationStatus": "unverified"
+        }
+      ]
+    },
+    {
+      "id": "b1608dff-6a47-4db3-ae65-51f040139c1f",
+      "category": "Món nướng",
+      "name": "Nước ép ổi",
+      "normalizedName": "nuoc ep oi",
+      "description": null,
+      "availability": "unknown",
+      "confidence": 1.0,
+      "verificationStatus": "unverified",
+      "variants": [
+        {
+          "id": "067ea2fd-8c06-413b-bad9-a88985de3b61",
+          "name": "Mặc định",
+          "price": 25000,
+          "priceRange": null,
+          "currency": "VND",
+          "confidence": 1.0,
+          "verificationStatus": "unverified"
+        }
+      ]
+    }
+  ],
+  "capture": {
+    "raw_response": {
+      "id": "chatcmpl-9ee6f28a614fc2f5",
+      "created": 1796651308,
+      "model": "Qwen-27B",
+      "object": "chat.completion",
+      "system_fingerprint": "vllm-0.28.0-tp2-ef742475",
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "content": "{\n  \"items\": [\n    {\n      \"dishName\": \"Gà nướng\",\n      \"normalizedName\": \"ga nuong\",\n      \"category\": \"Món nướng\",\n      \"description\": null,\n      \"confidence\": 1.0,\n      \"variants\": [\n        {\n          \"name\": \"Mặc định\",\n          \"price\": 80000,\n          \"priceMin\": null,\n          \"priceMax\": null,\n          \"currency\": \"VND\",\n          \"confidence\": 1.0\n        }\n      ]\n    },\n    {\n      \"dishName\": \"Sườn nướng\",\n      \"normalizedName\": \"suan nuong\",\n      \"category\": \"Món nướng\",\n      \"description\": null,\n      \"confidence\": 1.0,\n      \"variants\": [\n        {\n          \"name\": \"Mặc định\",\n          \"price\": 85000,\n          \"priceMin\": null,\n          \"priceMax\": null,\n          \"currency\": \"VND\",\n          \"confidence\": 1.0\n        }\n      ]\n    },\n    {\n      \"dishName\": \"Bò nướng\",\n      \"normalizedName\": \"bo nuong\",\n      \"category\": \"Món nướng\",\n      \"description\": null,\n      \"confidence\": 1.0,\n      \"variants\": [\n        {\n          \"name\": \"Mặc định\",\n          \"price\": 95000,\n          \"priceMin\": null,\n          \"priceMax\": null,\n          \"currency\": \"VND\",\n          \"confidence\": 1.0\n        }\n      ]\n    },\n    {\n      \"dishName\": \"Bắp nướng\",\n      \"normalizedName\": \"bap nuong\",\n      \"category\": \"Món nướng\",\n      \"description\": null,\n      \"confidence\": 1.0,\n      \"variants\": [\n        {\n          \"name\": \"Mặc định\",\n          \"price\": 20000,\n          \"priceMin\": null,\n          \"priceMax\": null,\n          \"currency\": \"VND\",\n          \"confidence\": 1.0\n        }\n      ]\n    },\n    {\n      \"dishName\": \"Nấm nướng\",\n      \"normalizedName\": \"nam nuong\",\n      \"category\": \"Món nướng\",\n      \"description\": null,\n      \"confidence\": 1.0,\n      \"variants\": [\n        {\n          \"name\": \"Mặc định\",\n          \"price\": 35000,\n          \"priceMin\": null,\n          \"priceMax\": null,\n          \"currency\": \"VND\",\n          \"confidence\": 1.0\n        }\n      ]\n    },\n    {\n      \"dishName\": \"Nước ép ổi\",\n      \"normalizedName\": \"nuoc ep oi\",\n      \"category\": \"Món nướng\",\n      \"description\": null,\n      \"confidence\": 1.0,\n      \"variants\": [\n        {\n          \"name\": \"Mặc định\",\n          \"price\": 25000,\n          \"priceMin\": null,\n          \"priceMax\": null,\n          \"currency\": \"VND\",\n          \"confidence\": 1.0\n        }\n      ]\n    }\n  ]\n}",
+            "role": "assistant",
+            "provider_specific_fields": {
+              "reasoning": null,
+              "refusal": null
+            }
+          },
+          "provider_specific_fields": {
+            "token_ids": null,
+            "routed_experts": null,
+            "stop_reason": null
+          }
+        }
+      ],
+      "usage": {
+        "completion_tokens": 774,
+        "prompt_tokens": 937,
+        "total_tokens": 1711
+      }
+    },
+    "structured": {
+      "items": [
+        {
+          "dishName": "Gà nướng",
+          "normalizedName": "ga nuong",
+          "category": "Món nướng",
+          "description": null,
+          "confidence": 1.0,
+          "variants": [
+            {
+              "name": "Mặc định",
+              "price": 80000,
+              "priceMin": null,
+              "priceMax": null,
+              "currency": "VND",
+              "confidence": 1.0
+            }
+          ]
+        },
+        {
+          "dishName": "Sườn nướng",
+          "normalizedName": "suan nuong",
+          "category": "Món nướng",
+          "description": null,
+          "confidence": 1.0,
+          "variants": [
+            {
+              "name": "Mặc định",
+              "price": 85000,
+              "priceMin": null,
+              "priceMax": null,
+              "currency": "VND",
+              "confidence": 1.0
+            }
+          ]
+        },
+        {
+          "dishName": "Bò nướng",
+          "normalizedName": "bo nuong",
+          "category": "Món nướng",
+          "description": null,
+          "confidence": 1.0,
+          "variants": [
+            {
+              "name": "Mặc định",
+              "price": 95000,
+              "priceMin": null,
+              "priceMax": null,
+              "currency": "VND",
+              "confidence": 1.0
+            }
+          ]
+        },
+        {
+          "dishName": "Bắp nướng",
+          "normalizedName": "bap nuong",
+          "category": "Món nướng",
+          "description": null,
+          "confidence": 1.0,
+          "variants": [
+            {
+              "name": "Mặc định",
+              "price": 20000,
+              "priceMin": null,
+              "priceMax": null,
+              "currency": "VND",
+              "confidence": 1.0
+            }
+          ]
+        },
+        {
+          "dishName": "Nấm nướng",
+          "normalizedName": "nam nuong",
+          "category": "Món nướng",
+          "description": null,
+          "confidence": 1.0,
+          "variants": [
+            {
+              "name": "Mặc định",
+              "price": 35000,
+              "priceMin": null,
+              "priceMax": null,
+              "currency": "VND",
+              "confidence": 1.0
+            }
+          ]
+        },
+        {
+          "dishName": "Nước ép ổi",
+          "normalizedName": "nuoc ep oi",
+          "category": "Món nướng",
+          "description": null,
+          "confidence": 1.0,
+          "variants": [
+            {
+              "name": "Mặc định",
+              "price": 25000,
+              "priceMin": null,
+              "priceMax": null,
+              "currency": "VND",
+              "confidence": 1.0
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "timestamp_utc": "2026-12-07T13:48:28.213462+00:00",
+  "model": "Qwen-27B",
+  "prompt_version": "visual-v1",
+  "input": {
+    "image_file": "images/14_low-light.png",
+    "crop": {
+      "x": 80,
+      "y": 65,
+      "width": 1040,
+      "height": 730
+    }
+  },
+  "expected": [
+    {
+      "dishName": "Gà nướng",
+      "price": 80000,
+      "currency": "VND"
+    },
+    {
+      "dishName": "Sườn nướng",
+      "price": 85000,
+      "currency": "VND"
+    },
+    {
+      "dishName": "Bò nướng",
+      "price": 95000,
+      "currency": "VND"
+    },
+    {
+      "dishName": "Bắp nướng",
+      "price": 20000,
+      "currency": "VND"
+    },
+    {
+      "dishName": "Nấm nướng",
+      "price": 35000,
+      "currency": "VND"
+    },
+    {
+      "dishName": "Nước ép ổi",
+      "price": 25000,
+      "currency": "VND"
+    }
+  ],
+  "fallback_used": false,
+  "latency_ms": 31240.4,
+  "valid_json": true
+}

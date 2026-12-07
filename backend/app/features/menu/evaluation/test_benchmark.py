@@ -49,3 +49,29 @@ def test_runs_fake(monkeypatch):
         r=run_one(s,c)
         assert r['status']=='ok' and r['valid_json'] and r['items']==[]
         assert bool(r['crop']) == c.endswith('crop')
+
+
+def test_p95_and_failures():
+    from app.features.menu.evaluation.benchmark import p95
+    assert p95([]) is None
+    assert p95([1, 2, 3, 4]) == 4
+    assert p95(list(range(1, 21))) == 19
+    s = read_json(ROOT/'ground_truth_final.json')['samples'][0]
+    rows = [
+        dict(image_file=s['image_file'], configuration='visual-full',
+             status='error', items=[], valid_json=False, latency_ms=20,
+             error_type='HTTPStatusError', http_status=429),
+    ]
+    r = summarize([s], rows, {})['visual-full']
+    assert r['p95_latency_ms'] == 20
+    assert r['normalization_success_rate'] == 0
+    assert r['failed_runs'] == 1 and r['missing_runs'] == 0
+    assert r['error_counts'] == {'HTTPStatusError (HTTP 429)': 1}
+    assert r['common_target']['recall'] == 0
+
+
+def test_sanitize(monkeypatch):
+    from app.features.menu.evaluation.benchmark import sanitize
+    monkeypatch.setenv('FACULTY_AI_API_KEY', 'example-test-secret')
+    data = {'authorization': 'Bearer anything', 'nested': ['key=example-test-secret']}
+    assert sanitize(data) == {'authorization': '[REDACTED]', 'nested': ['key=[REDACTED]']}
