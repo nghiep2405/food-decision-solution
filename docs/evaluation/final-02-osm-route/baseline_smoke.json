@@ -1,0 +1,52 @@
+{
+  "case_id": "BASELINE-DISABLED-001",
+  "kind": "disabled_provider_smoke_not_official_osm_evaluation",
+  "timestamp_utc": "2026-12-08T10:58:55.647956+00:00",
+  "endpoint": "http://127.0.0.1:8000/api/v1/routes/compute",
+  "input": {
+    "origin": {
+      "lat": 10.775,
+      "lng": 106.695
+    },
+    "destination": {
+      "lat": 10.755,
+      "lng": 106.665
+    },
+    "travel_mode": "DRIVE"
+  },
+  "input_note": "Illustrative coordinates only; not verified restaurant data.",
+  "expected": {
+    "http_status": 200,
+    "status": "unavailable",
+    "provider": "google_routes",
+    "route_fields": null,
+    "warning": "Google Routes is disabled or not configured."
+  },
+  "actual": {
+    "http_status": 200,
+    "status": "unavailable",
+    "provider_is_google_routes": true,
+    "warning_matches": true,
+    "distance_present": false,
+    "duration_present": false,
+    "geometry_present": false
+  },
+  "latency_ms": 15.697,
+  "error_type": null,
+  "checks": {
+    "http_200": true,
+    "status_unavailable": true,
+    "provider_google_routes": true,
+    "travel_mode_drive": true,
+    "route_fields_explicitly_null": true,
+    "disabled_warning_matches": true
+  },
+  "passed": true,
+  "fallback_observed": null,
+  "geometry_validity": null,
+  "limitations": [
+    "Does not measure frontend fallback.",
+    "Does not verify an OSM route or geometry.",
+    "One smoke request cannot establish benchmark statistics."
+  ]
+}
