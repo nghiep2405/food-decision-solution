@@ -1,0 +1,14 @@
+{
+  "restaurant_id": "dim-tu-tac-q5",
+  "asset_path": "raw/menu-assets/district-5/dim-tu-tac-q5__2026-12-10__01.jpg",
+  "asset_sha256": "ffb3dc003ac1e90c68e8d0f4c92a43dc3f9bce61dec353e0ccb1b2e78e1a0e03",
+  "submitted_asset_path": "processed/menu_assets_for_ocr/dim-tu-tac-q5__visual-full.jpg",
+  "submitted_asset_sha256": "7f7c3e27230ebd57756d8e54cff99aaa4c0e30d2e3a241b810b1612407d36eb9",
+  "preprocessing": "full-image JPEG quality 85; maximum 1600x1600; no crop",
+  "method": "visual-full",
+  "model": "Qwen-27B",
+  "prompt_version": "visual-v1-representative-max10",
+  "run_at": "2026-12-10T13:22:32.033798+00:00",
+  "latency_ms": 14381.78,
+  "status": "success"
+}

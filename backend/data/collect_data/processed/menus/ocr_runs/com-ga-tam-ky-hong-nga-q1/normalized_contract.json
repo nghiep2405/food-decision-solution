@@ -1,0 +1,226 @@
+{
+  "restaurantId": "com-ga-tam-ky-hong-nga-q1",
+  "menuVersionId": "menu-com-ga-tam-ky-hong-nga-q1-2026-12-10-v1",
+  "sourceType": "ocr_visual",
+  "updatedAt": null,
+  "confidence": null,
+  "verificationStatus": "unverified",
+  "items": [
+    {
+      "id": "51ca63e5-aa3d-4584-8725-d4e4972d9217",
+      "category": "MÓN GÀ",
+      "name": "GÀ CHẶT",
+      "normalizedName": "ga chat",
+      "description": null,
+      "availability": "unknown",
+      "confidence": null,
+      "verificationStatus": "unverified",
+      "variants": [
+        {
+          "id": "a32ae675-c828-49ec-97f4-ef80c2e2438d",
+          "name": "Nguyên con",
+          "price": 320000,
+          "priceRange": null,
+          "currency": "VND",
+          "confidence": null,
+          "verificationStatus": "unverified"
+        },
+        {
+          "id": "daefcd1c-2449-4b8c-9515-b00268b5f6b3",
+          "name": "1/2 con",
+          "price": 165000,
+          "priceRange": null,
+          "currency": "VND",
+          "confidence": null,
+          "verificationStatus": "unverified"
+        },
+        {
+          "id": "185ef99f-0862-457b-9f85-aacf0d2b2b44",
+          "name": "1/3 con",
+          "price": 130000,
+          "priceRange": null,
+          "currency": "VND",
+          "confidence": null,
+          "verificationStatus": "unverified"
+        },
+        {
+          "id": "bef1440d-0047-4401-b265-dea7328267ee",
+          "name": "1/4 con",
+          "price": 100000,
+          "priceRange": null,
+          "currency": "VND",
+          "confidence": null,
+          "verificationStatus": "unverified"
+        }
+      ]
+    },
+    {
+      "id": "535aa7e9-42ed-4e9e-9df4-cade1df9bd26",
+      "category": "MÓN GÀ",
+      "name": "GÁ XÉ RAU RĂM",
+      "normalizedName": "ga xe rau ram",
+      "description": null,
+      "availability": "unknown",
+      "confidence": null,
+      "verificationStatus": "unverified",
+      "variants": [
+        {
+          "id": "b0247f03-8a81-41b0-8765-51bc1117d2a4",
+          "name": "Nguyên con",
+          "price": 335000,
+          "priceRange": null,
+          "currency": "VND",
+          "confidence": null,
+          "verificationStatus": "unverified"
+        },
+        {
+          "id": "c0e56522-9f00-41c6-90a8-914e03a00f8d",
+          "name": "1/2 con",
+          "price": 175000,
+          "priceRange": null,
+          "currency": "VND",
+          "confidence": null,
+          "verificationStatus": "unverified"
+        },
+        {
+          "id": "ae47a32b-63f6-41aa-a48f-5fdc50318ce9",
+          "name": "1/3 con",
+          "price": 140000,
+          "priceRange": null,
+          "currency": "VND",
+          "confidence": null,
+          "verificationStatus": "unverified"
+        },
+        {
+          "id": "e4c67847-56eb-47f3-af76-8c748808c3ec",
+          "name": "1/4 con",
+          "price": 105000,
+          "priceRange": null,
+          "currency": "VND",
+          "confidence": null,
+          "verificationStatus": "unverified"
+        }
+      ]
+    },
+    {
+      "id": "5619e7c7-73eb-4f2a-9750-751590906073",
+      "category": "MÓN GÀ",
+      "name": "GÁ LÊN MĂM",
+      "normalizedName": "ga len mam",
+      "description": null,
+      "availability": "unknown",
+      "confidence": null,
+      "verificationStatus": "unverified",
+      "variants": [
+        {
+          "id": "6058d285-1eba-4553-bbfc-ac392ee6bb97",
+          "name": "Nguyên con",
+          "price": 400000,
+          "priceRange": null,
+          "currency": "VND",
+          "confidence": null,
+          "verificationStatus": "unverified"
+        },
+        {
+          "id": "483c5656-fc08-46fa-a405-0fedf3ea0aeb",
+          "name": "Nửa con",
+          "price": 200000,
+          "priceRange": null,
+          "currency": "VND",
+          "confidence": null,
+          "verificationStatus": "unverified"
+        }
+      ]
+    },
+    {
+      "id": "526498a1-b7ac-464b-b342-9372851f2bd0",
+      "category": "MÓN GÀ",
+      "name": "GÁ RANG LÁ CHANH MUỐI ỚT",
+      "normalizedName": "ga rang la chanh muoi ot",
+      "description": null,
+      "availability": "unknown",
+      "confidence": null,
+      "verificationStatus": "unverified",
+      "variants": [
+        {
+          "id": "226d1b59-6378-454c-bd23-c33e3432068c",
+          "name": "Nguyên con",
+          "price": 335000,
+          "priceRange": null,
+          "currency": "VND",
+          "confidence": null,
+          "verificationStatus": "unverified"
+        },
+        {
+          "id": "52455398-8845-4098-a583-30533dd8139d",
+          "name": "1/2 con",
+          "price": 175000,
+          "priceRange": null,
+          "currency": "VND",
+          "confidence": null,
+          "verificationStatus": "unverified"
+        },
+        {
+          "id": "a08f2aad-52e2-4b80-8dc5-ce0e3684288f",
+          "name": "1/3 con",
+          "price": 140000,
+          "priceRange": null,
+          "currency": "VND",
+          "confidence": null,
+          "verificationStatus": "unverified"
+        },
+        {
+          "id": "e4798d4b-986a-4dbe-842c-8002891861ea",
+          "name": "1/4 con",
+          "price": 105000,
+          "priceRange": null,
+          "currency": "VND",
+          "confidence": null,
+          "verificationStatus": "unverified"
+        }
+      ]
+    },
+    {
+      "id": "92abe43d-3263-415d-8639-718f03249ca3",
+      "category": "CƠM DĨA",
+      "name": "Cơm gà luộc chặt",
+      "normalizedName": "com ga luoc chat",
+      "description": null,
+      "availability": "unknown",
+      "confidence": null,
+      "verificationStatus": "unverified",
+      "variants": [
+        {
+          "id": "1edc5b58-17c4-4088-b108-13d77cc12d15",
+          "name": "Mặc định",
+          "price": 45000,
+          "priceRange": null,
+          "currency": "VND",
+          "confidence": null,
+          "verificationStatus": "unverified"
+        }
+      ]
+    },
+    {
+      "id": "80947cec-fc0b-4365-ba10-04d30dee6105",
+      "category": "MIẾN NƯỚC - MIẾN TRỘN",
+      "name": "Miến gà",
+      "normalizedName": "mien ga",
+      "description": null,
+      "availability": "unknown",
+      "confidence": null,
+      "verificationStatus": "unverified",
+      "variants": [
+        {
+          "id": "458183ee-3e20-4ac1-a8ff-387862a1e21e",
+          "name": "Mặc định",
+          "price": 45000,
+          "priceRange": null,
+          "currency": "VND",
+          "confidence": null,
+          "verificationStatus": "unverified"
+        }
+      ]
+    }
+  ]
+}

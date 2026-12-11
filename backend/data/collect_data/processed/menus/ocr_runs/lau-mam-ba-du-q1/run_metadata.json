@@ -1,0 +1,11 @@
+{
+  "restaurant_id": "lau-mam-ba-du-q1",
+  "asset_path": "raw/menu-assets/district-1/lau-mam-ba-du-q1__2026-12-10__01.png",
+  "asset_sha256": "ca969fb97624e2219c53db260ba237d916b8c31af34e2f1dbcb429fbaa2fcdcb",
+  "method": "visual-full",
+  "model": "Qwen-27B",
+  "prompt_version": "visual-v1",
+  "run_at": "2026-12-10T09:51:06.367946+00:00",
+  "latency_ms": 54725.67,
+  "status": "success"
+}

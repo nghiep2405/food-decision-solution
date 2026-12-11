@@ -1,0 +1,174 @@
+{
+  "items": [
+    {
+      "dishName": "BÚN HUẾ",
+      "normalizedName": "Bún Huế",
+      "category": "Món nước",
+      "description": "Hue Style Vermicelli Soup",
+      "confidence": 1.0,
+      "variants": [
+        {
+          "name": "Mặc định",
+          "price": 60,
+          "priceMin": null,
+          "priceMax": null,
+          "currency": "VND",
+          "confidence": 1.0
+        }
+      ]
+    },
+    {
+      "dishName": "MÌ SÙI CẢO",
+      "normalizedName": "Mì Sủi Cảo",
+      "category": "Món nước",
+      "description": "Wonton Noodle Soup",
+      "confidence": 1.0,
+      "variants": [
+        {
+          "name": "Mặc định",
+          "price": 70,
+          "priceMin": null,
+          "priceMax": null,
+          "currency": "VND",
+          "confidence": 1.0
+        }
+      ]
+    },
+    {
+      "dishName": "MÌ TIÊM",
+      "normalizedName": "Mì Tiêm",
+      "category": "Món nước",
+      "description": "Braised Egg Noodles",
+      "confidence": 1.0,
+      "variants": [
+        {
+          "name": "Mặc định",
+          "price": 80,
+          "priceMin": null,
+          "priceMax": null,
+          "currency": "VND",
+          "confidence": 1.0
+        }
+      ]
+    },
+    {
+      "dishName": "BÚN THÁI",
+      "normalizedName": "Bún Thái",
+      "category": "Món nước",
+      "description": "Thai Style Rice Vermicelli",
+      "confidence": 1.0,
+      "variants": [
+        {
+          "name": "Mặc định",
+          "price": 70,
+          "priceMin": null,
+          "priceMax": null,
+          "currency": "VND",
+          "confidence": 1.0
+        }
+      ]
+    },
+    {
+      "dishName": "HỦ TIẾU SATE",
+      "normalizedName": "Hủ Tiếu Sate",
+      "category": "Món nước",
+      "description": "Sate Rice Noodle Soup",
+      "confidence": 1.0,
+      "variants": [
+        {
+          "name": "Mặc định",
+          "price": 70,
+          "priceMin": null,
+          "priceMax": null,
+          "currency": "VND",
+          "confidence": 1.0
+        }
+      ]
+    },
+    {
+      "dishName": "HỦ TIẾU TỨ XUYÊN",
+      "normalizedName": "Hủ Tiếu Tứ Xuyên",
+      "category": "Món nước",
+      "description": "Four-Season Tofu Rice Noodle Soup",
+      "confidence": 1.0,
+      "variants": [
+        {
+          "name": "Mặc định",
+          "price": 70,
+          "priceMin": null,
+          "priceMax": null,
+          "currency": "VND",
+          "confidence": 1.0
+        }
+      ]
+    },
+    {
+      "dishName": "BÚN MỌC DỌC MÙNG",
+      "normalizedName": "Bún Mọc Dọc Mùng",
+      "category": "Món nước",
+      "description": "Clear Dumpling Rice Vermicelli",
+      "confidence": 1.0,
+      "variants": [
+        {
+          "name": "Mặc định",
+          "price": 80,
+          "priceMin": null,
+          "priceMax": null,
+          "currency": "VND",
+          "confidence": 1.0
+        }
+      ]
+    },
+    {
+      "dishName": "MÌ TRÙNG KHÁNH",
+      "normalizedName": "Mì Trùng Khánh",
+      "category": "Món nước",
+      "description": "Trung Khanh Style Egg Noodles",
+      "confidence": 1.0,
+      "variants": [
+        {
+          "name": "Mặc định",
+          "price": 90,
+          "priceMin": null,
+          "priceMax": null,
+          "currency": "VND",
+          "confidence": 1.0
+        }
+      ]
+    },
+    {
+      "dishName": "BÚN QUẤY",
+      "normalizedName": "Bún Quẩy",
+      "category": "Món nước",
+      "description": "Stir-Fried Rice Vermicelli",
+      "confidence": 1.0,
+      "variants": [
+        {
+          "name": "Mặc định",
+          "price": 80,
+          "priceMin": null,
+          "priceMax": null,
+          "currency": "VND",
+          "confidence": 1.0
+        }
+      ]
+    },
+    {
+      "dishName": "MÌ XÀO GIÒN",
+      "normalizedName": "Mì Xào Giòn",
+      "category": "Món Xào",
+      "description": "Crispy Fried Noodles",
+      "confidence": 1.0,
+      "variants": [
+        {
+          "name": "Mặc định",
+          "price": 125,
+          "priceMin": null,
+          "priceMax": null,
+          "currency": "VND",
+          "confidence": 1.0
+        }
+      ]
+    }
+  ]
+}

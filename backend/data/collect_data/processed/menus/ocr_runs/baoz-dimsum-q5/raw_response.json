@@ -1,0 +1,31 @@
+{
+  "id": "chatcmpl-b6868e7eb2f16340",
+  "created": 1796908705,
+  "model": "Qwen-27B",
+  "object": "chat.completion",
+  "system_fingerprint": "vllm-0.28.0-tp2-ef742475",
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "{\n  \"items\": [\n    {\n      \"dishName\": \"49. Cơm Xá Xiu\",\n      \"normalizedName\": \"Cơm Xá Xiu\",\n      \"category\": \"Cơm\",\n      \"description\": \"Char Siu Rice\",\n      \"confidence\": 1.0,\n      \"variants\": [\n        {\n          \"name\": \"Mặc định\",\n          \"price\": 98000,\n          \"priceMin\": null,\n          \"priceMax\": null,\n          \"currency\": \"VND\",\n          \"confidence\": 1.0\n        }\n      ]\n    },\n    {\n      \"dishName\": \"50. Cơm Vịt Quay\",\n      \"normalizedName\": \"Cơm Vịt Quay\",\n      \"category\": \"Cơm\",\n      \"description\": \"Roasted Duck Rice\",\n      \"confidence\": 1.0,\n      \"variants\": [\n        {\n          \"name\": \"Mặc định\",\n          \"price\": 98000,\n          \"priceMin\": null,\n          \"priceMax\": null,\n          \"currency\": \"VND\",\n          \"confidence\": 1.0\n        }\n      ]\n    },\n    {\n      \"dishName\": \"51. Cơm Gà Xí Dầu\",\n      \"normalizedName\": \"Cơm Gà Xí Dầu\",\n      \"category\": \"Cơm\",\n      \"description\": \"Soy Sauce Chicken Rice\",\n      \"confidence\": 1.0,\n      \"variants\": [\n        {\n          \"name\": \"Mặc định\",\n          \"price\": 98000,\n          \"priceMin\": null,\n          \"priceMax\": null,\n          \"currency\": \"VND\",\n          \"confidence\": 1.0\n        }\n      ]\n    },\n    {\n      \"dishName\": \"52. Bông Trùng Thảo Hầm Bạch Quả\",\n      \"normalizedName\": \"Bông Trùng Thảo Hầm Bạch Quả\",\n      \"category\": \"Canh Theo Ngày\",\n      \"description\": \"Soup with Yartsa Gumbu Flower and Ginkgo\",\n      \"confidence\": 1.0,\n      \"variants\": [\n        {\n          \"name\": \"Mặc định\",\n          \"price\": 49000,\n          \"priceMin\": null,\n          \"priceMax\": null,\n          \"currency\": \"VND\",\n          \"confidence\": 1.0\n        }\n      ]\n    },\n    {\n      \"dishName\": \"53. Canh Vịt Hầm Bí\",\n      \"normalizedName\": \"Canh Vịt Hầm Bí\",\n      \"category\": \"Canh Theo Ngày\",\n      \"description\": \"Soup with Duck and Pumpkin\",\n      \"confidence\": 1.0,\n      \"variants\": [\n        {\n          \"name\": \"Mặc định\",\n          \"price\": 49000,\n          \"priceMin\": null,\n          \"priceMax\": null,\n          \"currency\": \"VND\",\n          \"confidence\": 1.0\n        }\n      ]\n    },\n    {\n      \"dishName\": \"54. Canh Cá Bông Trùng Thảo\",\n      \"normalizedName\": \"Canh Cá Bông Trùng Thảo\",\n      \"category\": \"Canh Theo Ngày\",\n      \"description\": \"Soup with Fish & Yartsa Gumbu Flower\",\n      \"confidence\": 1.0,\n      \"variants\": [\n        {\n          \"name\": \"Mặc định\",\n          \"price\": 68000,\n          \"priceMin\": null,\n          \"priceMax\": null,\n          \"currency\": \"VND\",\n          \"confidence\": 1.0\n        }\n      ]\n    }\n  ]\n}",
+        "role": "assistant",
+        "provider_specific_fields": {
+          "reasoning": null,
+          "refusal": null
+        }
+      },
+      "provider_specific_fields": {
+        "token_ids": null,
+        "routed_experts": null,
+        "stop_reason": null
+      }
+    }
+  ],
+  "usage": {
+    "completion_tokens": 873,
+    "prompt_tokens": 1225,
+    "total_tokens": 2098
+  }
+}

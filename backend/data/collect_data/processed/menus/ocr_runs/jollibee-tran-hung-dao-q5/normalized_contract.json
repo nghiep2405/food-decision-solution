@@ -1,0 +1,190 @@
+{
+  "restaurantId": "jollibee-tran-hung-dao-q5",
+  "menuVersionId": "menu-jollibee-tran-hung-dao-q5-2026-12-10-v1",
+  "sourceType": "ocr_visual",
+  "updatedAt": null,
+  "confidence": null,
+  "verificationStatus": "unverified",
+  "items": [
+    {
+      "id": "5ce71475-e63b-43b3-b9de-6dc9ae0c809f",
+      "category": "GÀ SỐT CAY & CƠM",
+      "name": "Gà Sốt Cay",
+      "normalizedName": "ga-sot-cay",
+      "description": "02 Miếng",
+      "availability": "unknown",
+      "confidence": 0.95,
+      "verificationStatus": "unverified",
+      "variants": [
+        {
+          "id": "7fb240f5-e026-4100-87fe-ff9c2a567085",
+          "name": "02 Miếng",
+          "price": 90000,
+          "priceRange": null,
+          "currency": "VND",
+          "confidence": 0.95,
+          "verificationStatus": "unverified"
+        },
+        {
+          "id": "9ebb3b6e-7382-484d-b33f-b1b0323c41e0",
+          "name": "01 Miếng",
+          "price": 55000,
+          "priceRange": null,
+          "currency": "VND",
+          "confidence": 0.95,
+          "verificationStatus": "unverified"
+        },
+        {
+          "id": "57b924da-853e-4aff-9372-729a0470da58",
+          "name": "02 Miếng",
+          "price": 70000,
+          "priceRange": null,
+          "currency": "VND",
+          "confidence": 0.95,
+          "verificationStatus": "unverified"
+        },
+        {
+          "id": "21927bde-ec2b-45bf-9a58-7a475558f730",
+          "name": "01 Miếng",
+          "price": 35000,
+          "priceRange": null,
+          "currency": "VND",
+          "confidence": 0.95,
+          "verificationStatus": "unverified"
+        }
+      ]
+    },
+    {
+      "id": "202fdc48-b184-4d63-9f71-21456cba243e",
+      "category": "GÀ SỐT CAY & CƠM",
+      "name": "Cơm Gà Sốt Cay",
+      "normalizedName": "com-ga-sot-cay",
+      "description": "01 Cơm",
+      "availability": "unknown",
+      "confidence": 0.95,
+      "verificationStatus": "unverified",
+      "variants": [
+        {
+          "id": "3850a936-e1d8-41c3-858d-46a7cdefa0de",
+          "name": "01 Cơm",
+          "price": 60000,
+          "priceRange": null,
+          "currency": "VND",
+          "confidence": 0.95,
+          "verificationStatus": "unverified"
+        }
+      ]
+    },
+    {
+      "id": "5f788be4-1fe6-41c4-96b3-4028e8805390",
+      "category": "GÀ GIÒN VUI VẺ",
+      "name": "Gà Giòn Vui Vẻ",
+      "normalizedName": "ga-gion-vui-ve",
+      "description": "02 Miếng",
+      "availability": "unknown",
+      "confidence": 0.95,
+      "verificationStatus": "unverified",
+      "variants": [
+        {
+          "id": "be99ffa3-bf59-4ff9-a93a-f8b36dc22592",
+          "name": "02 Miếng",
+          "price": 86000,
+          "priceRange": null,
+          "currency": "VND",
+          "confidence": 0.95,
+          "verificationStatus": "unverified"
+        },
+        {
+          "id": "e5ec1aaf-d387-41a0-9fb8-f550c3615a9b",
+          "name": "01 Miếng",
+          "price": 53000,
+          "priceRange": null,
+          "currency": "VND",
+          "confidence": 0.95,
+          "verificationStatus": "unverified"
+        },
+        {
+          "id": "6929dd01-0e6b-47fa-bb30-c37ab43dc1a0",
+          "name": "02 Miếng",
+          "price": 66000,
+          "priceRange": null,
+          "currency": "VND",
+          "confidence": 0.95,
+          "verificationStatus": "unverified"
+        },
+        {
+          "id": "77f43c74-29eb-43df-bde1-49c688afbef8",
+          "name": "01 Miếng",
+          "price": 33000,
+          "priceRange": null,
+          "currency": "VND",
+          "confidence": 0.95,
+          "verificationStatus": "unverified"
+        }
+      ]
+    },
+    {
+      "id": "27ce26f8-fd66-4731-a7a6-12729fd495e8",
+      "category": "GÀ GIÒN VUI VẺ",
+      "name": "Cơm Gà Giòn",
+      "normalizedName": "com-ga-gion",
+      "description": "01 Cơm",
+      "availability": "unknown",
+      "confidence": 0.95,
+      "verificationStatus": "unverified",
+      "variants": [
+        {
+          "id": "971e697e-8d9f-4e46-b62f-4f80d98421df",
+          "name": "01 Cơm",
+          "price": 58000,
+          "priceRange": null,
+          "currency": "VND",
+          "confidence": 0.95,
+          "verificationStatus": "unverified"
+        }
+      ]
+    },
+    {
+      "id": "b52b1ba2-f22f-4862-9284-88303e34eba4",
+      "category": "ĂN NGON THẢ GA",
+      "name": "Set Ăn Ngon Thả Ga",
+      "normalizedName": "set-an-ngon-tha-ga",
+      "description": "Gà, mì, khoai, trà",
+      "availability": "unknown",
+      "confidence": 0.9,
+      "verificationStatus": "unverified",
+      "variants": [
+        {
+          "id": "acad7e73-9530-4607-9967-985558b49b8f",
+          "name": "Mặc định",
+          "price": 145000,
+          "priceRange": null,
+          "currency": "VND",
+          "confidence": 0.9,
+          "verificationStatus": "unverified"
+        }
+      ]
+    },
+    {
+      "id": "48cb45e8-e1de-40c4-839d-cc46c4d2c8d6",
+      "category": "ĂN NGON THẢ GA",
+      "name": "Set Ăn Ngon Thả Ga",
+      "normalizedName": "set-an-ngon-tha-ga",
+      "description": "Gà, mì, khoai, trà",
+      "availability": "unknown",
+      "confidence": 0.9,
+      "verificationStatus": "unverified",
+      "variants": [
+        {
+          "id": "f36a43c6-eb72-47c0-8866-6e692f8230c2",
+          "name": "Mặc định",
+          "price": 185000,
+          "priceRange": null,
+          "currency": "VND",
+          "confidence": 0.9,
+          "verificationStatus": "unverified"
+        }
+      ]
+    }
+  ]
+}

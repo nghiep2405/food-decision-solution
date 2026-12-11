@@ -1,0 +1,14 @@
+{
+  "restaurant_id": "pho-nhat-quan-q1",
+  "asset_path": "raw/menu-assets/district-1/pho-nhat-quan-q1__2026-12-10__01.png",
+  "asset_sha256": "6b5319f3cf0a4735b328147df38b32324020fe3cfe0eac5a38c9a6331f40f1d0",
+  "submitted_asset_path": "processed/menu_assets_for_ocr/pho-nhat-quan-q1__visual-full.jpg",
+  "submitted_asset_sha256": "d9e551e7c21ec8c47646c4e060226577a8cd41d1e8e383ed2b73f9d4a1968296",
+  "preprocessing": "full-image JPEG quality 85; maximum 1600x1600; no crop",
+  "method": "visual-full",
+  "model": "Qwen-27B",
+  "prompt_version": "visual-v1-representative-max10",
+  "run_at": "2026-12-10T13:17:29.373368+00:00",
+  "latency_ms": 37053.77,
+  "status": "success"
+}

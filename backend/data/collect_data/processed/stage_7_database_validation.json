@@ -1,0 +1,28 @@
+{
+  "database_path": "C:\\Users\\ADMIN\\OneDrive - VNU-HCMUS\\TuDuyTinhToan\\lab\\food-decision-solution\\backend\\data\\food_decision.db",
+  "valid": true,
+  "table_counts": {
+    "restaurants": 20,
+    "restaurant_hours": 140,
+    "restaurant_tags": 61,
+    "menu_versions": 20,
+    "menu_items": 151,
+    "menu_item_variants": 193,
+    "reviews": 360
+  },
+  "district_counts": {
+    "Quận 1": 10,
+    "Quận 5": 10
+  },
+  "review_distribution": {
+    "minimum": 18,
+    "maximum": 18
+  },
+  "invalid_active_menu_restaurant_ids": [],
+  "missing_active_menu_restaurant_ids": [],
+  "duplicate_external_ids": [],
+  "invalid_coordinate_count": 0,
+  "invalid_price_count": 0,
+  "foreign_key_errors": [],
+  "errors": []
+}

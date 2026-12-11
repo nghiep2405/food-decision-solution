@@ -1,0 +1,31 @@
+{
+  "id": "chatcmpl-acbb6ea3e2584407",
+  "created": 1796908613,
+  "model": "Qwen-27B",
+  "object": "chat.completion",
+  "system_fingerprint": "vllm-0.28.0-tp2-ef742475",
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "{\n  \"items\": [\n    {\n      \"dishName\": \"LU07. Kanpachi Shio Yaki\",\n      \"normalizedName\": \"LU07. Kanpachi Shio Yaki\",\n      \"category\": null,\n      \"description\": \"Cá Cam Nướng muối tỏi\",\n      \"confidence\": null,\n      \"variants\": [\n        {\n          \"name\": \"Mặc định\",\n          \"price\": 55000,\n          \"priceMin\": null,\n          \"priceMax\": null,\n          \"currency\": \"VND\",\n          \"confidence\": null\n        }\n      ]\n    },\n    {\n      \"dishName\": \"LU08. Kanpachi Terry Yaki\",\n      \"normalizedName\": \"LU08. Kanpachi Terry Yaki\",\n      \"category\": null,\n      \"description\": \"Cá Cam sốt Terry Nhật\",\n      \"confidence\": null,\n      \"variants\": [\n        {\n          \"name\": \"Mặc định\",\n          \"price\": 60000,\n          \"priceMin\": null,\n          \"priceMax\": null,\n          \"currency\": \"VND\",\n          \"confidence\": null\n        }\n      ]\n    },\n    {\n      \"dishName\": \"LU09. Saba Shio Yaki\",\n      \"normalizedName\": \"LU09. Saba Shio Yaki\",\n      \"category\": null,\n      \"description\": \"Cá Saba nướng muối tỏi\",\n      \"confidence\": null,\n      \"variants\": [\n        {\n          \"name\": \"Mặc định\",\n          \"price\": 55000,\n          \"priceMin\": null,\n          \"priceMax\": null,\n          \"currency\": \"VND\",\n          \"confidence\": null\n        }\n      ]\n    },\n    {\n      \"dishName\": \"LU10. Saba Terry Yaki\",\n      \"normalizedName\": \"LU10. Saba Terry Yaki\",\n      \"category\": null,\n      \"description\": \"Cá Saba sốt terry Nhật\",\n      \"confidence\": null,\n      \"variants\": [\n        {\n          \"name\": \"Mặc định\",\n          \"price\": 60000,\n          \"priceMin\": null,\n          \"priceMax\": null,\n          \"currency\": \"VND\",\n          \"confidence\": null\n        }\n      ]\n    },\n    {\n      \"dishName\": \"LU11. Saikoro Steak\",\n      \"normalizedName\": \"LU11. Saikoro Steak\",\n      \"category\": null,\n      \"description\": \"Bò áp chảo rượu vang\",\n      \"confidence\": null,\n      \"variants\": [\n        {\n          \"name\": \"Mặc định\",\n          \"price\": 75000,\n          \"priceMin\": null,\n          \"priceMax\": null,\n          \"currency\": \"VND\",\n          \"confidence\": null\n        }\n      ]\n    },\n    {\n      \"dishName\": \"LU12. Onigiri-Udon\",\n      \"normalizedName\": \"LU12. Onigiri-Udon\",\n      \"category\": null,\n      \"description\": \"Cơm nắm cá hồi & mì Nhật\",\n      \"confidence\": null,\n      \"variants\": [\n        {\n          \"name\": \"Mặc định\",\n          \"price\": 85000,\n          \"priceMin\": null,\n          \"priceMax\": null,\n          \"currency\": \"VND\",\n          \"confidence\": null\n        }\n      ]\n    }\n  ]\n}",
+        "role": "assistant",
+        "provider_specific_fields": {
+          "reasoning": null,
+          "refusal": null
+        }
+      },
+      "provider_specific_fields": {
+        "token_ids": null,
+        "routed_experts": null,
+        "stop_reason": null
+      }
+    }
+  ],
+  "usage": {
+    "completion_tokens": 835,
+    "prompt_tokens": 1217,
+    "total_tokens": 2052
+  }
+}

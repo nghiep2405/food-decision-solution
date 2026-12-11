@@ -1,0 +1,31 @@
+{
+  "id": "chatcmpl-84bd62bda7c7912b",
+  "created": 1796896179,
+  "model": "Qwen-27B",
+  "object": "chat.completion",
+  "system_fingerprint": "vllm-0.28.0-tp2-ef742475",
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "{\n  \"items\": [\n    {\n      \"dishName\": \"4 Mushroom\",\n      \"normalizedName\": \"4 Mushroom\",\n      \"category\": \"Vegetarian Pizza\",\n      \"description\": \"4 loại nấm\",\n      \"confidence\": 1.0,\n      \"variants\": [\n        {\n          \"name\": \"Mặc định\",\n          \"price\": 198000,\n          \"priceMin\": null,\n          \"priceMax\": null,\n          \"currency\": \"VND\",\n          \"confidence\": 1.0\n        }\n      ]\n    },\n    {\n      \"dishName\": \"Kale with House-made Lemon Ricotta with olive and caper sauce\",\n      \"normalizedName\": \"Kale with House-made Lemon Ricotta with olive and caper sauce\",\n      \"category\": \"Vegetarian Pizza\",\n      \"description\": \"Rau cải xoăn kèm phô mai ricotta chanh nhà làm với ô liu và nước sốt hoa\",\n      \"confidence\": 1.0,\n      \"variants\": [\n        {\n          \"name\": \"Mặc định\",\n          \"price\": 188000,\n          \"priceMin\": null,\n          \"priceMax\": null,\n          \"currency\": \"VND\",\n          \"confidence\": 1.0\n        }\n      ]\n    },\n    {\n      \"dishName\": \"Zucchini Basil with House-made Lactic Cheese\",\n      \"normalizedName\": \"Zucchini Basil with House-made Lactic Cheese\",\n      \"category\": \"Vegetarian Pizza\",\n      \"description\": \"Xốt bí ngồi quốc tây với phô mai Lactic nhà làm\",\n      \"confidence\": 1.0,\n      \"variants\": [\n        {\n          \"name\": \"Mặc định\",\n          \"price\": 188000,\n          \"priceMin\": null,\n          \"priceMax\": null,\n          \"currency\": \"VND\",\n          \"confidence\": 0.9\n        }\n      ]\n    },\n    {\n      \"dishName\": \"Eggplant Margherita\",\n      \"normalizedName\": \"Eggplant Margherita\",\n      \"category\": \"Vegetarian Pizza\",\n      \"description\": \"Margherita cà tím nướng\",\n      \"confidence\": 1.0,\n      \"variants\": [\n        {\n          \"name\": \"Mặc định\",\n          \"price\": 198000,\n          \"priceMin\": null,\n          \"priceMax\": null,\n          \"currency\": \"VND\",\n          \"confidence\": 1.0\n        }\n      ]\n    },\n    {\n      \"dishName\": \"Margherita\",\n      \"normalizedName\": \"Margherita\",\n      \"category\": \"Vegetarian Pizza\",\n      \"description\": null,\n      \"confidence\": 1.0,\n      \"variants\": [\n        {\n          \"name\": \"Mặc định\",\n          \"price\": 160000,\n          \"priceMin\": null,\n          \"priceMax\": null,\n          \"currency\": \"VND\",\n          \"confidence\": 1.0\n        }\n      ]\n    }\n  ]\n}",
+        "role": "assistant",
+        "provider_specific_fields": {
+          "reasoning": null,
+          "refusal": null
+        }
+      },
+      "provider_specific_fields": {
+        "token_ids": null,
+        "routed_experts": null,
+        "stop_reason": null
+      }
+    }
+  ],
+  "usage": {
+    "completion_tokens": 734,
+    "prompt_tokens": 1731,
+    "total_tokens": 2465
+  }
+}

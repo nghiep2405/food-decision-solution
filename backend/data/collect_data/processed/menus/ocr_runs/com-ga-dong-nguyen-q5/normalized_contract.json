@@ -1,0 +1,229 @@
+{
+  "restaurantId": "com-ga-dong-nguyen-q5",
+  "menuVersionId": "menu-com-ga-dong-nguyen-q5-2026-12-10-v1",
+  "sourceType": "ocr_visual",
+  "updatedAt": null,
+  "confidence": null,
+  "verificationStatus": "unverified",
+  "items": [
+    {
+      "id": "22e4d5a7-c035-45aa-88c7-8c0b88a601c9",
+      "category": "Beverages",
+      "name": "CÀ PHÊ (Đá / Nóng)",
+      "normalizedName": "ca phe da nong",
+      "description": "Vietnamese coffee (Iced / Hot)",
+      "availability": "unknown",
+      "confidence": 1.0,
+      "verificationStatus": "unverified",
+      "variants": [
+        {
+          "id": "ad84e8ca-04fb-486c-ac98-7b82b39d4e4b",
+          "name": "Mặc định",
+          "price": 25000,
+          "priceRange": null,
+          "currency": "VND",
+          "confidence": 1.0,
+          "verificationStatus": "unverified"
+        }
+      ]
+    },
+    {
+      "id": "f1b2b0e1-73cd-4ea2-928b-273f1cd25e42",
+      "category": "Beverages",
+      "name": "CÀ PHÊ SỮA (Đá / Nóng)",
+      "normalizedName": "ca phe sua da nong",
+      "description": "Vietnamese milk coffee (Iced / Hot)",
+      "availability": "unknown",
+      "confidence": 1.0,
+      "verificationStatus": "unverified",
+      "variants": [
+        {
+          "id": "4e08441b-cce7-46d8-ad85-a086c4afef07",
+          "name": "Mặc định",
+          "price": 30000,
+          "priceRange": null,
+          "currency": "VND",
+          "confidence": 1.0,
+          "verificationStatus": "unverified"
+        }
+      ]
+    },
+    {
+      "id": "65a979a8-5af9-4540-b959-cae56f9bcb40",
+      "category": "Beverages",
+      "name": "TRÀ BÔNG CÚC MẬT ONG",
+      "normalizedName": "tra bong cuc mat ong",
+      "description": "Chrysanthemum tea with honey",
+      "availability": "unknown",
+      "confidence": 1.0,
+      "verificationStatus": "unverified",
+      "variants": [
+        {
+          "id": "038c7e94-9994-4f5c-834e-b2d8e1fc8cc0",
+          "name": "Mặc định",
+          "price": 45000,
+          "priceRange": null,
+          "currency": "VND",
+          "confidence": 1.0,
+          "verificationStatus": "unverified"
+        }
+      ]
+    },
+    {
+      "id": "0bcca8b4-45cf-4111-9d0f-0620707e6e1a",
+      "category": "Beverages",
+      "name": "TRÀ BÁT BỬU ĐƯỜNG PHÈN",
+      "normalizedName": "tra bat buu duong phen",
+      "description": "Eight Treasures Herbal Tea",
+      "availability": "unknown",
+      "confidence": 1.0,
+      "verificationStatus": "unverified",
+      "variants": [
+        {
+          "id": "738818f6-76b0-4e58-9276-c5a5223488b1",
+          "name": "Mặc định",
+          "price": 45000,
+          "priceRange": null,
+          "currency": "VND",
+          "confidence": 1.0,
+          "verificationStatus": "unverified"
+        }
+      ]
+    },
+    {
+      "id": "d686f9a9-e741-4718-8c19-2ff36d44e93f",
+      "category": "Beverages",
+      "name": "DỪA TƯƠI",
+      "normalizedName": "dua tuoi",
+      "description": "Coconut",
+      "availability": "unknown",
+      "confidence": 1.0,
+      "verificationStatus": "unverified",
+      "variants": [
+        {
+          "id": "ec34aa64-98c3-4bc7-99a3-6f48b170bb6f",
+          "name": "Mặc định",
+          "price": 32000,
+          "priceRange": null,
+          "currency": "VND",
+          "confidence": 1.0,
+          "verificationStatus": "unverified"
+        }
+      ]
+    },
+    {
+      "id": "84433c8b-4515-4bc3-a95b-861f8df2e01c",
+      "category": "Beverages",
+      "name": "NƯỚC ÉP TRÁI CÂY TƯƠI",
+      "normalizedName": "nuoc ep trai cay tuoi",
+      "description": "Fresh Fruit Juice (Lime / Orange / Watermelon / Passion Fruit / Kumquat)",
+      "availability": "unknown",
+      "confidence": 1.0,
+      "verificationStatus": "unverified",
+      "variants": [
+        {
+          "id": "c8e1260e-ead3-466d-ae6a-62c1258bfc4b",
+          "name": "Mặc định",
+          "price": 35000,
+          "priceRange": null,
+          "currency": "VND",
+          "confidence": 1.0,
+          "verificationStatus": "unverified"
+        }
+      ]
+    },
+    {
+      "id": "ca66a9f6-8842-40cc-b868-6ed6829b7d1f",
+      "category": "Beverages",
+      "name": "BIA TIGER / BIA 333",
+      "normalizedName": "bia tiger bia 333",
+      "description": "Tiger beer / 333 beer",
+      "availability": "unknown",
+      "confidence": 1.0,
+      "verificationStatus": "unverified",
+      "variants": [
+        {
+          "id": "e3d4d007-8056-48e9-9396-565082cab04d",
+          "name": "Mặc định",
+          "price": 25000,
+          "priceRange": null,
+          "currency": "VND",
+          "confidence": 1.0,
+          "verificationStatus": "unverified"
+        }
+      ]
+    },
+    {
+      "id": "81a79eb6-6bc6-4225-b131-78097d712764",
+      "category": "Beverages",
+      "name": "BIA HEINEKEN",
+      "normalizedName": "bia heineken",
+      "description": "Heineken beer",
+      "availability": "unknown",
+      "confidence": 1.0,
+      "verificationStatus": "unverified",
+      "variants": [
+        {
+          "id": "61316d22-b109-49f0-a652-9b9b8c7fdd9d",
+          "name": "Mặc định",
+          "price": 35000,
+          "priceRange": null,
+          "currency": "VND",
+          "confidence": 1.0,
+          "verificationStatus": "unverified"
+        }
+      ]
+    },
+    {
+      "id": "9df72a25-740a-4aeb-991a-2125840b5ae9",
+      "category": "Dessert",
+      "name": "RAU CÂU BÔNG CÚC KỲ TỬ",
+      "normalizedName": "rau cau bong cuc ky tu",
+      "description": "Chrysanthemum & wolfberry jelly",
+      "availability": "unknown",
+      "confidence": 1.0,
+      "verificationStatus": "unverified",
+      "variants": [
+        {
+          "id": "a6536640-d9f8-4e34-a333-a40f18db452e",
+          "name": "Phần 1 cái",
+          "price": 10000,
+          "priceRange": null,
+          "currency": "VND",
+          "confidence": 1.0,
+          "verificationStatus": "unverified"
+        },
+        {
+          "id": "1f8cb1a1-21c2-451f-800d-f7fe68636979",
+          "name": "Combo 3 cái",
+          "price": 25000,
+          "priceRange": null,
+          "currency": "VND",
+          "confidence": 1.0,
+          "verificationStatus": "unverified"
+        }
+      ]
+    },
+    {
+      "id": "6d4bb53b-862e-47f9-9e7f-f4ec0ae819e5",
+      "category": "Dessert",
+      "name": "SỮA CHUA ĐÁ",
+      "normalizedName": "sua chua da",
+      "description": "Yogurt shake (Original; Blueberry; Raspberry; Passion Fruit)",
+      "availability": "unknown",
+      "confidence": 1.0,
+      "verificationStatus": "unverified",
+      "variants": [
+        {
+          "id": "688065c3-473b-4854-b637-95fe5cbdc646",
+          "name": "Mặc định",
+          "price": 35000,
+          "priceRange": null,
+          "currency": "VND",
+          "confidence": 1.0,
+          "verificationStatus": "unverified"
+        }
+      ]
+    }
+  ]
+}

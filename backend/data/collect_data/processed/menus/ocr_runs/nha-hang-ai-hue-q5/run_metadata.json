@@ -1,0 +1,14 @@
+{
+  "restaurant_id": "nha-hang-ai-hue-q5",
+  "asset_path": "raw/menu-assets/district-5/nha-hang-ai-hue-q5__2026-12-10__01.jpg",
+  "asset_sha256": "6453a7573e8bb8f0a627ba23c40d466ceea88495ef607ca42558d39e2f2f2700",
+  "submitted_asset_path": "processed/menu_assets_for_ocr/nha-hang-ai-hue-q5__visual-full.jpg",
+  "submitted_asset_sha256": "45ae5b52aa38d035655bf6be05619399fe6b62ed9107d3d533d2d0c1fea5e57a",
+  "preprocessing": "full-image JPEG quality 85; maximum 1600x1600; no crop",
+  "method": "visual-full",
+  "model": "Qwen-27B",
+  "prompt_version": "visual-v1-representative-max10",
+  "run_at": "2026-12-10T13:21:08.352027+00:00",
+  "latency_ms": 65747.96,
+  "status": "success"
+}

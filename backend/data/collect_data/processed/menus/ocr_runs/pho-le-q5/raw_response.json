@@ -1,0 +1,31 @@
+{
+  "id": "chatcmpl-b427927f2c2be41b",
+  "created": 1796908952,
+  "model": "Qwen-27B",
+  "object": "chat.completion",
+  "system_fingerprint": "vllm-0.28.0-tp2-ef742475",
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "{\n  \"items\": [\n    {\n      \"dishName\": \"PHỞ THẬP CẢM\",\n      \"normalizedName\": \"Phở Thập Cảm\",\n      \"category\": null,\n      \"description\": \"Miscellaneous\",\n      \"confidence\": null,\n      \"variants\": [\n        {\n          \"name\": \"Mặc định\",\n          \"price\": 100000,\n          \"priceMin\": null,\n          \"priceMax\": null,\n          \"currency\": \"VND\",\n          \"confidence\": null\n        }\n      ]\n    },\n    {\n      \"dishName\": \"PHỞ BÒ VIÊN\",\n      \"normalizedName\": \"Phở Bò Viên\",\n      \"category\": null,\n      \"description\": \"Meatballs Noodles\",\n      \"confidence\": null,\n      \"variants\": [\n        {\n          \"name\": \"Mặc định\",\n          \"price\": 90000,\n          \"priceMin\": null,\n          \"priceMax\": null,\n          \"currency\": \"VND\",\n          \"confidence\": null\n        }\n      ]\n    },\n    {\n      \"dishName\": \"PHỞ TÁI VIÊN\",\n      \"normalizedName\": \"Phở Tái Viên\",\n      \"category\": null,\n      \"description\": \"Filet Mignon & Meatballs Noodles\",\n      \"confidence\": null,\n      \"variants\": [\n        {\n          \"name\": \"Mặc định\",\n          \"price\": 90000,\n          \"priceMin\": null,\n          \"priceMax\": null,\n          \"currency\": \"VND\",\n          \"confidence\": null\n        }\n      ]\n    },\n    {\n      \"dishName\": \"PHỞ NAM VIÊN\",\n      \"normalizedName\": \"Phở Nam Viên\",\n      \"category\": null,\n      \"description\": \"Brisket & Meatballs Noodles\",\n      \"confidence\": null,\n      \"variants\": [\n        {\n          \"name\": \"Mặc định\",\n          \"price\": 90000,\n          \"priceMin\": null,\n          \"priceMax\": null,\n          \"currency\": \"VND\",\n          \"confidence\": null\n        }\n      ]\n    },\n    {\n      \"dishName\": \"PHỞ TÁI\",\n      \"normalizedName\": \"Phở Tái\",\n      \"category\": null,\n      \"description\": \"Filet Mignon Noodles\",\n      \"confidence\": null,\n      \"variants\": [\n        {\n          \"name\": \"Mặc định\",\n          \"price\": 90000,\n          \"priceMin\": null,\n          \"priceMax\": null,\n          \"currency\": \"VND\",\n          \"confidence\": null\n        }\n      ]\n    },\n    {\n      \"dishName\": \"PHỞ NAM\",\n      \"normalizedName\": \"Phở Nam\",\n      \"category\": null,\n      \"description\": \"Brisket Noodles\",\n      \"confidence\": null,\n      \"variants\": [\n        {\n          \"name\": \"Mặc định\",\n          \"price\": 90000,\n          \"priceMin\": null,\n          \"priceMax\": null,\n          \"currency\": \"VND\",\n          \"confidence\": null\n        }\n      ]\n    },\n    {\n      \"dishName\": \"PHỞ TÁI NAM\",\n      \"normalizedName\": \"Phở Tái Nam\",\n      \"category\": null,\n      \"description\": \"Filet Mignon & Brisket Noodles\",\n      \"confidence\": null,\n      \"variants\": [\n        {\n          \"name\": \"Mặc định\",\n          \"price\": 90000,\n          \"priceMin\": null,\n          \"priceMax\": null,\n          \"currency\": \"VND\",\n          \"confidence\": null\n        }\n      ]\n    }\n  ]\n}",
+        "role": "assistant",
+        "provider_specific_fields": {
+          "reasoning": null,
+          "refusal": null
+        }
+      },
+      "provider_specific_fields": {
+        "token_ids": null,
+        "routed_experts": null,
+        "stop_reason": null
+      }
+    }
+  ],
+  "usage": {
+    "completion_tokens": 906,
+    "prompt_tokens": 1112,
+    "total_tokens": 2018
+  }
+}

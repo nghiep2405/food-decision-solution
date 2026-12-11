@@ -1,0 +1,31 @@
+{
+  "id": "chatcmpl-a4bc3898a359b903",
+  "created": 1796896214,
+  "model": "Qwen-27B",
+  "object": "chat.completion",
+  "system_fingerprint": "vllm-0.28.0-tp2-ef742475",
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "{\n  \"items\": [\n    {\n      \"dishName\": \"NHÂN LẨU CỐT XƯƠNG KHÔ CUA\",\n      \"normalizedName\": \"Nhân lẩu cốt xương khô cua\",\n      \"category\": \"PHẦN DÙNG THÊM\",\n      \"description\": \"MIXED IN-POT IN HOTPOT (WITH/OUT CRAB)\",\n      \"confidence\": 1.0,\n      \"variants\": [\n        {\n          \"name\": \"Mặc định\",\n          \"price\": 187000,\n          \"priceMin\": null,\n          \"priceMax\": null,\n          \"currency\": \"VND\",\n          \"confidence\": 1.0\n        }\n      ]\n    },\n    {\n      \"dishName\": \"CUA NGUYÊN CON\",\n      \"normalizedName\": \"Cua nguyên con\",\n      \"category\": \"PHẦN DÙNG THÊM\",\n      \"description\": \"WHOLE CRAB\",\n      \"confidence\": 1.0,\n      \"variants\": [\n        {\n          \"name\": \"Mặc định\",\n          \"price\": 94000,\n          \"priceMin\": null,\n          \"priceMax\": null,\n          \"currency\": \"VND\",\n          \"confidence\": 1.0\n        }\n      ]\n    },\n    {\n      \"dishName\": \"RIÊU CUA\",\n      \"normalizedName\": \"Riêu cua\",\n      \"category\": \"PHẦN DÙNG THÊM\",\n      \"description\": \"CRAB TOMALLEY STOCK\",\n      \"confidence\": 1.0,\n      \"variants\": [\n        {\n          \"name\": \"Mặc định\",\n          \"price\": 35000,\n          \"priceMin\": null,\n          \"priceMax\": null,\n          \"currency\": \"VND\",\n          \"confidence\": 1.0\n        }\n      ]\n    },\n    {\n      \"dishName\": \"CHẢ CUA\",\n      \"normalizedName\": \"Chả cua\",\n      \"category\": \"PHẦN DÙNG THÊM\",\n      \"description\": \"VIETNAMESE CRAB CAKE\",\n      \"confidence\": 1.0,\n      \"variants\": [\n        {\n          \"name\": \"Mặc định\",\n          \"price\": 55000,\n          \"priceMin\": null,\n          \"priceMax\": null,\n          \"currency\": \"VND\",\n          \"confidence\": 1.0\n        }\n      ]\n    },\n    {\n      \"dishName\": \"RAU THẬP CẨM LỚN\",\n      \"normalizedName\": \"Rau thập cẩm lớn\",\n      \"category\": \"PHẦN DÙNG THÊM\",\n      \"description\": \"MIXED VEGETABLES (L)\",\n      \"confidence\": 1.0,\n      \"variants\": [\n        {\n          \"name\": \"Mặc định\",\n          \"price\": 73000,\n          \"priceMin\": null,\n          \"priceMax\": null,\n          \"currency\": \"VND\",\n          \"confidence\": 1.0\n        }\n      ]\n    },\n    {\n      \"dishName\": \"CHẢ ỐC\",\n      \"normalizedName\": \"Chả ốc\",\n      \"category\": \"PHẦN DÙNG THÊM\",\n      \"description\": \"VIETNAMESE ESCARGOT CAKE\",\n      \"confidence\": 1.0,\n      \"variants\": [\n        {\n          \"name\": \"Mặc định\",\n          \"price\": 55000,\n          \"priceMin\": null,\n          \"priceMax\": null,\n          \"currency\": \"VND\",\n          \"confidence\": 1.0\n        }\n      ]\n    },\n    {\n      \"dishName\": \"MỖNG TƠI\",\n      \"normalizedName\": \"Mỏng tỏi\",\n      \"category\": \"PHẦN DÙNG THÊM\",\n      \"description\": \"RED VINE SPINACH (MALAYAN SPINACH)\",\n      \"confidence\": 1.0,\n      \"variants\": [\n        {\n          \"name\": \"Mặc định\",\n          \"price\": 31000,\n          \"priceMin\": null,\n          \"priceMax\": null,\n          \"currency\": \"VND\",\n          \"confidence\": 1.0\n        }\n      ]\n    },\n    {\n      \"dishName\": \"BÁNH BÀ\",\n      \"normalizedName\": \"Bánh bà\",\n      \"category\": \"PHẦN DÙNG THÊM\",\n      \"description\": \"THICK RICE NOODLES\",\n      \"confidence\": 1.0,\n      \"variants\": [\n        {\n          \"name\": \"Mặc định\",\n          \"price\": 21000,\n          \"priceMin\": null,\n          \"priceMax\": null,\n          \"currency\": \"VND\",\n          \"confidence\": 1.0\n        }\n      ]\n    },\n    {\n      \"dishName\": \"NƯỚC LẨU 1/2 LIT\",\n      \"normalizedName\": \"Nước lẩu 1/2 lít\",\n      \"category\": \"PHẦN DÙNG THÊM\",\n      \"description\": \"BROTH 1/2 LITRE\",\n      \"confidence\": 1.0,\n      \"variants\": [\n        {\n          \"name\": \"Mặc định\",\n          \"price\": 40000,\n          \"priceMin\": null,\n          \"priceMax\": null,\n          \"currency\": \"VND\",\n          \"confidence\": 1.0\n        }\n      ]\n    }\n  ]\n}",
+        "role": "assistant",
+        "provider_specific_fields": {
+          "reasoning": null,
+          "refusal": null
+        }
+      },
+      "provider_specific_fields": {
+        "token_ids": null,
+        "routed_experts": null,
+        "stop_reason": null
+      }
+    }
+  ],
+  "usage": {
+    "completion_tokens": 1296,
+    "prompt_tokens": 1200,
+    "total_tokens": 2496
+  }
+}

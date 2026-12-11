@@ -1,0 +1,417 @@
+{
+  "generated_at": "2026-12-10T09:31:37.616333+00:00",
+  "manifest": "menu_asset_manifest.csv",
+  "rules": {
+    "one_image_per_restaurant": true,
+    "allowed_formats": [
+      "JPEG",
+      "PNG",
+      "WEBP"
+    ],
+    "maximum_size_bytes": 10485760,
+    "recommended_minimum_short_side_pixels": 720,
+    "ocr_permission_statuses": [
+      "academic_reference_only",
+      "cleared"
+    ]
+  },
+  "summary": {
+    "restaurant_count": 20,
+    "asset_present_count": 20,
+    "technically_valid_count": 20,
+    "ready_for_ocr_count": 20,
+    "distribution_cleared_count": 0,
+    "missing_count": 0,
+    "counts_by_source_status": {
+      "user_provided_asset_collected": 9,
+      "third_party_menu_collected": 11
+    },
+    "duplicate_checksum_count": 0
+  },
+  "duplicate_checksums": {},
+  "restaurants": [
+    {
+      "restaurant_id": "banh-mi-huynh-hoa-q1",
+      "name": "Bánh Mì Huynh Hoa",
+      "district": "Quận 1",
+      "source_status": "user_provided_asset_collected",
+      "permission_status": "academic_reference_only",
+      "asset": {
+        "path": "raw/menu-assets/district-1/banh-mi-huynh-hoa-q1__2026-12-10__01.png",
+        "size_bytes": 854959,
+        "format": "PNG",
+        "width": 642,
+        "height": 1033,
+        "sha256": "6926958fa9c5210648d46a52404b5a1a70b4abace0d09a314fd8462b81a7e479"
+      },
+      "errors": [],
+      "warnings": [
+        "academic_use_only_do_not_redistribute",
+        "short_side_below_720_px_review_readability"
+      ]
+    },
+    {
+      "restaurant_id": "bep-me-in-q1",
+      "name": "Bếp Mẹ Ỉn",
+      "district": "Quận 1",
+      "source_status": "user_provided_asset_collected",
+      "permission_status": "academic_reference_only",
+      "asset": {
+        "path": "raw/menu-assets/district-1/bep-me-in-q1__2026-12-10__01.png",
+        "size_bytes": 1098728,
+        "format": "PNG",
+        "width": 730,
+        "height": 934,
+        "sha256": "5e3e1f30a322fa05ff79c4c10d898a7294be44c47e4af9b21cc54824885aa672"
+      },
+      "errors": [],
+      "warnings": [
+        "academic_use_only_do_not_redistribute"
+      ]
+    },
+    {
+      "restaurant_id": "com-ga-tam-ky-hong-nga-q1",
+      "name": "Cơm Gà Tam Kỳ Hồng Nga",
+      "district": "Quận 1",
+      "source_status": "user_provided_asset_collected",
+      "permission_status": "academic_reference_only",
+      "asset": {
+        "path": "raw/menu-assets/district-1/com-ga-tam-ky-hong-nga-q1__2026-12-10__01.png",
+        "size_bytes": 1823389,
+        "format": "PNG",
+        "width": 1191,
+        "height": 892,
+        "sha256": "7de54f8fc8be2cd48d0e333c8bb06ede90e9797274eba5996f8dbd2a633d1f09"
+      },
+      "errors": [],
+      "warnings": [
+        "academic_use_only_do_not_redistribute"
+      ]
+    },
+    {
+      "restaurant_id": "pizza-4p-s-thu-khoa-huan-q1",
+      "name": "Pizza 4P's - Thủ Khoa Huân",
+      "district": "Quận 1",
+      "source_status": "third_party_menu_collected",
+      "permission_status": "academic_reference_only",
+      "asset": {
+        "path": "raw/menu-assets/district-1/pizza-4p-s-thu-khoa-huan-q1__2026-12-10__01.jpg",
+        "size_bytes": 299609,
+        "format": "JPEG",
+        "width": 1080,
+        "height": 1440,
+        "sha256": "f853521ee1739b37d863279c06d96cad9cf8cec11a235dac1b0c7cb54eb39643"
+      },
+      "errors": [],
+      "warnings": [
+        "academic_use_only_do_not_redistribute"
+      ]
+    },
+    {
+      "restaurant_id": "lau-mam-ba-du-q1",
+      "name": "Lẩu Mắm Bà Dú",
+      "district": "Quận 1",
+      "source_status": "user_provided_asset_collected",
+      "permission_status": "academic_reference_only",
+      "asset": {
+        "path": "raw/menu-assets/district-1/lau-mam-ba-du-q1__2026-12-10__01.png",
+        "size_bytes": 1665360,
+        "format": "PNG",
+        "width": 876,
+        "height": 1179,
+        "sha256": "ca969fb97624e2219c53db260ba237d916b8c31af34e2f1dbcb429fbaa2fcdcb"
+      },
+      "errors": [],
+      "warnings": [
+        "academic_use_only_do_not_redistribute"
+      ]
+    },
+    {
+      "restaurant_id": "o-plant-based-q1",
+      "name": "O Plant Based",
+      "district": "Quận 1",
+      "source_status": "user_provided_asset_collected",
+      "permission_status": "academic_reference_only",
+      "asset": {
+        "path": "raw/menu-assets/district-1/o-plant-based-q1__2026-12-10__01.png",
+        "size_bytes": 1199518,
+        "format": "PNG",
+        "width": 793,
+        "height": 1168,
+        "sha256": "3305d1483dd53654d476e9d50d2f4bb5a8070ef3828e9c8ccbe969db7d5605aa"
+      },
+      "errors": [],
+      "warnings": [
+        "academic_use_only_do_not_redistribute"
+      ]
+    },
+    {
+      "restaurant_id": "pho-viet-nam-q1",
+      "name": "Phở Việt Nam",
+      "district": "Quận 1",
+      "source_status": "third_party_menu_collected",
+      "permission_status": "academic_reference_only",
+      "asset": {
+        "path": "raw/menu-assets/district-1/pho-viet-nam-q1__2026-12-10__01.jpg",
+        "size_bytes": 195188,
+        "format": "JPEG",
+        "width": 1200,
+        "height": 900,
+        "sha256": "c7637851faa0ed18bd9b9d745387ae64a9b2cf31a10ccaf31dcc53621d19bd4f"
+      },
+      "errors": [],
+      "warnings": [
+        "academic_use_only_do_not_redistribute"
+      ]
+    },
+    {
+      "restaurant_id": "quan-bui-q1",
+      "name": "Quán Bụi",
+      "district": "Quận 1",
+      "source_status": "third_party_menu_collected",
+      "permission_status": "academic_reference_only",
+      "asset": {
+        "path": "raw/menu-assets/district-1/quan-bui-q1__2026-12-10__01.jpg",
+        "size_bytes": 91966,
+        "format": "JPEG",
+        "width": 793,
+        "height": 1122,
+        "sha256": "4a2189a7d5d7930bc5aeb7b496dc74c19dd084edbc18941bab3201fbe18f100b"
+      },
+      "errors": [],
+      "warnings": [
+        "academic_use_only_do_not_redistribute"
+      ]
+    },
+    {
+      "restaurant_id": "pho-nhat-quan-q1",
+      "name": "Phố Nhật Quán",
+      "district": "Quận 1",
+      "source_status": "user_provided_asset_collected",
+      "permission_status": "academic_reference_only",
+      "asset": {
+        "path": "raw/menu-assets/district-1/pho-nhat-quan-q1__2026-12-10__01.png",
+        "size_bytes": 1243955,
+        "format": "PNG",
+        "width": 891,
+        "height": 1111,
+        "sha256": "6b5319f3cf0a4735b328147df38b32324020fe3cfe0eac5a38c9a6331f40f1d0"
+      },
+      "errors": [],
+      "warnings": [
+        "academic_use_only_do_not_redistribute"
+      ]
+    },
+    {
+      "restaurant_id": "shanti-veggie-nha-hang-chay-q1",
+      "name": "Shanti Veggie – Nhà Hàng Chay",
+      "district": "Quận 1",
+      "source_status": "user_provided_asset_collected",
+      "permission_status": "academic_reference_only",
+      "asset": {
+        "path": "raw/menu-assets/district-1/shanti-veggie-nha-hang-chay-q1__2026-12-10__01.png",
+        "size_bytes": 1404659,
+        "format": "PNG",
+        "width": 862,
+        "height": 1179,
+        "sha256": "5d88b266eb90249444479ad1b69e8ee1081ddb4e9577fd19f7d8e877de2fae78"
+      },
+      "errors": [],
+      "warnings": [
+        "academic_use_only_do_not_redistribute"
+      ]
+    },
+    {
+      "restaurant_id": "baoz-dimsum-q5",
+      "name": "Baoz Dimsum",
+      "district": "Quận 5",
+      "source_status": "third_party_menu_collected",
+      "permission_status": "academic_reference_only",
+      "asset": {
+        "path": "raw/menu-assets/district-5/baoz-dimsum-q5__2026-12-10__01.jpg",
+        "size_bytes": 131042,
+        "format": "JPEG",
+        "width": 1200,
+        "height": 848,
+        "sha256": "538dd51d36479d9b30ca57ed676f58d0d41d74cf385daec23c287d477b0ffd6c"
+      },
+      "errors": [],
+      "warnings": [
+        "academic_use_only_do_not_redistribute"
+      ]
+    },
+    {
+      "restaurant_id": "buddha-chay-q5",
+      "name": "Buddha Chay",
+      "district": "Quận 5",
+      "source_status": "third_party_menu_collected",
+      "permission_status": "academic_reference_only",
+      "asset": {
+        "path": "raw/menu-assets/district-5/buddha-chay-q5__2026-12-10__01.jpg",
+        "size_bytes": 228828,
+        "format": "JPEG",
+        "width": 1024,
+        "height": 1366,
+        "sha256": "7c2edfea38b07da7b5a45f68ba3f4c239cd215407ed3a80ae9904c0929aa058c"
+      },
+      "errors": [],
+      "warnings": [
+        "academic_use_only_do_not_redistribute"
+      ]
+    },
+    {
+      "restaurant_id": "nha-hang-ai-hue-q5",
+      "name": "Nhà Hàng Ái Huê",
+      "district": "Quận 5",
+      "source_status": "user_provided_asset_collected",
+      "permission_status": "academic_reference_only",
+      "asset": {
+        "path": "raw/menu-assets/district-5/nha-hang-ai-hue-q5__2026-12-10__01.jpg",
+        "size_bytes": 366629,
+        "format": "JPEG",
+        "width": 1200,
+        "height": 1600,
+        "sha256": "6453a7573e8bb8f0a627ba23c40d466ceea88495ef607ca42558d39e2f2f2700"
+      },
+      "errors": [],
+      "warnings": [
+        "academic_use_only_do_not_redistribute"
+      ]
+    },
+    {
+      "restaurant_id": "com-ga-dong-nguyen-q5",
+      "name": "Cơm gà Đông Nguyên",
+      "district": "Quận 5",
+      "source_status": "third_party_menu_collected",
+      "permission_status": "academic_reference_only",
+      "asset": {
+        "path": "raw/menu-assets/district-5/com-ga-dong-nguyen-q5__2026-12-10__01.jpg",
+        "size_bytes": 300645,
+        "format": "JPEG",
+        "width": 1200,
+        "height": 1600,
+        "sha256": "9267c87d51d22e5b000bc49f152e352d862b29ec635936818390a6162e73ce97"
+      },
+      "errors": [],
+      "warnings": [
+        "academic_use_only_do_not_redistribute"
+      ]
+    },
+    {
+      "restaurant_id": "dim-tu-tac-q5",
+      "name": "Dim Tu Tac",
+      "district": "Quận 5",
+      "source_status": "third_party_menu_collected",
+      "permission_status": "academic_reference_only",
+      "asset": {
+        "path": "raw/menu-assets/district-5/dim-tu-tac-q5__2026-12-10__01.jpg",
+        "size_bytes": 172046,
+        "format": "JPEG",
+        "width": 1200,
+        "height": 1600,
+        "sha256": "ffb3dc003ac1e90c68e8d0f4c92a43dc3f9bce61dec353e0ccb1b2e78e1a0e03"
+      },
+      "errors": [],
+      "warnings": [
+        "academic_use_only_do_not_redistribute"
+      ]
+    },
+    {
+      "restaurant_id": "pho-le-q5",
+      "name": "Phở Lệ",
+      "district": "Quận 5",
+      "source_status": "user_provided_asset_collected",
+      "permission_status": "academic_reference_only",
+      "asset": {
+        "path": "raw/menu-assets/district-5/pho-le-q5__2026-12-10__01.png",
+        "size_bytes": 1287578,
+        "format": "PNG",
+        "width": 795,
+        "height": 1110,
+        "sha256": "d4dab2f503624f25f3d2bc36d6bd90236397c6277e07e2207c81790e907bd8b8"
+      },
+      "errors": [],
+      "warnings": [
+        "academic_use_only_do_not_redistribute"
+      ]
+    },
+    {
+      "restaurant_id": "pizza-hut-nguyen-trai-q5",
+      "name": "Pizza Hut Nguyễn Trãi",
+      "district": "Quận 5",
+      "source_status": "third_party_menu_collected",
+      "permission_status": "academic_reference_only",
+      "asset": {
+        "path": "raw/menu-assets/district-5/pizza-hut-nguyen-trai-q5__2026-12-10__01.webp",
+        "size_bytes": 110674,
+        "format": "WEBP",
+        "width": 857,
+        "height": 589,
+        "sha256": "7bcc4be1a3f0aa943218f1cc84664db4ec8d6252deda5cb1bea055d29d55f6d3"
+      },
+      "errors": [],
+      "warnings": [
+        "academic_use_only_do_not_redistribute",
+        "short_side_below_720_px_review_readability"
+      ]
+    },
+    {
+      "restaurant_id": "jollibee-tran-hung-dao-q5",
+      "name": "Jollibee Trần Hưng Đạo",
+      "district": "Quận 5",
+      "source_status": "third_party_menu_collected",
+      "permission_status": "academic_reference_only",
+      "asset": {
+        "path": "raw/menu-assets/district-5/jollibee-tran-hung-dao-q5__2026-12-10__01.jpg",
+        "size_bytes": 218272,
+        "format": "JPEG",
+        "width": 1200,
+        "height": 900,
+        "sha256": "9f1defca6b8269ad1f99ecfbc77c3dee9811e239fde8c13e863add4beef13dd7"
+      },
+      "errors": [],
+      "warnings": [
+        "academic_use_only_do_not_redistribute"
+      ]
+    },
+    {
+      "restaurant_id": "lotteria-nguyen-tri-phuong-q5",
+      "name": "Lotteria Nguyễn Tri Phương",
+      "district": "Quận 5",
+      "source_status": "third_party_menu_collected",
+      "permission_status": "academic_reference_only",
+      "asset": {
+        "path": "raw/menu-assets/district-5/lotteria-nguyen-tri-phuong-q5__2026-12-10__01.jpg",
+        "size_bytes": 162807,
+        "format": "JPEG",
+        "width": 1200,
+        "height": 907,
+        "sha256": "b3f122eaca653d36ba3b30cc9cfb7adecda83a3250ad2b2775c274a0cf024203"
+      },
+      "errors": [],
+      "warnings": [
+        "academic_use_only_do_not_redistribute"
+      ]
+    },
+    {
+      "restaurant_id": "nha-hang-ut-ca-mau-q5",
+      "name": "Nhà Hàng Út Cà Mau",
+      "district": "Quận 5",
+      "source_status": "third_party_menu_collected",
+      "permission_status": "academic_reference_only",
+      "asset": {
+        "path": "raw/menu-assets/district-5/nha-hang-ut-ca-mau-q5__2026-12-10__01.webp",
+        "size_bytes": 104340,
+        "format": "WEBP",
+        "width": 800,
+        "height": 600,
+        "sha256": "c602b2a3b35fcd278803370ab6a6a7a6e4f3cd48f2b8d5e123d75038a38da937"
+      },
+      "errors": [],
+      "warnings": [
+        "academic_use_only_do_not_redistribute",
+        "short_side_below_720_px_review_readability"
+      ]
+    }
+  ]
+}

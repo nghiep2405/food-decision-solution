@@ -1,0 +1,250 @@
+{
+  "items": [
+    {
+      "dishName": "RAU MUỐNG",
+      "normalizedName": "Rau Muống",
+      "category": "Vegetables Dishes",
+      "description": "Morning glory",
+      "confidence": 1.0,
+      "variants": [
+        {
+          "name": "Luộc",
+          "price": 79,
+          "priceMin": null,
+          "priceMax": null,
+          "currency": "VND",
+          "confidence": 1.0
+        },
+        {
+          "name": "Xào Tỏi",
+          "price": 79,
+          "priceMin": null,
+          "priceMax": null,
+          "currency": "VND",
+          "confidence": 1.0
+        },
+        {
+          "name": "Xào Bò",
+          "price": 155,
+          "priceMin": null,
+          "priceMax": null,
+          "currency": "VND",
+          "confidence": 1.0
+        },
+        {
+          "name": "Xào Tôm",
+          "price": 165,
+          "priceMin": null,
+          "priceMax": null,
+          "currency": "VND",
+          "confidence": 1.0
+        }
+      ]
+    },
+    {
+      "dishName": "RAU BÓ XÔI",
+      "normalizedName": "Rau Bó Xôi",
+      "category": "Vegetables Dishes",
+      "description": "Spinach",
+      "confidence": 1.0,
+      "variants": [
+        {
+          "name": "Luộc",
+          "price": 79,
+          "priceMin": null,
+          "priceMax": null,
+          "currency": "VND",
+          "confidence": 1.0
+        },
+        {
+          "name": "Xào Tỏi",
+          "price": 79,
+          "priceMin": null,
+          "priceMax": null,
+          "currency": "VND",
+          "confidence": 1.0
+        },
+        {
+          "name": "Xào Bò",
+          "price": 155,
+          "priceMin": null,
+          "priceMax": null,
+          "currency": "VND",
+          "confidence": 1.0
+        },
+        {
+          "name": "Xào Tôm",
+          "price": 165,
+          "priceMin": null,
+          "priceMax": null,
+          "currency": "VND",
+          "confidence": 1.0
+        }
+      ]
+    },
+    {
+      "dishName": "ĐẬU BẮP",
+      "normalizedName": "Đậu Bắp",
+      "category": "Vegetables Dishes",
+      "description": "Okra",
+      "confidence": 1.0,
+      "variants": [
+        {
+          "name": "Luộc",
+          "price": 79,
+          "priceMin": null,
+          "priceMax": null,
+          "currency": "VND",
+          "confidence": 1.0
+        },
+        {
+          "name": "Xào Tỏi",
+          "price": 79,
+          "priceMin": null,
+          "priceMax": null,
+          "currency": "VND",
+          "confidence": 1.0
+        },
+        {
+          "name": "Xào Bò",
+          "price": 155,
+          "priceMin": null,
+          "priceMax": null,
+          "currency": "VND",
+          "confidence": 1.0
+        },
+        {
+          "name": "Xào Tôm",
+          "price": 165,
+          "priceMin": null,
+          "priceMax": null,
+          "currency": "VND",
+          "confidence": 1.0
+        }
+      ]
+    },
+    {
+      "dishName": "ĐẬU VE",
+      "normalizedName": "Đậu Ve",
+      "category": "Vegetables Dishes",
+      "description": "Green bean",
+      "confidence": 1.0,
+      "variants": [
+        {
+          "name": "Luộc",
+          "price": 79,
+          "priceMin": null,
+          "priceMax": null,
+          "currency": "VND",
+          "confidence": 1.0
+        },
+        {
+          "name": "Xào Tỏi",
+          "price": 79,
+          "priceMin": null,
+          "priceMax": null,
+          "currency": "VND",
+          "confidence": 1.0
+        },
+        {
+          "name": "Xào Bò",
+          "price": 155,
+          "priceMin": null,
+          "priceMax": null,
+          "currency": "VND",
+          "confidence": 1.0
+        },
+        {
+          "name": "Xào Tôm",
+          "price": 165,
+          "priceMin": null,
+          "priceMax": null,
+          "currency": "VND",
+          "confidence": 1.0
+        }
+      ]
+    },
+    {
+      "dishName": "BÔNG SÚNG",
+      "normalizedName": "Bông Súng",
+      "category": "Vegetables Dishes",
+      "description": "Water lily shoot",
+      "confidence": 1.0,
+      "variants": [
+        {
+          "name": "Luộc",
+          "price": 79,
+          "priceMin": null,
+          "priceMax": null,
+          "currency": "VND",
+          "confidence": 1.0
+        },
+        {
+          "name": "Xào Tỏi",
+          "price": 79,
+          "priceMin": null,
+          "priceMax": null,
+          "currency": "VND",
+          "confidence": 1.0
+        },
+        {
+          "name": "Xào Bò",
+          "price": 155,
+          "priceMin": null,
+          "priceMax": null,
+          "currency": "VND",
+          "confidence": 1.0
+        },
+        {
+          "name": "Xào Tôm",
+          "price": 165,
+          "priceMin": null,
+          "priceMax": null,
+          "currency": "VND",
+          "confidence": 1.0
+        }
+      ]
+    },
+    {
+      "dishName": "CẢI THÍA",
+      "normalizedName": "Cải Thía",
+      "category": "Vegetables Dishes",
+      "description": "Bokchoy",
+      "confidence": 1.0,
+      "variants": [
+        {
+          "name": "Luộc",
+          "price": 79,
+          "priceMin": null,
+          "priceMax": null,
+          "currency": "VND",
+          "confidence": 1.0
+        },
+        {
+          "name": "Xào Tỏi",
+          "price": 79,
+          "priceMin": null,
+          "priceMax": null,
+          "currency": "VND",
+          "confidence": 1.0
+        },
+        {
+          "name": "Xào Bò",
+          "price": 155,
+          "priceMin": null,
+          "priceMax": null,
+          "currency": "VND",
+          "confidence": 1.0
+        },
+        {
+          "name": "Xào Tôm",
+          "price": 165,
+          "priceMin": null,
+          "priceMax": null,
+          "currency": "VND",
+          "confidence": 1.0
+        }
+      ]
+    }
+  ]
+}

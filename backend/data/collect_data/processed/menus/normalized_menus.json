@@ -1,0 +1,4155 @@
+[
+  {
+    "id": "menu-banh-mi-huynh-hoa-q1-2026-12-10-v1",
+    "restaurant_id": "banh-mi-huynh-hoa-q1",
+    "source_type": "ocr_visual",
+    "verification_status": "verified",
+    "confidence": null,
+    "effective_at": "2026-12-10T00:00:00Z",
+    "created_at": "2026-12-10T00:00:00Z",
+    "is_active": true,
+    "notes": "Faculty AI visual-full OCR; representative items from one source image. Dish names and prices were visually compared with the collected image on 2026-12-10. Verification covers transcription only; current availability is not guaranteed.",
+    "items": [
+      {
+        "id": "banh-mi-huynh-hoa-q1-banh-mi-huynh-hoa-dac-biet-e8bdc07d",
+        "category": null,
+        "original_name": "BÁNH MÌ HUỲNH HOA (ĐẶC BIỆT)",
+        "normalized_name": "banh mi huynh hoa dac biet",
+        "description": "10 loại topping, kèm set rau",
+        "availability": "unknown",
+        "confidence": null,
+        "verification_status": "verified",
+        "source_line": null,
+        "variants": [
+          {
+            "id": "banh-mi-huynh-hoa-q1-banh-mi-huynh-hoa-dac-biet-e8bdc07d-mac-dinh-1-ba1be7c1",
+            "name": "Mặc định",
+            "price": 78000,
+            "price_min": null,
+            "price_max": null,
+            "currency": "VND",
+            "confidence": null,
+            "verification_status": "verified"
+          }
+        ]
+      },
+      {
+        "id": "banh-mi-huynh-hoa-q1-banh-mi-bo-955e20cc",
+        "category": null,
+        "original_name": "BÁNH MÌ BÒ",
+        "normalized_name": "banh mi bo",
+        "description": null,
+        "availability": "unknown",
+        "confidence": null,
+        "verification_status": "verified",
+        "source_line": null,
+        "variants": [
+          {
+            "id": "banh-mi-huynh-hoa-q1-banh-mi-bo-955e20cc-mac-dinh-1-ba1be7c1",
+            "name": "Mặc định",
+            "price": 38000,
+            "price_min": null,
+            "price_max": null,
+            "currency": "VND",
+            "confidence": null,
+            "verification_status": "verified"
+          }
+        ]
+      },
+      {
+        "id": "banh-mi-huynh-hoa-q1-banh-mi-pate-dc1d0d84",
+        "category": null,
+        "original_name": "BÁNH MÌ PATE",
+        "normalized_name": "banh mi pate",
+        "description": null,
+        "availability": "unknown",
+        "confidence": null,
+        "verification_status": "verified",
+        "source_line": null,
+        "variants": [
+          {
+            "id": "banh-mi-huynh-hoa-q1-banh-mi-pate-dc1d0d84-mac-dinh-1-ba1be7c1",
+            "name": "Mặc định",
+            "price": 48000,
+            "price_min": null,
+            "price_max": null,
+            "currency": "VND",
+            "confidence": null,
+            "verification_status": "verified"
+          }
+        ]
+      },
+      {
+        "id": "banh-mi-huynh-hoa-q1-banh-mi-2-vi-te-bo-341f08f1",
+        "category": null,
+        "original_name": "BÁNH MÌ 2 VỊ TẾ BÒ",
+        "normalized_name": "banh mi 2 vi te bo",
+        "description": null,
+        "availability": "unknown",
+        "confidence": null,
+        "verification_status": "verified",
+        "source_line": null,
+        "variants": [
+          {
+            "id": "banh-mi-huynh-hoa-q1-banh-mi-2-vi-te-bo-341f08f1-mac-dinh-1-ba1be7c1",
+            "name": "Mặc định",
+            "price": 58000,
+            "price_min": null,
+            "price_max": null,
+            "currency": "VND",
+            "confidence": null,
+            "verification_status": "verified"
+          }
+        ]
+      },
+      {
+        "id": "banh-mi-huynh-hoa-q1-banh-mi-3-vi-te-bo-bong-d2b8baac",
+        "category": null,
+        "original_name": "BÁNH MÌ 3 VỊ TẾ BÒ BÔNG",
+        "normalized_name": "banh mi 3 vi te bo bong",
+        "description": null,
+        "availability": "unknown",
+        "confidence": null,
+        "verification_status": "verified",
+        "source_line": null,
+        "variants": [
+          {
+            "id": "banh-mi-huynh-hoa-q1-banh-mi-3-vi-te-bo-bong-d2b8baac-mac-dinh-1-ba1be7c1",
+            "name": "Mặc định",
+            "price": 78000,
+            "price_min": null,
+            "price_max": null,
+            "currency": "VND",
+            "confidence": null,
+            "verification_status": "verified"
+          }
+        ]
+      },
+      {
+        "id": "banh-mi-huynh-hoa-q1-banh-mi-3-vi-te-bo-xa-xiu-f159a7bc",
+        "category": null,
+        "original_name": "BÁNH MÌ 3 VỊ TẾ BÒ XÁ XÍU",
+        "normalized_name": "banh mi 3 vi te bo xa xiu",
+        "description": null,
+        "availability": "unknown",
+        "confidence": null,
+        "verification_status": "verified",
+        "source_line": null,
+        "variants": [
+          {
+            "id": "banh-mi-huynh-hoa-q1-banh-mi-3-vi-te-bo-xa-xiu-f159a7bc-mac-dinh-1-ba1be7c1",
+            "name": "Mặc định",
+            "price": 78000,
+            "price_min": null,
+            "price_max": null,
+            "currency": "VND",
+            "confidence": null,
+            "verification_status": "verified"
+          }
+        ]
+      },
+      {
+        "id": "banh-mi-huynh-hoa-q1-banh-bao-truyen-thong-54def94d",
+        "category": null,
+        "original_name": "BÁNH BAO TRUYỀN THỐNG",
+        "normalized_name": "banh bao truyen thong",
+        "description": null,
+        "availability": "unknown",
+        "confidence": null,
+        "verification_status": "verified",
+        "source_line": null,
+        "variants": [
+          {
+            "id": "banh-mi-huynh-hoa-q1-banh-bao-truyen-thong-54def94d-mac-dinh-1-ba1be7c1",
+            "name": "Mặc định",
+            "price": 35000,
+            "price_min": null,
+            "price_max": null,
+            "currency": "VND",
+            "confidence": null,
+            "verification_status": "verified"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "menu-baoz-dimsum-q5-2026-12-10-v1",
+    "restaurant_id": "baoz-dimsum-q5",
+    "source_type": "ocr_visual",
+    "verification_status": "verified",
+    "confidence": 1.0,
+    "effective_at": "2026-12-10T00:00:00Z",
+    "created_at": "2026-12-10T00:00:00Z",
+    "is_active": true,
+    "notes": "Faculty AI visual-full OCR; representative items from one source image. Dish names and prices were visually compared with the collected image on 2026-12-10. Verification covers transcription only; current availability is not guaranteed.",
+    "items": [
+      {
+        "id": "baoz-dimsum-q5-49-com-xa-xiu-ba5667fc",
+        "category": "Cơm",
+        "original_name": "49. Cơm Xá Xíu",
+        "normalized_name": "49 com xa xiu",
+        "description": "Char Siu Rice",
+        "availability": "unknown",
+        "confidence": 1.0,
+        "verification_status": "verified",
+        "source_line": null,
+        "variants": [
+          {
+            "id": "baoz-dimsum-q5-49-com-xa-xiu-ba5667fc-mac-dinh-1-ba1be7c1",
+            "name": "Mặc định",
+            "price": 98000,
+            "price_min": null,
+            "price_max": null,
+            "currency": "VND",
+            "confidence": 1.0,
+            "verification_status": "verified"
+          }
+        ]
+      },
+      {
+        "id": "baoz-dimsum-q5-50-com-vit-quay-19100646",
+        "category": "Cơm",
+        "original_name": "50. Cơm Vịt Quay",
+        "normalized_name": "50 com vit quay",
+        "description": "Roasted Duck Rice",
+        "availability": "unknown",
+        "confidence": 1.0,
+        "verification_status": "verified",
+        "source_line": null,
+        "variants": [
+          {
+            "id": "baoz-dimsum-q5-50-com-vit-quay-19100646-mac-dinh-1-ba1be7c1",
+            "name": "Mặc định",
+            "price": 98000,
+            "price_min": null,
+            "price_max": null,
+            "currency": "VND",
+            "confidence": 1.0,
+            "verification_status": "verified"
+          }
+        ]
+      },
+      {
+        "id": "baoz-dimsum-q5-51-com-ga-xi-dau-8e79ebbe",
+        "category": "Cơm",
+        "original_name": "51. Cơm Gà Xí Dầu",
+        "normalized_name": "51 com ga xi dau",
+        "description": "Soy Sauce Chicken Rice",
+        "availability": "unknown",
+        "confidence": 1.0,
+        "verification_status": "verified",
+        "source_line": null,
+        "variants": [
+          {
+            "id": "baoz-dimsum-q5-51-com-ga-xi-dau-8e79ebbe-mac-dinh-1-ba1be7c1",
+            "name": "Mặc định",
+            "price": 98000,
+            "price_min": null,
+            "price_max": null,
+            "currency": "VND",
+            "confidence": 1.0,
+            "verification_status": "verified"
+          }
+        ]
+      },
+      {
+        "id": "baoz-dimsum-q5-52-dong-trung-thao-ham-bach-qua-98434172",
+        "category": "Canh Theo Ngày",
+        "original_name": "52. Đông Trùng Thảo Hầm Bạch Quả",
+        "normalized_name": "52 dong trung thao ham bach qua",
+        "description": "Soup with Yartsa Gumbu Flower and Ginkgo",
+        "availability": "unknown",
+        "confidence": 1.0,
+        "verification_status": "verified",
+        "source_line": null,
+        "variants": [
+          {
+            "id": "baoz-dimsum-q5-52-dong-trung-thao-ham-bach-qua-98434172-mac-dinh-1-ba1be7c1",
+            "name": "Mặc định",
+            "price": 49000,
+            "price_min": null,
+            "price_max": null,
+            "currency": "VND",
+            "confidence": 1.0,
+            "verification_status": "verified"
+          }
+        ]
+      },
+      {
+        "id": "baoz-dimsum-q5-53-canh-vit-ham-bi-d65e63b1",
+        "category": "Canh Theo Ngày",
+        "original_name": "53. Canh Vịt Hầm Bí",
+        "normalized_name": "53 canh vit ham bi",
+        "description": "Soup with Duck and Pumpkin",
+        "availability": "unknown",
+        "confidence": 1.0,
+        "verification_status": "verified",
+        "source_line": null,
+        "variants": [
+          {
+            "id": "baoz-dimsum-q5-53-canh-vit-ham-bi-d65e63b1-mac-dinh-1-ba1be7c1",
+            "name": "Mặc định",
+            "price": 49000,
+            "price_min": null,
+            "price_max": null,
+            "currency": "VND",
+            "confidence": 1.0,
+            "verification_status": "verified"
+          }
+        ]
+      },
+      {
+        "id": "baoz-dimsum-q5-54-canh-ca-dong-trung-thao-cb86b798",
+        "category": "Canh Theo Ngày",
+        "original_name": "54. Canh Cá Đông Trùng Thảo",
+        "normalized_name": "54 canh ca dong trung thao",
+        "description": "Soup with Fish & Yartsa Gumbu Flower",
+        "availability": "unknown",
+        "confidence": 1.0,
+        "verification_status": "verified",
+        "source_line": null,
+        "variants": [
+          {
+            "id": "baoz-dimsum-q5-54-canh-ca-dong-trung-thao-cb86b798-mac-dinh-1-ba1be7c1",
+            "name": "Mặc định",
+            "price": 68000,
+            "price_min": null,
+            "price_max": null,
+            "currency": "VND",
+            "confidence": 1.0,
+            "verification_status": "verified"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "menu-bep-me-in-q1-2026-12-10-v1",
+    "restaurant_id": "bep-me-in-q1",
+    "source_type": "ocr_visual",
+    "verification_status": "verified",
+    "confidence": 1.0,
+    "effective_at": "2026-12-10T00:00:00Z",
+    "created_at": "2026-12-10T00:00:00Z",
+    "is_active": true,
+    "notes": "Faculty AI visual-full OCR; representative items from one source image. Dish names and prices were visually compared with the collected image on 2026-12-10. Verification covers transcription only; current availability is not guaranteed.",
+    "items": [
+      {
+        "id": "bep-me-in-q1-ca-vien-5e6bb2f4",
+        "category": "Đồ Chiên",
+        "original_name": "Cá viên",
+        "normalized_name": "ca vien",
+        "description": null,
+        "availability": "unknown",
+        "confidence": 1.0,
+        "verification_status": "verified",
+        "source_line": null,
+        "variants": [
+          {
+            "id": "bep-me-in-q1-ca-vien-5e6bb2f4-mac-dinh-1-ba1be7c1",
+            "name": "Mặc định",
+            "price": 15000,
+            "price_min": null,
+            "price_max": null,
+            "currency": "VND",
+            "confidence": 1.0,
+            "verification_status": "verified"
+          }
+        ]
+      },
+      {
+        "id": "bep-me-in-q1-xuc-xich-duc-c49befef",
+        "category": "Đồ Chiên",
+        "original_name": "Xúc xích đức",
+        "normalized_name": "xuc xich duc",
+        "description": null,
+        "availability": "unknown",
+        "confidence": 1.0,
+        "verification_status": "verified",
+        "source_line": null,
+        "variants": [
+          {
+            "id": "bep-me-in-q1-xuc-xich-duc-c49befef-mac-dinh-1-ba1be7c1",
+            "name": "Mặc định",
+            "price": 10000,
+            "price_min": null,
+            "price_max": null,
+            "currency": "VND",
+            "confidence": 1.0,
+            "verification_status": "verified"
+          }
+        ]
+      },
+      {
+        "id": "bep-me-in-q1-khoai-tay-lac-701bb67e",
+        "category": "Đồ Chiên",
+        "original_name": "Khoai tây lắc",
+        "normalized_name": "khoai tay lac",
+        "description": null,
+        "availability": "unknown",
+        "confidence": 1.0,
+        "verification_status": "verified",
+        "source_line": null,
+        "variants": [
+          {
+            "id": "bep-me-in-q1-khoai-tay-lac-701bb67e-mac-dinh-1-ba1be7c1",
+            "name": "Mặc định",
+            "price": 20000,
+            "price_min": null,
+            "price_max": null,
+            "currency": "VND",
+            "confidence": 1.0,
+            "verification_status": "verified"
+          }
+        ]
+      },
+      {
+        "id": "bep-me-in-q1-met-chien-nho-42d79134",
+        "category": "Đồ Chiên",
+        "original_name": "Mẹt chiên nhỏ",
+        "normalized_name": "met chien nho",
+        "description": null,
+        "availability": "unknown",
+        "confidence": 1.0,
+        "verification_status": "verified",
+        "source_line": null,
+        "variants": [
+          {
+            "id": "bep-me-in-q1-met-chien-nho-42d79134-mac-dinh-1-ba1be7c1",
+            "name": "Mặc định",
+            "price": 79000,
+            "price_min": null,
+            "price_max": null,
+            "currency": "VND",
+            "confidence": 1.0,
+            "verification_status": "verified"
+          }
+        ]
+      },
+      {
+        "id": "bep-me-in-q1-dui-ga-ran-8c8f2521",
+        "category": "Đồ Chiên",
+        "original_name": "Dùi gà rán",
+        "normalized_name": "dui ga ran",
+        "description": null,
+        "availability": "unknown",
+        "confidence": 1.0,
+        "verification_status": "verified",
+        "source_line": null,
+        "variants": [
+          {
+            "id": "bep-me-in-q1-dui-ga-ran-8c8f2521-mac-dinh-1-ba1be7c1",
+            "name": "Mặc định",
+            "price": 25000,
+            "price_min": null,
+            "price_max": null,
+            "currency": "VND",
+            "confidence": 1.0,
+            "verification_status": "verified"
+          }
+        ]
+      },
+      {
+        "id": "bep-me-in-q1-mi-cay-hai-san-b1d2cdbd",
+        "category": "Đồ Ăn",
+        "original_name": "Mì cay hải sản",
+        "normalized_name": "mi cay hai san",
+        "description": null,
+        "availability": "unknown",
+        "confidence": 1.0,
+        "verification_status": "verified",
+        "source_line": null,
+        "variants": [
+          {
+            "id": "bep-me-in-q1-mi-cay-hai-san-b1d2cdbd-mac-dinh-1-ba1be7c1",
+            "name": "Mặc định",
+            "price": 35000,
+            "price_min": null,
+            "price_max": null,
+            "currency": "VND",
+            "confidence": 1.0,
+            "verification_status": "verified"
+          }
+        ]
+      },
+      {
+        "id": "bep-me-in-q1-mi-cay-dac-biet-267d2056",
+        "category": "Đồ Ăn",
+        "original_name": "Mì cay đặc biệt",
+        "normalized_name": "mi cay dac biet",
+        "description": null,
+        "availability": "unknown",
+        "confidence": 1.0,
+        "verification_status": "verified",
+        "source_line": null,
+        "variants": [
+          {
+            "id": "bep-me-in-q1-mi-cay-dac-biet-267d2056-mac-dinh-1-ba1be7c1",
+            "name": "Mặc định",
+            "price": 50000,
+            "price_min": null,
+            "price_max": null,
+            "currency": "VND",
+            "confidence": 1.0,
+            "verification_status": "verified"
+          }
+        ]
+      },
+      {
+        "id": "bep-me-in-q1-cha-ram-tom-42c923d1",
+        "category": "Đồ Ăn",
+        "original_name": "Chả ram tôm",
+        "normalized_name": "cha ram tom",
+        "description": null,
+        "availability": "unknown",
+        "confidence": 1.0,
+        "verification_status": "verified",
+        "source_line": null,
+        "variants": [
+          {
+            "id": "bep-me-in-q1-cha-ram-tom-42c923d1-mac-dinh-1-ba1be7c1",
+            "name": "Mặc định",
+            "price": 59000,
+            "price_min": null,
+            "price_max": null,
+            "currency": "VND",
+            "confidence": 1.0,
+            "verification_status": "verified"
+          }
+        ]
+      },
+      {
+        "id": "bep-me-in-q1-bo-nuong-sa-te-ac3ba300",
+        "category": "Đồ Ăn",
+        "original_name": "Bò nướng sa tế",
+        "normalized_name": "bo nuong sa te",
+        "description": null,
+        "availability": "unknown",
+        "confidence": 1.0,
+        "verification_status": "verified",
+        "source_line": null,
+        "variants": [
+          {
+            "id": "bep-me-in-q1-bo-nuong-sa-te-ac3ba300-mac-dinh-1-ba1be7c1",
+            "name": "Mặc định",
+            "price": 99000,
+            "price_min": null,
+            "price_max": null,
+            "currency": "VND",
+            "confidence": 1.0,
+            "verification_status": "verified"
+          }
+        ]
+      },
+      {
+        "id": "bep-me-in-q1-combo-lau-756252b8",
+        "category": "COMBO",
+        "original_name": "Combo Lẩu",
+        "normalized_name": "combo lau",
+        "description": "1 Lẩu tự chọn, 1 combo nướng, 2 ly nước tự chọn",
+        "availability": "unknown",
+        "confidence": 1.0,
+        "verification_status": "verified",
+        "source_line": null,
+        "variants": [
+          {
+            "id": "bep-me-in-q1-combo-lau-756252b8-mac-dinh-1-ba1be7c1",
+            "name": "Mặc định",
+            "price": 259000,
+            "price_min": null,
+            "price_max": null,
+            "currency": "VND",
+            "confidence": 1.0,
+            "verification_status": "verified"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "menu-buddha-chay-q5-2026-12-10-v1",
+    "restaurant_id": "buddha-chay-q5",
+    "source_type": "ocr_visual",
+    "verification_status": "verified",
+    "confidence": 0.95,
+    "effective_at": "2026-12-10T00:00:00Z",
+    "created_at": "2026-12-10T00:00:00Z",
+    "is_active": true,
+    "notes": "Faculty AI visual-full OCR; representative items from one source image. Dish names and prices were visually compared with the collected image on 2026-12-10. Verification covers transcription only; current availability is not guaranteed.",
+    "items": [
+      {
+        "id": "buddha-chay-q5-com-chien-nam-cha-bong-41510700",
+        "category": "Cơm chiên",
+        "original_name": "Cơm chiên nấm chả bông",
+        "normalized_name": "com chien nam cha bong",
+        "description": "Vegan floss, shiitake mushroom",
+        "availability": "unknown",
+        "confidence": 0.95,
+        "verification_status": "verified",
+        "source_line": null,
+        "variants": [
+          {
+            "id": "buddha-chay-q5-com-chien-nam-cha-bong-41510700-mac-dinh-1-ba1be7c1",
+            "name": "Mặc định",
+            "price": 80000,
+            "price_min": null,
+            "price_max": null,
+            "currency": "VND",
+            "confidence": 0.95,
+            "verification_status": "verified"
+          }
+        ]
+      },
+      {
+        "id": "buddha-chay-q5-com-chien-hat-sen-5777efa2",
+        "category": "Cơm chiên",
+        "original_name": "Cơm chiên hạt sen",
+        "normalized_name": "com chien hat sen",
+        "description": "Lotus seeds, red bell chilli",
+        "availability": "unknown",
+        "confidence": 0.95,
+        "verification_status": "verified",
+        "source_line": null,
+        "variants": [
+          {
+            "id": "buddha-chay-q5-com-chien-hat-sen-5777efa2-mac-dinh-1-ba1be7c1",
+            "name": "Mặc định",
+            "price": 80000,
+            "price_min": null,
+            "price_max": null,
+            "currency": "VND",
+            "confidence": 0.95,
+            "verification_status": "verified"
+          }
+        ]
+      },
+      {
+        "id": "buddha-chay-q5-com-chien-ngu-sac-f7447440",
+        "category": "Cơm chiên",
+        "original_name": "Cơm chiên ngũ sắc",
+        "normalized_name": "com chien ngu sac",
+        "description": "Red bell chilli, peas",
+        "availability": "unknown",
+        "confidence": 0.95,
+        "verification_status": "verified",
+        "source_line": null,
+        "variants": [
+          {
+            "id": "buddha-chay-q5-com-chien-ngu-sac-f7447440-mac-dinh-1-ba1be7c1",
+            "name": "Mặc định",
+            "price": 80000,
+            "price_min": null,
+            "price_max": null,
+            "currency": "VND",
+            "confidence": 0.95,
+            "verification_status": "verified"
+          }
+        ]
+      },
+      {
+        "id": "buddha-chay-q5-com-chien-sot-ca-ri-ed5885dc",
+        "category": "Cơm chiên",
+        "original_name": "Cơm chiên sốt cà ri",
+        "normalized_name": "com chien sot ca ri",
+        "description": "Vegan rolls, wood ear mushroom, curry sauce",
+        "availability": "unknown",
+        "confidence": 0.95,
+        "verification_status": "verified",
+        "source_line": null,
+        "variants": [
+          {
+            "id": "buddha-chay-q5-com-chien-sot-ca-ri-ed5885dc-mac-dinh-1-ba1be7c1",
+            "name": "Mặc định",
+            "price": 80000,
+            "price_min": null,
+            "price_max": null,
+            "currency": "VND",
+            "confidence": 0.95,
+            "verification_status": "verified"
+          }
+        ]
+      },
+      {
+        "id": "buddha-chay-q5-com-chien-kieu-thai-b4b1b58a",
+        "category": "Cơm chiên",
+        "original_name": "Cơm chiên kiểu Thái",
+        "normalized_name": "com chien kieu thai",
+        "description": "Red bell chilli, chilli",
+        "availability": "unknown",
+        "confidence": 0.95,
+        "verification_status": "verified",
+        "source_line": null,
+        "variants": [
+          {
+            "id": "buddha-chay-q5-com-chien-kieu-thai-b4b1b58a-mac-dinh-1-ba1be7c1",
+            "name": "Mặc định",
+            "price": 80000,
+            "price_min": null,
+            "price_max": null,
+            "currency": "VND",
+            "confidence": 0.95,
+            "verification_status": "verified"
+          }
+        ]
+      },
+      {
+        "id": "buddha-chay-q5-com-chien-thom-7b16fb58",
+        "category": "Cơm chiên",
+        "original_name": "Cơm chiên thơm",
+        "normalized_name": "com chien thom",
+        "description": "Sliced pineapple, red bell chilli",
+        "availability": "unknown",
+        "confidence": 0.95,
+        "verification_status": "verified",
+        "source_line": null,
+        "variants": [
+          {
+            "id": "buddha-chay-q5-com-chien-thom-7b16fb58-mac-dinh-1-ba1be7c1",
+            "name": "Mặc định",
+            "price": 80000,
+            "price_min": null,
+            "price_max": null,
+            "currency": "VND",
+            "confidence": 0.95,
+            "verification_status": "verified"
+          }
+        ]
+      },
+      {
+        "id": "buddha-chay-q5-com-chien-la-cam-c297c8c1",
+        "category": "Cơm chiên",
+        "original_name": "Cơm chiên lá cẩm",
+        "normalized_name": "com chien la cam",
+        "description": "Indian basmati long grain rice, green beans, corn kernels, marigold color",
+        "availability": "unknown",
+        "confidence": 0.95,
+        "verification_status": "verified",
+        "source_line": null,
+        "variants": [
+          {
+            "id": "buddha-chay-q5-com-chien-la-cam-c297c8c1-mac-dinh-1-ba1be7c1",
+            "name": "Mặc định",
+            "price": 95000,
+            "price_min": null,
+            "price_max": null,
+            "currency": "VND",
+            "confidence": 0.95,
+            "verification_status": "verified"
+          }
+        ]
+      },
+      {
+        "id": "buddha-chay-q5-com-chay-sot-nam-2a4a8898",
+        "category": "Cơm chiên",
+        "original_name": "Cơm cháy sốt nấm",
+        "normalized_name": "com chay sot nam",
+        "description": "Sorghed rice, mushroom",
+        "availability": "unknown",
+        "confidence": 0.95,
+        "verification_status": "verified",
+        "source_line": null,
+        "variants": [
+          {
+            "id": "buddha-chay-q5-com-chay-sot-nam-2a4a8898-mac-dinh-1-ba1be7c1",
+            "name": "Mặc định",
+            "price": 95000,
+            "price_min": null,
+            "price_max": null,
+            "currency": "VND",
+            "confidence": 0.95,
+            "verification_status": "verified"
+          }
+        ]
+      },
+      {
+        "id": "buddha-chay-q5-com-cuon-sushi-f661189e",
+        "category": "Cơm chiên",
+        "original_name": "Cơm cuốn sushi",
+        "normalized_name": "com cuon sushi",
+        "description": "Carrot, vegan rolls, majonise sauce",
+        "availability": "unknown",
+        "confidence": 0.95,
+        "verification_status": "verified",
+        "source_line": null,
+        "variants": [
+          {
+            "id": "buddha-chay-q5-com-cuon-sushi-f661189e-mac-dinh-1-ba1be7c1",
+            "name": "Mặc định",
+            "price": 95000,
+            "price_min": null,
+            "price_max": null,
+            "currency": "VND",
+            "confidence": 0.95,
+            "verification_status": "verified"
+          }
+        ]
+      },
+      {
+        "id": "buddha-chay-q5-com-trang-tho-f6dc637f",
+        "category": "Cơm trắng",
+        "original_name": "Cơm trắng (thố)",
+        "normalized_name": "com trang tho",
+        "description": null,
+        "availability": "unknown",
+        "confidence": 0.95,
+        "verification_status": "verified",
+        "source_line": null,
+        "variants": [
+          {
+            "id": "buddha-chay-q5-com-trang-tho-f6dc637f-mac-dinh-1-ba1be7c1",
+            "name": "Mặc định",
+            "price": 25000,
+            "price_min": null,
+            "price_max": null,
+            "currency": "VND",
+            "confidence": 0.95,
+            "verification_status": "verified"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "menu-com-ga-dong-nguyen-q5-2026-12-10-v1",
+    "restaurant_id": "com-ga-dong-nguyen-q5",
+    "source_type": "ocr_visual",
+    "verification_status": "unverified",
+    "confidence": 1.0,
+    "effective_at": "2026-12-10T00:00:00Z",
+    "created_at": "2026-12-10T00:00:00Z",
+    "is_active": true,
+    "notes": "Faculty AI visual-full OCR; representative items from one source image. Dish names and prices were visually compared with the collected image on 2026-12-10. Verification covers transcription only; current availability is not guaranteed. The exact branch represented by the selected menu image is not confirmed.",
+    "items": [
+      {
+        "id": "com-ga-dong-nguyen-q5-ca-phe-da-nong-790dec07",
+        "category": "Beverages",
+        "original_name": "CÀ PHÊ (Đá / Nóng)",
+        "normalized_name": "ca phe da nong",
+        "description": "Vietnamese coffee (Iced / Hot)",
+        "availability": "unknown",
+        "confidence": 1.0,
+        "verification_status": "unverified",
+        "source_line": null,
+        "variants": [
+          {
+            "id": "com-ga-dong-nguyen-q5-ca-phe-da-nong-790dec07-mac-dinh-1-ba1be7c1",
+            "name": "Mặc định",
+            "price": 25000,
+            "price_min": null,
+            "price_max": null,
+            "currency": "VND",
+            "confidence": 1.0,
+            "verification_status": "unverified"
+          }
+        ]
+      },
+      {
+        "id": "com-ga-dong-nguyen-q5-ca-phe-sua-da-nong-82594172",
+        "category": "Beverages",
+        "original_name": "CÀ PHÊ SỮA (Đá / Nóng)",
+        "normalized_name": "ca phe sua da nong",
+        "description": "Vietnamese milk coffee (Iced / Hot)",
+        "availability": "unknown",
+        "confidence": 1.0,
+        "verification_status": "unverified",
+        "source_line": null,
+        "variants": [
+          {
+            "id": "com-ga-dong-nguyen-q5-ca-phe-sua-da-nong-82594172-mac-dinh-1-ba1be7c1",
+            "name": "Mặc định",
+            "price": 30000,
+            "price_min": null,
+            "price_max": null,
+            "currency": "VND",
+            "confidence": 1.0,
+            "verification_status": "unverified"
+          }
+        ]
+      },
+      {
+        "id": "com-ga-dong-nguyen-q5-tra-bong-cuc-mat-ong-5952b25d",
+        "category": "Beverages",
+        "original_name": "TRÀ BÔNG CÚC MẬT ONG",
+        "normalized_name": "tra bong cuc mat ong",
+        "description": "Chrysanthemum tea with honey",
+        "availability": "unknown",
+        "confidence": 1.0,
+        "verification_status": "unverified",
+        "source_line": null,
+        "variants": [
+          {
+            "id": "com-ga-dong-nguyen-q5-tra-bong-cuc-mat-ong-5952b25d-mac-dinh-1-ba1be7c1",
+            "name": "Mặc định",
+            "price": 45000,
+            "price_min": null,
+            "price_max": null,
+            "currency": "VND",
+            "confidence": 1.0,
+            "verification_status": "unverified"
+          }
+        ]
+      },
+      {
+        "id": "com-ga-dong-nguyen-q5-tra-bat-buu-duong-phen-77b420de",
+        "category": "Beverages",
+        "original_name": "TRÀ BÁT BỬU ĐƯỜNG PHÈN",
+        "normalized_name": "tra bat buu duong phen",
+        "description": "Eight Treasures Herbal Tea",
+        "availability": "unknown",
+        "confidence": 1.0,
+        "verification_status": "unverified",
+        "source_line": null,
+        "variants": [
+          {
+            "id": "com-ga-dong-nguyen-q5-tra-bat-buu-duong-phen-77b420de-mac-dinh-1-ba1be7c1",
+            "name": "Mặc định",
+            "price": 45000,
+            "price_min": null,
+            "price_max": null,
+            "currency": "VND",
+            "confidence": 1.0,
+            "verification_status": "unverified"
+          }
+        ]
+      },
+      {
+        "id": "com-ga-dong-nguyen-q5-dua-tuoi-ed87f17e",
+        "category": "Beverages",
+        "original_name": "DỪA TƯƠI",
+        "normalized_name": "dua tuoi",
+        "description": "Coconut",
+        "availability": "unknown",
+        "confidence": 1.0,
+        "verification_status": "unverified",
+        "source_line": null,
+        "variants": [
+          {
+            "id": "com-ga-dong-nguyen-q5-dua-tuoi-ed87f17e-mac-dinh-1-ba1be7c1",
+            "name": "Mặc định",
+            "price": 32000,
+            "price_min": null,
+            "price_max": null,
+            "currency": "VND",
+            "confidence": 1.0,
+            "verification_status": "unverified"
+          }
+        ]
+      },
+      {
+        "id": "com-ga-dong-nguyen-q5-nuoc-ep-trai-cay-tuoi-b8eaad29",
+        "category": "Beverages",
+        "original_name": "NƯỚC ÉP TRÁI CÂY TƯƠI",
+        "normalized_name": "nuoc ep trai cay tuoi",
+        "description": "Fresh Fruit Juice (Lime / Orange / Watermelon / Passion Fruit / Kumquat)",
+        "availability": "unknown",
+        "confidence": 1.0,
+        "verification_status": "unverified",
+        "source_line": null,
+        "variants": [
+          {
+            "id": "com-ga-dong-nguyen-q5-nuoc-ep-trai-cay-tuoi-b8eaad29-mac-dinh-1-ba1be7c1",
+            "name": "Mặc định",
+            "price": 35000,
+            "price_min": null,
+            "price_max": null,
+            "currency": "VND",
+            "confidence": 1.0,
+            "verification_status": "unverified"
+          }
+        ]
+      },
+      {
+        "id": "com-ga-dong-nguyen-q5-bia-tiger-bia-333-d4acaebd",
+        "category": "Beverages",
+        "original_name": "BIA TIGER / BIA 333",
+        "normalized_name": "bia tiger bia 333",
+        "description": "Tiger beer / 333 beer",
+        "availability": "unknown",
+        "confidence": 1.0,
+        "verification_status": "unverified",
+        "source_line": null,
+        "variants": [
+          {
+            "id": "com-ga-dong-nguyen-q5-bia-tiger-bia-333-d4acaebd-mac-dinh-1-ba1be7c1",
+            "name": "Mặc định",
+            "price": 25000,
+            "price_min": null,
+            "price_max": null,
+            "currency": "VND",
+            "confidence": 1.0,
+            "verification_status": "unverified"
+          }
+        ]
+      },
+      {
+        "id": "com-ga-dong-nguyen-q5-bia-heineken-ac028771",
+        "category": "Beverages",
+        "original_name": "BIA HEINEKEN",
+        "normalized_name": "bia heineken",
+        "description": "Heineken beer",
+        "availability": "unknown",
+        "confidence": 1.0,
+        "verification_status": "unverified",
+        "source_line": null,
+        "variants": [
+          {
+            "id": "com-ga-dong-nguyen-q5-bia-heineken-ac028771-mac-dinh-1-ba1be7c1",
+            "name": "Mặc định",
+            "price": 35000,
+            "price_min": null,
+            "price_max": null,
+            "currency": "VND",
+            "confidence": 1.0,
+            "verification_status": "unverified"
+          }
+        ]
+      },
+      {
+        "id": "com-ga-dong-nguyen-q5-rau-cau-bong-cuc-ky-tu-6def8aeb",
+        "category": "Dessert",
+        "original_name": "RAU CÂU BÔNG CÚC KỲ TỬ",
+        "normalized_name": "rau cau bong cuc ky tu",
+        "description": "Chrysanthemum & wolfberry jelly",
+        "availability": "unknown",
+        "confidence": 1.0,
+        "verification_status": "unverified",
+        "source_line": null,
+        "variants": [
+          {
+            "id": "com-ga-dong-nguyen-q5-rau-cau-bong-cuc-ky-tu-6def8aeb-phan-1-cai-1-3f370b0b",
+            "name": "Phần 1 cái",
+            "price": 10000,
+            "price_min": null,
+            "price_max": null,
+            "currency": "VND",
+            "confidence": 1.0,
+            "verification_status": "unverified"
+          },
+          {
+            "id": "com-ga-dong-nguyen-q5-rau-cau-bong-cuc-ky-tu-6def8aeb-combo-3-cai-2-f6de1cd2",
+            "name": "Combo 3 cái",
+            "price": 25000,
+            "price_min": null,
+            "price_max": null,
+            "currency": "VND",
+            "confidence": 1.0,
+            "verification_status": "unverified"
+          }
+        ]
+      },
+      {
+        "id": "com-ga-dong-nguyen-q5-sua-chua-da-2ec70d19",
+        "category": "Dessert",
+        "original_name": "SỮA CHUA ĐÁ",
+        "normalized_name": "sua chua da",
+        "description": "Yogurt shake (Original; Blueberry; Raspberry; Passion Fruit)",
+        "availability": "unknown",
+        "confidence": 1.0,
+        "verification_status": "unverified",
+        "source_line": null,
+        "variants": [
+          {
+            "id": "com-ga-dong-nguyen-q5-sua-chua-da-2ec70d19-mac-dinh-1-ba1be7c1",
+            "name": "Mặc định",
+            "price": 35000,
+            "price_min": null,
+            "price_max": null,
+            "currency": "VND",
+            "confidence": 1.0,
+            "verification_status": "unverified"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "menu-com-ga-tam-ky-hong-nga-q1-2026-12-10-v1",
+    "restaurant_id": "com-ga-tam-ky-hong-nga-q1",
+    "source_type": "ocr_visual",
+    "verification_status": "unverified",
+    "confidence": null,
+    "effective_at": "2026-12-10T00:00:00Z",
+    "created_at": "2026-12-10T00:00:00Z",
+    "is_active": true,
+    "notes": "Faculty AI visual-full OCR; representative items from one source image. Dish names and prices were visually compared with the collected image on 2026-12-10. Verification covers transcription only; current availability is not guaranteed. The image shows a Phú Nhuận address, so it is not verified for the selected District 1 branch.",
+    "items": [
+      {
+        "id": "com-ga-tam-ky-hong-nga-q1-ga-chat-5bb82adc",
+        "category": "MÓN GÀ",
+        "original_name": "GÀ CHẶT",
+        "normalized_name": "ga chat",
+        "description": null,
+        "availability": "unknown",
+        "confidence": null,
+        "verification_status": "unverified",
+        "source_line": null,
+        "variants": [
+          {
+            "id": "com-ga-tam-ky-hong-nga-q1-ga-chat-5bb82adc-nguyen-con-1-d42d0f77",
+            "name": "Nguyên con",
+            "price": 320000,
+            "price_min": null,
+            "price_max": null,
+            "currency": "VND",
+            "confidence": null,
+            "verification_status": "unverified"
+          },
+          {
+            "id": "com-ga-tam-ky-hong-nga-q1-ga-chat-5bb82adc-1-2-con-2-ea0f3d6c",
+            "name": "1/2 con",
+            "price": 165000,
+            "price_min": null,
+            "price_max": null,
+            "currency": "VND",
+            "confidence": null,
+            "verification_status": "unverified"
+          },
+          {
+            "id": "com-ga-tam-ky-hong-nga-q1-ga-chat-5bb82adc-1-3-con-3-7400e144",
+            "name": "1/3 con",
+            "price": 130000,
+            "price_min": null,
+            "price_max": null,
+            "currency": "VND",
+            "confidence": null,
+            "verification_status": "unverified"
+          },
+          {
+            "id": "com-ga-tam-ky-hong-nga-q1-ga-chat-5bb82adc-1-4-con-4-d2c50e2c",
+            "name": "1/4 con",
+            "price": 100000,
+            "price_min": null,
+            "price_max": null,
+            "currency": "VND",
+            "confidence": null,
+            "verification_status": "unverified"
+          }
+        ]
+      },
+      {
+        "id": "com-ga-tam-ky-hong-nga-q1-ga-xe-rau-ram-9176686b",
+        "category": "MÓN GÀ",
+        "original_name": "GÀ XÉ RAU RĂM",
+        "normalized_name": "ga xe rau ram",
+        "description": null,
+        "availability": "unknown",
+        "confidence": null,
+        "verification_status": "unverified",
+        "source_line": null,
+        "variants": [
+          {
+            "id": "com-ga-tam-ky-hong-nga-q1-ga-xe-rau-ram-9176686b-nguyen-con-1-d42d0f77",
+            "name": "Nguyên con",
+            "price": 335000,
+            "price_min": null,
+            "price_max": null,
+            "currency": "VND",
+            "confidence": null,
+            "verification_status": "unverified"
+          },
+          {
+            "id": "com-ga-tam-ky-hong-nga-q1-ga-xe-rau-ram-9176686b-1-2-con-2-ea0f3d6c",
+            "name": "1/2 con",
+            "price": 175000,
+            "price_min": null,
+            "price_max": null,
+            "currency": "VND",
+            "confidence": null,
+            "verification_status": "unverified"
+          },
+          {
+            "id": "com-ga-tam-ky-hong-nga-q1-ga-xe-rau-ram-9176686b-1-3-con-3-7400e144",
+            "name": "1/3 con",
+            "price": 140000,
+            "price_min": null,
+            "price_max": null,
+            "currency": "VND",
+            "confidence": null,
+            "verification_status": "unverified"
+          },
+          {
+            "id": "com-ga-tam-ky-hong-nga-q1-ga-xe-rau-ram-9176686b-1-4-con-4-d2c50e2c",
+            "name": "1/4 con",
+            "price": 105000,
+            "price_min": null,
+            "price_max": null,
+            "currency": "VND",
+            "confidence": null,
+            "verification_status": "unverified"
+          }
+        ]
+      },
+      {
+        "id": "com-ga-tam-ky-hong-nga-q1-ga-len-mam-c7a54113",
+        "category": "MÓN GÀ",
+        "original_name": "GÀ LÊN MÂM",
+        "normalized_name": "ga len mam",
+        "description": null,
+        "availability": "unknown",
+        "confidence": null,
+        "verification_status": "unverified",
+        "source_line": null,
+        "variants": [
+          {
+            "id": "com-ga-tam-ky-hong-nga-q1-ga-len-mam-c7a54113-nguyen-con-1-d42d0f77",
+            "name": "Nguyên con",
+            "price": 400000,
+            "price_min": null,
+            "price_max": null,
+            "currency": "VND",
+            "confidence": null,
+            "verification_status": "unverified"
+          },
+          {
+            "id": "com-ga-tam-ky-hong-nga-q1-ga-len-mam-c7a54113-nua-con-2-84f1a88d",
+            "name": "Nửa con",
+            "price": 200000,
+            "price_min": null,
+            "price_max": null,
+            "currency": "VND",
+            "confidence": null,
+            "verification_status": "unverified"
+          }
+        ]
+      },
+      {
+        "id": "com-ga-tam-ky-hong-nga-q1-ga-rang-la-chanh-muoi-ot-9d02f0b2",
+        "category": "MÓN GÀ",
+        "original_name": "GÀ RANG LÁ CHANH MUỐI ỚT",
+        "normalized_name": "ga rang la chanh muoi ot",
+        "description": null,
+        "availability": "unknown",
+        "confidence": null,
+        "verification_status": "unverified",
+        "source_line": null,
+        "variants": [
+          {
+            "id": "com-ga-tam-ky-hong-nga-q1-ga-rang-la-chanh-muoi-ot-9d02f0b2-nguyen-con-1-d42d0f77",
+            "name": "Nguyên con",
+            "price": 335000,
+            "price_min": null,
+            "price_max": null,
+            "currency": "VND",
+            "confidence": null,
+            "verification_status": "unverified"
+          },
+          {
+            "id": "com-ga-tam-ky-hong-nga-q1-ga-rang-la-chanh-muoi-ot-9d02f0b2-1-2-con-2-ea0f3d6c",
+            "name": "1/2 con",
+            "price": 175000,
+            "price_min": null,
+            "price_max": null,
+            "currency": "VND",
+            "confidence": null,
+            "verification_status": "unverified"
+          },
+          {
+            "id": "com-ga-tam-ky-hong-nga-q1-ga-rang-la-chanh-muoi-ot-9d02f0b2-1-3-con-3-7400e144",
+            "name": "1/3 con",
+            "price": 140000,
+            "price_min": null,
+            "price_max": null,
+            "currency": "VND",
+            "confidence": null,
+            "verification_status": "unverified"
+          },
+          {
+            "id": "com-ga-tam-ky-hong-nga-q1-ga-rang-la-chanh-muoi-ot-9d02f0b2-1-4-con-4-d2c50e2c",
+            "name": "1/4 con",
+            "price": 105000,
+            "price_min": null,
+            "price_max": null,
+            "currency": "VND",
+            "confidence": null,
+            "verification_status": "unverified"
+          }
+        ]
+      },
+      {
+        "id": "com-ga-tam-ky-hong-nga-q1-com-ga-luoc-chat-0624c48b",
+        "category": "CƠM DĨA",
+        "original_name": "Cơm gà luộc chặt",
+        "normalized_name": "com ga luoc chat",
+        "description": null,
+        "availability": "unknown",
+        "confidence": null,
+        "verification_status": "unverified",
+        "source_line": null,
+        "variants": [
+          {
+            "id": "com-ga-tam-ky-hong-nga-q1-com-ga-luoc-chat-0624c48b-mac-dinh-1-ba1be7c1",
+            "name": "Mặc định",
+            "price": 45000,
+            "price_min": null,
+            "price_max": null,
+            "currency": "VND",
+            "confidence": null,
+            "verification_status": "unverified"
+          }
+        ]
+      },
+      {
+        "id": "com-ga-tam-ky-hong-nga-q1-mien-ga-3d663485",
+        "category": "MIẾN NƯỚC - MIẾN TRỘN",
+        "original_name": "Miến gà",
+        "normalized_name": "mien ga",
+        "description": null,
+        "availability": "unknown",
+        "confidence": null,
+        "verification_status": "unverified",
+        "source_line": null,
+        "variants": [
+          {
+            "id": "com-ga-tam-ky-hong-nga-q1-mien-ga-3d663485-mac-dinh-1-ba1be7c1",
+            "name": "Mặc định",
+            "price": 45000,
+            "price_min": null,
+            "price_max": null,
+            "currency": "VND",
+            "confidence": null,
+            "verification_status": "unverified"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "menu-dim-tu-tac-q5-2026-12-10-v1",
+    "restaurant_id": "dim-tu-tac-q5",
+    "source_type": "ocr_visual",
+    "verification_status": "unverified",
+    "confidence": 1.0,
+    "effective_at": "2026-12-10T00:00:00Z",
+    "created_at": "2026-12-10T00:00:00Z",
+    "is_active": true,
+    "notes": "Faculty AI visual-full OCR; representative items from one source image. Dish names and prices were visually compared with the collected image on 2026-12-10. Verification covers transcription only; current availability is not guaranteed. The selected page contains only two dishes; no additional dishes were inferred. The menu source has not been confirmed for the selected District 5 branch.",
+    "items": [
+      {
+        "id": "dim-tu-tac-q5-item-d40009b3",
+        "category": null,
+        "original_name": "蜜汁叉燒",
+        "normalized_name": "xa xiu nuong mat ong",
+        "description": "BBQ Honey Glazed Pork",
+        "availability": "unknown",
+        "confidence": 1.0,
+        "verification_status": "unverified",
+        "source_line": null,
+        "variants": [
+          {
+            "id": "dim-tu-tac-q5-item-d40009b3-mac-dinh-1-ba1be7c1",
+            "name": "Mặc định",
+            "price": 180000,
+            "price_min": null,
+            "price_max": null,
+            "currency": "VND",
+            "confidence": 1.0,
+            "verification_status": "unverified"
+          }
+        ]
+      },
+      {
+        "id": "dim-tu-tac-q5-item-9a659c83",
+        "category": null,
+        "original_name": "澳門燒腩肉",
+        "normalized_name": "thit heo quay kieu macau",
+        "description": "Roasted Pork Belly",
+        "availability": "unknown",
+        "confidence": 1.0,
+        "verification_status": "unverified",
+        "source_line": null,
+        "variants": [
+          {
+            "id": "dim-tu-tac-q5-item-9a659c83-mac-dinh-1-ba1be7c1",
+            "name": "Mặc định",
+            "price": 220000,
+            "price_min": null,
+            "price_max": null,
+            "currency": "VND",
+            "confidence": 1.0,
+            "verification_status": "unverified"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "menu-jollibee-tran-hung-dao-q5-2026-12-10-v1",
+    "restaurant_id": "jollibee-tran-hung-dao-q5",
+    "source_type": "ocr_visual",
+    "verification_status": "verified",
+    "confidence": 0.94,
+    "effective_at": "2026-12-10T00:00:00Z",
+    "created_at": "2026-12-10T00:00:00Z",
+    "is_active": true,
+    "notes": "Faculty AI visual-full OCR; representative items from one source image. Dish names and prices were visually compared with the collected image on 2026-12-10. Verification covers transcription only; current availability is not guaranteed.",
+    "items": [
+      {
+        "id": "jollibee-tran-hung-dao-q5-ga-sot-cay-02eec2ff",
+        "category": "GÀ SỐT CAY & CƠM",
+        "original_name": "Gà Sốt Cay",
+        "normalized_name": "ga sot cay",
+        "description": "02 Miếng",
+        "availability": "unknown",
+        "confidence": 0.95,
+        "verification_status": "verified",
+        "source_line": null,
+        "variants": [
+          {
+            "id": "jollibee-tran-hung-dao-q5-ga-sot-cay-02eec2ff-b1-02-mieng-1-2c0fb273",
+            "name": "B1 - 02 miếng",
+            "price": 90000,
+            "price_min": null,
+            "price_max": null,
+            "currency": "VND",
+            "confidence": 0.95,
+            "verification_status": "verified"
+          },
+          {
+            "id": "jollibee-tran-hung-dao-q5-ga-sot-cay-02eec2ff-b2-01-mieng-2-16494542",
+            "name": "B2 - 01 miếng",
+            "price": 55000,
+            "price_min": null,
+            "price_max": null,
+            "currency": "VND",
+            "confidence": 0.95,
+            "verification_status": "verified"
+          },
+          {
+            "id": "jollibee-tran-hung-dao-q5-ga-sot-cay-02eec2ff-b3-02-mieng-3-72c8e290",
+            "name": "B3 - 02 miếng",
+            "price": 70000,
+            "price_min": null,
+            "price_max": null,
+            "currency": "VND",
+            "confidence": 0.95,
+            "verification_status": "verified"
+          },
+          {
+            "id": "jollibee-tran-hung-dao-q5-ga-sot-cay-02eec2ff-01-mieng-4-2a026ca7",
+            "name": "01 miếng",
+            "price": 35000,
+            "price_min": null,
+            "price_max": null,
+            "currency": "VND",
+            "confidence": 0.95,
+            "verification_status": "verified"
+          }
+        ]
+      },
+      {
+        "id": "jollibee-tran-hung-dao-q5-com-ga-sot-cay-c84c555d",
+        "category": "GÀ SỐT CAY & CƠM",
+        "original_name": "Cơm Gà Sốt Cay",
+        "normalized_name": "com ga sot cay",
+        "description": "01 Cơm",
+        "availability": "unknown",
+        "confidence": 0.95,
+        "verification_status": "verified",
+        "source_line": null,
+        "variants": [
+          {
+            "id": "jollibee-tran-hung-dao-q5-com-ga-sot-cay-c84c555d-01-com-1-81a336ef",
+            "name": "01 Cơm",
+            "price": 60000,
+            "price_min": null,
+            "price_max": null,
+            "currency": "VND",
+            "confidence": 0.95,
+            "verification_status": "verified"
+          }
+        ]
+      },
+      {
+        "id": "jollibee-tran-hung-dao-q5-ga-gion-vui-ve-88fb9835",
+        "category": "GÀ GIÒN VUI VẺ",
+        "original_name": "Gà Giòn Vui Vẻ",
+        "normalized_name": "ga gion vui ve",
+        "description": "02 Miếng",
+        "availability": "unknown",
+        "confidence": 0.95,
+        "verification_status": "verified",
+        "source_line": null,
+        "variants": [
+          {
+            "id": "jollibee-tran-hung-dao-q5-ga-gion-vui-ve-88fb9835-a1-02-mieng-1-af4e48f7",
+            "name": "A1 - 02 miếng",
+            "price": 86000,
+            "price_min": null,
+            "price_max": null,
+            "currency": "VND",
+            "confidence": 0.95,
+            "verification_status": "verified"
+          },
+          {
+            "id": "jollibee-tran-hung-dao-q5-ga-gion-vui-ve-88fb9835-a2-01-mieng-2-06e41ad8",
+            "name": "A2 - 01 miếng",
+            "price": 53000,
+            "price_min": null,
+            "price_max": null,
+            "currency": "VND",
+            "confidence": 0.95,
+            "verification_status": "verified"
+          },
+          {
+            "id": "jollibee-tran-hung-dao-q5-ga-gion-vui-ve-88fb9835-a3-02-mieng-3-6a7fbe97",
+            "name": "A3 - 02 miếng",
+            "price": 66000,
+            "price_min": null,
+            "price_max": null,
+            "currency": "VND",
+            "confidence": 0.95,
+            "verification_status": "verified"
+          },
+          {
+            "id": "jollibee-tran-hung-dao-q5-ga-gion-vui-ve-88fb9835-01-mieng-4-2a026ca7",
+            "name": "01 miếng",
+            "price": 33000,
+            "price_min": null,
+            "price_max": null,
+            "currency": "VND",
+            "confidence": 0.95,
+            "verification_status": "verified"
+          }
+        ]
+      },
+      {
+        "id": "jollibee-tran-hung-dao-q5-com-ga-gion-efd8c293",
+        "category": "GÀ GIÒN VUI VẺ",
+        "original_name": "Cơm Gà Giòn",
+        "normalized_name": "com ga gion",
+        "description": "01 Cơm",
+        "availability": "unknown",
+        "confidence": 0.95,
+        "verification_status": "verified",
+        "source_line": null,
+        "variants": [
+          {
+            "id": "jollibee-tran-hung-dao-q5-com-ga-gion-efd8c293-01-com-1-81a336ef",
+            "name": "01 Cơm",
+            "price": 58000,
+            "price_min": null,
+            "price_max": null,
+            "currency": "VND",
+            "confidence": 0.95,
+            "verification_status": "verified"
+          }
+        ]
+      },
+      {
+        "id": "jollibee-tran-hung-dao-q5-set-an-ngon-tha-ga-a7b649cd",
+        "category": "ĂN NGON THẢ GA",
+        "original_name": "Set Ăn Ngon Thả Ga",
+        "normalized_name": "set an ngon tha ga",
+        "description": "Gà, mì, khoai, trà",
+        "availability": "unknown",
+        "confidence": 0.9,
+        "verification_status": "verified",
+        "source_line": null,
+        "variants": [
+          {
+            "id": "jollibee-tran-hung-dao-q5-set-an-ngon-tha-ga-a7b649cd-mac-dinh-1-ba1be7c1",
+            "name": "Mặc định",
+            "price": 145000,
+            "price_min": null,
+            "price_max": null,
+            "currency": "VND",
+            "confidence": 0.9,
+            "verification_status": "verified"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "menu-lau-mam-ba-du-q1-2026-12-10-v1",
+    "restaurant_id": "lau-mam-ba-du-q1",
+    "source_type": "ocr_visual",
+    "verification_status": "verified",
+    "confidence": 1.0,
+    "effective_at": "2026-12-10T00:00:00Z",
+    "created_at": "2026-12-10T00:00:00Z",
+    "is_active": true,
+    "notes": "Faculty AI visual-full OCR; representative items from one source image. Dish names and prices were visually compared with the collected image on 2026-12-10. Verification covers transcription only; current availability is not guaranteed.",
+    "items": [
+      {
+        "id": "lau-mam-ba-du-q1-nhan-lau-cot-khong-cua-738db501",
+        "category": "PHẦN DÙNG THÊM",
+        "original_name": "NHÂN LẨU CỐT KHÔNG CUA",
+        "normalized_name": "nhan lau cot khong cua",
+        "description": "MIXED IN-POT IN HOTPOT (WITH/OUT CRAB)",
+        "availability": "unknown",
+        "confidence": 1.0,
+        "verification_status": "verified",
+        "source_line": null,
+        "variants": [
+          {
+            "id": "lau-mam-ba-du-q1-nhan-lau-cot-khong-cua-738db501-mac-dinh-1-ba1be7c1",
+            "name": "Mặc định",
+            "price": 187000,
+            "price_min": null,
+            "price_max": null,
+            "currency": "VND",
+            "confidence": 1.0,
+            "verification_status": "verified"
+          }
+        ]
+      },
+      {
+        "id": "lau-mam-ba-du-q1-cua-nguyen-con-7025dc12",
+        "category": "PHẦN DÙNG THÊM",
+        "original_name": "CUA NGUYÊN CON",
+        "normalized_name": "cua nguyen con",
+        "description": "WHOLE CRAB",
+        "availability": "unknown",
+        "confidence": 1.0,
+        "verification_status": "verified",
+        "source_line": null,
+        "variants": [
+          {
+            "id": "lau-mam-ba-du-q1-cua-nguyen-con-7025dc12-mac-dinh-1-ba1be7c1",
+            "name": "Mặc định",
+            "price": 94000,
+            "price_min": null,
+            "price_max": null,
+            "currency": "VND",
+            "confidence": 1.0,
+            "verification_status": "verified"
+          }
+        ]
+      },
+      {
+        "id": "lau-mam-ba-du-q1-rieu-cua-c0e07c7b",
+        "category": "PHẦN DÙNG THÊM",
+        "original_name": "RIÊU CUA",
+        "normalized_name": "rieu cua",
+        "description": "CRAB TOMALLEY STOCK",
+        "availability": "unknown",
+        "confidence": 1.0,
+        "verification_status": "verified",
+        "source_line": null,
+        "variants": [
+          {
+            "id": "lau-mam-ba-du-q1-rieu-cua-c0e07c7b-mac-dinh-1-ba1be7c1",
+            "name": "Mặc định",
+            "price": 35000,
+            "price_min": null,
+            "price_max": null,
+            "currency": "VND",
+            "confidence": 1.0,
+            "verification_status": "verified"
+          }
+        ]
+      },
+      {
+        "id": "lau-mam-ba-du-q1-cha-cua-77b0460c",
+        "category": "PHẦN DÙNG THÊM",
+        "original_name": "CHẢ CUA",
+        "normalized_name": "cha cua",
+        "description": "VIETNAMESE CRAB CAKE",
+        "availability": "unknown",
+        "confidence": 1.0,
+        "verification_status": "verified",
+        "source_line": null,
+        "variants": [
+          {
+            "id": "lau-mam-ba-du-q1-cha-cua-77b0460c-mac-dinh-1-ba1be7c1",
+            "name": "Mặc định",
+            "price": 55000,
+            "price_min": null,
+            "price_max": null,
+            "currency": "VND",
+            "confidence": 1.0,
+            "verification_status": "verified"
+          }
+        ]
+      },
+      {
+        "id": "lau-mam-ba-du-q1-rau-thap-cam-lon-1d2b248d",
+        "category": "PHẦN DÙNG THÊM",
+        "original_name": "RAU THẬP CẨM LỚN",
+        "normalized_name": "rau thap cam lon",
+        "description": "MIXED VEGETABLES (L)",
+        "availability": "unknown",
+        "confidence": 1.0,
+        "verification_status": "verified",
+        "source_line": null,
+        "variants": [
+          {
+            "id": "lau-mam-ba-du-q1-rau-thap-cam-lon-1d2b248d-mac-dinh-1-ba1be7c1",
+            "name": "Mặc định",
+            "price": 73000,
+            "price_min": null,
+            "price_max": null,
+            "currency": "VND",
+            "confidence": 1.0,
+            "verification_status": "verified"
+          }
+        ]
+      },
+      {
+        "id": "lau-mam-ba-du-q1-cha-oc-a91f3244",
+        "category": "PHẦN DÙNG THÊM",
+        "original_name": "CHẢ ỐC",
+        "normalized_name": "cha oc",
+        "description": "VIETNAMESE ESCARGOT CAKE",
+        "availability": "unknown",
+        "confidence": 1.0,
+        "verification_status": "verified",
+        "source_line": null,
+        "variants": [
+          {
+            "id": "lau-mam-ba-du-q1-cha-oc-a91f3244-mac-dinh-1-ba1be7c1",
+            "name": "Mặc định",
+            "price": 55000,
+            "price_min": null,
+            "price_max": null,
+            "currency": "VND",
+            "confidence": 1.0,
+            "verification_status": "verified"
+          }
+        ]
+      },
+      {
+        "id": "lau-mam-ba-du-q1-mong-toi-83f98b72",
+        "category": "PHẦN DÙNG THÊM",
+        "original_name": "MỒNG TƠI",
+        "normalized_name": "mong toi",
+        "description": "RED VINE SPINACH (MALAYAN SPINACH)",
+        "availability": "unknown",
+        "confidence": 1.0,
+        "verification_status": "verified",
+        "source_line": null,
+        "variants": [
+          {
+            "id": "lau-mam-ba-du-q1-mong-toi-83f98b72-mac-dinh-1-ba1be7c1",
+            "name": "Mặc định",
+            "price": 31000,
+            "price_min": null,
+            "price_max": null,
+            "currency": "VND",
+            "confidence": 1.0,
+            "verification_status": "verified"
+          }
+        ]
+      },
+      {
+        "id": "lau-mam-ba-du-q1-banh-da-7cefaf14",
+        "category": "PHẦN DÙNG THÊM",
+        "original_name": "BÁNH ĐA",
+        "normalized_name": "banh da",
+        "description": "THICK RICE NOODLES",
+        "availability": "unknown",
+        "confidence": 1.0,
+        "verification_status": "verified",
+        "source_line": null,
+        "variants": [
+          {
+            "id": "lau-mam-ba-du-q1-banh-da-7cefaf14-mac-dinh-1-ba1be7c1",
+            "name": "Mặc định",
+            "price": 21000,
+            "price_min": null,
+            "price_max": null,
+            "currency": "VND",
+            "confidence": 1.0,
+            "verification_status": "verified"
+          }
+        ]
+      },
+      {
+        "id": "lau-mam-ba-du-q1-nuoc-lau-1-2-lit-63190e6e",
+        "category": "PHẦN DÙNG THÊM",
+        "original_name": "NƯỚC LẨU 1/2 LIT",
+        "normalized_name": "nuoc lau 1 2 lit",
+        "description": "BROTH 1/2 LITRE",
+        "availability": "unknown",
+        "confidence": 1.0,
+        "verification_status": "verified",
+        "source_line": null,
+        "variants": [
+          {
+            "id": "lau-mam-ba-du-q1-nuoc-lau-1-2-lit-63190e6e-mac-dinh-1-ba1be7c1",
+            "name": "Mặc định",
+            "price": 40000,
+            "price_min": null,
+            "price_max": null,
+            "currency": "VND",
+            "confidence": 1.0,
+            "verification_status": "verified"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "menu-lotteria-nguyen-tri-phuong-q5-2026-12-10-v1",
+    "restaurant_id": "lotteria-nguyen-tri-phuong-q5",
+    "source_type": "ocr_visual",
+    "verification_status": "verified",
+    "confidence": 0.93,
+    "effective_at": "2026-12-10T00:00:00Z",
+    "created_at": "2026-12-10T00:00:00Z",
+    "is_active": true,
+    "notes": "Faculty AI visual-full OCR; representative items from one source image. Dish names and prices were visually compared with the collected image on 2026-12-10. Verification covers transcription only; current availability is not guaranteed.",
+    "items": [
+      {
+        "id": "lotteria-nguyen-tri-phuong-q5-ga-ran-487a77bb",
+        "category": "Chicken",
+        "original_name": "GÀ RÁN",
+        "normalized_name": "ga ran",
+        "description": "Fried Chicken",
+        "availability": "unknown",
+        "confidence": 0.95,
+        "verification_status": "verified",
+        "source_line": null,
+        "variants": [
+          {
+            "id": "lotteria-nguyen-tri-phuong-q5-ga-ran-487a77bb-1-mieng-1-68735017",
+            "name": "1 miếng",
+            "price": 36000,
+            "price_min": null,
+            "price_max": null,
+            "currency": "VND",
+            "confidence": 0.9,
+            "verification_status": "verified"
+          },
+          {
+            "id": "lotteria-nguyen-tri-phuong-q5-ga-ran-487a77bb-2-mieng-2-e6ce70b9",
+            "name": "2 miếng",
+            "price": 103000,
+            "price_min": null,
+            "price_max": null,
+            "currency": "VND",
+            "confidence": 0.9,
+            "verification_status": "verified"
+          },
+          {
+            "id": "lotteria-nguyen-tri-phuong-q5-ga-ran-487a77bb-6-mieng-3-62f00715",
+            "name": "6 miếng",
+            "price": 209000,
+            "price_min": null,
+            "price_max": null,
+            "currency": "VND",
+            "confidence": 0.9,
+            "verification_status": "verified"
+          }
+        ]
+      },
+      {
+        "id": "lotteria-nguyen-tri-phuong-q5-ga-sot-0b86e34e",
+        "category": "Chicken",
+        "original_name": "GÀ SỐT",
+        "normalized_name": "ga sot",
+        "description": "Sauce Chicken",
+        "availability": "unknown",
+        "confidence": 0.95,
+        "verification_status": "verified",
+        "source_line": null,
+        "variants": [
+          {
+            "id": "lotteria-nguyen-tri-phuong-q5-ga-sot-0b86e34e-1-mieng-1-68735017",
+            "name": "1 miếng",
+            "price": 41000,
+            "price_min": null,
+            "price_max": null,
+            "currency": "VND",
+            "confidence": 0.9,
+            "verification_status": "verified"
+          },
+          {
+            "id": "lotteria-nguyen-tri-phuong-q5-ga-sot-0b86e34e-2-mieng-2-e6ce70b9",
+            "name": "2 miếng",
+            "price": 117000,
+            "price_min": null,
+            "price_max": null,
+            "currency": "VND",
+            "confidence": 0.9,
+            "verification_status": "verified"
+          },
+          {
+            "id": "lotteria-nguyen-tri-phuong-q5-ga-sot-0b86e34e-6-mieng-3-62f00715",
+            "name": "6 miếng",
+            "price": 225000,
+            "price_min": null,
+            "price_max": null,
+            "currency": "VND",
+            "confidence": 0.9,
+            "verification_status": "verified"
+          }
+        ]
+      },
+      {
+        "id": "lotteria-nguyen-tri-phuong-q5-ga-ran-phan-93f62f95",
+        "category": "Chicken",
+        "original_name": "GÀ RÁN PHẦN",
+        "normalized_name": "ga ran phan",
+        "description": null,
+        "availability": "unknown",
+        "confidence": 0.9,
+        "verification_status": "verified",
+        "source_line": null,
+        "variants": [
+          {
+            "id": "lotteria-nguyen-tri-phuong-q5-ga-ran-phan-93f62f95-1-mieng-1-68735017",
+            "name": "1 miếng",
+            "price": 87000,
+            "price_min": null,
+            "price_max": null,
+            "currency": "VND",
+            "confidence": 0.9,
+            "verification_status": "verified"
+          },
+          {
+            "id": "lotteria-nguyen-tri-phuong-q5-ga-ran-phan-93f62f95-2-mieng-2-e6ce70b9",
+            "name": "2 miếng",
+            "price": 95000,
+            "price_min": null,
+            "price_max": null,
+            "currency": "VND",
+            "confidence": 0.9,
+            "verification_status": "verified"
+          }
+        ]
+      },
+      {
+        "id": "lotteria-nguyen-tri-phuong-q5-chicken-burger-351f4486",
+        "category": "Burger",
+        "original_name": "CHICKEN BURGER",
+        "normalized_name": "chicken burger",
+        "description": null,
+        "availability": "unknown",
+        "confidence": 0.95,
+        "verification_status": "verified",
+        "source_line": null,
+        "variants": [
+          {
+            "id": "lotteria-nguyen-tri-phuong-q5-chicken-burger-351f4486-mac-dinh-1-ba1be7c1",
+            "name": "Mặc định",
+            "price": 52000,
+            "price_min": null,
+            "price_max": null,
+            "currency": "VND",
+            "confidence": 0.9,
+            "verification_status": "verified"
+          }
+        ]
+      },
+      {
+        "id": "lotteria-nguyen-tri-phuong-q5-burger-tom-30fb0774",
+        "category": "Burger",
+        "original_name": "BURGER TÔM",
+        "normalized_name": "burger tom",
+        "description": null,
+        "availability": "unknown",
+        "confidence": 0.95,
+        "verification_status": "verified",
+        "source_line": null,
+        "variants": [
+          {
+            "id": "lotteria-nguyen-tri-phuong-q5-burger-tom-30fb0774-mac-dinh-1-ba1be7c1",
+            "name": "Mặc định",
+            "price": 49000,
+            "price_min": null,
+            "price_max": null,
+            "currency": "VND",
+            "confidence": 0.9,
+            "verification_status": "verified"
+          }
+        ]
+      },
+      {
+        "id": "lotteria-nguyen-tri-phuong-q5-burger-bulgogi-9d290a8a",
+        "category": "Burger",
+        "original_name": "BURGER BULGOGI",
+        "normalized_name": "burger bulgogi",
+        "description": null,
+        "availability": "unknown",
+        "confidence": 0.95,
+        "verification_status": "verified",
+        "source_line": null,
+        "variants": [
+          {
+            "id": "lotteria-nguyen-tri-phuong-q5-burger-bulgogi-9d290a8a-mac-dinh-1-ba1be7c1",
+            "name": "Mặc định",
+            "price": 49000,
+            "price_min": null,
+            "price_max": null,
+            "currency": "VND",
+            "confidence": 0.9,
+            "verification_status": "verified"
+          }
+        ]
+      },
+      {
+        "id": "lotteria-nguyen-tri-phuong-q5-burger-pho-mai-f079ce8b",
+        "category": "Burger",
+        "original_name": "BURGER PHÔ MAI",
+        "normalized_name": "burger pho mai",
+        "description": null,
+        "availability": "unknown",
+        "confidence": 0.9,
+        "verification_status": "verified",
+        "source_line": null,
+        "variants": [
+          {
+            "id": "lotteria-nguyen-tri-phuong-q5-burger-pho-mai-f079ce8b-mac-dinh-1-ba1be7c1",
+            "name": "Mặc định",
+            "price": 47000,
+            "price_min": null,
+            "price_max": null,
+            "currency": "VND",
+            "confidence": 0.9,
+            "verification_status": "verified"
+          }
+        ]
+      },
+      {
+        "id": "lotteria-nguyen-tri-phuong-q5-burger-bo-trung-09ff9738",
+        "category": "Burger",
+        "original_name": "BURGER BÒ TRỨNG",
+        "normalized_name": "burger bo trung",
+        "description": null,
+        "availability": "unknown",
+        "confidence": 0.9,
+        "verification_status": "verified",
+        "source_line": null,
+        "variants": [
+          {
+            "id": "lotteria-nguyen-tri-phuong-q5-burger-bo-trung-09ff9738-mac-dinh-1-ba1be7c1",
+            "name": "Mặc định",
+            "price": 45000,
+            "price_min": null,
+            "price_max": null,
+            "currency": "VND",
+            "confidence": 0.9,
+            "verification_status": "verified"
+          }
+        ]
+      },
+      {
+        "id": "lotteria-nguyen-tri-phuong-q5-com-6c93ae85",
+        "category": "Rice & Spaghetti",
+        "original_name": "Cơm",
+        "normalized_name": "com",
+        "description": null,
+        "availability": "unknown",
+        "confidence": 0.95,
+        "verification_status": "verified",
+        "source_line": null,
+        "variants": [
+          {
+            "id": "lotteria-nguyen-tri-phuong-q5-com-6c93ae85-mac-dinh-1-ba1be7c1",
+            "name": "Mặc định",
+            "price": 46000,
+            "price_min": null,
+            "price_max": null,
+            "currency": "VND",
+            "confidence": 0.9,
+            "verification_status": "verified"
+          }
+        ]
+      },
+      {
+        "id": "lotteria-nguyen-tri-phuong-q5-pepsi-1-5l-494b37ea",
+        "category": "Drink",
+        "original_name": "Pepsi 1.5L",
+        "normalized_name": "pepsi 1 5l",
+        "description": null,
+        "availability": "unknown",
+        "confidence": 0.9,
+        "verification_status": "verified",
+        "source_line": null,
+        "variants": [
+          {
+            "id": "lotteria-nguyen-tri-phuong-q5-pepsi-1-5l-494b37ea-mac-dinh-1-ba1be7c1",
+            "name": "Mặc định",
+            "price": 22000,
+            "price_min": null,
+            "price_max": null,
+            "currency": "VND",
+            "confidence": 0.9,
+            "verification_status": "verified"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "menu-nha-hang-ai-hue-q5-2026-12-10-v1",
+    "restaurant_id": "nha-hang-ai-hue-q5",
+    "source_type": "ocr_visual",
+    "verification_status": "verified",
+    "confidence": null,
+    "effective_at": "2026-12-10T00:00:00Z",
+    "created_at": "2026-12-10T00:00:00Z",
+    "is_active": true,
+    "notes": "Faculty AI visual-full OCR; representative items from one source image. Dish names and prices were visually compared with the collected image on 2026-12-10. Verification covers transcription only; current availability is not guaranteed.",
+    "items": [
+      {
+        "id": "nha-hang-ai-hue-q5-so-diep-my-sauce-gan-ngong-ca5c5b67",
+        "category": null,
+        "original_name": "SÒ ĐIẾP MỸ SAUCE GAN NGỖNG",
+        "normalized_name": "so diep my sauce gan ngong",
+        "description": "Foie gras American scallops",
+        "availability": "unknown",
+        "confidence": null,
+        "verification_status": "verified",
+        "source_line": null,
+        "variants": [
+          {
+            "id": "nha-hang-ai-hue-q5-so-diep-my-sauce-gan-ngong-ca5c5b67-mac-dinh-1-ba1be7c1",
+            "name": "Mặc định",
+            "price": null,
+            "price_min": 450000,
+            "price_max": 1350000,
+            "currency": "VND",
+            "confidence": null,
+            "verification_status": "verified"
+          }
+        ]
+      },
+      {
+        "id": "nha-hang-ai-hue-q5-cang-cua-bach-hoa-aed2a6d5",
+        "category": null,
+        "original_name": "CÀNG CUA BÁCH HOA",
+        "normalized_name": "cang cua bach hoa",
+        "description": "Deep fried stuffed crab claws",
+        "availability": "unknown",
+        "confidence": null,
+        "verification_status": "verified",
+        "source_line": null,
+        "variants": [
+          {
+            "id": "nha-hang-ai-hue-q5-cang-cua-bach-hoa-aed2a6d5-mac-dinh-1-ba1be7c1",
+            "name": "Mặc định",
+            "price": 150000,
+            "price_min": null,
+            "price_max": null,
+            "currency": "VND",
+            "confidence": null,
+            "verification_status": "verified"
+          }
+        ]
+      },
+      {
+        "id": "nha-hang-ai-hue-q5-so-diep-nam-dui-ga-sauce-bich-ngoc-48d25a6f",
+        "category": null,
+        "original_name": "SÒ ĐIẾP NẤM ĐÙI GÀ SAUCE BÍCH NGỌC",
+        "normalized_name": "so diep nam dui ga sauce bich ngoc",
+        "description": "Scallop mushroom w/ vegetable sauce",
+        "availability": "unknown",
+        "confidence": null,
+        "verification_status": "verified",
+        "source_line": null,
+        "variants": [
+          {
+            "id": "nha-hang-ai-hue-q5-so-diep-nam-dui-ga-sauce-bich-ngoc-48d25a6f-mac-dinh-1-ba1be7c1",
+            "name": "Mặc định",
+            "price": null,
+            "price_min": 250000,
+            "price_max": 750000,
+            "currency": "VND",
+            "confidence": null,
+            "verification_status": "verified"
+          }
+        ]
+      },
+      {
+        "id": "nha-hang-ai-hue-q5-so-diep-my-hac-tung-lo-mang-tay-5353a9d4",
+        "category": null,
+        "original_name": "SÒ ĐIẾP MỸ HẮC TÙNG LỘ MĂNG TÂY",
+        "normalized_name": "so diep my hac tung lo mang tay",
+        "description": "Black truffle American Scallop asparagus",
+        "availability": "unknown",
+        "confidence": null,
+        "verification_status": "verified",
+        "source_line": null,
+        "variants": [
+          {
+            "id": "nha-hang-ai-hue-q5-so-diep-my-hac-tung-lo-mang-tay-5353a9d4-mac-dinh-1-ba1be7c1",
+            "name": "Mặc định",
+            "price": null,
+            "price_min": 400000,
+            "price_max": 1200000,
+            "currency": "VND",
+            "confidence": null,
+            "verification_status": "verified"
+          }
+        ]
+      },
+      {
+        "id": "nha-hang-ai-hue-q5-so-diep-my-hap-hac-tung-lo-025f0690",
+        "category": null,
+        "original_name": "SÒ ĐIẾP MỸ HẤP HẮC TÙNG LỘ",
+        "normalized_name": "so diep my hap hac tung lo",
+        "description": "American scallops steamed black truffle",
+        "availability": "unknown",
+        "confidence": null,
+        "verification_status": "verified",
+        "source_line": null,
+        "variants": [
+          {
+            "id": "nha-hang-ai-hue-q5-so-diep-my-hap-hac-tung-lo-025f0690-mac-dinh-1-ba1be7c1",
+            "name": "Mặc định",
+            "price": null,
+            "price_min": 400000,
+            "price_max": 1200000,
+            "currency": "VND",
+            "confidence": null,
+            "verification_status": "verified"
+          }
+        ]
+      },
+      {
+        "id": "nha-hang-ai-hue-q5-dat-truoc-so-diep-my-rang-banh-cuon-cb9660f4",
+        "category": null,
+        "original_name": "ĐẶT TRƯỚC - SÒ ĐIẾP MỸ RANG BÁNH CUỐN",
+        "normalized_name": "dat truoc so diep my rang banh cuon",
+        "description": "American scallop rolls - Reserve",
+        "availability": "unknown",
+        "confidence": null,
+        "verification_status": "verified",
+        "source_line": null,
+        "variants": [
+          {
+            "id": "nha-hang-ai-hue-q5-dat-truoc-so-diep-my-rang-banh-cuon-cb9660f4-mac-dinh-1-ba1be7c1",
+            "name": "Mặc định",
+            "price": null,
+            "price_min": 450000,
+            "price_max": 1350000,
+            "currency": "VND",
+            "confidence": null,
+            "verification_status": "verified"
+          }
+        ]
+      },
+      {
+        "id": "nha-hang-ai-hue-q5-cha-tom-cuon-chien-ddec4850",
+        "category": null,
+        "original_name": "CHẢ TÔM CUỐN CHIÊN",
+        "normalized_name": "cha tom cuon chien",
+        "description": "Deep fried shrimp patties",
+        "availability": "unknown",
+        "confidence": null,
+        "verification_status": "verified",
+        "source_line": null,
+        "variants": [
+          {
+            "id": "nha-hang-ai-hue-q5-cha-tom-cuon-chien-ddec4850-mac-dinh-1-ba1be7c1",
+            "name": "Mặc định",
+            "price": null,
+            "price_min": 250000,
+            "price_max": 750000,
+            "currency": "VND",
+            "confidence": null,
+            "verification_status": "verified"
+          }
+        ]
+      },
+      {
+        "id": "nha-hang-ai-hue-q5-so-diep-chien-pho-mai-d955990e",
+        "category": null,
+        "original_name": "SÒ ĐIẾP CHIÊN PHÔ MAI",
+        "normalized_name": "so diep chien pho mai",
+        "description": "Deep fried scallop w/cheese",
+        "availability": "unknown",
+        "confidence": null,
+        "verification_status": "verified",
+        "source_line": null,
+        "variants": [
+          {
+            "id": "nha-hang-ai-hue-q5-so-diep-chien-pho-mai-d955990e-mac-dinh-1-ba1be7c1",
+            "name": "Mặc định",
+            "price": null,
+            "price_min": 300000,
+            "price_max": 900000,
+            "currency": "VND",
+            "confidence": null,
+            "verification_status": "verified"
+          }
+        ]
+      },
+      {
+        "id": "nha-hang-ai-hue-q5-muc-tuoi-rang-trung-muoi-6ac538fe",
+        "category": null,
+        "original_name": "MỰC TƯƠI RANG TRỨNG MUỐI",
+        "normalized_name": "muc tuoi rang trung muoi",
+        "description": "Stir fried squid w/ salted eggs",
+        "availability": "unknown",
+        "confidence": null,
+        "verification_status": "verified",
+        "source_line": null,
+        "variants": [
+          {
+            "id": "nha-hang-ai-hue-q5-muc-tuoi-rang-trung-muoi-6ac538fe-mac-dinh-1-ba1be7c1",
+            "name": "Mặc định",
+            "price": null,
+            "price_min": 200000,
+            "price_max": 600000,
+            "currency": "VND",
+            "confidence": null,
+            "verification_status": "verified"
+          }
+        ]
+      },
+      {
+        "id": "nha-hang-ai-hue-q5-bong-ca-cha-tom-f4dd6599",
+        "category": null,
+        "original_name": "BÓNG CÁ CHẢ TÔM",
+        "normalized_name": "bong ca cha tom",
+        "description": "Fish maw shrimp rolls",
+        "availability": "unknown",
+        "confidence": null,
+        "verification_status": "verified",
+        "source_line": null,
+        "variants": [
+          {
+            "id": "nha-hang-ai-hue-q5-bong-ca-cha-tom-f4dd6599-mac-dinh-1-ba1be7c1",
+            "name": "Mặc định",
+            "price": null,
+            "price_min": 200000,
+            "price_max": 600000,
+            "currency": "VND",
+            "confidence": null,
+            "verification_status": "verified"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "menu-nha-hang-ut-ca-mau-q5-2026-12-10-v1",
+    "restaurant_id": "nha-hang-ut-ca-mau-q5",
+    "source_type": "ocr_visual",
+    "verification_status": "verified",
+    "confidence": null,
+    "effective_at": "2026-12-10T00:00:00Z",
+    "created_at": "2026-12-10T00:00:00Z",
+    "is_active": true,
+    "notes": "Faculty AI visual-full OCR; representative items from one source image. Dish names and prices were visually compared with the collected image on 2026-12-10. Verification covers transcription only; current availability is not guaranteed. The selected page contains only two dishes; no additional dishes were inferred.",
+    "items": [
+      {
+        "id": "nha-hang-ut-ca-mau-q5-so-diep-nhat-scallop-0deed6b0",
+        "category": null,
+        "original_name": "SÒ ĐIỆP NHẬT / Scallop",
+        "normalized_name": "so diep nhat scallop",
+        "description": null,
+        "availability": "unknown",
+        "confidence": null,
+        "verification_status": "verified",
+        "source_line": null,
+        "variants": [
+          {
+            "id": "nha-hang-ut-ca-mau-q5-so-diep-nhat-scallop-0deed6b0-dut-lo-pho-mai-grilled-w-cheese-1-9cd27a5c",
+            "name": "Đút lò phô mai / Grilled w. cheese",
+            "price": 48000,
+            "price_min": null,
+            "price_max": null,
+            "currency": "VND",
+            "confidence": null,
+            "verification_status": "verified"
+          },
+          {
+            "id": "nha-hang-ut-ca-mau-q5-so-diep-nhat-scallop-0deed6b0-nuong-mo-hanh-grilled-w-scallion-oil-2-02b8d3ba",
+            "name": "Nướng mỡ hành / Grilled w. scallion oil",
+            "price": 48000,
+            "price_min": null,
+            "price_max": null,
+            "currency": "VND",
+            "confidence": null,
+            "verification_status": "verified"
+          }
+        ]
+      },
+      {
+        "id": "nha-hang-ut-ca-mau-q5-oc-bulot-waved-whelk-19dfc7ed",
+        "category": null,
+        "original_name": "ỐC BULOT /Waved whelk",
+        "normalized_name": "oc bulot waved whelk",
+        "description": null,
+        "availability": "unknown",
+        "confidence": null,
+        "verification_status": "verified",
+        "source_line": null,
+        "variants": [
+          {
+            "id": "nha-hang-ut-ca-mau-q5-oc-bulot-waved-whelk-19dfc7ed-hap-sa-steamed-w-citronella-1-8d98b371",
+            "name": "Hấp sả / Steamed w. citronella",
+            "price": 170000,
+            "price_min": null,
+            "price_max": null,
+            "currency": "VND",
+            "confidence": null,
+            "verification_status": "verified"
+          },
+          {
+            "id": "nha-hang-ut-ca-mau-q5-oc-bulot-waved-whelk-19dfc7ed-xao-bo-cay-fried-w-butter-2-1628e913",
+            "name": "Xào bơ cay / Fried w. butter",
+            "price": 170000,
+            "price_min": null,
+            "price_max": null,
+            "currency": "VND",
+            "confidence": null,
+            "verification_status": "verified"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "menu-o-plant-based-q1-2026-12-10-v1",
+    "restaurant_id": "o-plant-based-q1",
+    "source_type": "ocr_visual",
+    "verification_status": "verified",
+    "confidence": 1.0,
+    "effective_at": "2026-12-10T00:00:00Z",
+    "created_at": "2026-12-10T00:00:00Z",
+    "is_active": true,
+    "notes": "Faculty AI visual-full OCR; representative items from one source image. Dish names and prices were visually compared with the collected image on 2026-12-10. Verification covers transcription only; current availability is not guaranteed.",
+    "items": [
+      {
+        "id": "o-plant-based-q1-croissant-plain-29f3a786",
+        "category": "Laminated Pastries",
+        "original_name": "CROISSANT PLAIN",
+        "normalized_name": "croissant plain",
+        "description": null,
+        "availability": "unknown",
+        "confidence": 1.0,
+        "verification_status": "verified",
+        "source_line": null,
+        "variants": [
+          {
+            "id": "o-plant-based-q1-croissant-plain-29f3a786-mac-dinh-1-ba1be7c1",
+            "name": "Mặc định",
+            "price": 35000,
+            "price_min": null,
+            "price_max": null,
+            "currency": "VND",
+            "confidence": 1.0,
+            "verification_status": "verified"
+          }
+        ]
+      },
+      {
+        "id": "o-plant-based-q1-pain-au-chocolat-1b03e812",
+        "category": "Laminated Pastries",
+        "original_name": "PAIN AU CHOCOLAT",
+        "normalized_name": "pain au chocolat",
+        "description": null,
+        "availability": "unknown",
+        "confidence": 1.0,
+        "verification_status": "verified",
+        "source_line": null,
+        "variants": [
+          {
+            "id": "o-plant-based-q1-pain-au-chocolat-1b03e812-mac-dinh-1-ba1be7c1",
+            "name": "Mặc định",
+            "price": 35000,
+            "price_min": null,
+            "price_max": null,
+            "currency": "VND",
+            "confidence": 1.0,
+            "verification_status": "verified"
+          }
+        ]
+      },
+      {
+        "id": "o-plant-based-q1-pate-chaud-bd6131c5",
+        "category": "Laminated Pastries",
+        "original_name": "PATE CHAUD",
+        "normalized_name": "pate chaud",
+        "description": null,
+        "availability": "unknown",
+        "confidence": 1.0,
+        "verification_status": "verified",
+        "source_line": null,
+        "variants": [
+          {
+            "id": "o-plant-based-q1-pate-chaud-bd6131c5-mac-dinh-1-ba1be7c1",
+            "name": "Mặc định",
+            "price": 30000,
+            "price_min": null,
+            "price_max": null,
+            "currency": "VND",
+            "confidence": 1.0,
+            "verification_status": "verified"
+          }
+        ]
+      },
+      {
+        "id": "o-plant-based-q1-apple-danish-0112917f",
+        "category": "Laminated Pastries",
+        "original_name": "APPLE DANISH",
+        "normalized_name": "apple danish",
+        "description": null,
+        "availability": "unknown",
+        "confidence": 1.0,
+        "verification_status": "verified",
+        "source_line": null,
+        "variants": [
+          {
+            "id": "o-plant-based-q1-apple-danish-0112917f-mac-dinh-1-ba1be7c1",
+            "name": "Mặc định",
+            "price": 30000,
+            "price_min": null,
+            "price_max": null,
+            "currency": "VND",
+            "confidence": 1.0,
+            "verification_status": "verified"
+          }
+        ]
+      },
+      {
+        "id": "o-plant-based-q1-pineapple-danish-8eb3406b",
+        "category": "Laminated Pastries",
+        "original_name": "PINEAPPLE DANISH",
+        "normalized_name": "pineapple danish",
+        "description": null,
+        "availability": "unknown",
+        "confidence": 1.0,
+        "verification_status": "verified",
+        "source_line": null,
+        "variants": [
+          {
+            "id": "o-plant-based-q1-pineapple-danish-8eb3406b-mac-dinh-1-ba1be7c1",
+            "name": "Mặc định",
+            "price": 30000,
+            "price_min": null,
+            "price_max": null,
+            "currency": "VND",
+            "confidence": 1.0,
+            "verification_status": "verified"
+          }
+        ]
+      },
+      {
+        "id": "o-plant-based-q1-mixed-vegetable-danish-ab875d14",
+        "category": "Laminated Pastries",
+        "original_name": "MIXED VEGETABLE DANISH",
+        "normalized_name": "mixed vegetable danish",
+        "description": null,
+        "availability": "unknown",
+        "confidence": 1.0,
+        "verification_status": "verified",
+        "source_line": null,
+        "variants": [
+          {
+            "id": "o-plant-based-q1-mixed-vegetable-danish-ab875d14-mac-dinh-1-ba1be7c1",
+            "name": "Mặc định",
+            "price": 30000,
+            "price_min": null,
+            "price_max": null,
+            "currency": "VND",
+            "confidence": 1.0,
+            "verification_status": "verified"
+          }
+        ]
+      },
+      {
+        "id": "o-plant-based-q1-organic-mushroom-danish-bdf22948",
+        "category": "Laminated Pastries",
+        "original_name": "ORGANIC MUSHROOM DANISH",
+        "normalized_name": "organic mushroom danish",
+        "description": null,
+        "availability": "unknown",
+        "confidence": 1.0,
+        "verification_status": "verified",
+        "source_line": null,
+        "variants": [
+          {
+            "id": "o-plant-based-q1-organic-mushroom-danish-bdf22948-mac-dinh-1-ba1be7c1",
+            "name": "Mặc định",
+            "price": 35000,
+            "price_min": null,
+            "price_max": null,
+            "currency": "VND",
+            "confidence": 1.0,
+            "verification_status": "verified"
+          }
+        ]
+      },
+      {
+        "id": "o-plant-based-q1-ragu-puff-a39a7678",
+        "category": "Laminated Pastries",
+        "original_name": "RAGU PUFF",
+        "normalized_name": "ragu puff",
+        "description": null,
+        "availability": "unknown",
+        "confidence": 1.0,
+        "verification_status": "verified",
+        "source_line": null,
+        "variants": [
+          {
+            "id": "o-plant-based-q1-ragu-puff-a39a7678-mac-dinh-1-ba1be7c1",
+            "name": "Mặc định",
+            "price": 35000,
+            "price_min": null,
+            "price_max": null,
+            "currency": "VND",
+            "confidence": 1.0,
+            "verification_status": "verified"
+          }
+        ]
+      },
+      {
+        "id": "o-plant-based-q1-chicken-pot-hand-pie-0546cea2",
+        "category": "Laminated Pastries",
+        "original_name": "\"CHICKEN\" POT HAND-PIE",
+        "normalized_name": "chicken pot hand pie",
+        "description": null,
+        "availability": "unknown",
+        "confidence": 1.0,
+        "verification_status": "verified",
+        "source_line": null,
+        "variants": [
+          {
+            "id": "o-plant-based-q1-chicken-pot-hand-pie-0546cea2-mac-dinh-1-ba1be7c1",
+            "name": "Mặc định",
+            "price": 35000,
+            "price_min": null,
+            "price_max": null,
+            "currency": "VND",
+            "confidence": 1.0,
+            "verification_status": "verified"
+          }
+        ]
+      },
+      {
+        "id": "o-plant-based-q1-butter-crescent-roll-ded9a145",
+        "category": "Soft Bread",
+        "original_name": "\"BUTTER\" CRESCENT ROLL",
+        "normalized_name": "butter crescent roll",
+        "description": null,
+        "availability": "unknown",
+        "confidence": 1.0,
+        "verification_status": "verified",
+        "source_line": null,
+        "variants": [
+          {
+            "id": "o-plant-based-q1-butter-crescent-roll-ded9a145-mac-dinh-1-ba1be7c1",
+            "name": "Mặc định",
+            "price": 27000,
+            "price_min": null,
+            "price_max": null,
+            "currency": "VND",
+            "confidence": 1.0,
+            "verification_status": "verified"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "menu-pho-le-q5-2026-12-10-v1",
+    "restaurant_id": "pho-le-q5",
+    "source_type": "ocr_visual",
+    "verification_status": "verified",
+    "confidence": null,
+    "effective_at": "2026-12-10T00:00:00Z",
+    "created_at": "2026-12-10T00:00:00Z",
+    "is_active": true,
+    "notes": "Faculty AI visual-full OCR; representative items from one source image. Dish names and prices were visually compared with the collected image on 2026-12-10. Verification covers transcription only; current availability is not guaranteed.",
+    "items": [
+      {
+        "id": "pho-le-q5-pho-thap-cam-5146c779",
+        "category": null,
+        "original_name": "PHỞ THẬP CẢM",
+        "normalized_name": "pho thap cam",
+        "description": "Miscellaneous",
+        "availability": "unknown",
+        "confidence": null,
+        "verification_status": "verified",
+        "source_line": null,
+        "variants": [
+          {
+            "id": "pho-le-q5-pho-thap-cam-5146c779-mac-dinh-1-ba1be7c1",
+            "name": "Mặc định",
+            "price": 100000,
+            "price_min": null,
+            "price_max": null,
+            "currency": "VND",
+            "confidence": null,
+            "verification_status": "verified"
+          }
+        ]
+      },
+      {
+        "id": "pho-le-q5-pho-bo-vien-a6397526",
+        "category": null,
+        "original_name": "PHỞ BÒ VIÊN",
+        "normalized_name": "pho bo vien",
+        "description": "Meatballs Noodles",
+        "availability": "unknown",
+        "confidence": null,
+        "verification_status": "verified",
+        "source_line": null,
+        "variants": [
+          {
+            "id": "pho-le-q5-pho-bo-vien-a6397526-mac-dinh-1-ba1be7c1",
+            "name": "Mặc định",
+            "price": 90000,
+            "price_min": null,
+            "price_max": null,
+            "currency": "VND",
+            "confidence": null,
+            "verification_status": "verified"
+          }
+        ]
+      },
+      {
+        "id": "pho-le-q5-pho-tai-vien-373579f9",
+        "category": null,
+        "original_name": "PHỞ TÁI VIÊN",
+        "normalized_name": "pho tai vien",
+        "description": "Filet Mignon & Meatballs Noodles",
+        "availability": "unknown",
+        "confidence": null,
+        "verification_status": "verified",
+        "source_line": null,
+        "variants": [
+          {
+            "id": "pho-le-q5-pho-tai-vien-373579f9-mac-dinh-1-ba1be7c1",
+            "name": "Mặc định",
+            "price": 90000,
+            "price_min": null,
+            "price_max": null,
+            "currency": "VND",
+            "confidence": null,
+            "verification_status": "verified"
+          }
+        ]
+      },
+      {
+        "id": "pho-le-q5-pho-nam-vien-38021d3d",
+        "category": null,
+        "original_name": "PHỞ NAM VIÊN",
+        "normalized_name": "pho nam vien",
+        "description": "Brisket & Meatballs Noodles",
+        "availability": "unknown",
+        "confidence": null,
+        "verification_status": "verified",
+        "source_line": null,
+        "variants": [
+          {
+            "id": "pho-le-q5-pho-nam-vien-38021d3d-mac-dinh-1-ba1be7c1",
+            "name": "Mặc định",
+            "price": 90000,
+            "price_min": null,
+            "price_max": null,
+            "currency": "VND",
+            "confidence": null,
+            "verification_status": "verified"
+          }
+        ]
+      },
+      {
+        "id": "pho-le-q5-pho-tai-a802f9f3",
+        "category": null,
+        "original_name": "PHỞ TÁI",
+        "normalized_name": "pho tai",
+        "description": "Filet Mignon Noodles",
+        "availability": "unknown",
+        "confidence": null,
+        "verification_status": "verified",
+        "source_line": null,
+        "variants": [
+          {
+            "id": "pho-le-q5-pho-tai-a802f9f3-mac-dinh-1-ba1be7c1",
+            "name": "Mặc định",
+            "price": 90000,
+            "price_min": null,
+            "price_max": null,
+            "currency": "VND",
+            "confidence": null,
+            "verification_status": "verified"
+          }
+        ]
+      },
+      {
+        "id": "pho-le-q5-pho-nam-69484448",
+        "category": null,
+        "original_name": "PHỞ NAM",
+        "normalized_name": "pho nam",
+        "description": "Brisket Noodles",
+        "availability": "unknown",
+        "confidence": null,
+        "verification_status": "verified",
+        "source_line": null,
+        "variants": [
+          {
+            "id": "pho-le-q5-pho-nam-69484448-mac-dinh-1-ba1be7c1",
+            "name": "Mặc định",
+            "price": 90000,
+            "price_min": null,
+            "price_max": null,
+            "currency": "VND",
+            "confidence": null,
+            "verification_status": "verified"
+          }
+        ]
+      },
+      {
+        "id": "pho-le-q5-pho-tai-nam-0fb5ca09",
+        "category": null,
+        "original_name": "PHỞ TÁI NAM",
+        "normalized_name": "pho tai nam",
+        "description": "Filet Mignon & Brisket Noodles",
+        "availability": "unknown",
+        "confidence": null,
+        "verification_status": "verified",
+        "source_line": null,
+        "variants": [
+          {
+            "id": "pho-le-q5-pho-tai-nam-0fb5ca09-mac-dinh-1-ba1be7c1",
+            "name": "Mặc định",
+            "price": 90000,
+            "price_min": null,
+            "price_max": null,
+            "currency": "VND",
+            "confidence": null,
+            "verification_status": "verified"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "menu-pho-nhat-quan-q1-2026-12-10-v1",
+    "restaurant_id": "pho-nhat-quan-q1",
+    "source_type": "ocr_visual",
+    "verification_status": "unverified",
+    "confidence": null,
+    "effective_at": "2026-12-10T00:00:00Z",
+    "created_at": "2026-12-10T00:00:00Z",
+    "is_active": true,
+    "notes": "Faculty AI visual-full OCR; representative items from one source image. Dish names and prices were visually compared with the collected image on 2026-12-10. Verification covers transcription only; current availability is not guaranteed. The exact branch represented by the selected menu image is not confirmed.",
+    "items": [
+      {
+        "id": "pho-nhat-quan-q1-lu07-kanpachi-shio-yaki-414741e5",
+        "category": null,
+        "original_name": "LU07. Kanpachi Shio Yaki",
+        "normalized_name": "lu07 kanpachi shio yaki",
+        "description": "Cá Cam Nướng muối tỏi",
+        "availability": "unknown",
+        "confidence": null,
+        "verification_status": "unverified",
+        "source_line": null,
+        "variants": [
+          {
+            "id": "pho-nhat-quan-q1-lu07-kanpachi-shio-yaki-414741e5-mac-dinh-1-ba1be7c1",
+            "name": "Mặc định",
+            "price": 55000,
+            "price_min": null,
+            "price_max": null,
+            "currency": "VND",
+            "confidence": null,
+            "verification_status": "unverified"
+          }
+        ]
+      },
+      {
+        "id": "pho-nhat-quan-q1-lu08-kanpachi-terry-yaki-b95b6211",
+        "category": null,
+        "original_name": "LU08. Kanpachi Terry Yaki",
+        "normalized_name": "lu08 kanpachi terry yaki",
+        "description": "Cá Cam sốt Terry Nhật",
+        "availability": "unknown",
+        "confidence": null,
+        "verification_status": "unverified",
+        "source_line": null,
+        "variants": [
+          {
+            "id": "pho-nhat-quan-q1-lu08-kanpachi-terry-yaki-b95b6211-mac-dinh-1-ba1be7c1",
+            "name": "Mặc định",
+            "price": 60000,
+            "price_min": null,
+            "price_max": null,
+            "currency": "VND",
+            "confidence": null,
+            "verification_status": "unverified"
+          }
+        ]
+      },
+      {
+        "id": "pho-nhat-quan-q1-lu09-saba-shio-yaki-f32712a7",
+        "category": null,
+        "original_name": "LU09. Saba Shio Yaki",
+        "normalized_name": "lu09 saba shio yaki",
+        "description": "Cá Saba nướng muối tỏi",
+        "availability": "unknown",
+        "confidence": null,
+        "verification_status": "unverified",
+        "source_line": null,
+        "variants": [
+          {
+            "id": "pho-nhat-quan-q1-lu09-saba-shio-yaki-f32712a7-mac-dinh-1-ba1be7c1",
+            "name": "Mặc định",
+            "price": 55000,
+            "price_min": null,
+            "price_max": null,
+            "currency": "VND",
+            "confidence": null,
+            "verification_status": "unverified"
+          }
+        ]
+      },
+      {
+        "id": "pho-nhat-quan-q1-lu10-saba-terry-yaki-aed93c0f",
+        "category": null,
+        "original_name": "LU10. Saba Terry Yaki",
+        "normalized_name": "lu10 saba terry yaki",
+        "description": "Cá Saba sốt terry Nhật",
+        "availability": "unknown",
+        "confidence": null,
+        "verification_status": "unverified",
+        "source_line": null,
+        "variants": [
+          {
+            "id": "pho-nhat-quan-q1-lu10-saba-terry-yaki-aed93c0f-mac-dinh-1-ba1be7c1",
+            "name": "Mặc định",
+            "price": 60000,
+            "price_min": null,
+            "price_max": null,
+            "currency": "VND",
+            "confidence": null,
+            "verification_status": "unverified"
+          }
+        ]
+      },
+      {
+        "id": "pho-nhat-quan-q1-lu11-saikoro-steak-3981107d",
+        "category": null,
+        "original_name": "LU11. Saikoro Steak",
+        "normalized_name": "lu11 saikoro steak",
+        "description": "Bò áp chảo rượu vang",
+        "availability": "unknown",
+        "confidence": null,
+        "verification_status": "unverified",
+        "source_line": null,
+        "variants": [
+          {
+            "id": "pho-nhat-quan-q1-lu11-saikoro-steak-3981107d-mac-dinh-1-ba1be7c1",
+            "name": "Mặc định",
+            "price": 75000,
+            "price_min": null,
+            "price_max": null,
+            "currency": "VND",
+            "confidence": null,
+            "verification_status": "unverified"
+          }
+        ]
+      },
+      {
+        "id": "pho-nhat-quan-q1-lu12-onigiri-udon-56496ae9",
+        "category": null,
+        "original_name": "LU12. Onigiri-Udon",
+        "normalized_name": "lu12 onigiri udon",
+        "description": "Cơm nắm cá hồi & mì Nhật",
+        "availability": "unknown",
+        "confidence": null,
+        "verification_status": "unverified",
+        "source_line": null,
+        "variants": [
+          {
+            "id": "pho-nhat-quan-q1-lu12-onigiri-udon-56496ae9-mac-dinh-1-ba1be7c1",
+            "name": "Mặc định",
+            "price": 85000,
+            "price_min": null,
+            "price_max": null,
+            "currency": "VND",
+            "confidence": null,
+            "verification_status": "unverified"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "menu-pho-viet-nam-q1-2026-12-10-v1",
+    "restaurant_id": "pho-viet-nam-q1",
+    "source_type": "ocr_visual",
+    "verification_status": "verified",
+    "confidence": 1.0,
+    "effective_at": "2026-12-10T00:00:00Z",
+    "created_at": "2026-12-10T00:00:00Z",
+    "is_active": true,
+    "notes": "Faculty AI visual-full OCR; representative items from one source image. Dish names and prices were visually compared with the collected image on 2026-12-10. Verification covers transcription only; current availability is not guaranteed.",
+    "items": [
+      {
+        "id": "pho-viet-nam-q1-pho-tho-da-c1-8e07bf1d",
+        "category": "Phở",
+        "original_name": "PHỞ THỐ ĐÁ C1",
+        "normalized_name": "pho tho da c1",
+        "description": "BẮP HÒA / Special pho in hot stone bowl C1 / Beef shank",
+        "availability": "unknown",
+        "confidence": 1.0,
+        "verification_status": "verified",
+        "source_line": null,
+        "variants": [
+          {
+            "id": "pho-viet-nam-q1-pho-tho-da-c1-8e07bf1d-mac-dinh-1-ba1be7c1",
+            "name": "Mặc định",
+            "price": 105000,
+            "price_min": null,
+            "price_max": null,
+            "currency": "VND",
+            "confidence": 1.0,
+            "verification_status": "verified"
+          }
+        ]
+      },
+      {
+        "id": "pho-viet-nam-q1-pho-tho-da-c2-88215a06",
+        "category": "Phở",
+        "original_name": "PHỞ THỐ ĐÁ C2",
+        "normalized_name": "pho tho da c2",
+        "description": "BẮP HÒA, NAM / Special pho in hot stone bowl C2 / Mix of beef shank and well done flank",
+        "availability": "unknown",
+        "confidence": 1.0,
+        "verification_status": "verified",
+        "source_line": null,
+        "variants": [
+          {
+            "id": "pho-viet-nam-q1-pho-tho-da-c2-88215a06-mac-dinh-1-ba1be7c1",
+            "name": "Mặc định",
+            "price": 105000,
+            "price_min": null,
+            "price_max": null,
+            "currency": "VND",
+            "confidence": 1.0,
+            "verification_status": "verified"
+          }
+        ]
+      },
+      {
+        "id": "pho-viet-nam-q1-pho-tho-da-c3-435ea881",
+        "category": "Phở",
+        "original_name": "PHỞ THỐ ĐÁ C3",
+        "normalized_name": "pho tho da c3",
+        "description": "BẮP HÒA, NAM, BÒ VIÊN / Special pho in hot stone bowl C3 / Mix of beef shank, well done flank, and beef balls",
+        "availability": "unknown",
+        "confidence": 1.0,
+        "verification_status": "verified",
+        "source_line": null,
+        "variants": [
+          {
+            "id": "pho-viet-nam-q1-pho-tho-da-c3-435ea881-mac-dinh-1-ba1be7c1",
+            "name": "Mặc định",
+            "price": 105000,
+            "price_min": null,
+            "price_max": null,
+            "currency": "VND",
+            "confidence": 1.0,
+            "verification_status": "verified"
+          }
+        ]
+      },
+      {
+        "id": "pho-viet-nam-q1-pho-tho-da-c4-d0b4c598",
+        "category": "Phở",
+        "original_name": "PHỞ THỐ ĐÁ C4",
+        "normalized_name": "pho tho da c4",
+        "description": "BẮP HÒA, NAM, SƯỜN BÒ / Special pho in hot stone bowl C4 / Mix of beef shank, well done flank, and beef ribs",
+        "availability": "unknown",
+        "confidence": 1.0,
+        "verification_status": "verified",
+        "source_line": null,
+        "variants": [
+          {
+            "id": "pho-viet-nam-q1-pho-tho-da-c4-d0b4c598-mac-dinh-1-ba1be7c1",
+            "name": "Mặc định",
+            "price": 105000,
+            "price_min": null,
+            "price_max": null,
+            "currency": "VND",
+            "confidence": 1.0,
+            "verification_status": "verified"
+          }
+        ]
+      },
+      {
+        "id": "pho-viet-nam-q1-pho-tho-da-c5-9e62083c",
+        "category": "Phở",
+        "original_name": "PHỞ THỐ ĐÁ C5",
+        "normalized_name": "pho tho da c5",
+        "description": "BẮP HÒA, NAM, ĐUÔI, SƯỜN BÒ / Special pho in hot stone bowl C5 / Mix of beef shank, well done flank, oxtail and beef ribs",
+        "availability": "unknown",
+        "confidence": 1.0,
+        "verification_status": "verified",
+        "source_line": null,
+        "variants": [
+          {
+            "id": "pho-viet-nam-q1-pho-tho-da-c5-9e62083c-mac-dinh-1-ba1be7c1",
+            "name": "Mặc định",
+            "price": 105000,
+            "price_min": null,
+            "price_max": null,
+            "currency": "VND",
+            "confidence": 1.0,
+            "verification_status": "verified"
+          }
+        ]
+      },
+      {
+        "id": "pho-viet-nam-q1-pho-bap-hoa-20aae034",
+        "category": "Phở",
+        "original_name": "PHỞ BẮP HOA",
+        "normalized_name": "pho bap hoa",
+        "description": "Beef shank pho",
+        "availability": "unknown",
+        "confidence": 1.0,
+        "verification_status": "verified",
+        "source_line": null,
+        "variants": [
+          {
+            "id": "pho-viet-nam-q1-pho-bap-hoa-20aae034-mac-dinh-1-ba1be7c1",
+            "name": "Mặc định",
+            "price": 85000,
+            "price_min": null,
+            "price_max": null,
+            "currency": "VND",
+            "confidence": 1.0,
+            "verification_status": "verified"
+          }
+        ]
+      },
+      {
+        "id": "pho-viet-nam-q1-pho-duoi-bo-0adc3cdb",
+        "category": "Phở",
+        "original_name": "PHỞ ĐUÔI BÒ",
+        "normalized_name": "pho duoi bo",
+        "description": "Oxtail Pho",
+        "availability": "unknown",
+        "confidence": 1.0,
+        "verification_status": "verified",
+        "source_line": null,
+        "variants": [
+          {
+            "id": "pho-viet-nam-q1-pho-duoi-bo-0adc3cdb-mac-dinh-1-ba1be7c1",
+            "name": "Mặc định",
+            "price": 85000,
+            "price_min": null,
+            "price_max": null,
+            "currency": "VND",
+            "confidence": 1.0,
+            "verification_status": "verified"
+          }
+        ]
+      },
+      {
+        "id": "pho-viet-nam-q1-pho-suon-bo-f22d8756",
+        "category": "Phở",
+        "original_name": "PHỞ SƯỜN BÒ",
+        "normalized_name": "pho suon bo",
+        "description": "Beef ribs pho",
+        "availability": "unknown",
+        "confidence": 1.0,
+        "verification_status": "verified",
+        "source_line": null,
+        "variants": [
+          {
+            "id": "pho-viet-nam-q1-pho-suon-bo-f22d8756-mac-dinh-1-ba1be7c1",
+            "name": "Mặc định",
+            "price": 85000,
+            "price_min": null,
+            "price_max": null,
+            "currency": "VND",
+            "confidence": 1.0,
+            "verification_status": "verified"
+          }
+        ]
+      },
+      {
+        "id": "pho-viet-nam-q1-to-dac-biet-01bdd1da",
+        "category": "Phở",
+        "original_name": "TÔ ĐẶC BIỆT",
+        "normalized_name": "to dac biet",
+        "description": "(Bắp hoa, nam, đuôi, sườn bò) / Full bowl pho / Mix of beef shank, well done flank, oxtail and beef ribs",
+        "availability": "unknown",
+        "confidence": 1.0,
+        "verification_status": "verified",
+        "source_line": null,
+        "variants": [
+          {
+            "id": "pho-viet-nam-q1-to-dac-biet-01bdd1da-mac-dinh-1-ba1be7c1",
+            "name": "Mặc định",
+            "price": 85000,
+            "price_min": null,
+            "price_max": null,
+            "currency": "VND",
+            "confidence": 1.0,
+            "verification_status": "verified"
+          }
+        ]
+      },
+      {
+        "id": "pho-viet-nam-q1-pho-tho-da-c6-bo-wagyu-a1c075cc",
+        "category": "Phở Wagyu",
+        "original_name": "PHỞ THỐ ĐÁ C6 BÒ WAGYU",
+        "normalized_name": "pho tho da c6 bo wagyu",
+        "description": "Wagyu Beef Pho in hot stone bowl",
+        "availability": "unknown",
+        "confidence": 1.0,
+        "verification_status": "verified",
+        "source_line": null,
+        "variants": [
+          {
+            "id": "pho-viet-nam-q1-pho-tho-da-c6-bo-wagyu-a1c075cc-mac-dinh-1-ba1be7c1",
+            "name": "Mặc định",
+            "price": 145000,
+            "price_min": null,
+            "price_max": null,
+            "currency": "VND",
+            "confidence": 1.0,
+            "verification_status": "verified"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "menu-pizza-4p-s-thu-khoa-huan-q1-2026-12-10-v1",
+    "restaurant_id": "pizza-4p-s-thu-khoa-huan-q1",
+    "source_type": "ocr_visual",
+    "verification_status": "verified",
+    "confidence": 1.0,
+    "effective_at": "2026-12-10T00:00:00Z",
+    "created_at": "2026-12-10T00:00:00Z",
+    "is_active": true,
+    "notes": "Faculty AI visual-full OCR; representative items from one source image. Dish names and prices were visually compared with the collected image on 2026-12-10. Verification covers transcription only; current availability is not guaranteed.",
+    "items": [
+      {
+        "id": "pizza-4p-s-thu-khoa-huan-q1-4-mushroom-cb82186f",
+        "category": "Vegetarian Pizza",
+        "original_name": "4 Mushroom",
+        "normalized_name": "4 mushroom",
+        "description": "4 loại nấm",
+        "availability": "unknown",
+        "confidence": 1.0,
+        "verification_status": "verified",
+        "source_line": null,
+        "variants": [
+          {
+            "id": "pizza-4p-s-thu-khoa-huan-q1-4-mushroom-cb82186f-mac-dinh-1-ba1be7c1",
+            "name": "Mặc định",
+            "price": 198000,
+            "price_min": null,
+            "price_max": null,
+            "currency": "VND",
+            "confidence": 1.0,
+            "verification_status": "verified"
+          }
+        ]
+      },
+      {
+        "id": "pizza-4p-s-thu-khoa-huan-q1-kale-with-house-made-lemon-ricotta-with-olive-and-caper-sauce-0a8232a5",
+        "category": "Vegetarian Pizza",
+        "original_name": "Kale with House-made Lemon Ricotta with olive and caper sauce",
+        "normalized_name": "kale with house made lemon ricotta with olive and caper sauce",
+        "description": "Rau cải xoăn kèm phô mai ricotta chanh nhà làm với ô liu và nước sốt hoa",
+        "availability": "unknown",
+        "confidence": 1.0,
+        "verification_status": "verified",
+        "source_line": null,
+        "variants": [
+          {
+            "id": "pizza-4p-s-thu-khoa-huan-q1-kale-with-house-made-lemon-ricotta-with-olive-and-caper-sauce-0a8232a5-mac-dinh-1-ba1be7c1",
+            "name": "Mặc định",
+            "price": 188000,
+            "price_min": null,
+            "price_max": null,
+            "currency": "VND",
+            "confidence": 1.0,
+            "verification_status": "verified"
+          }
+        ]
+      },
+      {
+        "id": "pizza-4p-s-thu-khoa-huan-q1-zucchini-basil-with-house-made-lactic-cheese-2f10de6f",
+        "category": "Vegetarian Pizza",
+        "original_name": "Zucchini Basil with House-made Lactic Cheese",
+        "normalized_name": "zucchini basil with house made lactic cheese",
+        "description": "Xốt bí ngồi quốc tây với phô mai Lactic nhà làm",
+        "availability": "unknown",
+        "confidence": 1.0,
+        "verification_status": "verified",
+        "source_line": null,
+        "variants": [
+          {
+            "id": "pizza-4p-s-thu-khoa-huan-q1-zucchini-basil-with-house-made-lactic-cheese-2f10de6f-mac-dinh-1-ba1be7c1",
+            "name": "Mặc định",
+            "price": 188000,
+            "price_min": null,
+            "price_max": null,
+            "currency": "VND",
+            "confidence": 0.9,
+            "verification_status": "verified"
+          }
+        ]
+      },
+      {
+        "id": "pizza-4p-s-thu-khoa-huan-q1-eggplant-margherita-9ccac092",
+        "category": "Vegetarian Pizza",
+        "original_name": "Eggplant Margherita",
+        "normalized_name": "eggplant margherita",
+        "description": "Margherita cà tím nướng",
+        "availability": "unknown",
+        "confidence": 1.0,
+        "verification_status": "verified",
+        "source_line": null,
+        "variants": [
+          {
+            "id": "pizza-4p-s-thu-khoa-huan-q1-eggplant-margherita-9ccac092-mac-dinh-1-ba1be7c1",
+            "name": "Mặc định",
+            "price": 198000,
+            "price_min": null,
+            "price_max": null,
+            "currency": "VND",
+            "confidence": 1.0,
+            "verification_status": "verified"
+          }
+        ]
+      },
+      {
+        "id": "pizza-4p-s-thu-khoa-huan-q1-margherita-0117d9ad",
+        "category": "Vegetarian Pizza",
+        "original_name": "Margherita",
+        "normalized_name": "margherita",
+        "description": null,
+        "availability": "unknown",
+        "confidence": 1.0,
+        "verification_status": "verified",
+        "source_line": null,
+        "variants": [
+          {
+            "id": "pizza-4p-s-thu-khoa-huan-q1-margherita-0117d9ad-mac-dinh-1-ba1be7c1",
+            "name": "Mặc định",
+            "price": 160000,
+            "price_min": null,
+            "price_max": null,
+            "currency": "VND",
+            "confidence": 1.0,
+            "verification_status": "verified"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "menu-pizza-hut-nguyen-trai-q5-2026-12-10-v1",
+    "restaurant_id": "pizza-hut-nguyen-trai-q5",
+    "source_type": "ocr_visual",
+    "verification_status": "verified",
+    "confidence": null,
+    "effective_at": "2026-12-10T00:00:00Z",
+    "created_at": "2026-12-10T00:00:00Z",
+    "is_active": true,
+    "notes": "Faculty AI visual-full OCR; representative items from one source image. Dish names and prices were visually compared with the collected image on 2026-12-10. Verification covers transcription only; current availability is not guaranteed.",
+    "items": [
+      {
+        "id": "pizza-hut-nguyen-trai-q5-pizza-thit-vi-xuc-xich-12de2094",
+        "category": null,
+        "original_name": "PIZZA THỊT VỊ XÚC XÍCH",
+        "normalized_name": "pizza thit vi xuc xich",
+        "description": null,
+        "availability": "unknown",
+        "confidence": null,
+        "verification_status": "verified",
+        "source_line": null,
+        "variants": [
+          {
+            "id": "pizza-hut-nguyen-trai-q5-pizza-thit-vi-xuc-xich-12de2094-mac-dinh-1-ba1be7c1",
+            "name": "Mặc định",
+            "price": null,
+            "price_min": 129000,
+            "price_max": 259000,
+            "currency": "VND",
+            "confidence": null,
+            "verification_status": "verified"
+          }
+        ]
+      },
+      {
+        "id": "pizza-hut-nguyen-trai-q5-pizza-ga-nuong-nam-a0349b34",
+        "category": null,
+        "original_name": "PIZZA GÀ NƯỚNG NẤM",
+        "normalized_name": "pizza ga nuong nam",
+        "description": null,
+        "availability": "unknown",
+        "confidence": null,
+        "verification_status": "verified",
+        "source_line": null,
+        "variants": [
+          {
+            "id": "pizza-hut-nguyen-trai-q5-pizza-ga-nuong-nam-a0349b34-mac-dinh-1-ba1be7c1",
+            "name": "Mặc định",
+            "price": null,
+            "price_min": 119000,
+            "price_max": 249000,
+            "currency": "VND",
+            "confidence": null,
+            "verification_status": "verified"
+          }
+        ]
+      },
+      {
+        "id": "pizza-hut-nguyen-trai-q5-pizza-hai-san-xot-pesto-129c6bb1",
+        "category": null,
+        "original_name": "PIZZA HẢI SẢN XỐT PESTO",
+        "normalized_name": "pizza hai san xot pesto",
+        "description": null,
+        "availability": "unknown",
+        "confidence": null,
+        "verification_status": "verified",
+        "source_line": null,
+        "variants": [
+          {
+            "id": "pizza-hut-nguyen-trai-q5-pizza-hai-san-xot-pesto-129c6bb1-mac-dinh-1-ba1be7c1",
+            "name": "Mặc định",
+            "price": null,
+            "price_min": 129000,
+            "price_max": 259000,
+            "currency": "VND",
+            "confidence": null,
+            "verification_status": "verified"
+          }
+        ]
+      },
+      {
+        "id": "pizza-hut-nguyen-trai-q5-pizza-hai-san-xot-tieu-den-d08f4d0b",
+        "category": null,
+        "original_name": "PIZZA HẢI SẢN XỐT TIÊU ĐEN",
+        "normalized_name": "pizza hai san xot tieu den",
+        "description": null,
+        "availability": "unknown",
+        "confidence": null,
+        "verification_status": "verified",
+        "source_line": null,
+        "variants": [
+          {
+            "id": "pizza-hut-nguyen-trai-q5-pizza-hai-san-xot-tieu-den-d08f4d0b-mac-dinh-1-ba1be7c1",
+            "name": "Mặc định",
+            "price": null,
+            "price_min": 129000,
+            "price_max": 259000,
+            "currency": "VND",
+            "confidence": null,
+            "verification_status": "verified"
+          }
+        ]
+      },
+      {
+        "id": "pizza-hut-nguyen-trai-q5-pizza-hai-san-vien-pho-mai-ba-vi-085a34a6",
+        "category": null,
+        "original_name": "PIZZA HẢI SẢN VIÊN PHÔ MAI BA VỊ",
+        "normalized_name": "pizza hai san vien pho mai ba vi",
+        "description": null,
+        "availability": "unknown",
+        "confidence": null,
+        "verification_status": "verified",
+        "source_line": null,
+        "variants": [
+          {
+            "id": "pizza-hut-nguyen-trai-q5-pizza-hai-san-vien-pho-mai-ba-vi-085a34a6-mac-dinh-1-ba1be7c1",
+            "name": "Mặc định",
+            "price": null,
+            "price_min": 129000,
+            "price_max": 259000,
+            "currency": "VND",
+            "confidence": null,
+            "verification_status": "verified"
+          }
+        ]
+      },
+      {
+        "id": "pizza-hut-nguyen-trai-q5-pizza-hai-vi-8a1ea5c9",
+        "category": null,
+        "original_name": "PIZZA HẢI VỊ",
+        "normalized_name": "pizza hai vi",
+        "description": null,
+        "availability": "unknown",
+        "confidence": null,
+        "verification_status": "verified",
+        "source_line": null,
+        "variants": [
+          {
+            "id": "pizza-hut-nguyen-trai-q5-pizza-hai-vi-8a1ea5c9-mac-dinh-1-ba1be7c1",
+            "name": "Mặc định",
+            "price": null,
+            "price_min": 279000,
+            "price_max": 379000,
+            "currency": "VND",
+            "confidence": null,
+            "verification_status": "verified"
+          }
+        ]
+      },
+      {
+        "id": "pizza-hut-nguyen-trai-q5-pizza-pho-mai-cap-cap-3f52b5dd",
+        "category": null,
+        "original_name": "PIZZA PHÔ MAI CẠP CẠP",
+        "normalized_name": "pizza pho mai cap cap",
+        "description": null,
+        "availability": "unknown",
+        "confidence": null,
+        "verification_status": "verified",
+        "source_line": null,
+        "variants": [
+          {
+            "id": "pizza-hut-nguyen-trai-q5-pizza-pho-mai-cap-cap-3f52b5dd-mac-dinh-1-ba1be7c1",
+            "name": "Mặc định",
+            "price": null,
+            "price_min": 89000,
+            "price_max": 279000,
+            "currency": "VND",
+            "confidence": null,
+            "verification_status": "verified"
+          }
+        ]
+      },
+      {
+        "id": "pizza-hut-nguyen-trai-q5-pizza-pho-mai-bon-vi-mat-ong-3813b852",
+        "category": null,
+        "original_name": "PIZZA PHÔ MAI BỐN VỊ MẬT ONG",
+        "normalized_name": "pizza pho mai bon vi mat ong",
+        "description": null,
+        "availability": "unknown",
+        "confidence": null,
+        "verification_status": "verified",
+        "source_line": null,
+        "variants": [
+          {
+            "id": "pizza-hut-nguyen-trai-q5-pizza-pho-mai-bon-vi-mat-ong-3813b852-mac-dinh-1-ba1be7c1",
+            "name": "Mặc định",
+            "price": null,
+            "price_min": 219000,
+            "price_max": 329000,
+            "currency": "VND",
+            "confidence": null,
+            "verification_status": "verified"
+          }
+        ]
+      },
+      {
+        "id": "pizza-hut-nguyen-trai-q5-pizza-rau-cu-e5931c8f",
+        "category": null,
+        "original_name": "PIZZA RAU CỦ",
+        "normalized_name": "pizza rau cu",
+        "description": null,
+        "availability": "unknown",
+        "confidence": null,
+        "verification_status": "verified",
+        "source_line": null,
+        "variants": [
+          {
+            "id": "pizza-hut-nguyen-trai-q5-pizza-rau-cu-e5931c8f-mac-dinh-1-ba1be7c1",
+            "name": "Mặc định",
+            "price": null,
+            "price_min": 219000,
+            "price_max": 329000,
+            "currency": "VND",
+            "confidence": null,
+            "verification_status": "verified"
+          }
+        ]
+      },
+      {
+        "id": "pizza-hut-nguyen-trai-q5-pizza-tom-xot-bo-toi-49541287",
+        "category": null,
+        "original_name": "PIZZA TÔM XỐT BƠ TỎI",
+        "normalized_name": "pizza tom xot bo toi",
+        "description": null,
+        "availability": "unknown",
+        "confidence": null,
+        "verification_status": "verified",
+        "source_line": null,
+        "variants": [
+          {
+            "id": "pizza-hut-nguyen-trai-q5-pizza-tom-xot-bo-toi-49541287-mac-dinh-1-ba1be7c1",
+            "name": "Mặc định",
+            "price": null,
+            "price_min": 129000,
+            "price_max": 259000,
+            "currency": "VND",
+            "confidence": null,
+            "verification_status": "verified"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "menu-quan-bui-q1-2026-12-10-v1",
+    "restaurant_id": "quan-bui-q1",
+    "source_type": "ocr_visual",
+    "verification_status": "verified",
+    "confidence": 1.0,
+    "effective_at": "2026-12-10T00:00:00Z",
+    "created_at": "2026-12-10T00:00:00Z",
+    "is_active": true,
+    "notes": "Faculty AI visual-full OCR; representative items from one source image. Dish names and prices were visually compared with the collected image on 2026-12-10. Verification covers transcription only; current availability is not guaranteed. The source image states that all prices are quoted in thousands of VND.",
+    "items": [
+      {
+        "id": "quan-bui-q1-rau-muong-a8786c4a",
+        "category": "Vegetables Dishes",
+        "original_name": "RAU MUỐNG",
+        "normalized_name": "rau muong",
+        "description": "Morning glory",
+        "availability": "unknown",
+        "confidence": 1.0,
+        "verification_status": "verified",
+        "source_line": null,
+        "variants": [
+          {
+            "id": "quan-bui-q1-rau-muong-a8786c4a-luoc-1-aca5b17c",
+            "name": "Luộc",
+            "price": 79000,
+            "price_min": null,
+            "price_max": null,
+            "currency": "VND",
+            "confidence": 1.0,
+            "verification_status": "verified"
+          },
+          {
+            "id": "quan-bui-q1-rau-muong-a8786c4a-xao-toi-2-dad112e4",
+            "name": "Xào Tỏi",
+            "price": 79000,
+            "price_min": null,
+            "price_max": null,
+            "currency": "VND",
+            "confidence": 1.0,
+            "verification_status": "verified"
+          },
+          {
+            "id": "quan-bui-q1-rau-muong-a8786c4a-xao-bo-3-7eceaaf9",
+            "name": "Xào Bò",
+            "price": 155000,
+            "price_min": null,
+            "price_max": null,
+            "currency": "VND",
+            "confidence": 1.0,
+            "verification_status": "verified"
+          },
+          {
+            "id": "quan-bui-q1-rau-muong-a8786c4a-xao-tom-4-e0c79045",
+            "name": "Xào Tôm",
+            "price": 165000,
+            "price_min": null,
+            "price_max": null,
+            "currency": "VND",
+            "confidence": 1.0,
+            "verification_status": "verified"
+          }
+        ]
+      },
+      {
+        "id": "quan-bui-q1-rau-bo-xoi-5ee433a7",
+        "category": "Vegetables Dishes",
+        "original_name": "RAU BÓ XÔI",
+        "normalized_name": "rau bo xoi",
+        "description": "Spinach",
+        "availability": "unknown",
+        "confidence": 1.0,
+        "verification_status": "verified",
+        "source_line": null,
+        "variants": [
+          {
+            "id": "quan-bui-q1-rau-bo-xoi-5ee433a7-luoc-1-aca5b17c",
+            "name": "Luộc",
+            "price": 79000,
+            "price_min": null,
+            "price_max": null,
+            "currency": "VND",
+            "confidence": 1.0,
+            "verification_status": "verified"
+          },
+          {
+            "id": "quan-bui-q1-rau-bo-xoi-5ee433a7-xao-toi-2-dad112e4",
+            "name": "Xào Tỏi",
+            "price": 79000,
+            "price_min": null,
+            "price_max": null,
+            "currency": "VND",
+            "confidence": 1.0,
+            "verification_status": "verified"
+          },
+          {
+            "id": "quan-bui-q1-rau-bo-xoi-5ee433a7-xao-bo-3-7eceaaf9",
+            "name": "Xào Bò",
+            "price": 155000,
+            "price_min": null,
+            "price_max": null,
+            "currency": "VND",
+            "confidence": 1.0,
+            "verification_status": "verified"
+          },
+          {
+            "id": "quan-bui-q1-rau-bo-xoi-5ee433a7-xao-tom-4-e0c79045",
+            "name": "Xào Tôm",
+            "price": 165000,
+            "price_min": null,
+            "price_max": null,
+            "currency": "VND",
+            "confidence": 1.0,
+            "verification_status": "verified"
+          }
+        ]
+      },
+      {
+        "id": "quan-bui-q1-dau-bap-d41c0493",
+        "category": "Vegetables Dishes",
+        "original_name": "ĐẬU BẮP",
+        "normalized_name": "dau bap",
+        "description": "Okra",
+        "availability": "unknown",
+        "confidence": 1.0,
+        "verification_status": "verified",
+        "source_line": null,
+        "variants": [
+          {
+            "id": "quan-bui-q1-dau-bap-d41c0493-luoc-1-aca5b17c",
+            "name": "Luộc",
+            "price": 79000,
+            "price_min": null,
+            "price_max": null,
+            "currency": "VND",
+            "confidence": 1.0,
+            "verification_status": "verified"
+          },
+          {
+            "id": "quan-bui-q1-dau-bap-d41c0493-xao-toi-2-dad112e4",
+            "name": "Xào Tỏi",
+            "price": 79000,
+            "price_min": null,
+            "price_max": null,
+            "currency": "VND",
+            "confidence": 1.0,
+            "verification_status": "verified"
+          },
+          {
+            "id": "quan-bui-q1-dau-bap-d41c0493-xao-bo-3-7eceaaf9",
+            "name": "Xào Bò",
+            "price": 155000,
+            "price_min": null,
+            "price_max": null,
+            "currency": "VND",
+            "confidence": 1.0,
+            "verification_status": "verified"
+          },
+          {
+            "id": "quan-bui-q1-dau-bap-d41c0493-xao-tom-4-e0c79045",
+            "name": "Xào Tôm",
+            "price": 165000,
+            "price_min": null,
+            "price_max": null,
+            "currency": "VND",
+            "confidence": 1.0,
+            "verification_status": "verified"
+          }
+        ]
+      },
+      {
+        "id": "quan-bui-q1-dau-ve-7210d53c",
+        "category": "Vegetables Dishes",
+        "original_name": "ĐẬU VE",
+        "normalized_name": "dau ve",
+        "description": "Green bean",
+        "availability": "unknown",
+        "confidence": 1.0,
+        "verification_status": "verified",
+        "source_line": null,
+        "variants": [
+          {
+            "id": "quan-bui-q1-dau-ve-7210d53c-luoc-1-aca5b17c",
+            "name": "Luộc",
+            "price": 79000,
+            "price_min": null,
+            "price_max": null,
+            "currency": "VND",
+            "confidence": 1.0,
+            "verification_status": "verified"
+          },
+          {
+            "id": "quan-bui-q1-dau-ve-7210d53c-xao-toi-2-dad112e4",
+            "name": "Xào Tỏi",
+            "price": 79000,
+            "price_min": null,
+            "price_max": null,
+            "currency": "VND",
+            "confidence": 1.0,
+            "verification_status": "verified"
+          },
+          {
+            "id": "quan-bui-q1-dau-ve-7210d53c-xao-bo-3-7eceaaf9",
+            "name": "Xào Bò",
+            "price": 155000,
+            "price_min": null,
+            "price_max": null,
+            "currency": "VND",
+            "confidence": 1.0,
+            "verification_status": "verified"
+          },
+          {
+            "id": "quan-bui-q1-dau-ve-7210d53c-xao-tom-4-e0c79045",
+            "name": "Xào Tôm",
+            "price": 165000,
+            "price_min": null,
+            "price_max": null,
+            "currency": "VND",
+            "confidence": 1.0,
+            "verification_status": "verified"
+          }
+        ]
+      },
+      {
+        "id": "quan-bui-q1-bong-sung-d23c6c80",
+        "category": "Vegetables Dishes",
+        "original_name": "BÔNG SÚNG",
+        "normalized_name": "bong sung",
+        "description": "Water lily shoot",
+        "availability": "unknown",
+        "confidence": 1.0,
+        "verification_status": "verified",
+        "source_line": null,
+        "variants": [
+          {
+            "id": "quan-bui-q1-bong-sung-d23c6c80-luoc-1-aca5b17c",
+            "name": "Luộc",
+            "price": 79000,
+            "price_min": null,
+            "price_max": null,
+            "currency": "VND",
+            "confidence": 1.0,
+            "verification_status": "verified"
+          },
+          {
+            "id": "quan-bui-q1-bong-sung-d23c6c80-xao-toi-2-dad112e4",
+            "name": "Xào Tỏi",
+            "price": 79000,
+            "price_min": null,
+            "price_max": null,
+            "currency": "VND",
+            "confidence": 1.0,
+            "verification_status": "verified"
+          },
+          {
+            "id": "quan-bui-q1-bong-sung-d23c6c80-xao-bo-3-7eceaaf9",
+            "name": "Xào Bò",
+            "price": 155000,
+            "price_min": null,
+            "price_max": null,
+            "currency": "VND",
+            "confidence": 1.0,
+            "verification_status": "verified"
+          },
+          {
+            "id": "quan-bui-q1-bong-sung-d23c6c80-xao-tom-4-e0c79045",
+            "name": "Xào Tôm",
+            "price": 165000,
+            "price_min": null,
+            "price_max": null,
+            "currency": "VND",
+            "confidence": 1.0,
+            "verification_status": "verified"
+          }
+        ]
+      },
+      {
+        "id": "quan-bui-q1-cai-thia-3997b62a",
+        "category": "Vegetables Dishes",
+        "original_name": "CẢI THÌA",
+        "normalized_name": "cai thia",
+        "description": "Bokchoy",
+        "availability": "unknown",
+        "confidence": 1.0,
+        "verification_status": "verified",
+        "source_line": null,
+        "variants": [
+          {
+            "id": "quan-bui-q1-cai-thia-3997b62a-luoc-1-aca5b17c",
+            "name": "Luộc",
+            "price": 79000,
+            "price_min": null,
+            "price_max": null,
+            "currency": "VND",
+            "confidence": 1.0,
+            "verification_status": "verified"
+          },
+          {
+            "id": "quan-bui-q1-cai-thia-3997b62a-xao-toi-2-dad112e4",
+            "name": "Xào Tỏi",
+            "price": 79000,
+            "price_min": null,
+            "price_max": null,
+            "currency": "VND",
+            "confidence": 1.0,
+            "verification_status": "verified"
+          },
+          {
+            "id": "quan-bui-q1-cai-thia-3997b62a-xao-bo-3-7eceaaf9",
+            "name": "Xào Bò",
+            "price": 155000,
+            "price_min": null,
+            "price_max": null,
+            "currency": "VND",
+            "confidence": 1.0,
+            "verification_status": "verified"
+          },
+          {
+            "id": "quan-bui-q1-cai-thia-3997b62a-xao-tom-4-e0c79045",
+            "name": "Xào Tôm",
+            "price": 165000,
+            "price_min": null,
+            "price_max": null,
+            "currency": "VND",
+            "confidence": 1.0,
+            "verification_status": "verified"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "menu-shanti-veggie-nha-hang-chay-q1-2026-12-10-v1",
+    "restaurant_id": "shanti-veggie-nha-hang-chay-q1",
+    "source_type": "ocr_visual",
+    "verification_status": "verified",
+    "confidence": 1.0,
+    "effective_at": "2026-12-10T00:00:00Z",
+    "created_at": "2026-12-10T00:00:00Z",
+    "is_active": true,
+    "notes": "Faculty AI visual-full OCR; representative items from one source image. Dish names and prices were visually compared with the collected image on 2026-12-10. Verification covers transcription only; current availability is not guaranteed. The displayed values are menu shorthand in thousands of VND.",
+    "items": [
+      {
+        "id": "shanti-veggie-nha-hang-chay-q1-bun-hue-2149def5",
+        "category": "Món nước",
+        "original_name": "BÚN HUẾ",
+        "normalized_name": "bun hue",
+        "description": "Hue Style Vermicelli Soup",
+        "availability": "unknown",
+        "confidence": 1.0,
+        "verification_status": "verified",
+        "source_line": null,
+        "variants": [
+          {
+            "id": "shanti-veggie-nha-hang-chay-q1-bun-hue-2149def5-mac-dinh-1-ba1be7c1",
+            "name": "Mặc định",
+            "price": 60000,
+            "price_min": null,
+            "price_max": null,
+            "currency": "VND",
+            "confidence": 1.0,
+            "verification_status": "verified"
+          }
+        ]
+      },
+      {
+        "id": "shanti-veggie-nha-hang-chay-q1-mi-sui-cao-5ec6af57",
+        "category": "Món nước",
+        "original_name": "MÌ SỦI CẢO",
+        "normalized_name": "mi sui cao",
+        "description": "Wonton Noodle Soup",
+        "availability": "unknown",
+        "confidence": 1.0,
+        "verification_status": "verified",
+        "source_line": null,
+        "variants": [
+          {
+            "id": "shanti-veggie-nha-hang-chay-q1-mi-sui-cao-5ec6af57-mac-dinh-1-ba1be7c1",
+            "name": "Mặc định",
+            "price": 70000,
+            "price_min": null,
+            "price_max": null,
+            "currency": "VND",
+            "confidence": 1.0,
+            "verification_status": "verified"
+          }
+        ]
+      },
+      {
+        "id": "shanti-veggie-nha-hang-chay-q1-mi-tiem-43e4c8fc",
+        "category": "Món nước",
+        "original_name": "MÌ TIÊM",
+        "normalized_name": "mi tiem",
+        "description": "Braised Egg Noodles",
+        "availability": "unknown",
+        "confidence": 1.0,
+        "verification_status": "verified",
+        "source_line": null,
+        "variants": [
+          {
+            "id": "shanti-veggie-nha-hang-chay-q1-mi-tiem-43e4c8fc-mac-dinh-1-ba1be7c1",
+            "name": "Mặc định",
+            "price": 80000,
+            "price_min": null,
+            "price_max": null,
+            "currency": "VND",
+            "confidence": 1.0,
+            "verification_status": "verified"
+          }
+        ]
+      },
+      {
+        "id": "shanti-veggie-nha-hang-chay-q1-bun-thai-96432f22",
+        "category": "Món nước",
+        "original_name": "BÚN THÁI",
+        "normalized_name": "bun thai",
+        "description": "Thai Style Rice Vermicelli",
+        "availability": "unknown",
+        "confidence": 1.0,
+        "verification_status": "verified",
+        "source_line": null,
+        "variants": [
+          {
+            "id": "shanti-veggie-nha-hang-chay-q1-bun-thai-96432f22-mac-dinh-1-ba1be7c1",
+            "name": "Mặc định",
+            "price": 70000,
+            "price_min": null,
+            "price_max": null,
+            "currency": "VND",
+            "confidence": 1.0,
+            "verification_status": "verified"
+          }
+        ]
+      },
+      {
+        "id": "shanti-veggie-nha-hang-chay-q1-hu-tieu-sa-te-f1595fe0",
+        "category": "Món nước",
+        "original_name": "HỦ TIẾU SA TẾ",
+        "normalized_name": "hu tieu sa te",
+        "description": "Sate Rice Noodle Soup",
+        "availability": "unknown",
+        "confidence": 1.0,
+        "verification_status": "verified",
+        "source_line": null,
+        "variants": [
+          {
+            "id": "shanti-veggie-nha-hang-chay-q1-hu-tieu-sa-te-f1595fe0-mac-dinh-1-ba1be7c1",
+            "name": "Mặc định",
+            "price": 70000,
+            "price_min": null,
+            "price_max": null,
+            "currency": "VND",
+            "confidence": 1.0,
+            "verification_status": "verified"
+          }
+        ]
+      },
+      {
+        "id": "shanti-veggie-nha-hang-chay-q1-hu-tieu-tu-xuyen-38375a3d",
+        "category": "Món nước",
+        "original_name": "HỦ TIẾU TỨ XUYÊN",
+        "normalized_name": "hu tieu tu xuyen",
+        "description": "Four-Season Tofu Rice Noodle Soup",
+        "availability": "unknown",
+        "confidence": 1.0,
+        "verification_status": "verified",
+        "source_line": null,
+        "variants": [
+          {
+            "id": "shanti-veggie-nha-hang-chay-q1-hu-tieu-tu-xuyen-38375a3d-mac-dinh-1-ba1be7c1",
+            "name": "Mặc định",
+            "price": 70000,
+            "price_min": null,
+            "price_max": null,
+            "currency": "VND",
+            "confidence": 1.0,
+            "verification_status": "verified"
+          }
+        ]
+      },
+      {
+        "id": "shanti-veggie-nha-hang-chay-q1-bun-moc-doc-mung-5506e436",
+        "category": "Món nước",
+        "original_name": "BÚN MỌC DỌC MÙNG",
+        "normalized_name": "bun moc doc mung",
+        "description": "Clear Dumpling Rice Vermicelli",
+        "availability": "unknown",
+        "confidence": 1.0,
+        "verification_status": "verified",
+        "source_line": null,
+        "variants": [
+          {
+            "id": "shanti-veggie-nha-hang-chay-q1-bun-moc-doc-mung-5506e436-mac-dinh-1-ba1be7c1",
+            "name": "Mặc định",
+            "price": 80000,
+            "price_min": null,
+            "price_max": null,
+            "currency": "VND",
+            "confidence": 1.0,
+            "verification_status": "verified"
+          }
+        ]
+      },
+      {
+        "id": "shanti-veggie-nha-hang-chay-q1-mi-trung-khanh-c77d9bb9",
+        "category": "Món nước",
+        "original_name": "MÌ TRÙNG KHÁNH",
+        "normalized_name": "mi trung khanh",
+        "description": "Trung Khanh Style Egg Noodles",
+        "availability": "unknown",
+        "confidence": 1.0,
+        "verification_status": "verified",
+        "source_line": null,
+        "variants": [
+          {
+            "id": "shanti-veggie-nha-hang-chay-q1-mi-trung-khanh-c77d9bb9-mac-dinh-1-ba1be7c1",
+            "name": "Mặc định",
+            "price": 90000,
+            "price_min": null,
+            "price_max": null,
+            "currency": "VND",
+            "confidence": 1.0,
+            "verification_status": "verified"
+          }
+        ]
+      },
+      {
+        "id": "shanti-veggie-nha-hang-chay-q1-bun-quay-b5ac7cd4",
+        "category": "Món nước",
+        "original_name": "BÚN QUẤY",
+        "normalized_name": "bun quay",
+        "description": "Stir-Fried Rice Vermicelli",
+        "availability": "unknown",
+        "confidence": 1.0,
+        "verification_status": "verified",
+        "source_line": null,
+        "variants": [
+          {
+            "id": "shanti-veggie-nha-hang-chay-q1-bun-quay-b5ac7cd4-mac-dinh-1-ba1be7c1",
+            "name": "Mặc định",
+            "price": 80000,
+            "price_min": null,
+            "price_max": null,
+            "currency": "VND",
+            "confidence": 1.0,
+            "verification_status": "verified"
+          }
+        ]
+      },
+      {
+        "id": "shanti-veggie-nha-hang-chay-q1-mi-xao-gion-d579600e",
+        "category": "Món Xào",
+        "original_name": "MÌ XÀO GIÒN",
+        "normalized_name": "mi xao gion",
+        "description": "Crispy Fried Noodles",
+        "availability": "unknown",
+        "confidence": 1.0,
+        "verification_status": "verified",
+        "source_line": null,
+        "variants": [
+          {
+            "id": "shanti-veggie-nha-hang-chay-q1-mi-xao-gion-d579600e-mac-dinh-1-ba1be7c1",
+            "name": "Mặc định",
+            "price": 125000,
+            "price_min": null,
+            "price_max": null,
+            "currency": "VND",
+            "confidence": 1.0,
+            "verification_status": "verified"
+          }
+        ]
+      }
+    ]
+  }
+]

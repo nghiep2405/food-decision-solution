@@ -1,0 +1,372 @@
+{
+  "seed_counts": {
+    "restaurants": 20,
+    "menus": 20,
+    "reviews": 360
+  },
+  "restaurant_count": 20,
+  "potentially_suspicious_count": 20,
+  "sufficient_evidence_count": 20,
+  "results": [
+    {
+      "restaurant_id": "banh-mi-huynh-hoa-q1",
+      "status": "potentially_suspicious",
+      "risk_level": "high",
+      "evidence_status": "sufficient",
+      "analyzed_count": 18,
+      "signal_counts": {
+        "textSimilarity": 3,
+        "metadataAnomaly": 8
+      },
+      "overview_counts": {
+        "positive": 5,
+        "negative": 5,
+        "neutral": 3,
+        "suspicious": 8,
+        "total": 18
+      }
+    },
+    {
+      "restaurant_id": "bep-me-in-q1",
+      "status": "potentially_suspicious",
+      "risk_level": "high",
+      "evidence_status": "sufficient",
+      "analyzed_count": 18,
+      "signal_counts": {
+        "textSimilarity": 3,
+        "metadataAnomaly": 8
+      },
+      "overview_counts": {
+        "positive": 5,
+        "negative": 5,
+        "neutral": 3,
+        "suspicious": 8,
+        "total": 18
+      }
+    },
+    {
+      "restaurant_id": "com-ga-tam-ky-hong-nga-q1",
+      "status": "potentially_suspicious",
+      "risk_level": "high",
+      "evidence_status": "sufficient",
+      "analyzed_count": 18,
+      "signal_counts": {
+        "textSimilarity": 3,
+        "metadataAnomaly": 8
+      },
+      "overview_counts": {
+        "positive": 5,
+        "negative": 5,
+        "neutral": 3,
+        "suspicious": 8,
+        "total": 18
+      }
+    },
+    {
+      "restaurant_id": "pizza-4p-s-thu-khoa-huan-q1",
+      "status": "potentially_suspicious",
+      "risk_level": "high",
+      "evidence_status": "sufficient",
+      "analyzed_count": 18,
+      "signal_counts": {
+        "textSimilarity": 3,
+        "metadataAnomaly": 8
+      },
+      "overview_counts": {
+        "positive": 5,
+        "negative": 5,
+        "neutral": 3,
+        "suspicious": 8,
+        "total": 18
+      }
+    },
+    {
+      "restaurant_id": "lau-mam-ba-du-q1",
+      "status": "potentially_suspicious",
+      "risk_level": "high",
+      "evidence_status": "sufficient",
+      "analyzed_count": 18,
+      "signal_counts": {
+        "textSimilarity": 3,
+        "metadataAnomaly": 8
+      },
+      "overview_counts": {
+        "positive": 3,
+        "negative": 5,
+        "neutral": 5,
+        "suspicious": 8,
+        "total": 18
+      }
+    },
+    {
+      "restaurant_id": "o-plant-based-q1",
+      "status": "potentially_suspicious",
+      "risk_level": "high",
+      "evidence_status": "sufficient",
+      "analyzed_count": 18,
+      "signal_counts": {
+        "textSimilarity": 3,
+        "metadataAnomaly": 8
+      },
+      "overview_counts": {
+        "positive": 5,
+        "negative": 5,
+        "neutral": 3,
+        "suspicious": 8,
+        "total": 18
+      }
+    },
+    {
+      "restaurant_id": "pho-viet-nam-q1",
+      "status": "potentially_suspicious",
+      "risk_level": "high",
+      "evidence_status": "sufficient",
+      "analyzed_count": 18,
+      "signal_counts": {
+        "textSimilarity": 3,
+        "metadataAnomaly": 8
+      },
+      "overview_counts": {
+        "positive": 5,
+        "negative": 5,
+        "neutral": 3,
+        "suspicious": 8,
+        "total": 18
+      }
+    },
+    {
+      "restaurant_id": "quan-bui-q1",
+      "status": "potentially_suspicious",
+      "risk_level": "high",
+      "evidence_status": "sufficient",
+      "analyzed_count": 18,
+      "signal_counts": {
+        "textSimilarity": 3,
+        "metadataAnomaly": 9
+      },
+      "overview_counts": {
+        "positive": 4,
+        "negative": 5,
+        "neutral": 3,
+        "suspicious": 9,
+        "total": 18
+      }
+    },
+    {
+      "restaurant_id": "pho-nhat-quan-q1",
+      "status": "potentially_suspicious",
+      "risk_level": "high",
+      "evidence_status": "sufficient",
+      "analyzed_count": 18,
+      "signal_counts": {
+        "textSimilarity": 3,
+        "metadataAnomaly": 8
+      },
+      "overview_counts": {
+        "positive": 5,
+        "negative": 5,
+        "neutral": 3,
+        "suspicious": 8,
+        "total": 18
+      }
+    },
+    {
+      "restaurant_id": "shanti-veggie-nha-hang-chay-q1",
+      "status": "potentially_suspicious",
+      "risk_level": "high",
+      "evidence_status": "sufficient",
+      "analyzed_count": 18,
+      "signal_counts": {
+        "textSimilarity": 3,
+        "metadataAnomaly": 8
+      },
+      "overview_counts": {
+        "positive": 5,
+        "negative": 5,
+        "neutral": 3,
+        "suspicious": 8,
+        "total": 18
+      }
+    },
+    {
+      "restaurant_id": "baoz-dimsum-q5",
+      "status": "potentially_suspicious",
+      "risk_level": "high",
+      "evidence_status": "sufficient",
+      "analyzed_count": 18,
+      "signal_counts": {
+        "textSimilarity": 3,
+        "metadataAnomaly": 9
+      },
+      "overview_counts": {
+        "positive": 4,
+        "negative": 5,
+        "neutral": 3,
+        "suspicious": 9,
+        "total": 18
+      }
+    },
+    {
+      "restaurant_id": "buddha-chay-q5",
+      "status": "potentially_suspicious",
+      "risk_level": "high",
+      "evidence_status": "sufficient",
+      "analyzed_count": 18,
+      "signal_counts": {
+        "textSimilarity": 3,
+        "metadataAnomaly": 9
+      },
+      "overview_counts": {
+        "positive": 2,
+        "negative": 5,
+        "neutral": 5,
+        "suspicious": 9,
+        "total": 18
+      }
+    },
+    {
+      "restaurant_id": "nha-hang-ai-hue-q5",
+      "status": "potentially_suspicious",
+      "risk_level": "high",
+      "evidence_status": "sufficient",
+      "analyzed_count": 18,
+      "signal_counts": {
+        "textSimilarity": 3,
+        "metadataAnomaly": 8
+      },
+      "overview_counts": {
+        "positive": 5,
+        "negative": 5,
+        "neutral": 3,
+        "suspicious": 8,
+        "total": 18
+      }
+    },
+    {
+      "restaurant_id": "com-ga-dong-nguyen-q5",
+      "status": "potentially_suspicious",
+      "risk_level": "high",
+      "evidence_status": "sufficient",
+      "analyzed_count": 18,
+      "signal_counts": {
+        "textSimilarity": 3,
+        "metadataAnomaly": 8
+      },
+      "overview_counts": {
+        "positive": 5,
+        "negative": 5,
+        "neutral": 3,
+        "suspicious": 8,
+        "total": 18
+      }
+    },
+    {
+      "restaurant_id": "dim-tu-tac-q5",
+      "status": "potentially_suspicious",
+      "risk_level": "high",
+      "evidence_status": "sufficient",
+      "analyzed_count": 18,
+      "signal_counts": {
+        "textSimilarity": 3,
+        "metadataAnomaly": 8
+      },
+      "overview_counts": {
+        "positive": 5,
+        "negative": 5,
+        "neutral": 3,
+        "suspicious": 8,
+        "total": 18
+      }
+    },
+    {
+      "restaurant_id": "pho-le-q5",
+      "status": "potentially_suspicious",
+      "risk_level": "high",
+      "evidence_status": "sufficient",
+      "analyzed_count": 18,
+      "signal_counts": {
+        "textSimilarity": 3,
+        "metadataAnomaly": 9
+      },
+      "overview_counts": {
+        "positive": 4,
+        "negative": 5,
+        "neutral": 3,
+        "suspicious": 9,
+        "total": 18
+      }
+    },
+    {
+      "restaurant_id": "pizza-hut-nguyen-trai-q5",
+      "status": "potentially_suspicious",
+      "risk_level": "high",
+      "evidence_status": "sufficient",
+      "analyzed_count": 18,
+      "signal_counts": {
+        "textSimilarity": 3,
+        "metadataAnomaly": 8
+      },
+      "overview_counts": {
+        "positive": 5,
+        "negative": 5,
+        "neutral": 3,
+        "suspicious": 8,
+        "total": 18
+      }
+    },
+    {
+      "restaurant_id": "jollibee-tran-hung-dao-q5",
+      "status": "potentially_suspicious",
+      "risk_level": "high",
+      "evidence_status": "sufficient",
+      "analyzed_count": 18,
+      "signal_counts": {
+        "textSimilarity": 3,
+        "metadataAnomaly": 8
+      },
+      "overview_counts": {
+        "positive": 5,
+        "negative": 5,
+        "neutral": 3,
+        "suspicious": 8,
+        "total": 18
+      }
+    },
+    {
+      "restaurant_id": "lotteria-nguyen-tri-phuong-q5",
+      "status": "potentially_suspicious",
+      "risk_level": "high",
+      "evidence_status": "sufficient",
+      "analyzed_count": 18,
+      "signal_counts": {
+        "textSimilarity": 3,
+        "metadataAnomaly": 8
+      },
+      "overview_counts": {
+        "positive": 5,
+        "negative": 5,
+        "neutral": 3,
+        "suspicious": 8,
+        "total": 18
+      }
+    },
+    {
+      "restaurant_id": "nha-hang-ut-ca-mau-q5",
+      "status": "potentially_suspicious",
+      "risk_level": "high",
+      "evidence_status": "sufficient",
+      "analyzed_count": 18,
+      "signal_counts": {
+        "textSimilarity": 3,
+        "metadataAnomaly": 8
+      },
+      "overview_counts": {
+        "positive": 5,
+        "negative": 5,
+        "neutral": 3,
+        "suspicious": 8,
+        "total": 18
+      }
+    }
+  ]
+}

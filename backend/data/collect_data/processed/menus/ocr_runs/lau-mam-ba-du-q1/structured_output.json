@@ -1,0 +1,157 @@
+{
+  "items": [
+    {
+      "dishName": "NHÂN LẨU CỐT XƯƠNG KHÔ CUA",
+      "normalizedName": "Nhân lẩu cốt xương khô cua",
+      "category": "PHẦN DÙNG THÊM",
+      "description": "MIXED IN-POT IN HOTPOT (WITH/OUT CRAB)",
+      "confidence": 1.0,
+      "variants": [
+        {
+          "name": "Mặc định",
+          "price": 187000,
+          "priceMin": null,
+          "priceMax": null,
+          "currency": "VND",
+          "confidence": 1.0
+        }
+      ]
+    },
+    {
+      "dishName": "CUA NGUYÊN CON",
+      "normalizedName": "Cua nguyên con",
+      "category": "PHẦN DÙNG THÊM",
+      "description": "WHOLE CRAB",
+      "confidence": 1.0,
+      "variants": [
+        {
+          "name": "Mặc định",
+          "price": 94000,
+          "priceMin": null,
+          "priceMax": null,
+          "currency": "VND",
+          "confidence": 1.0
+        }
+      ]
+    },
+    {
+      "dishName": "RIÊU CUA",
+      "normalizedName": "Riêu cua",
+      "category": "PHẦN DÙNG THÊM",
+      "description": "CRAB TOMALLEY STOCK",
+      "confidence": 1.0,
+      "variants": [
+        {
+          "name": "Mặc định",
+          "price": 35000,
+          "priceMin": null,
+          "priceMax": null,
+          "currency": "VND",
+          "confidence": 1.0
+        }
+      ]
+    },
+    {
+      "dishName": "CHẢ CUA",
+      "normalizedName": "Chả cua",
+      "category": "PHẦN DÙNG THÊM",
+      "description": "VIETNAMESE CRAB CAKE",
+      "confidence": 1.0,
+      "variants": [
+        {
+          "name": "Mặc định",
+          "price": 55000,
+          "priceMin": null,
+          "priceMax": null,
+          "currency": "VND",
+          "confidence": 1.0
+        }
+      ]
+    },
+    {
+      "dishName": "RAU THẬP CẨM LỚN",
+      "normalizedName": "Rau thập cẩm lớn",
+      "category": "PHẦN DÙNG THÊM",
+      "description": "MIXED VEGETABLES (L)",
+      "confidence": 1.0,
+      "variants": [
+        {
+          "name": "Mặc định",
+          "price": 73000,
+          "priceMin": null,
+          "priceMax": null,
+          "currency": "VND",
+          "confidence": 1.0
+        }
+      ]
+    },
+    {
+      "dishName": "CHẢ ỐC",
+      "normalizedName": "Chả ốc",
+      "category": "PHẦN DÙNG THÊM",
+      "description": "VIETNAMESE ESCARGOT CAKE",
+      "confidence": 1.0,
+      "variants": [
+        {
+          "name": "Mặc định",
+          "price": 55000,
+          "priceMin": null,
+          "priceMax": null,
+          "currency": "VND",
+          "confidence": 1.0
+        }
+      ]
+    },
+    {
+      "dishName": "MỖNG TƠI",
+      "normalizedName": "Mỏng tỏi",
+      "category": "PHẦN DÙNG THÊM",
+      "description": "RED VINE SPINACH (MALAYAN SPINACH)",
+      "confidence": 1.0,
+      "variants": [
+        {
+          "name": "Mặc định",
+          "price": 31000,
+          "priceMin": null,
+          "priceMax": null,
+          "currency": "VND",
+          "confidence": 1.0
+        }
+      ]
+    },
+    {
+      "dishName": "BÁNH BÀ",
+      "normalizedName": "Bánh bà",
+      "category": "PHẦN DÙNG THÊM",
+      "description": "THICK RICE NOODLES",
+      "confidence": 1.0,
+      "variants": [
+        {
+          "name": "Mặc định",
+          "price": 21000,
+          "priceMin": null,
+          "priceMax": null,
+          "currency": "VND",
+          "confidence": 1.0
+        }
+      ]
+    },
+    {
+      "dishName": "NƯỚC LẨU 1/2 LIT",
+      "normalizedName": "Nước lẩu 1/2 lít",
+      "category": "PHẦN DÙNG THÊM",
+      "description": "BROTH 1/2 LITRE",
+      "confidence": 1.0,
+      "variants": [
+        {
+          "name": "Mặc định",
+          "price": 40000,
+          "priceMin": null,
+          "priceMax": null,
+          "currency": "VND",
+          "confidence": 1.0
+        }
+      ]
+    }
+  ]
+}

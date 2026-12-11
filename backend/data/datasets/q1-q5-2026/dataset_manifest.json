@@ -1,0 +1,45 @@
+{
+  "dataset_id": "q1-q5-2026",
+  "packaged_at": "2026-12-11T00:00:00Z",
+  "scope": "20 restaurants in District 1 and District 5, Ho Chi Minh City",
+  "counts": {
+    "restaurants": 20,
+    "district_1_restaurants": 10,
+    "district_5_restaurants": 10,
+    "menus": 20,
+    "menu_items": 151,
+    "menu_variants": 193,
+    "verified_menus": 16,
+    "unverified_menus": 4,
+    "reviews": 360,
+    "minimum_reviews_per_restaurant": 18,
+    "maximum_reviews_per_restaurant": 18
+  },
+  "provenance": {
+    "restaurants": "OpenStreetMap-derived records with source URLs and ODbL attribution",
+    "menus": "Faculty AI visual OCR outputs with stored raw responses and verification overrides",
+    "reviews": "synthetic_evaluation_fixture for Review Reliability testing and demo only"
+  },
+  "review_usage_rule": "Review records are not real customer statements and must not be used to make claims about the listed restaurants.",
+  "known_limitations": [
+    "The dataset covers only 10 restaurants per district and is not statistically representative.",
+    "Four menu images are not confirmed for the exact selected branch.",
+    "Menu prices and availability may change after the collection date.",
+    "Review records are evaluation fixtures, not real customer reviews.",
+    "Ratings and review counts remain null because no permitted real source was collected."
+  ],
+  "files": {
+    "restaurants": {
+      "path": "raw/restaurant-sources/restaurants.json",
+      "sha256": "0aa8ae74cf068572c4447fcdb70fd395239e9757676dfc4915bb218c4e671325"
+    },
+    "menus": {
+      "path": "processed/menus/normalized_menus.json",
+      "sha256": "9170f14e7eed32c58ffe984da6b6e5ece97380af42faefdf80c0a71362126289"
+    },
+    "reviews": {
+      "path": "raw/reviews/reviews.json",
+      "sha256": "5ede81e05984bd35e0f3762ac53b41129a17a19b9d9ce9f8708db537d9bff8dc"
+    }
+  }
+}

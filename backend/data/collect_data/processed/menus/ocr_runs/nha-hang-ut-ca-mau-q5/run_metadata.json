@@ -1,0 +1,14 @@
+{
+  "restaurant_id": "nha-hang-ut-ca-mau-q5",
+  "asset_path": "raw/menu-assets/district-5/nha-hang-ut-ca-mau-q5__2026-12-10__01.webp",
+  "asset_sha256": "c602b2a3b35fcd278803370ab6a6a7a6e4f3cd48f2b8d5e123d75038a38da937",
+  "submitted_asset_path": "processed/menu_assets_for_ocr/nha-hang-ut-ca-mau-q5__visual-full.jpg",
+  "submitted_asset_sha256": "4f03b33634a4bc601b6c0b016b25d2443a509c8faad10d2d2caf9935d0ebdb11",
+  "preprocessing": "full-image JPEG quality 85; maximum 1600x1600; no crop",
+  "method": "visual-full",
+  "model": "Qwen-27B",
+  "prompt_version": "visual-v1-representative-max10",
+  "run_at": "2026-12-10T13:26:41.699813+00:00",
+  "latency_ms": 18734.77,
+  "status": "success"
+}

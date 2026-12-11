@@ -1,0 +1,123 @@
+{
+  "items": [
+    {
+      "dishName": "PHỞ THẬP CẢM",
+      "normalizedName": "Phở Thập Cảm",
+      "category": null,
+      "description": "Miscellaneous",
+      "confidence": null,
+      "variants": [
+        {
+          "name": "Mặc định",
+          "price": 100000,
+          "priceMin": null,
+          "priceMax": null,
+          "currency": "VND",
+          "confidence": null
+        }
+      ]
+    },
+    {
+      "dishName": "PHỞ BÒ VIÊN",
+      "normalizedName": "Phở Bò Viên",
+      "category": null,
+      "description": "Meatballs Noodles",
+      "confidence": null,
+      "variants": [
+        {
+          "name": "Mặc định",
+          "price": 90000,
+          "priceMin": null,
+          "priceMax": null,
+          "currency": "VND",
+          "confidence": null
+        }
+      ]
+    },
+    {
+      "dishName": "PHỞ TÁI VIÊN",
+      "normalizedName": "Phở Tái Viên",
+      "category": null,
+      "description": "Filet Mignon & Meatballs Noodles",
+      "confidence": null,
+      "variants": [
+        {
+          "name": "Mặc định",
+          "price": 90000,
+          "priceMin": null,
+          "priceMax": null,
+          "currency": "VND",
+          "confidence": null
+        }
+      ]
+    },
+    {
+      "dishName": "PHỞ NAM VIÊN",
+      "normalizedName": "Phở Nam Viên",
+      "category": null,
+      "description": "Brisket & Meatballs Noodles",
+      "confidence": null,
+      "variants": [
+        {
+          "name": "Mặc định",
+          "price": 90000,
+          "priceMin": null,
+          "priceMax": null,
+          "currency": "VND",
+          "confidence": null
+        }
+      ]
+    },
+    {
+      "dishName": "PHỞ TÁI",
+      "normalizedName": "Phở Tái",
+      "category": null,
+      "description": "Filet Mignon Noodles",
+      "confidence": null,
+      "variants": [
+        {
+          "name": "Mặc định",
+          "price": 90000,
+          "priceMin": null,
+          "priceMax": null,
+          "currency": "VND",
+          "confidence": null
+        }
+      ]
+    },
+    {
+      "dishName": "PHỞ NAM",
+      "normalizedName": "Phở Nam",
+      "category": null,
+      "description": "Brisket Noodles",
+      "confidence": null,
+      "variants": [
+        {
+          "name": "Mặc định",
+          "price": 90000,
+          "priceMin": null,
+          "priceMax": null,
+          "currency": "VND",
+          "confidence": null
+        }
+      ]
+    },
+    {
+      "dishName": "PHỞ TÁI NAM",
+      "normalizedName": "Phở Tái Nam",
+      "category": null,
+      "description": "Filet Mignon & Brisket Noodles",
+      "confidence": null,
+      "variants": [
+        {
+          "name": "Mặc định",
+          "price": 90000,
+          "priceMin": null,
+          "priceMax": null,
+          "currency": "VND",
+          "confidence": null
+        }
+      ]
+    }
+  ]
+}

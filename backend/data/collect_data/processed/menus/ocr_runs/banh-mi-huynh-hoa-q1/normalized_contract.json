@@ -1,0 +1,157 @@
+{
+  "restaurantId": "banh-mi-huynh-hoa-q1",
+  "menuVersionId": "menu-banh-mi-huynh-hoa-q1-2026-12-10-v1",
+  "sourceType": "ocr_visual",
+  "updatedAt": null,
+  "confidence": null,
+  "verificationStatus": "unverified",
+  "items": [
+    {
+      "id": "c017b81b-5507-48ec-8704-92955dbbd194",
+      "category": null,
+      "name": "BÁNH MÌ HUỲNH HOA (ĐẶC BIỆT)",
+      "normalizedName": "Banh Mi Huynh Hoa (Đặc Biệt)",
+      "description": "10 loại topping, kèm set rau",
+      "availability": "unknown",
+      "confidence": null,
+      "verificationStatus": "unverified",
+      "variants": [
+        {
+          "id": "141166ba-2e28-4d4d-b964-a26da4049fc8",
+          "name": "Mặc định",
+          "price": 76000,
+          "priceRange": null,
+          "currency": "VND",
+          "confidence": null,
+          "verificationStatus": "unverified"
+        }
+      ]
+    },
+    {
+      "id": "dd81e3b3-2eb6-4b7a-ba8c-5e26eaf3d7fa",
+      "category": null,
+      "name": "BÁNH MÌ BÒ",
+      "normalizedName": "Banh Mi Bo",
+      "description": null,
+      "availability": "unknown",
+      "confidence": null,
+      "verificationStatus": "unverified",
+      "variants": [
+        {
+          "id": "8428a95d-8345-450b-857f-6364bbbc7d78",
+          "name": "Mặc định",
+          "price": 38000,
+          "priceRange": null,
+          "currency": "VND",
+          "confidence": null,
+          "verificationStatus": "unverified"
+        }
+      ]
+    },
+    {
+      "id": "3d373978-613a-4c93-afda-8e6fc8a81dc9",
+      "category": null,
+      "name": "BÁNH MÌ PATE",
+      "normalizedName": "Banh Mi Pate",
+      "description": null,
+      "availability": "unknown",
+      "confidence": null,
+      "verificationStatus": "unverified",
+      "variants": [
+        {
+          "id": "9f4abcda-5514-4e86-8095-49b1d725c0d7",
+          "name": "Mặc định",
+          "price": 48000,
+          "priceRange": null,
+          "currency": "VND",
+          "confidence": null,
+          "verificationStatus": "unverified"
+        }
+      ]
+    },
+    {
+      "id": "05aa3229-7b07-4e09-900c-af8a4bfa1391",
+      "category": null,
+      "name": "BÁNH MÌ 2 VỊ TẾ BÒ",
+      "normalizedName": "Banh Mi 2 Vi Te Bo",
+      "description": null,
+      "availability": "unknown",
+      "confidence": null,
+      "verificationStatus": "unverified",
+      "variants": [
+        {
+          "id": "f7c4b91b-ee81-4baa-9a29-14efaacc730d",
+          "name": "Mặc định",
+          "price": 58000,
+          "priceRange": null,
+          "currency": "VND",
+          "confidence": null,
+          "verificationStatus": "unverified"
+        }
+      ]
+    },
+    {
+      "id": "1e45a6f1-6836-4311-b330-217a668ce7c2",
+      "category": null,
+      "name": "BÁNH MÌ 3 VỊ TẾ BÒ BÔNG",
+      "normalizedName": "Banh Mi 3 Vi Te Bo Bong",
+      "description": null,
+      "availability": "unknown",
+      "confidence": null,
+      "verificationStatus": "unverified",
+      "variants": [
+        {
+          "id": "ab11532c-8762-4ebd-a7c2-fe5e6b3cfc14",
+          "name": "Mặc định",
+          "price": 78000,
+          "priceRange": null,
+          "currency": "VND",
+          "confidence": null,
+          "verificationStatus": "unverified"
+        }
+      ]
+    },
+    {
+      "id": "a98fe83b-deda-4192-ae92-5d1c254f379d",
+      "category": null,
+      "name": "BÁNH MÌ 3 VỊ TẾ BÒ XÁ XÍU",
+      "normalizedName": "Banh Mi 3 Vi Te Bo Xa Xiu",
+      "description": null,
+      "availability": "unknown",
+      "confidence": null,
+      "verificationStatus": "unverified",
+      "variants": [
+        {
+          "id": "8575c1f3-1ef7-4f73-be6a-6b501cfb0e6f",
+          "name": "Mặc định",
+          "price": 78000,
+          "priceRange": null,
+          "currency": "VND",
+          "confidence": null,
+          "verificationStatus": "unverified"
+        }
+      ]
+    },
+    {
+      "id": "959ca94e-25f8-4cf1-a37b-217d70ec0e89",
+      "category": null,
+      "name": "BÁNH BAO TRUYỀN THỐNG",
+      "normalizedName": "Banh Bao Truyen Thong",
+      "description": null,
+      "availability": "unknown",
+      "confidence": null,
+      "verificationStatus": "unverified",
+      "variants": [
+        {
+          "id": "f18c3669-8bf7-4022-adf2-247ffe1c4979",
+          "name": "Mặc định",
+          "price": 35000,
+          "priceRange": null,
+          "currency": "VND",
+          "confidence": null,
+          "verificationStatus": "unverified"
+        }
+      ]
+    }
+  ]
+}

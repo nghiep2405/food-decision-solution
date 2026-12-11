@@ -1,0 +1,512 @@
+{
+  "dataset_type": "synthetic_evaluation_fixture",
+  "purpose": "Exercise Review Reliability algorithms without presenting the records as real customer reviews.",
+  "restaurant_count": 20,
+  "reviews_per_restaurant": 18,
+  "review_count": 360,
+  "source_name": "synthetic_evaluation_fixture",
+  "data_status": "unverified",
+  "generated_at": "2026-12-10T00:00:00Z",
+  "expected_scenarios": [
+    {
+      "restaurant_id": "banh-mi-huynh-hoa-q1",
+      "review_count": 18,
+      "duplicate_group_ids": [
+        "review-banh-mi-huynh-hoa-q1-09",
+        "review-banh-mi-huynh-hoa-q1-10",
+        "review-banh-mi-huynh-hoa-q1-11"
+      ],
+      "posting_burst_ids": [
+        "review-banh-mi-huynh-hoa-q1-09",
+        "review-banh-mi-huynh-hoa-q1-10",
+        "review-banh-mi-huynh-hoa-q1-11"
+      ],
+      "text_rating_conflict_ids": [
+        "review-banh-mi-huynh-hoa-q1-12",
+        "review-banh-mi-huynh-hoa-q1-13"
+      ],
+      "extreme_rating_ids": [
+        "review-banh-mi-huynh-hoa-q1-09",
+        "review-banh-mi-huynh-hoa-q1-10",
+        "review-banh-mi-huynh-hoa-q1-11",
+        "review-banh-mi-huynh-hoa-q1-15"
+      ],
+      "metadata_outlier_candidate_id": "review-banh-mi-huynh-hoa-q1-14"
+    },
+    {
+      "restaurant_id": "bep-me-in-q1",
+      "review_count": 18,
+      "duplicate_group_ids": [
+        "review-bep-me-in-q1-09",
+        "review-bep-me-in-q1-10",
+        "review-bep-me-in-q1-11"
+      ],
+      "posting_burst_ids": [
+        "review-bep-me-in-q1-09",
+        "review-bep-me-in-q1-10",
+        "review-bep-me-in-q1-11"
+      ],
+      "text_rating_conflict_ids": [
+        "review-bep-me-in-q1-12",
+        "review-bep-me-in-q1-13"
+      ],
+      "extreme_rating_ids": [
+        "review-bep-me-in-q1-09",
+        "review-bep-me-in-q1-10",
+        "review-bep-me-in-q1-11",
+        "review-bep-me-in-q1-15"
+      ],
+      "metadata_outlier_candidate_id": "review-bep-me-in-q1-14"
+    },
+    {
+      "restaurant_id": "com-ga-tam-ky-hong-nga-q1",
+      "review_count": 18,
+      "duplicate_group_ids": [
+        "review-com-ga-tam-ky-hong-nga-q1-09",
+        "review-com-ga-tam-ky-hong-nga-q1-10",
+        "review-com-ga-tam-ky-hong-nga-q1-11"
+      ],
+      "posting_burst_ids": [
+        "review-com-ga-tam-ky-hong-nga-q1-09",
+        "review-com-ga-tam-ky-hong-nga-q1-10",
+        "review-com-ga-tam-ky-hong-nga-q1-11"
+      ],
+      "text_rating_conflict_ids": [
+        "review-com-ga-tam-ky-hong-nga-q1-12",
+        "review-com-ga-tam-ky-hong-nga-q1-13"
+      ],
+      "extreme_rating_ids": [
+        "review-com-ga-tam-ky-hong-nga-q1-09",
+        "review-com-ga-tam-ky-hong-nga-q1-10",
+        "review-com-ga-tam-ky-hong-nga-q1-11",
+        "review-com-ga-tam-ky-hong-nga-q1-15"
+      ],
+      "metadata_outlier_candidate_id": "review-com-ga-tam-ky-hong-nga-q1-14"
+    },
+    {
+      "restaurant_id": "pizza-4p-s-thu-khoa-huan-q1",
+      "review_count": 18,
+      "duplicate_group_ids": [
+        "review-pizza-4p-s-thu-khoa-huan-q1-09",
+        "review-pizza-4p-s-thu-khoa-huan-q1-10",
+        "review-pizza-4p-s-thu-khoa-huan-q1-11"
+      ],
+      "posting_burst_ids": [
+        "review-pizza-4p-s-thu-khoa-huan-q1-09",
+        "review-pizza-4p-s-thu-khoa-huan-q1-10",
+        "review-pizza-4p-s-thu-khoa-huan-q1-11"
+      ],
+      "text_rating_conflict_ids": [
+        "review-pizza-4p-s-thu-khoa-huan-q1-12",
+        "review-pizza-4p-s-thu-khoa-huan-q1-13"
+      ],
+      "extreme_rating_ids": [
+        "review-pizza-4p-s-thu-khoa-huan-q1-09",
+        "review-pizza-4p-s-thu-khoa-huan-q1-10",
+        "review-pizza-4p-s-thu-khoa-huan-q1-11",
+        "review-pizza-4p-s-thu-khoa-huan-q1-15"
+      ],
+      "metadata_outlier_candidate_id": "review-pizza-4p-s-thu-khoa-huan-q1-14"
+    },
+    {
+      "restaurant_id": "lau-mam-ba-du-q1",
+      "review_count": 18,
+      "duplicate_group_ids": [
+        "review-lau-mam-ba-du-q1-09",
+        "review-lau-mam-ba-du-q1-10",
+        "review-lau-mam-ba-du-q1-11"
+      ],
+      "posting_burst_ids": [
+        "review-lau-mam-ba-du-q1-09",
+        "review-lau-mam-ba-du-q1-10",
+        "review-lau-mam-ba-du-q1-11"
+      ],
+      "text_rating_conflict_ids": [
+        "review-lau-mam-ba-du-q1-12",
+        "review-lau-mam-ba-du-q1-13"
+      ],
+      "extreme_rating_ids": [
+        "review-lau-mam-ba-du-q1-09",
+        "review-lau-mam-ba-du-q1-10",
+        "review-lau-mam-ba-du-q1-11",
+        "review-lau-mam-ba-du-q1-15"
+      ],
+      "metadata_outlier_candidate_id": "review-lau-mam-ba-du-q1-14"
+    },
+    {
+      "restaurant_id": "o-plant-based-q1",
+      "review_count": 18,
+      "duplicate_group_ids": [
+        "review-o-plant-based-q1-09",
+        "review-o-plant-based-q1-10",
+        "review-o-plant-based-q1-11"
+      ],
+      "posting_burst_ids": [
+        "review-o-plant-based-q1-09",
+        "review-o-plant-based-q1-10",
+        "review-o-plant-based-q1-11"
+      ],
+      "text_rating_conflict_ids": [
+        "review-o-plant-based-q1-12",
+        "review-o-plant-based-q1-13"
+      ],
+      "extreme_rating_ids": [
+        "review-o-plant-based-q1-09",
+        "review-o-plant-based-q1-10",
+        "review-o-plant-based-q1-11",
+        "review-o-plant-based-q1-15"
+      ],
+      "metadata_outlier_candidate_id": "review-o-plant-based-q1-14"
+    },
+    {
+      "restaurant_id": "pho-viet-nam-q1",
+      "review_count": 18,
+      "duplicate_group_ids": [
+        "review-pho-viet-nam-q1-09",
+        "review-pho-viet-nam-q1-10",
+        "review-pho-viet-nam-q1-11"
+      ],
+      "posting_burst_ids": [
+        "review-pho-viet-nam-q1-09",
+        "review-pho-viet-nam-q1-10",
+        "review-pho-viet-nam-q1-11"
+      ],
+      "text_rating_conflict_ids": [
+        "review-pho-viet-nam-q1-12",
+        "review-pho-viet-nam-q1-13"
+      ],
+      "extreme_rating_ids": [
+        "review-pho-viet-nam-q1-09",
+        "review-pho-viet-nam-q1-10",
+        "review-pho-viet-nam-q1-11",
+        "review-pho-viet-nam-q1-15"
+      ],
+      "metadata_outlier_candidate_id": "review-pho-viet-nam-q1-14"
+    },
+    {
+      "restaurant_id": "quan-bui-q1",
+      "review_count": 18,
+      "duplicate_group_ids": [
+        "review-quan-bui-q1-09",
+        "review-quan-bui-q1-10",
+        "review-quan-bui-q1-11"
+      ],
+      "posting_burst_ids": [
+        "review-quan-bui-q1-09",
+        "review-quan-bui-q1-10",
+        "review-quan-bui-q1-11"
+      ],
+      "text_rating_conflict_ids": [
+        "review-quan-bui-q1-12",
+        "review-quan-bui-q1-13"
+      ],
+      "extreme_rating_ids": [
+        "review-quan-bui-q1-09",
+        "review-quan-bui-q1-10",
+        "review-quan-bui-q1-11",
+        "review-quan-bui-q1-15"
+      ],
+      "metadata_outlier_candidate_id": "review-quan-bui-q1-14"
+    },
+    {
+      "restaurant_id": "pho-nhat-quan-q1",
+      "review_count": 18,
+      "duplicate_group_ids": [
+        "review-pho-nhat-quan-q1-09",
+        "review-pho-nhat-quan-q1-10",
+        "review-pho-nhat-quan-q1-11"
+      ],
+      "posting_burst_ids": [
+        "review-pho-nhat-quan-q1-09",
+        "review-pho-nhat-quan-q1-10",
+        "review-pho-nhat-quan-q1-11"
+      ],
+      "text_rating_conflict_ids": [
+        "review-pho-nhat-quan-q1-12",
+        "review-pho-nhat-quan-q1-13"
+      ],
+      "extreme_rating_ids": [
+        "review-pho-nhat-quan-q1-09",
+        "review-pho-nhat-quan-q1-10",
+        "review-pho-nhat-quan-q1-11",
+        "review-pho-nhat-quan-q1-15"
+      ],
+      "metadata_outlier_candidate_id": "review-pho-nhat-quan-q1-14"
+    },
+    {
+      "restaurant_id": "shanti-veggie-nha-hang-chay-q1",
+      "review_count": 18,
+      "duplicate_group_ids": [
+        "review-shanti-veggie-nha-hang-chay-q1-09",
+        "review-shanti-veggie-nha-hang-chay-q1-10",
+        "review-shanti-veggie-nha-hang-chay-q1-11"
+      ],
+      "posting_burst_ids": [
+        "review-shanti-veggie-nha-hang-chay-q1-09",
+        "review-shanti-veggie-nha-hang-chay-q1-10",
+        "review-shanti-veggie-nha-hang-chay-q1-11"
+      ],
+      "text_rating_conflict_ids": [
+        "review-shanti-veggie-nha-hang-chay-q1-12",
+        "review-shanti-veggie-nha-hang-chay-q1-13"
+      ],
+      "extreme_rating_ids": [
+        "review-shanti-veggie-nha-hang-chay-q1-09",
+        "review-shanti-veggie-nha-hang-chay-q1-10",
+        "review-shanti-veggie-nha-hang-chay-q1-11",
+        "review-shanti-veggie-nha-hang-chay-q1-15"
+      ],
+      "metadata_outlier_candidate_id": "review-shanti-veggie-nha-hang-chay-q1-14"
+    },
+    {
+      "restaurant_id": "baoz-dimsum-q5",
+      "review_count": 18,
+      "duplicate_group_ids": [
+        "review-baoz-dimsum-q5-09",
+        "review-baoz-dimsum-q5-10",
+        "review-baoz-dimsum-q5-11"
+      ],
+      "posting_burst_ids": [
+        "review-baoz-dimsum-q5-09",
+        "review-baoz-dimsum-q5-10",
+        "review-baoz-dimsum-q5-11"
+      ],
+      "text_rating_conflict_ids": [
+        "review-baoz-dimsum-q5-12",
+        "review-baoz-dimsum-q5-13"
+      ],
+      "extreme_rating_ids": [
+        "review-baoz-dimsum-q5-09",
+        "review-baoz-dimsum-q5-10",
+        "review-baoz-dimsum-q5-11",
+        "review-baoz-dimsum-q5-15"
+      ],
+      "metadata_outlier_candidate_id": "review-baoz-dimsum-q5-14"
+    },
+    {
+      "restaurant_id": "buddha-chay-q5",
+      "review_count": 18,
+      "duplicate_group_ids": [
+        "review-buddha-chay-q5-09",
+        "review-buddha-chay-q5-10",
+        "review-buddha-chay-q5-11"
+      ],
+      "posting_burst_ids": [
+        "review-buddha-chay-q5-09",
+        "review-buddha-chay-q5-10",
+        "review-buddha-chay-q5-11"
+      ],
+      "text_rating_conflict_ids": [
+        "review-buddha-chay-q5-12",
+        "review-buddha-chay-q5-13"
+      ],
+      "extreme_rating_ids": [
+        "review-buddha-chay-q5-09",
+        "review-buddha-chay-q5-10",
+        "review-buddha-chay-q5-11",
+        "review-buddha-chay-q5-15"
+      ],
+      "metadata_outlier_candidate_id": "review-buddha-chay-q5-14"
+    },
+    {
+      "restaurant_id": "nha-hang-ai-hue-q5",
+      "review_count": 18,
+      "duplicate_group_ids": [
+        "review-nha-hang-ai-hue-q5-09",
+        "review-nha-hang-ai-hue-q5-10",
+        "review-nha-hang-ai-hue-q5-11"
+      ],
+      "posting_burst_ids": [
+        "review-nha-hang-ai-hue-q5-09",
+        "review-nha-hang-ai-hue-q5-10",
+        "review-nha-hang-ai-hue-q5-11"
+      ],
+      "text_rating_conflict_ids": [
+        "review-nha-hang-ai-hue-q5-12",
+        "review-nha-hang-ai-hue-q5-13"
+      ],
+      "extreme_rating_ids": [
+        "review-nha-hang-ai-hue-q5-09",
+        "review-nha-hang-ai-hue-q5-10",
+        "review-nha-hang-ai-hue-q5-11",
+        "review-nha-hang-ai-hue-q5-15"
+      ],
+      "metadata_outlier_candidate_id": "review-nha-hang-ai-hue-q5-14"
+    },
+    {
+      "restaurant_id": "com-ga-dong-nguyen-q5",
+      "review_count": 18,
+      "duplicate_group_ids": [
+        "review-com-ga-dong-nguyen-q5-09",
+        "review-com-ga-dong-nguyen-q5-10",
+        "review-com-ga-dong-nguyen-q5-11"
+      ],
+      "posting_burst_ids": [
+        "review-com-ga-dong-nguyen-q5-09",
+        "review-com-ga-dong-nguyen-q5-10",
+        "review-com-ga-dong-nguyen-q5-11"
+      ],
+      "text_rating_conflict_ids": [
+        "review-com-ga-dong-nguyen-q5-12",
+        "review-com-ga-dong-nguyen-q5-13"
+      ],
+      "extreme_rating_ids": [
+        "review-com-ga-dong-nguyen-q5-09",
+        "review-com-ga-dong-nguyen-q5-10",
+        "review-com-ga-dong-nguyen-q5-11",
+        "review-com-ga-dong-nguyen-q5-15"
+      ],
+      "metadata_outlier_candidate_id": "review-com-ga-dong-nguyen-q5-14"
+    },
+    {
+      "restaurant_id": "dim-tu-tac-q5",
+      "review_count": 18,
+      "duplicate_group_ids": [
+        "review-dim-tu-tac-q5-09",
+        "review-dim-tu-tac-q5-10",
+        "review-dim-tu-tac-q5-11"
+      ],
+      "posting_burst_ids": [
+        "review-dim-tu-tac-q5-09",
+        "review-dim-tu-tac-q5-10",
+        "review-dim-tu-tac-q5-11"
+      ],
+      "text_rating_conflict_ids": [
+        "review-dim-tu-tac-q5-12",
+        "review-dim-tu-tac-q5-13"
+      ],
+      "extreme_rating_ids": [
+        "review-dim-tu-tac-q5-09",
+        "review-dim-tu-tac-q5-10",
+        "review-dim-tu-tac-q5-11",
+        "review-dim-tu-tac-q5-15"
+      ],
+      "metadata_outlier_candidate_id": "review-dim-tu-tac-q5-14"
+    },
+    {
+      "restaurant_id": "pho-le-q5",
+      "review_count": 18,
+      "duplicate_group_ids": [
+        "review-pho-le-q5-09",
+        "review-pho-le-q5-10",
+        "review-pho-le-q5-11"
+      ],
+      "posting_burst_ids": [
+        "review-pho-le-q5-09",
+        "review-pho-le-q5-10",
+        "review-pho-le-q5-11"
+      ],
+      "text_rating_conflict_ids": [
+        "review-pho-le-q5-12",
+        "review-pho-le-q5-13"
+      ],
+      "extreme_rating_ids": [
+        "review-pho-le-q5-09",
+        "review-pho-le-q5-10",
+        "review-pho-le-q5-11",
+        "review-pho-le-q5-15"
+      ],
+      "metadata_outlier_candidate_id": "review-pho-le-q5-14"
+    },
+    {
+      "restaurant_id": "pizza-hut-nguyen-trai-q5",
+      "review_count": 18,
+      "duplicate_group_ids": [
+        "review-pizza-hut-nguyen-trai-q5-09",
+        "review-pizza-hut-nguyen-trai-q5-10",
+        "review-pizza-hut-nguyen-trai-q5-11"
+      ],
+      "posting_burst_ids": [
+        "review-pizza-hut-nguyen-trai-q5-09",
+        "review-pizza-hut-nguyen-trai-q5-10",
+        "review-pizza-hut-nguyen-trai-q5-11"
+      ],
+      "text_rating_conflict_ids": [
+        "review-pizza-hut-nguyen-trai-q5-12",
+        "review-pizza-hut-nguyen-trai-q5-13"
+      ],
+      "extreme_rating_ids": [
+        "review-pizza-hut-nguyen-trai-q5-09",
+        "review-pizza-hut-nguyen-trai-q5-10",
+        "review-pizza-hut-nguyen-trai-q5-11",
+        "review-pizza-hut-nguyen-trai-q5-15"
+      ],
+      "metadata_outlier_candidate_id": "review-pizza-hut-nguyen-trai-q5-14"
+    },
+    {
+      "restaurant_id": "jollibee-tran-hung-dao-q5",
+      "review_count": 18,
+      "duplicate_group_ids": [
+        "review-jollibee-tran-hung-dao-q5-09",
+        "review-jollibee-tran-hung-dao-q5-10",
+        "review-jollibee-tran-hung-dao-q5-11"
+      ],
+      "posting_burst_ids": [
+        "review-jollibee-tran-hung-dao-q5-09",
+        "review-jollibee-tran-hung-dao-q5-10",
+        "review-jollibee-tran-hung-dao-q5-11"
+      ],
+      "text_rating_conflict_ids": [
+        "review-jollibee-tran-hung-dao-q5-12",
+        "review-jollibee-tran-hung-dao-q5-13"
+      ],
+      "extreme_rating_ids": [
+        "review-jollibee-tran-hung-dao-q5-09",
+        "review-jollibee-tran-hung-dao-q5-10",
+        "review-jollibee-tran-hung-dao-q5-11",
+        "review-jollibee-tran-hung-dao-q5-15"
+      ],
+      "metadata_outlier_candidate_id": "review-jollibee-tran-hung-dao-q5-14"
+    },
+    {
+      "restaurant_id": "lotteria-nguyen-tri-phuong-q5",
+      "review_count": 18,
+      "duplicate_group_ids": [
+        "review-lotteria-nguyen-tri-phuong-q5-09",
+        "review-lotteria-nguyen-tri-phuong-q5-10",
+        "review-lotteria-nguyen-tri-phuong-q5-11"
+      ],
+      "posting_burst_ids": [
+        "review-lotteria-nguyen-tri-phuong-q5-09",
+        "review-lotteria-nguyen-tri-phuong-q5-10",
+        "review-lotteria-nguyen-tri-phuong-q5-11"
+      ],
+      "text_rating_conflict_ids": [
+        "review-lotteria-nguyen-tri-phuong-q5-12",
+        "review-lotteria-nguyen-tri-phuong-q5-13"
+      ],
+      "extreme_rating_ids": [
+        "review-lotteria-nguyen-tri-phuong-q5-09",
+        "review-lotteria-nguyen-tri-phuong-q5-10",
+        "review-lotteria-nguyen-tri-phuong-q5-11",
+        "review-lotteria-nguyen-tri-phuong-q5-15"
+      ],
+      "metadata_outlier_candidate_id": "review-lotteria-nguyen-tri-phuong-q5-14"
+    },
+    {
+      "restaurant_id": "nha-hang-ut-ca-mau-q5",
+      "review_count": 18,
+      "duplicate_group_ids": [
+        "review-nha-hang-ut-ca-mau-q5-09",
+        "review-nha-hang-ut-ca-mau-q5-10",
+        "review-nha-hang-ut-ca-mau-q5-11"
+      ],
+      "posting_burst_ids": [
+        "review-nha-hang-ut-ca-mau-q5-09",
+        "review-nha-hang-ut-ca-mau-q5-10",
+        "review-nha-hang-ut-ca-mau-q5-11"
+      ],
+      "text_rating_conflict_ids": [
+        "review-nha-hang-ut-ca-mau-q5-12",
+        "review-nha-hang-ut-ca-mau-q5-13"
+      ],
+      "extreme_rating_ids": [
+        "review-nha-hang-ut-ca-mau-q5-09",
+        "review-nha-hang-ut-ca-mau-q5-10",
+        "review-nha-hang-ut-ca-mau-q5-11",
+        "review-nha-hang-ut-ca-mau-q5-15"
+      ],
+      "metadata_outlier_candidate_id": "review-nha-hang-ut-ca-mau-q5-14"
+    }
+  ]
+}

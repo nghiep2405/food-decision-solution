@@ -1,0 +1,14 @@
+{
+  "restaurant_id": "baoz-dimsum-q5",
+  "asset_path": "raw/menu-assets/district-5/baoz-dimsum-q5__2026-12-10__01.jpg",
+  "asset_sha256": "538dd51d36479d9b30ca57ed676f58d0d41d74cf385daec23c287d477b0ffd6c",
+  "submitted_asset_path": "processed/menu_assets_for_ocr/baoz-dimsum-q5__visual-full.jpg",
+  "submitted_asset_sha256": "0873d12c71aa871d7688520a146f79b900fe2488336d15634fc5d08de9dc7c91",
+  "preprocessing": "full-image JPEG quality 85; maximum 1600x1600; no crop",
+  "method": "visual-full",
+  "model": "Qwen-27B",
+  "prompt_version": "visual-v1-representative-max10",
+  "run_at": "2026-12-10T13:19:01.519014+00:00",
+  "latency_ms": 36803.42,
+  "status": "success"
+}

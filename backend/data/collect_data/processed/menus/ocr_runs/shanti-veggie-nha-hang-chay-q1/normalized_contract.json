@@ -1,0 +1,220 @@
+{
+  "restaurantId": "shanti-veggie-nha-hang-chay-q1",
+  "menuVersionId": "menu-shanti-veggie-nha-hang-chay-q1-2026-12-10-v1",
+  "sourceType": "ocr_visual",
+  "updatedAt": null,
+  "confidence": null,
+  "verificationStatus": "unverified",
+  "items": [
+    {
+      "id": "95483c4b-57be-4f6a-a5ae-316547ab0666",
+      "category": "Món nước",
+      "name": "BÚN HUẾ",
+      "normalizedName": "Bún Huế",
+      "description": "Hue Style Vermicelli Soup",
+      "availability": "unknown",
+      "confidence": 1.0,
+      "verificationStatus": "unverified",
+      "variants": [
+        {
+          "id": "f2781510-db0d-4c6e-b7c4-94d85810320c",
+          "name": "Mặc định",
+          "price": 60,
+          "priceRange": null,
+          "currency": "VND",
+          "confidence": 1.0,
+          "verificationStatus": "unverified"
+        }
+      ]
+    },
+    {
+      "id": "c227cf5c-b35f-41b8-8dbe-2a462eef6988",
+      "category": "Món nước",
+      "name": "MÌ SÙI CẢO",
+      "normalizedName": "Mì Sủi Cảo",
+      "description": "Wonton Noodle Soup",
+      "availability": "unknown",
+      "confidence": 1.0,
+      "verificationStatus": "unverified",
+      "variants": [
+        {
+          "id": "c7b5cb8a-c245-4785-80f9-f7eed54e7b8c",
+          "name": "Mặc định",
+          "price": 70,
+          "priceRange": null,
+          "currency": "VND",
+          "confidence": 1.0,
+          "verificationStatus": "unverified"
+        }
+      ]
+    },
+    {
+      "id": "2b350b63-fdfd-48db-8909-8780d4cf525d",
+      "category": "Món nước",
+      "name": "MÌ TIÊM",
+      "normalizedName": "Mì Tiêm",
+      "description": "Braised Egg Noodles",
+      "availability": "unknown",
+      "confidence": 1.0,
+      "verificationStatus": "unverified",
+      "variants": [
+        {
+          "id": "11eb84e4-9345-4267-aba3-4568f3d0e533",
+          "name": "Mặc định",
+          "price": 80,
+          "priceRange": null,
+          "currency": "VND",
+          "confidence": 1.0,
+          "verificationStatus": "unverified"
+        }
+      ]
+    },
+    {
+      "id": "e0905f0b-ce74-42dc-a84e-fb579c7a4505",
+      "category": "Món nước",
+      "name": "BÚN THÁI",
+      "normalizedName": "Bún Thái",
+      "description": "Thai Style Rice Vermicelli",
+      "availability": "unknown",
+      "confidence": 1.0,
+      "verificationStatus": "unverified",
+      "variants": [
+        {
+          "id": "ceadb9f8-c10a-44d2-a2e2-3a9fa37a5131",
+          "name": "Mặc định",
+          "price": 70,
+          "priceRange": null,
+          "currency": "VND",
+          "confidence": 1.0,
+          "verificationStatus": "unverified"
+        }
+      ]
+    },
+    {
+      "id": "f095e9fb-1769-4629-a7b9-9107f4122720",
+      "category": "Món nước",
+      "name": "HỦ TIẾU SATE",
+      "normalizedName": "Hủ Tiếu Sate",
+      "description": "Sate Rice Noodle Soup",
+      "availability": "unknown",
+      "confidence": 1.0,
+      "verificationStatus": "unverified",
+      "variants": [
+        {
+          "id": "2c024206-3b12-4c04-b237-f0cb58956179",
+          "name": "Mặc định",
+          "price": 70,
+          "priceRange": null,
+          "currency": "VND",
+          "confidence": 1.0,
+          "verificationStatus": "unverified"
+        }
+      ]
+    },
+    {
+      "id": "aa176e62-5ce3-4f57-b29e-84c9b9c54736",
+      "category": "Món nước",
+      "name": "HỦ TIẾU TỨ XUYÊN",
+      "normalizedName": "Hủ Tiếu Tứ Xuyên",
+      "description": "Four-Season Tofu Rice Noodle Soup",
+      "availability": "unknown",
+      "confidence": 1.0,
+      "verificationStatus": "unverified",
+      "variants": [
+        {
+          "id": "422a3b03-3373-446d-8cc5-006c05b050d7",
+          "name": "Mặc định",
+          "price": 70,
+          "priceRange": null,
+          "currency": "VND",
+          "confidence": 1.0,
+          "verificationStatus": "unverified"
+        }
+      ]
+    },
+    {
+      "id": "372afdfa-eccb-419b-8637-1f67246b934d",
+      "category": "Món nước",
+      "name": "BÚN MỌC DỌC MÙNG",
+      "normalizedName": "Bún Mọc Dọc Mùng",
+      "description": "Clear Dumpling Rice Vermicelli",
+      "availability": "unknown",
+      "confidence": 1.0,
+      "verificationStatus": "unverified",
+      "variants": [
+        {
+          "id": "21f712ea-c401-4fad-aa00-a53c340b4751",
+          "name": "Mặc định",
+          "price": 80,
+          "priceRange": null,
+          "currency": "VND",
+          "confidence": 1.0,
+          "verificationStatus": "unverified"
+        }
+      ]
+    },
+    {
+      "id": "2db0fa0a-946f-452c-a47e-4c89f8f64c08",
+      "category": "Món nước",
+      "name": "MÌ TRÙNG KHÁNH",
+      "normalizedName": "Mì Trùng Khánh",
+      "description": "Trung Khanh Style Egg Noodles",
+      "availability": "unknown",
+      "confidence": 1.0,
+      "verificationStatus": "unverified",
+      "variants": [
+        {
+          "id": "475eb4c6-6899-431c-9fb8-bd6449a79ba9",
+          "name": "Mặc định",
+          "price": 90,
+          "priceRange": null,
+          "currency": "VND",
+          "confidence": 1.0,
+          "verificationStatus": "unverified"
+        }
+      ]
+    },
+    {
+      "id": "855cbf1f-2ee7-4332-97d9-ca558a449722",
+      "category": "Món nước",
+      "name": "BÚN QUẤY",
+      "normalizedName": "Bún Quẩy",
+      "description": "Stir-Fried Rice Vermicelli",
+      "availability": "unknown",
+      "confidence": 1.0,
+      "verificationStatus": "unverified",
+      "variants": [
+        {
+          "id": "1e5f3ac9-09e4-4149-8af5-19e9438f49b5",
+          "name": "Mặc định",
+          "price": 80,
+          "priceRange": null,
+          "currency": "VND",
+          "confidence": 1.0,
+          "verificationStatus": "unverified"
+        }
+      ]
+    },
+    {
+      "id": "b2635c4d-52a7-4e28-a98b-96d60d898dbc",
+      "category": "Món Xào",
+      "name": "MÌ XÀO GIÒN",
+      "normalizedName": "Mì Xào Giòn",
+      "description": "Crispy Fried Noodles",
+      "availability": "unknown",
+      "confidence": 1.0,
+      "verificationStatus": "unverified",
+      "variants": [
+        {
+          "id": "873acb21-93ea-487e-a97b-5b1a1fc668c5",
+          "name": "Mặc định",
+          "price": 125,
+          "priceRange": null,
+          "currency": "VND",
+          "confidence": 1.0,
+          "verificationStatus": "unverified"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,420 @@
+{
+  "reviewed_at": "2026-12-10T00:00:00Z",
+  "review_scope": "Visual comparison of OCR dish names and prices against each collected source image.",
+  "verification_meaning": "Verified means transcription matches the collected image; it does not prove current availability or ownership of the image.",
+  "menu_count": 20,
+  "verified_menu_count": 16,
+  "unverified_branch_menu_count": 4,
+  "item_count": 151,
+  "change_count": 68,
+  "changes": [
+    {
+      "restaurant_id": "banh-mi-huynh-hoa-q1",
+      "type": "price_override",
+      "before": 76000,
+      "after": 78000
+    },
+    {
+      "restaurant_id": "baoz-dimsum-q5",
+      "type": "dish_name",
+      "before": "49. Cơm Xá Xiu",
+      "after": "49. Cơm Xá Xíu"
+    },
+    {
+      "restaurant_id": "baoz-dimsum-q5",
+      "type": "dish_name",
+      "before": "52. Bông Trùng Thảo Hầm Bạch Quả",
+      "after": "52. Đông Trùng Thảo Hầm Bạch Quả"
+    },
+    {
+      "restaurant_id": "baoz-dimsum-q5",
+      "type": "dish_name",
+      "before": "54. Canh Cá Bông Trùng Thảo",
+      "after": "54. Canh Cá Đông Trùng Thảo"
+    },
+    {
+      "restaurant_id": "bep-me-in-q1",
+      "type": "dish_name",
+      "before": "Mật ong nhỏ",
+      "after": "Mẹt chiên nhỏ"
+    },
+    {
+      "restaurant_id": "bep-me-in-q1",
+      "type": "dish_name",
+      "before": "Mi cay hải sản",
+      "after": "Mì cay hải sản"
+    },
+    {
+      "restaurant_id": "bep-me-in-q1",
+      "type": "dish_name",
+      "before": "Mi cay đặc biệt",
+      "after": "Mì cay đặc biệt"
+    },
+    {
+      "restaurant_id": "com-ga-tam-ky-hong-nga-q1",
+      "type": "dish_name",
+      "before": "GÁ XÉ RAU RĂM",
+      "after": "GÀ XÉ RAU RĂM"
+    },
+    {
+      "restaurant_id": "com-ga-tam-ky-hong-nga-q1",
+      "type": "dish_name",
+      "before": "GÁ LÊN MĂM",
+      "after": "GÀ LÊN MÂM"
+    },
+    {
+      "restaurant_id": "com-ga-tam-ky-hong-nga-q1",
+      "type": "dish_name",
+      "before": "GÁ RANG LÁ CHANH MUỐI ỚT",
+      "after": "GÀ RANG LÁ CHANH MUỐI ỚT"
+    },
+    {
+      "restaurant_id": "jollibee-tran-hung-dao-q5",
+      "type": "variant_name",
+      "before": "02 Miếng",
+      "after": "B1 - 02 miếng"
+    },
+    {
+      "restaurant_id": "jollibee-tran-hung-dao-q5",
+      "type": "variant_name",
+      "before": "01 Miếng",
+      "after": "B2 - 01 miếng"
+    },
+    {
+      "restaurant_id": "jollibee-tran-hung-dao-q5",
+      "type": "variant_name",
+      "before": "02 Miếng",
+      "after": "B3 - 02 miếng"
+    },
+    {
+      "restaurant_id": "jollibee-tran-hung-dao-q5",
+      "type": "variant_name",
+      "before": "01 Miếng",
+      "after": "01 miếng"
+    },
+    {
+      "restaurant_id": "jollibee-tran-hung-dao-q5",
+      "type": "variant_name",
+      "before": "02 Miếng",
+      "after": "A1 - 02 miếng"
+    },
+    {
+      "restaurant_id": "jollibee-tran-hung-dao-q5",
+      "type": "variant_name",
+      "before": "01 Miếng",
+      "after": "A2 - 01 miếng"
+    },
+    {
+      "restaurant_id": "jollibee-tran-hung-dao-q5",
+      "type": "variant_name",
+      "before": "02 Miếng",
+      "after": "A3 - 02 miếng"
+    },
+    {
+      "restaurant_id": "jollibee-tran-hung-dao-q5",
+      "type": "variant_name",
+      "before": "01 Miếng",
+      "after": "01 miếng"
+    },
+    {
+      "restaurant_id": "lau-mam-ba-du-q1",
+      "type": "dish_name",
+      "before": "NHÂN LẨU CỐT XƯƠNG KHÔ CUA",
+      "after": "NHÂN LẨU CỐT KHÔNG CUA"
+    },
+    {
+      "restaurant_id": "lau-mam-ba-du-q1",
+      "type": "dish_name",
+      "before": "MỖNG TƠI",
+      "after": "MỒNG TƠI"
+    },
+    {
+      "restaurant_id": "lau-mam-ba-du-q1",
+      "type": "dish_name",
+      "before": "BÁNH BÀ",
+      "after": "BÁNH ĐA"
+    },
+    {
+      "restaurant_id": "lotteria-nguyen-tri-phuong-q5",
+      "type": "dish_name",
+      "before": "GÀ SÓT",
+      "after": "GÀ SỐT"
+    },
+    {
+      "restaurant_id": "nha-hang-ai-hue-q5",
+      "type": "dish_name",
+      "before": "SÒ ĐIẾP MỸ SAUCE GAN NGONG",
+      "after": "SÒ ĐIẾP MỸ SAUCE GAN NGỖNG"
+    },
+    {
+      "restaurant_id": "nha-hang-ut-ca-mau-q5",
+      "type": "dish_name",
+      "before": "SÒ DIỆP NHẬT /Scallop",
+      "after": "SÒ ĐIỆP NHẬT / Scallop"
+    },
+    {
+      "restaurant_id": "pho-viet-nam-q1",
+      "type": "dish_name",
+      "before": "PHỞ BẮP HÒA",
+      "after": "PHỞ BẮP HOA"
+    },
+    {
+      "restaurant_id": "pho-viet-nam-q1",
+      "type": "dish_name",
+      "before": "TÒ ĐẶC BIỆT",
+      "after": "TÔ ĐẶC BIỆT"
+    },
+    {
+      "restaurant_id": "pizza-hut-nguyen-trai-q5",
+      "type": "dish_name",
+      "before": "PIZZA HẢI SẢN XỐT TIEU BÊN",
+      "after": "PIZZA HẢI SẢN XỐT TIÊU ĐEN"
+    },
+    {
+      "restaurant_id": "pizza-hut-nguyen-trai-q5",
+      "type": "dish_name",
+      "before": "PIZZA PHÔ MAI CÀ GÀO",
+      "after": "PIZZA PHÔ MAI CẠP CẠP"
+    },
+    {
+      "restaurant_id": "pizza-hut-nguyen-trai-q5",
+      "type": "dish_name",
+      "before": "PIZZA PHÔ MAI BÒ NẤU MỀM MẬT ONG",
+      "after": "PIZZA PHÔ MAI BỐN VỊ MẬT ONG"
+    },
+    {
+      "restaurant_id": "pizza-hut-nguyen-trai-q5",
+      "type": "dish_name",
+      "before": "PIZZA RAO GỎ",
+      "after": "PIZZA RAU CỦ"
+    },
+    {
+      "restaurant_id": "pizza-hut-nguyen-trai-q5",
+      "type": "dish_name",
+      "before": "PIZZA TÔM XỐT TÔM",
+      "after": "PIZZA TÔM XỐT BƠ TỎI"
+    },
+    {
+      "restaurant_id": "quan-bui-q1",
+      "type": "price_multiplier",
+      "dish": "RAU MUỐNG",
+      "multiplier": 1000
+    },
+    {
+      "restaurant_id": "quan-bui-q1",
+      "type": "price_multiplier",
+      "dish": "RAU MUỐNG",
+      "multiplier": 1000
+    },
+    {
+      "restaurant_id": "quan-bui-q1",
+      "type": "price_multiplier",
+      "dish": "RAU MUỐNG",
+      "multiplier": 1000
+    },
+    {
+      "restaurant_id": "quan-bui-q1",
+      "type": "price_multiplier",
+      "dish": "RAU MUỐNG",
+      "multiplier": 1000
+    },
+    {
+      "restaurant_id": "quan-bui-q1",
+      "type": "price_multiplier",
+      "dish": "RAU BÓ XÔI",
+      "multiplier": 1000
+    },
+    {
+      "restaurant_id": "quan-bui-q1",
+      "type": "price_multiplier",
+      "dish": "RAU BÓ XÔI",
+      "multiplier": 1000
+    },
+    {
+      "restaurant_id": "quan-bui-q1",
+      "type": "price_multiplier",
+      "dish": "RAU BÓ XÔI",
+      "multiplier": 1000
+    },
+    {
+      "restaurant_id": "quan-bui-q1",
+      "type": "price_multiplier",
+      "dish": "RAU BÓ XÔI",
+      "multiplier": 1000
+    },
+    {
+      "restaurant_id": "quan-bui-q1",
+      "type": "price_multiplier",
+      "dish": "ĐẬU BẮP",
+      "multiplier": 1000
+    },
+    {
+      "restaurant_id": "quan-bui-q1",
+      "type": "price_multiplier",
+      "dish": "ĐẬU BẮP",
+      "multiplier": 1000
+    },
+    {
+      "restaurant_id": "quan-bui-q1",
+      "type": "price_multiplier",
+      "dish": "ĐẬU BẮP",
+      "multiplier": 1000
+    },
+    {
+      "restaurant_id": "quan-bui-q1",
+      "type": "price_multiplier",
+      "dish": "ĐẬU BẮP",
+      "multiplier": 1000
+    },
+    {
+      "restaurant_id": "quan-bui-q1",
+      "type": "price_multiplier",
+      "dish": "ĐẬU VE",
+      "multiplier": 1000
+    },
+    {
+      "restaurant_id": "quan-bui-q1",
+      "type": "price_multiplier",
+      "dish": "ĐẬU VE",
+      "multiplier": 1000
+    },
+    {
+      "restaurant_id": "quan-bui-q1",
+      "type": "price_multiplier",
+      "dish": "ĐẬU VE",
+      "multiplier": 1000
+    },
+    {
+      "restaurant_id": "quan-bui-q1",
+      "type": "price_multiplier",
+      "dish": "ĐẬU VE",
+      "multiplier": 1000
+    },
+    {
+      "restaurant_id": "quan-bui-q1",
+      "type": "price_multiplier",
+      "dish": "BÔNG SÚNG",
+      "multiplier": 1000
+    },
+    {
+      "restaurant_id": "quan-bui-q1",
+      "type": "price_multiplier",
+      "dish": "BÔNG SÚNG",
+      "multiplier": 1000
+    },
+    {
+      "restaurant_id": "quan-bui-q1",
+      "type": "price_multiplier",
+      "dish": "BÔNG SÚNG",
+      "multiplier": 1000
+    },
+    {
+      "restaurant_id": "quan-bui-q1",
+      "type": "price_multiplier",
+      "dish": "BÔNG SÚNG",
+      "multiplier": 1000
+    },
+    {
+      "restaurant_id": "quan-bui-q1",
+      "type": "dish_name",
+      "before": "CẢI THÍA",
+      "after": "CẢI THÌA"
+    },
+    {
+      "restaurant_id": "quan-bui-q1",
+      "type": "price_multiplier",
+      "dish": "CẢI THÌA",
+      "multiplier": 1000
+    },
+    {
+      "restaurant_id": "quan-bui-q1",
+      "type": "price_multiplier",
+      "dish": "CẢI THÌA",
+      "multiplier": 1000
+    },
+    {
+      "restaurant_id": "quan-bui-q1",
+      "type": "price_multiplier",
+      "dish": "CẢI THÌA",
+      "multiplier": 1000
+    },
+    {
+      "restaurant_id": "quan-bui-q1",
+      "type": "price_multiplier",
+      "dish": "CẢI THÌA",
+      "multiplier": 1000
+    },
+    {
+      "restaurant_id": "shanti-veggie-nha-hang-chay-q1",
+      "type": "price_multiplier",
+      "dish": "BÚN HUẾ",
+      "multiplier": 1000
+    },
+    {
+      "restaurant_id": "shanti-veggie-nha-hang-chay-q1",
+      "type": "dish_name",
+      "before": "MÌ SÙI CẢO",
+      "after": "MÌ SỦI CẢO"
+    },
+    {
+      "restaurant_id": "shanti-veggie-nha-hang-chay-q1",
+      "type": "price_multiplier",
+      "dish": "MÌ SỦI CẢO",
+      "multiplier": 1000
+    },
+    {
+      "restaurant_id": "shanti-veggie-nha-hang-chay-q1",
+      "type": "price_multiplier",
+      "dish": "MÌ TIÊM",
+      "multiplier": 1000
+    },
+    {
+      "restaurant_id": "shanti-veggie-nha-hang-chay-q1",
+      "type": "price_multiplier",
+      "dish": "BÚN THÁI",
+      "multiplier": 1000
+    },
+    {
+      "restaurant_id": "shanti-veggie-nha-hang-chay-q1",
+      "type": "dish_name",
+      "before": "HỦ TIẾU SATE",
+      "after": "HỦ TIẾU SA TẾ"
+    },
+    {
+      "restaurant_id": "shanti-veggie-nha-hang-chay-q1",
+      "type": "price_multiplier",
+      "dish": "HỦ TIẾU SA TẾ",
+      "multiplier": 1000
+    },
+    {
+      "restaurant_id": "shanti-veggie-nha-hang-chay-q1",
+      "type": "price_multiplier",
+      "dish": "HỦ TIẾU TỨ XUYÊN",
+      "multiplier": 1000
+    },
+    {
+      "restaurant_id": "shanti-veggie-nha-hang-chay-q1",
+      "type": "price_multiplier",
+      "dish": "BÚN MỌC DỌC MÙNG",
+      "multiplier": 1000
+    },
+    {
+      "restaurant_id": "shanti-veggie-nha-hang-chay-q1",
+      "type": "price_multiplier",
+      "dish": "MÌ TRÙNG KHÁNH",
+      "multiplier": 1000
+    },
+    {
+      "restaurant_id": "shanti-veggie-nha-hang-chay-q1",
+      "type": "price_multiplier",
+      "dish": "BÚN QUẤY",
+      "multiplier": 1000
+    },
+    {
+      "restaurant_id": "shanti-veggie-nha-hang-chay-q1",
+      "type": "price_multiplier",
+      "dish": "MÌ XÀO GIÒN",
+      "multiplier": 1000
+    }
+  ]
+}

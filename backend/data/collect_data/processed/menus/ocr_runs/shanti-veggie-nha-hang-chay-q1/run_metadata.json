@@ -1,0 +1,14 @@
+{
+  "restaurant_id": "shanti-veggie-nha-hang-chay-q1",
+  "asset_path": "raw/menu-assets/district-1/shanti-veggie-nha-hang-chay-q1__2026-12-10__01.png",
+  "asset_sha256": "5d88b266eb90249444479ad1b69e8ee1081ddb4e9577fd19f7d8e877de2fae78",
+  "submitted_asset_path": "processed/menu_assets_for_ocr/shanti-veggie-nha-hang-chay-q1__visual-full.jpg",
+  "submitted_asset_sha256": "36b7f37c468bd5984070497a9248179da8cde565f13598187d8fc632958331c4",
+  "preprocessing": "full-image JPEG quality 85; maximum 1600x1600; no crop",
+  "method": "visual-full",
+  "model": "Qwen-27B",
+  "prompt_version": "visual-v1-representative-max10",
+  "run_at": "2026-12-10T13:18:24.709346+00:00",
+  "latency_ms": 55324.02,
+  "status": "success"
+}

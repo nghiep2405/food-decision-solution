@@ -1,0 +1,76 @@
+{
+  "recorded_at": "2026-12-10",
+  "file_count": 10,
+  "files": [
+    {
+      "restaurant_id": "banh-mi-huynh-hoa-q1",
+      "filename": "banh_mi_huynh_hoa.png",
+      "size_bytes": 854959,
+      "sha256": "6926958fa9c5210648d46a52404b5a1a70b4abace0d09a314fd8462b81a7e479",
+      "preserved_in_collect_menu": true
+    },
+    {
+      "restaurant_id": "bep-me-in-q1",
+      "filename": "bep_me_in.png",
+      "size_bytes": 1098728,
+      "sha256": "5e3e1f30a322fa05ff79c4c10d898a7294be44c47e4af9b21cc54824885aa672",
+      "preserved_in_collect_menu": true
+    },
+    {
+      "restaurant_id": "com-ga-tam-ky-hong-nga-q1",
+      "filename": "com_ga_tam_ky_hong_nga.png",
+      "size_bytes": 1823389,
+      "sha256": "7de54f8fc8be2cd48d0e333c8bb06ede90e9797274eba5996f8dbd2a633d1f09",
+      "preserved_in_collect_menu": true
+    },
+    {
+      "restaurant_id": "lau-mam-ba-du-q1",
+      "filename": "lau_mam_ba_du.png",
+      "size_bytes": 1665360,
+      "sha256": "ca969fb97624e2219c53db260ba237d916b8c31af34e2f1dbcb429fbaa2fcdcb",
+      "preserved_in_collect_menu": true
+    },
+    {
+      "restaurant_id": "o-plant-based-q1",
+      "filename": "o_plant_based.png",
+      "size_bytes": 1199518,
+      "sha256": "3305d1483dd53654d476e9d50d2f4bb5a8070ef3828e9c8ccbe969db7d5605aa",
+      "preserved_in_collect_menu": true
+    },
+    {
+      "restaurant_id": "pho-nhat-quan-q1",
+      "filename": "pho_nhat_quan.png",
+      "size_bytes": 1243955,
+      "sha256": "6b5319f3cf0a4735b328147df38b32324020fe3cfe0eac5a38c9a6331f40f1d0",
+      "preserved_in_collect_menu": true
+    },
+    {
+      "restaurant_id": "shanti-veggie-nha-hang-chay-q1",
+      "filename": "shanti_veggie.png",
+      "size_bytes": 1404659,
+      "sha256": "5d88b266eb90249444479ad1b69e8ee1081ddb4e9577fd19f7d8e877de2fae78",
+      "preserved_in_collect_menu": true
+    },
+    {
+      "restaurant_id": "nha-hang-ai-hue-q5",
+      "filename": "nha_hang_ai_hue.jpg",
+      "size_bytes": 366629,
+      "sha256": "6453a7573e8bb8f0a627ba23c40d466ceea88495ef607ca42558d39e2f2f2700",
+      "preserved_in_collect_menu": true
+    },
+    {
+      "restaurant_id": "pho-le-q5",
+      "filename": "pho_le.png",
+      "size_bytes": 1287578,
+      "sha256": "d4dab2f503624f25f3d2bc36d6bd90236397c6277e07e2207c81790e907bd8b8",
+      "preserved_in_collect_menu": true
+    },
+    {
+      "restaurant_id": "nha-hang-ut-ca-mau-q5",
+      "filename": "nha_hang_ut_ca_mau.jpg",
+      "size_bytes": 223145,
+      "sha256": "0cfbde82ada5d81a170714e563334a7c708a57d1cdd75f59bf8e401a98e02c27",
+      "preserved_in_collect_menu": true
+    }
+  ]
+}

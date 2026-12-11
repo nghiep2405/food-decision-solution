@@ -1,0 +1,11 @@
+{
+  "restaurant_id": "pizza-4p-s-thu-khoa-huan-q1",
+  "asset_path": "raw/menu-assets/district-1/pizza-4p-s-thu-khoa-huan-q1__2026-12-10__01.jpg",
+  "asset_sha256": "f853521ee1739b37d863279c06d96cad9cf8cec11a235dac1b0c7cb54eb39643",
+  "method": "visual-full",
+  "model": "Qwen-27B",
+  "prompt_version": "visual-v1",
+  "run_at": "2026-12-10T09:50:11.632066+00:00",
+  "latency_ms": 33230.54,
+  "status": "success"
+}

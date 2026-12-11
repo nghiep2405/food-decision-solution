@@ -234,6 +234,8 @@ def extract_menu_visual(
     restaurant_id: str,
     menu_version_id: str,
     capture: dict | None = None,
+    timeout_seconds: float = 60.0,
+    max_items: int | None = None,
 ) -> NormalizedMenu:
     """
     Gửi ảnh menu trực tiếp tới Faculty AI API.
@@ -305,6 +307,11 @@ def extract_menu_visual(
     Nếu không đọc được giá, dùng null.
     Chỉ trả JSON, không thêm Markdown.
     """
+    if max_items is not None:
+        prompt += (
+            f"\nChỉ lấy tối đa {max_items} món đại diện có tên và giá đọc rõ nhất. "
+            "Ưu tiên món chính và nhiều mức giá; không cố liệt kê toàn bộ ảnh.\n"
+        )
 
     payload = {
         "model": model,
@@ -327,6 +334,8 @@ def extract_menu_visual(
         ],
         "temperature": 0,
     }
+    if max_items is not None:
+        payload["max_tokens"] = 2500
 
     start = time.perf_counter()
 
@@ -334,7 +343,7 @@ def extract_menu_visual(
     if not endpoint.endswith("/chat/completions"):
         endpoint += "/chat/completions"
 
-    with httpx.Client(timeout=60.0) as client:
+    with httpx.Client(timeout=timeout_seconds) as client:
         response = client.post(
             endpoint,
             headers={

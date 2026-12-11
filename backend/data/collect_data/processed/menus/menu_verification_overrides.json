@@ -1,0 +1,109 @@
+{
+  "reviewed_at": "2026-12-10T00:00:00Z",
+  "review_scope": "Visual comparison of OCR dish names and prices against each collected source image.",
+  "verification_meaning": "Verified means transcription matches the collected image; it does not prove current availability or ownership of the image.",
+  "branch_unverified_restaurant_ids": [
+    "com-ga-tam-ky-hong-nga-q1",
+    "pho-nhat-quan-q1",
+    "com-ga-dong-nguyen-q5",
+    "dim-tu-tac-q5"
+  ],
+  "overrides": {
+    "banh-mi-huynh-hoa-q1": {
+      "price_overrides": {
+        "BÁNH MÌ HUỲNH HOA (ĐẶC BIỆT)": [78000]
+      }
+    },
+    "bep-me-in-q1": {
+      "item_name_replacements": {
+        "Mật ong nhỏ": "Mẹt chiên nhỏ",
+        "Mi cay hải sản": "Mì cay hải sản",
+        "Mi cay đặc biệt": "Mì cay đặc biệt"
+      }
+    },
+    "com-ga-tam-ky-hong-nga-q1": {
+      "item_name_replacements": {
+        "GÁ XÉ RAU RĂM": "GÀ XÉ RAU RĂM",
+        "GÁ LÊN MĂM": "GÀ LÊN MÂM",
+        "GÁ RANG LÁ CHANH MUỐI ỚT": "GÀ RANG LÁ CHANH MUỐI ỚT"
+      },
+      "branch_note": "The image shows a Phú Nhuận address, so it is not verified for the selected District 1 branch."
+    },
+    "lau-mam-ba-du-q1": {
+      "item_name_replacements": {
+        "NHÂN LẨU CỐT XƯƠNG KHÔ CUA": "NHÂN LẨU CỐT KHÔNG CUA",
+        "MỖNG TƠI": "MỒNG TƠI",
+        "BÁNH BÀ": "BÁNH ĐA"
+      }
+    },
+    "pho-viet-nam-q1": {
+      "item_name_replacements": {
+        "PHỞ BẮP HÒA": "PHỞ BẮP HOA",
+        "TÒ ĐẶC BIỆT": "TÔ ĐẶC BIỆT"
+      }
+    },
+    "quan-bui-q1": {
+      "price_multiplier": 1000,
+      "item_name_replacements": {
+        "CẢI THÍA": "CẢI THÌA"
+      },
+      "unit_note": "The source image states that all prices are quoted in thousands of VND."
+    },
+    "shanti-veggie-nha-hang-chay-q1": {
+      "price_multiplier": 1000,
+      "item_name_replacements": {
+        "MÌ SÙI CẢO": "MÌ SỦI CẢO",
+        "HỦ TIẾU SATE": "HỦ TIẾU SA TẾ"
+      },
+      "unit_note": "The displayed values are menu shorthand in thousands of VND."
+    },
+    "baoz-dimsum-q5": {
+      "item_name_replacements": {
+        "49. Cơm Xá Xiu": "49. Cơm Xá Xíu",
+        "52. Bông Trùng Thảo Hầm Bạch Quả": "52. Đông Trùng Thảo Hầm Bạch Quả",
+        "54. Canh Cá Bông Trùng Thảo": "54. Canh Cá Đông Trùng Thảo"
+      }
+    },
+    "nha-hang-ai-hue-q5": {
+      "item_name_replacements": {
+        "SÒ ĐIẾP MỸ SAUCE GAN NGONG": "SÒ ĐIẾP MỸ SAUCE GAN NGỖNG"
+      }
+    },
+    "nha-hang-ut-ca-mau-q5": {
+      "item_name_replacements": {
+        "SÒ DIỆP NHẬT /Scallop": "SÒ ĐIỆP NHẬT / Scallop"
+      },
+      "limited_source_note": "The selected page contains only two dishes; no additional dishes were inferred."
+    },
+    "jollibee-tran-hung-dao-q5": {
+      "variant_name_replacements": {
+        "Gà Sốt Cay": ["B1 - 02 miếng", "B2 - 01 miếng", "B3 - 02 miếng", "01 miếng"],
+        "Gà Giòn Vui Vẻ": ["A1 - 02 miếng", "A2 - 01 miếng", "A3 - 02 miếng", "01 miếng"]
+      }
+    },
+    "lotteria-nguyen-tri-phuong-q5": {
+      "item_name_replacements": {
+        "GÀ SÓT": "GÀ SỐT"
+      }
+    },
+    "pizza-hut-nguyen-trai-q5": {
+      "item_name_replacements": {
+        "PIZZA HẢI SẢN XỐT TIEU BÊN": "PIZZA HẢI SẢN XỐT TIÊU ĐEN",
+        "PIZZA PHÔ MAI CÀ GÀO": "PIZZA PHÔ MAI CẠP CẠP",
+        "PIZZA PHÔ MAI BÒ NẤU MỀM MẬT ONG": "PIZZA PHÔ MAI BỐN VỊ MẬT ONG",
+        "PIZZA RAO GỎ": "PIZZA RAU CỦ",
+        "PIZZA TÔM XỐT TÔM": "PIZZA TÔM XỐT BƠ TỎI"
+      }
+    },
+    "dim-tu-tac-q5": {
+      "limited_source_note": "The selected page contains only two dishes; no additional dishes were inferred.",
+      "branch_note": "The menu source has not been confirmed for the selected District 5 branch."
+    },
+    "pho-nhat-quan-q1": {
+      "branch_note": "The exact branch represented by the selected menu image is not confirmed."
+    },
+    "com-ga-dong-nguyen-q5": {
+      "branch_note": "The exact branch represented by the selected menu image is not confirmed."
+    }
+  }
+}

@@ -1,0 +1,216 @@
+{
+  "method": "visual-full",
+  "model": "Qwen-27B",
+  "prompt_version": "visual-v1-representative-max10",
+  "generated_at": "2026-12-10T13:39:26.417882+00:00",
+  "requested_count": 20,
+  "successful_count": 20,
+  "failed_count": 0,
+  "menu_count": 20,
+  "selected_item_count": 151,
+  "priced_item_count": 151,
+  "results": [
+    {
+      "restaurant_id": "banh-mi-huynh-hoa-q1",
+      "status": "resumed",
+      "latency_ms": 38708.69,
+      "extracted_item_count": 7,
+      "selected_item_count": 7,
+      "issues": []
+    },
+    {
+      "restaurant_id": "bep-me-in-q1",
+      "status": "resumed",
+      "latency_ms": 56204.74,
+      "extracted_item_count": 10,
+      "selected_item_count": 10,
+      "issues": []
+    },
+    {
+      "restaurant_id": "com-ga-tam-ky-hong-nga-q1",
+      "status": "resumed",
+      "latency_ms": 56180.22,
+      "extracted_item_count": 6,
+      "selected_item_count": 6,
+      "issues": []
+    },
+    {
+      "restaurant_id": "pizza-4p-s-thu-khoa-huan-q1",
+      "status": "resumed",
+      "latency_ms": 33230.54,
+      "extracted_item_count": 5,
+      "selected_item_count": 5,
+      "issues": []
+    },
+    {
+      "restaurant_id": "lau-mam-ba-du-q1",
+      "status": "resumed",
+      "latency_ms": 54725.67,
+      "extracted_item_count": 9,
+      "selected_item_count": 9,
+      "issues": []
+    },
+    {
+      "restaurant_id": "o-plant-based-q1",
+      "status": "resumed",
+      "latency_ms": 58650.36,
+      "extracted_item_count": 10,
+      "selected_item_count": 10,
+      "issues": []
+    },
+    {
+      "restaurant_id": "pho-viet-nam-q1",
+      "status": "resumed",
+      "latency_ms": 68744.41,
+      "extracted_item_count": 10,
+      "selected_item_count": 10,
+      "issues": []
+    },
+    {
+      "restaurant_id": "quan-bui-q1",
+      "status": "resumed",
+      "latency_ms": 75371.17,
+      "extracted_item_count": 6,
+      "selected_item_count": 6,
+      "issues": [
+        "RAU MUỐNG: suspicious price below 1,000 VND",
+        "RAU MUỐNG: suspicious price below 1,000 VND",
+        "RAU MUỐNG: suspicious price below 1,000 VND",
+        "RAU MUỐNG: suspicious price below 1,000 VND",
+        "RAU BÓ XÔI: suspicious price below 1,000 VND",
+        "RAU BÓ XÔI: suspicious price below 1,000 VND",
+        "RAU BÓ XÔI: suspicious price below 1,000 VND",
+        "RAU BÓ XÔI: suspicious price below 1,000 VND",
+        "ĐẬU BẮP: suspicious price below 1,000 VND",
+        "ĐẬU BẮP: suspicious price below 1,000 VND",
+        "ĐẬU BẮP: suspicious price below 1,000 VND",
+        "ĐẬU BẮP: suspicious price below 1,000 VND",
+        "ĐẬU VE: suspicious price below 1,000 VND",
+        "ĐẬU VE: suspicious price below 1,000 VND",
+        "ĐẬU VE: suspicious price below 1,000 VND",
+        "ĐẬU VE: suspicious price below 1,000 VND",
+        "BÔNG SÚNG: suspicious price below 1,000 VND",
+        "BÔNG SÚNG: suspicious price below 1,000 VND",
+        "BÔNG SÚNG: suspicious price below 1,000 VND",
+        "BÔNG SÚNG: suspicious price below 1,000 VND",
+        "CẢI THÍA: suspicious price below 1,000 VND",
+        "CẢI THÍA: suspicious price below 1,000 VND",
+        "CẢI THÍA: suspicious price below 1,000 VND",
+        "CẢI THÍA: suspicious price below 1,000 VND"
+      ]
+    },
+    {
+      "restaurant_id": "pho-nhat-quan-q1",
+      "status": "resumed",
+      "latency_ms": 37053.77,
+      "extracted_item_count": 6,
+      "selected_item_count": 6,
+      "issues": []
+    },
+    {
+      "restaurant_id": "shanti-veggie-nha-hang-chay-q1",
+      "status": "resumed",
+      "latency_ms": 55324.02,
+      "extracted_item_count": 10,
+      "selected_item_count": 10,
+      "issues": [
+        "BÚN HUẾ: suspicious price below 1,000 VND",
+        "MÌ SÙI CẢO: suspicious price below 1,000 VND",
+        "MÌ TIÊM: suspicious price below 1,000 VND",
+        "BÚN THÁI: suspicious price below 1,000 VND",
+        "HỦ TIẾU SATE: suspicious price below 1,000 VND",
+        "HỦ TIẾU TỨ XUYÊN: suspicious price below 1,000 VND",
+        "BÚN MỌC DỌC MÙNG: suspicious price below 1,000 VND",
+        "MÌ TRÙNG KHÁNH: suspicious price below 1,000 VND",
+        "BÚN QUẤY: suspicious price below 1,000 VND",
+        "MÌ XÀO GIÒN: suspicious price below 1,000 VND"
+      ]
+    },
+    {
+      "restaurant_id": "baoz-dimsum-q5",
+      "status": "resumed",
+      "latency_ms": 36803.42,
+      "extracted_item_count": 6,
+      "selected_item_count": 6,
+      "issues": []
+    },
+    {
+      "restaurant_id": "buddha-chay-q5",
+      "status": "resumed",
+      "latency_ms": 61067.43,
+      "extracted_item_count": 10,
+      "selected_item_count": 10,
+      "issues": []
+    },
+    {
+      "restaurant_id": "nha-hang-ai-hue-q5",
+      "status": "resumed",
+      "latency_ms": 65747.96,
+      "extracted_item_count": 10,
+      "selected_item_count": 10,
+      "issues": []
+    },
+    {
+      "restaurant_id": "com-ga-dong-nguyen-q5",
+      "status": "resumed",
+      "latency_ms": 69283.95,
+      "extracted_item_count": 10,
+      "selected_item_count": 10,
+      "issues": []
+    },
+    {
+      "restaurant_id": "dim-tu-tac-q5",
+      "status": "resumed",
+      "latency_ms": 14381.78,
+      "extracted_item_count": 2,
+      "selected_item_count": 2,
+      "issues": [
+        "only 2 representative items extracted; target is 5-10"
+      ]
+    },
+    {
+      "restaurant_id": "pho-le-q5",
+      "status": "resumed",
+      "latency_ms": 41224.71,
+      "extracted_item_count": 7,
+      "selected_item_count": 7,
+      "issues": []
+    },
+    {
+      "restaurant_id": "pizza-hut-nguyen-trai-q5",
+      "status": "resumed",
+      "latency_ms": 64622.51,
+      "extracted_item_count": 10,
+      "selected_item_count": 10,
+      "issues": []
+    },
+    {
+      "restaurant_id": "jollibee-tran-hung-dao-q5",
+      "status": "resumed",
+      "latency_ms": 57529.79,
+      "extracted_item_count": 6,
+      "selected_item_count": 5,
+      "issues": [
+        "duplicate dish skipped: Set Ăn Ngon Thả Ga"
+      ]
+    },
+    {
+      "restaurant_id": "lotteria-nguyen-tri-phuong-q5",
+      "status": "resumed",
+      "latency_ms": 67510.53,
+      "extracted_item_count": 10,
+      "selected_item_count": 10,
+      "issues": []
+    },
+    {
+      "restaurant_id": "nha-hang-ut-ca-mau-q5",
+      "status": "resumed",
+      "latency_ms": 18734.77,
+      "extracted_item_count": 2,
+      "selected_item_count": 2,
+      "issues": [
+        "only 2 representative items extracted; target is 5-10"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "id": "chatcmpl-be518ec2392182f1",
+  "created": 1796908869,
+  "model": "Qwen-27B",
+  "object": "chat.completion",
+  "system_fingerprint": "vllm-0.28.0-tp2-ef742475",
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "{\n  \"items\": [\n    {\n      \"dishName\": \"CÀ PHÊ (Đá / Nóng)\",\n      \"normalizedName\": \"ca phe da nong\",\n      \"category\": \"Beverages\",\n      \"description\": \"Vietnamese coffee (Iced / Hot)\",\n      \"confidence\": 1.0,\n      \"variants\": [\n        {\n          \"name\": \"Mặc định\",\n          \"price\": 25000,\n          \"priceMin\": null,\n          \"priceMax\": null,\n          \"currency\": \"VND\",\n          \"confidence\": 1.0\n        }\n      ]\n    },\n    {\n      \"dishName\": \"CÀ PHÊ SỮA (Đá / Nóng)\",\n      \"normalizedName\": \"ca phe sua da nong\",\n      \"category\": \"Beverages\",\n      \"description\": \"Vietnamese milk coffee (Iced / Hot)\",\n      \"confidence\": 1.0,\n      \"variants\": [\n        {\n          \"name\": \"Mặc định\",\n          \"price\": 30000,\n          \"priceMin\": null,\n          \"priceMax\": null,\n          \"currency\": \"VND\",\n          \"confidence\": 1.0\n        }\n      ]\n    },\n    {\n      \"dishName\": \"TRÀ BÔNG CÚC MẬT ONG\",\n      \"normalizedName\": \"tra bong cuc mat ong\",\n      \"category\": \"Beverages\",\n      \"description\": \"Chrysanthemum tea with honey\",\n      \"confidence\": 1.0,\n      \"variants\": [\n        {\n          \"name\": \"Mặc định\",\n          \"price\": 45000,\n          \"priceMin\": null,\n          \"priceMax\": null,\n          \"currency\": \"VND\",\n          \"confidence\": 1.0\n        }\n      ]\n    },\n    {\n      \"dishName\": \"TRÀ BÁT BỬU ĐƯỜNG PHÈN\",\n      \"normalizedName\": \"tra bat buu duong phen\",\n      \"category\": \"Beverages\",\n      \"description\": \"Eight Treasures Herbal Tea\",\n      \"confidence\": 1.0,\n      \"variants\": [\n        {\n          \"name\": \"Mặc định\",\n          \"price\": 45000,\n          \"priceMin\": null,\n          \"priceMax\": null,\n          \"currency\": \"VND\",\n          \"confidence\": 1.0\n        }\n      ]\n    },\n    {\n      \"dishName\": \"DỪA TƯƠI\",\n      \"normalizedName\": \"dua tuoi\",\n      \"category\": \"Beverages\",\n      \"description\": \"Coconut\",\n      \"confidence\": 1.0,\n      \"variants\": [\n        {\n          \"name\": \"Mặc định\",\n          \"price\": 32000,\n          \"priceMin\": null,\n          \"priceMax\": null,\n          \"currency\": \"VND\",\n          \"confidence\": 1.0\n        }\n      ]\n    },\n    {\n      \"dishName\": \"NƯỚC ÉP TRÁI CÂY TƯƠI\",\n      \"normalizedName\": \"nuoc ep trai cay tuoi\",\n      \"category\": \"Beverages\",\n      \"description\": \"Fresh Fruit Juice (Lime / Orange / Watermelon / Passion Fruit / Kumquat)\",\n      \"confidence\": 1.0,\n      \"variants\": [\n        {\n          \"name\": \"Mặc định\",\n          \"price\": 35000,\n          \"priceMin\": null,\n          \"priceMax\": null,\n          \"currency\": \"VND\",\n          \"confidence\": 1.0\n        }\n      ]\n    },\n    {\n      \"dishName\": \"BIA TIGER / BIA 333\",\n      \"normalizedName\": \"bia tiger bia 333\",\n      \"category\": \"Beverages\",\n      \"description\": \"Tiger beer / 333 beer\",\n      \"confidence\": 1.0,\n      \"variants\": [\n        {\n          \"name\": \"Mặc định\",\n          \"price\": 25000,\n          \"priceMin\": null,\n          \"priceMax\": null,\n          \"currency\": \"VND\",\n          \"confidence\": 1.0\n        }\n      ]\n    },\n    {\n      \"dishName\": \"BIA HEINEKEN\",\n      \"normalizedName\": \"bia heineken\",\n      \"category\": \"Beverages\",\n      \"description\": \"Heineken beer\",\n      \"confidence\": 1.0,\n      \"variants\": [\n        {\n          \"name\": \"Mặc định\",\n          \"price\": 35000,\n          \"priceMin\": null,\n          \"priceMax\": null,\n          \"currency\": \"VND\",\n          \"confidence\": 1.0\n        }\n      ]\n    },\n    {\n      \"dishName\": \"RAU CÂU BÔNG CÚC KỲ TỬ\",\n      \"normalizedName\": \"rau cau bong cuc ky tu\",\n      \"category\": \"Dessert\",\n      \"description\": \"Chrysanthemum & wolfberry jelly\",\n      \"confidence\": 1.0,\n      \"variants\": [\n        {\n          \"name\": \"Phần 1 cái\",\n          \"price\": 10000,\n          \"priceMin\": null,\n          \"priceMax\": null,\n          \"currency\": \"VND\",\n          \"confidence\": 1.0\n        },\n        {\n          \"name\": \"Combo 3 cái\",\n          \"price\": 25000,\n          \"priceMin\": null,\n          \"priceMax\": null,\n          \"currency\": \"VND\",\n          \"confidence\": 1.0\n        }\n      ]\n    },\n    {\n      \"dishName\": \"SỮA CHUA ĐÁ\",\n      \"normalizedName\": \"sua chua da\",\n      \"category\": \"Dessert\",\n      \"description\": \"Yogurt shake (Original; Blueberry; Raspberry; Passion Fruit)\",\n      \"confidence\": 1.0,\n      \"variants\": [\n        {\n          \"name\": \"Mặc định\",\n          \"price\": 35000,\n          \"priceMin\": null,\n          \"priceMax\": null,\n          \"currency\": \"VND\",\n          \"confidence\": 1.0\n        }\n      ]\n    }\n  ]\n}",
+        "role": "assistant",
+        "provider_specific_fields": {
+          "reasoning": null,
+          "refusal": null
+        }
+      },
+      "provider_specific_fields": {
+        "token_ids": null,
+        "routed_experts": null,
+        "stop_reason": null
+      }
+    }
+  ],
+  "usage": {
+    "completion_tokens": 1516,
+    "prompt_tokens": 2137,
+    "total_tokens": 3653
+  }
+}

@@ -1,0 +1,136 @@
+{
+  "restaurantId": "baoz-dimsum-q5",
+  "menuVersionId": "menu-baoz-dimsum-q5-2026-12-10-v1",
+  "sourceType": "ocr_visual",
+  "updatedAt": null,
+  "confidence": null,
+  "verificationStatus": "unverified",
+  "items": [
+    {
+      "id": "e27f143e-9af6-4fd5-b2e0-29332909fb4f",
+      "category": "Cơm",
+      "name": "49. Cơm Xá Xiu",
+      "normalizedName": "Cơm Xá Xiu",
+      "description": "Char Siu Rice",
+      "availability": "unknown",
+      "confidence": 1.0,
+      "verificationStatus": "unverified",
+      "variants": [
+        {
+          "id": "b8460850-2ab5-434f-a957-d227236c6e36",
+          "name": "Mặc định",
+          "price": 98000,
+          "priceRange": null,
+          "currency": "VND",
+          "confidence": 1.0,
+          "verificationStatus": "unverified"
+        }
+      ]
+    },
+    {
+      "id": "a189d135-93ff-4825-9b5c-122ab3310c96",
+      "category": "Cơm",
+      "name": "50. Cơm Vịt Quay",
+      "normalizedName": "Cơm Vịt Quay",
+      "description": "Roasted Duck Rice",
+      "availability": "unknown",
+      "confidence": 1.0,
+      "verificationStatus": "unverified",
+      "variants": [
+        {
+          "id": "607953b4-dfc4-41bf-9ef6-13f694523e4d",
+          "name": "Mặc định",
+          "price": 98000,
+          "priceRange": null,
+          "currency": "VND",
+          "confidence": 1.0,
+          "verificationStatus": "unverified"
+        }
+      ]
+    },
+    {
+      "id": "6a0a79a3-d438-4592-a032-87d376aaabcf",
+      "category": "Cơm",
+      "name": "51. Cơm Gà Xí Dầu",
+      "normalizedName": "Cơm Gà Xí Dầu",
+      "description": "Soy Sauce Chicken Rice",
+      "availability": "unknown",
+      "confidence": 1.0,
+      "verificationStatus": "unverified",
+      "variants": [
+        {
+          "id": "091b5e28-c414-4560-8ed5-8cd807ece5fd",
+          "name": "Mặc định",
+          "price": 98000,
+          "priceRange": null,
+          "currency": "VND",
+          "confidence": 1.0,
+          "verificationStatus": "unverified"
+        }
+      ]
+    },
+    {
+      "id": "1f1c86a8-6be6-41f7-8738-0e299ea88735",
+      "category": "Canh Theo Ngày",
+      "name": "52. Bông Trùng Thảo Hầm Bạch Quả",
+      "normalizedName": "Bông Trùng Thảo Hầm Bạch Quả",
+      "description": "Soup with Yartsa Gumbu Flower and Ginkgo",
+      "availability": "unknown",
+      "confidence": 1.0,
+      "verificationStatus": "unverified",
+      "variants": [
+        {
+          "id": "125dd36c-f525-497d-a60d-b7df10b08331",
+          "name": "Mặc định",
+          "price": 49000,
+          "priceRange": null,
+          "currency": "VND",
+          "confidence": 1.0,
+          "verificationStatus": "unverified"
+        }
+      ]
+    },
+    {
+      "id": "2df8c436-84e8-4c4f-85e3-b2b770144487",
+      "category": "Canh Theo Ngày",
+      "name": "53. Canh Vịt Hầm Bí",
+      "normalizedName": "Canh Vịt Hầm Bí",
+      "description": "Soup with Duck and Pumpkin",
+      "availability": "unknown",
+      "confidence": 1.0,
+      "verificationStatus": "unverified",
+      "variants": [
+        {
+          "id": "08fe51d3-f983-42ad-b9d6-622646bff2e5",
+          "name": "Mặc định",
+          "price": 49000,
+          "priceRange": null,
+          "currency": "VND",
+          "confidence": 1.0,
+          "verificationStatus": "unverified"
+        }
+      ]
+    },
+    {
+      "id": "fc553b8d-a30b-4ced-b4c1-4addde75ee4b",
+      "category": "Canh Theo Ngày",
+      "name": "54. Canh Cá Bông Trùng Thảo",
+      "normalizedName": "Canh Cá Bông Trùng Thảo",
+      "description": "Soup with Fish & Yartsa Gumbu Flower",
+      "availability": "unknown",
+      "confidence": 1.0,
+      "verificationStatus": "unverified",
+      "variants": [
+        {
+          "id": "81d54cd0-d848-4d1c-ac9a-eeb67455603a",
+          "name": "Mặc định",
+          "price": 68000,
+          "priceRange": null,
+          "currency": "VND",
+          "confidence": 1.0,
+          "verificationStatus": "unverified"
+        }
+      ]
+    }
+  ]
+}

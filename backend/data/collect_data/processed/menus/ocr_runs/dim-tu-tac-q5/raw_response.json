@@ -1,0 +1,31 @@
+{
+  "id": "chatcmpl-b8205b90abcbbb6f",
+  "created": 1796908938,
+  "model": "Qwen-27B",
+  "object": "chat.completion",
+  "system_fingerprint": "vllm-0.28.0-tp2-ef742475",
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "{\n  \"items\": [\n    {\n      \"dishName\": \"蜜汁叉燒\",\n      \"normalizedName\": \"Xá Xíu Nướng Mật Ong\",\n      \"category\": null,\n      \"description\": \"BBQ Honey Glazed Pork\",\n      \"confidence\": 1.0,\n      \"variants\": [\n        {\n          \"name\": \"Mặc định\",\n          \"price\": 180000,\n          \"priceMin\": null,\n          \"priceMax\": null,\n          \"currency\": \"VND\",\n          \"confidence\": 1.0\n        }\n      ]\n    },\n    {\n      \"dishName\": \"澳門燒腩肉\",\n      \"normalizedName\": \"Thịt Heo Quay Kiểu Macau\",\n      \"category\": null,\n      \"description\": \"Roasted Pork Belly\",\n      \"confidence\": 1.0,\n      \"variants\": [\n        {\n          \"name\": \"Mặc định\",\n          \"price\": 220000,\n          \"priceMin\": null,\n          \"priceMax\": null,\n          \"currency\": \"VND\",\n          \"confidence\": 1.0\n        }\n      ]\n    }\n  ]\n}",
+        "role": "assistant",
+        "provider_specific_fields": {
+          "reasoning": null,
+          "refusal": null
+        }
+      },
+      "provider_specific_fields": {
+        "token_ids": null,
+        "routed_experts": null,
+        "stop_reason": null
+      }
+    }
+  ],
+  "usage": {
+    "completion_tokens": 285,
+    "prompt_tokens": 2137,
+    "total_tokens": 2422
+  }
+}

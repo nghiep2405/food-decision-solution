@@ -1,0 +1,265 @@
+{
+  "restaurantId": "lotteria-nguyen-tri-phuong-q5",
+  "menuVersionId": "menu-lotteria-nguyen-tri-phuong-q5-2026-12-10-v1",
+  "sourceType": "ocr_visual",
+  "updatedAt": null,
+  "confidence": null,
+  "verificationStatus": "unverified",
+  "items": [
+    {
+      "id": "e2a2959d-d8e4-4dc4-a6c9-2a46a72c0b60",
+      "category": "Chicken",
+      "name": "GÀ RÁN",
+      "normalizedName": "ga ran",
+      "description": "Fried Chicken",
+      "availability": "unknown",
+      "confidence": 0.95,
+      "verificationStatus": "unverified",
+      "variants": [
+        {
+          "id": "a9747e1e-f18a-4fca-8abb-faf0ec19b163",
+          "name": "1 miếng",
+          "price": 36000,
+          "priceRange": null,
+          "currency": "VND",
+          "confidence": 0.9,
+          "verificationStatus": "unverified"
+        },
+        {
+          "id": "1ff65969-b1dd-409a-9dd2-733fc68a0353",
+          "name": "2 miếng",
+          "price": 103000,
+          "priceRange": null,
+          "currency": "VND",
+          "confidence": 0.9,
+          "verificationStatus": "unverified"
+        },
+        {
+          "id": "0a522000-cd29-43af-b7f2-7798b5426010",
+          "name": "6 miếng",
+          "price": 209000,
+          "priceRange": null,
+          "currency": "VND",
+          "confidence": 0.9,
+          "verificationStatus": "unverified"
+        }
+      ]
+    },
+    {
+      "id": "6d3c837d-48e4-4106-869a-d9e2d06b61fe",
+      "category": "Chicken",
+      "name": "GÀ SÓT",
+      "normalizedName": "ga sot",
+      "description": "Sauce Chicken",
+      "availability": "unknown",
+      "confidence": 0.95,
+      "verificationStatus": "unverified",
+      "variants": [
+        {
+          "id": "18dedc4b-8d6c-483d-a70d-f9284d974e4b",
+          "name": "1 miếng",
+          "price": 41000,
+          "priceRange": null,
+          "currency": "VND",
+          "confidence": 0.9,
+          "verificationStatus": "unverified"
+        },
+        {
+          "id": "3be1da4e-601c-4c26-bde2-fa0ffe27c7fe",
+          "name": "2 miếng",
+          "price": 117000,
+          "priceRange": null,
+          "currency": "VND",
+          "confidence": 0.9,
+          "verificationStatus": "unverified"
+        },
+        {
+          "id": "2ec80aeb-54cb-49ed-910d-befefbaddd15",
+          "name": "6 miếng",
+          "price": 225000,
+          "priceRange": null,
+          "currency": "VND",
+          "confidence": 0.9,
+          "verificationStatus": "unverified"
+        }
+      ]
+    },
+    {
+      "id": "72b947a6-d0f9-4da9-87e6-80f450eb0da6",
+      "category": "Chicken",
+      "name": "GÀ RÁN PHẦN",
+      "normalizedName": "ga ran phan",
+      "description": null,
+      "availability": "unknown",
+      "confidence": 0.9,
+      "verificationStatus": "unverified",
+      "variants": [
+        {
+          "id": "18d789f0-b919-448d-9638-4d7f98cafff7",
+          "name": "1 miếng",
+          "price": 87000,
+          "priceRange": null,
+          "currency": "VND",
+          "confidence": 0.9,
+          "verificationStatus": "unverified"
+        },
+        {
+          "id": "17b0425d-630e-494c-b53a-84bce98ebd36",
+          "name": "2 miếng",
+          "price": 95000,
+          "priceRange": null,
+          "currency": "VND",
+          "confidence": 0.9,
+          "verificationStatus": "unverified"
+        }
+      ]
+    },
+    {
+      "id": "97789544-c3b2-4e1f-b9b8-10d685374164",
+      "category": "Burger",
+      "name": "CHICKEN BURGER",
+      "normalizedName": "chicken burger",
+      "description": null,
+      "availability": "unknown",
+      "confidence": 0.95,
+      "verificationStatus": "unverified",
+      "variants": [
+        {
+          "id": "8666ee7f-46b0-44f4-98ce-b9bdca54bc6b",
+          "name": "Mặc định",
+          "price": 52000,
+          "priceRange": null,
+          "currency": "VND",
+          "confidence": 0.9,
+          "verificationStatus": "unverified"
+        }
+      ]
+    },
+    {
+      "id": "34bf58ac-0050-4587-b0bb-69790f43aff1",
+      "category": "Burger",
+      "name": "BURGER TÔM",
+      "normalizedName": "burger tom",
+      "description": null,
+      "availability": "unknown",
+      "confidence": 0.95,
+      "verificationStatus": "unverified",
+      "variants": [
+        {
+          "id": "c089cc85-2c45-403c-adac-f134a54d14fa",
+          "name": "Mặc định",
+          "price": 49000,
+          "priceRange": null,
+          "currency": "VND",
+          "confidence": 0.9,
+          "verificationStatus": "unverified"
+        }
+      ]
+    },
+    {
+      "id": "e2fbd60e-0382-4061-a9f3-f00954ff511a",
+      "category": "Burger",
+      "name": "BURGER BULGOGI",
+      "normalizedName": "burger bulgogi",
+      "description": null,
+      "availability": "unknown",
+      "confidence": 0.95,
+      "verificationStatus": "unverified",
+      "variants": [
+        {
+          "id": "db5625ac-76bd-40a1-9ddc-9ef9688642ad",
+          "name": "Mặc định",
+          "price": 49000,
+          "priceRange": null,
+          "currency": "VND",
+          "confidence": 0.9,
+          "verificationStatus": "unverified"
+        }
+      ]
+    },
+    {
+      "id": "a0f461fe-7372-469c-a426-4db92853a28a",
+      "category": "Burger",
+      "name": "BURGER PHÔ MAI",
+      "normalizedName": "burger pho mai",
+      "description": null,
+      "availability": "unknown",
+      "confidence": 0.9,
+      "verificationStatus": "unverified",
+      "variants": [
+        {
+          "id": "df6f81e2-2b0f-46d9-ab4c-b7db4faa15c6",
+          "name": "Mặc định",
+          "price": 47000,
+          "priceRange": null,
+          "currency": "VND",
+          "confidence": 0.9,
+          "verificationStatus": "unverified"
+        }
+      ]
+    },
+    {
+      "id": "54a7937b-5f64-441c-8d2a-0ccef559b112",
+      "category": "Burger",
+      "name": "BURGER BÒ TRỨNG",
+      "normalizedName": "burger bo trung",
+      "description": null,
+      "availability": "unknown",
+      "confidence": 0.9,
+      "verificationStatus": "unverified",
+      "variants": [
+        {
+          "id": "0ed98c9a-af72-4fa0-9b91-b887c863c0ea",
+          "name": "Mặc định",
+          "price": 45000,
+          "priceRange": null,
+          "currency": "VND",
+          "confidence": 0.9,
+          "verificationStatus": "unverified"
+        }
+      ]
+    },
+    {
+      "id": "20eed48b-eb94-4775-8c66-61d9e8959e25",
+      "category": "Rice & Spaghetti",
+      "name": "Cơm",
+      "normalizedName": "com",
+      "description": null,
+      "availability": "unknown",
+      "confidence": 0.95,
+      "verificationStatus": "unverified",
+      "variants": [
+        {
+          "id": "193e1a19-abd7-416e-8c7c-9656257c12a6",
+          "name": "Mặc định",
+          "price": 46000,
+          "priceRange": null,
+          "currency": "VND",
+          "confidence": 0.9,
+          "verificationStatus": "unverified"
+        }
+      ]
+    },
+    {
+      "id": "59c083ea-2024-4ea6-9fbe-39ae7ac4ad89",
+      "category": "Drink",
+      "name": "Pepsi 1.5L",
+      "normalizedName": "pepsi 1.5l",
+      "description": null,
+      "availability": "unknown",
+      "confidence": 0.9,
+      "verificationStatus": "unverified",
+      "variants": [
+        {
+          "id": "5e237381-72e8-4f09-9752-067bf28689e3",
+          "name": "Mặc định",
+          "price": 22000,
+          "priceRange": null,
+          "currency": "VND",
+          "confidence": 0.9,
+          "verificationStatus": "unverified"
+        }
+      ]
+    }
+  ]
+}

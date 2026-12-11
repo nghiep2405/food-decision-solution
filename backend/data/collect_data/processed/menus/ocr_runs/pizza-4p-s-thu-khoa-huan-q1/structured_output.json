@@ -1,0 +1,89 @@
+{
+  "items": [
+    {
+      "dishName": "4 Mushroom",
+      "normalizedName": "4 Mushroom",
+      "category": "Vegetarian Pizza",
+      "description": "4 loại nấm",
+      "confidence": 1.0,
+      "variants": [
+        {
+          "name": "Mặc định",
+          "price": 198000,
+          "priceMin": null,
+          "priceMax": null,
+          "currency": "VND",
+          "confidence": 1.0
+        }
+      ]
+    },
+    {
+      "dishName": "Kale with House-made Lemon Ricotta with olive and caper sauce",
+      "normalizedName": "Kale with House-made Lemon Ricotta with olive and caper sauce",
+      "category": "Vegetarian Pizza",
+      "description": "Rau cải xoăn kèm phô mai ricotta chanh nhà làm với ô liu và nước sốt hoa",
+      "confidence": 1.0,
+      "variants": [
+        {
+          "name": "Mặc định",
+          "price": 188000,
+          "priceMin": null,
+          "priceMax": null,
+          "currency": "VND",
+          "confidence": 1.0
+        }
+      ]
+    },
+    {
+      "dishName": "Zucchini Basil with House-made Lactic Cheese",
+      "normalizedName": "Zucchini Basil with House-made Lactic Cheese",
+      "category": "Vegetarian Pizza",
+      "description": "Xốt bí ngồi quốc tây với phô mai Lactic nhà làm",
+      "confidence": 1.0,
+      "variants": [
+        {
+          "name": "Mặc định",
+          "price": 188000,
+          "priceMin": null,
+          "priceMax": null,
+          "currency": "VND",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "dishName": "Eggplant Margherita",
+      "normalizedName": "Eggplant Margherita",
+      "category": "Vegetarian Pizza",
+      "description": "Margherita cà tím nướng",
+      "confidence": 1.0,
+      "variants": [
+        {
+          "name": "Mặc định",
+          "price": 198000,
+          "priceMin": null,
+          "priceMax": null,
+          "currency": "VND",
+          "confidence": 1.0
+        }
+      ]
+    },
+    {
+      "dishName": "Margherita",
+      "normalizedName": "Margherita",
+      "category": "Vegetarian Pizza",
+      "description": null,
+      "confidence": 1.0,
+      "variants": [
+        {
+          "name": "Mặc định",
+          "price": 160000,
+          "priceMin": null,
+          "priceMax": null,
+          "currency": "VND",
+          "confidence": 1.0
+        }
+      ]
+    }
+  ]
+}

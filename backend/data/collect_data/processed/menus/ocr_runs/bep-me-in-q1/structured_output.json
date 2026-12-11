@@ -1,0 +1,174 @@
+{
+  "items": [
+    {
+      "dishName": "Cá viên",
+      "normalizedName": "ca-vien",
+      "category": "Đồ Chiên",
+      "description": null,
+      "confidence": 1.0,
+      "variants": [
+        {
+          "name": "Mặc định",
+          "price": 15000,
+          "priceMin": null,
+          "priceMax": null,
+          "currency": "VND",
+          "confidence": 1.0
+        }
+      ]
+    },
+    {
+      "dishName": "Xúc xích đức",
+      "normalizedName": "xuc-xich-duc",
+      "category": "Đồ Chiên",
+      "description": null,
+      "confidence": 1.0,
+      "variants": [
+        {
+          "name": "Mặc định",
+          "price": 10000,
+          "priceMin": null,
+          "priceMax": null,
+          "currency": "VND",
+          "confidence": 1.0
+        }
+      ]
+    },
+    {
+      "dishName": "Khoai tây lắc",
+      "normalizedName": "khoai-tay-lac",
+      "category": "Đồ Chiên",
+      "description": null,
+      "confidence": 1.0,
+      "variants": [
+        {
+          "name": "Mặc định",
+          "price": 20000,
+          "priceMin": null,
+          "priceMax": null,
+          "currency": "VND",
+          "confidence": 1.0
+        }
+      ]
+    },
+    {
+      "dishName": "Mật ong nhỏ",
+      "normalizedName": "mat-ong-nho",
+      "category": "Đồ Chiên",
+      "description": null,
+      "confidence": 1.0,
+      "variants": [
+        {
+          "name": "Mặc định",
+          "price": 79000,
+          "priceMin": null,
+          "priceMax": null,
+          "currency": "VND",
+          "confidence": 1.0
+        }
+      ]
+    },
+    {
+      "dishName": "Dùi gà rán",
+      "normalizedName": "dui-ga-ran",
+      "category": "Đồ Chiên",
+      "description": null,
+      "confidence": 1.0,
+      "variants": [
+        {
+          "name": "Mặc định",
+          "price": 25000,
+          "priceMin": null,
+          "priceMax": null,
+          "currency": "VND",
+          "confidence": 1.0
+        }
+      ]
+    },
+    {
+      "dishName": "Mi cay hải sản",
+      "normalizedName": "mi-cay-hai-san",
+      "category": "Đồ Ăn",
+      "description": null,
+      "confidence": 1.0,
+      "variants": [
+        {
+          "name": "Mặc định",
+          "price": 35000,
+          "priceMin": null,
+          "priceMax": null,
+          "currency": "VND",
+          "confidence": 1.0
+        }
+      ]
+    },
+    {
+      "dishName": "Mi cay đặc biệt",
+      "normalizedName": "mi-cay-dac-biet",
+      "category": "Đồ Ăn",
+      "description": null,
+      "confidence": 1.0,
+      "variants": [
+        {
+          "name": "Mặc định",
+          "price": 50000,
+          "priceMin": null,
+          "priceMax": null,
+          "currency": "VND",
+          "confidence": 1.0
+        }
+      ]
+    },
+    {
+      "dishName": "Chả ram tôm",
+      "normalizedName": "cha-ram-tom",
+      "category": "Đồ Ăn",
+      "description": null,
+      "confidence": 1.0,
+      "variants": [
+        {
+          "name": "Mặc định",
+          "price": 59000,
+          "priceMin": null,
+          "priceMax": null,
+          "currency": "VND",
+          "confidence": 1.0
+        }
+      ]
+    },
+    {
+      "dishName": "Bò nướng sa tế",
+      "normalizedName": "bo-nuong-sa-te",
+      "category": "Đồ Ăn",
+      "description": null,
+      "confidence": 1.0,
+      "variants": [
+        {
+          "name": "Mặc định",
+          "price": 99000,
+          "priceMin": null,
+          "priceMax": null,
+          "currency": "VND",
+          "confidence": 1.0
+        }
+      ]
+    },
+    {
+      "dishName": "Combo Lẩu",
+      "normalizedName": "combo-lau",
+      "category": "COMBO",
+      "description": "1 Lẩu tự chọn, 1 combo nướng, 2 ly nước tự chọn",
+      "confidence": 1.0,
+      "variants": [
+        {
+          "name": "Mặc định",
+          "price": 259000,
+          "priceMin": null,
+          "priceMax": null,
+          "currency": "VND",
+          "confidence": 1.0
+        }
+      ]
+    }
+  ]
+}

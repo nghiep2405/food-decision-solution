@@ -1,0 +1,14 @@
+{
+  "restaurant_id": "quan-bui-q1",
+  "asset_path": "raw/menu-assets/district-1/quan-bui-q1__2026-12-10__01.jpg",
+  "asset_sha256": "4a2189a7d5d7930bc5aeb7b496dc74c19dd084edbc18941bab3201fbe18f100b",
+  "submitted_asset_path": "processed/menu_assets_for_ocr/quan-bui-q1__visual-full.jpg",
+  "submitted_asset_sha256": "fe4d78acafb09ce58bae05ee458300a2f71d810b9e4f67658477a5d207767555",
+  "preprocessing": "full-image JPEG quality 85; maximum 1600x1600; no crop",
+  "method": "visual-full",
+  "model": "Qwen-27B",
+  "prompt_version": "visual-v1-representative-max6",
+  "run_at": "2026-12-10T13:30:19.278987+00:00",
+  "latency_ms": 75371.17,
+  "status": "success"
+}

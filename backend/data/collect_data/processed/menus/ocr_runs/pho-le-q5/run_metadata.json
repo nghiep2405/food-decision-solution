@@ -1,0 +1,14 @@
+{
+  "restaurant_id": "pho-le-q5",
+  "asset_path": "raw/menu-assets/district-5/pho-le-q5__2026-12-10__01.png",
+  "asset_sha256": "d4dab2f503624f25f3d2bc36d6bd90236397c6277e07e2207c81790e907bd8b8",
+  "submitted_asset_path": "processed/menu_assets_for_ocr/pho-le-q5__visual-full.jpg",
+  "submitted_asset_sha256": "21386f50d0fc46af18a49523d17d3f91678e2527fc6857fcf7290b84f8146b33",
+  "preprocessing": "full-image JPEG quality 85; maximum 1600x1600; no crop",
+  "method": "visual-full",
+  "model": "Qwen-27B",
+  "prompt_version": "visual-v1-representative-max10",
+  "run_at": "2026-12-10T13:23:13.267755+00:00",
+  "latency_ms": 41224.71,
+  "status": "success"
+}

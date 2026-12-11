@@ -1,0 +1,15 @@
+[out:json][timeout:60];
+
+relation(2587287)->.district1;
+relation(3820432)->.district5;
+
+map_to_area.district1->.district1_area;
+map_to_area.district5->.district5_area;
+
+(
+  nwr["amenity"~"^(restaurant|fast_food)$"]["name"](area.district1_area);
+  nwr["amenity"~"^(restaurant|fast_food)$"]["name"](area.district5_area);
+);
+
+out center tags;
+

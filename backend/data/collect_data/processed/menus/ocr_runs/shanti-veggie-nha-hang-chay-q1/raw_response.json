@@ -1,0 +1,31 @@
+{
+  "id": "chatcmpl-97eb8184d8a1f541",
+  "created": 1796908650,
+  "model": "Qwen-27B",
+  "object": "chat.completion",
+  "system_fingerprint": "vllm-0.28.0-tp2-ef742475",
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "{\n  \"items\": [\n    {\n      \"dishName\": \"BÚN HUẾ\",\n      \"normalizedName\": \"Bún Huế\",\n      \"category\": \"Món nước\",\n      \"description\": \"Hue Style Vermicelli Soup\",\n      \"confidence\": 1.0,\n      \"variants\": [\n        {\n          \"name\": \"Mặc định\",\n          \"price\": 60,\n          \"priceMin\": null,\n          \"priceMax\": null,\n          \"currency\": \"VND\",\n          \"confidence\": 1.0\n        }\n      ]\n    },\n    {\n      \"dishName\": \"MÌ SÙI CẢO\",\n      \"normalizedName\": \"Mì Sủi Cảo\",\n      \"category\": \"Món nước\",\n      \"description\": \"Wonton Noodle Soup\",\n      \"confidence\": 1.0,\n      \"variants\": [\n        {\n          \"name\": \"Mặc định\",\n          \"price\": 70,\n          \"priceMin\": null,\n          \"priceMax\": null,\n          \"currency\": \"VND\",\n          \"confidence\": 1.0\n        }\n      ]\n    },\n    {\n      \"dishName\": \"MÌ TIÊM\",\n      \"normalizedName\": \"Mì Tiêm\",\n      \"category\": \"Món nước\",\n      \"description\": \"Braised Egg Noodles\",\n      \"confidence\": 1.0,\n      \"variants\": [\n        {\n          \"name\": \"Mặc định\",\n          \"price\": 80,\n          \"priceMin\": null,\n          \"priceMax\": null,\n          \"currency\": \"VND\",\n          \"confidence\": 1.0\n        }\n      ]\n    },\n    {\n      \"dishName\": \"BÚN THÁI\",\n      \"normalizedName\": \"Bún Thái\",\n      \"category\": \"Món nước\",\n      \"description\": \"Thai Style Rice Vermicelli\",\n      \"confidence\": 1.0,\n      \"variants\": [\n        {\n          \"name\": \"Mặc định\",\n          \"price\": 70,\n          \"priceMin\": null,\n          \"priceMax\": null,\n          \"currency\": \"VND\",\n          \"confidence\": 1.0\n        }\n      ]\n    },\n    {\n      \"dishName\": \"HỦ TIẾU SATE\",\n      \"normalizedName\": \"Hủ Tiếu Sate\",\n      \"category\": \"Món nước\",\n      \"description\": \"Sate Rice Noodle Soup\",\n      \"confidence\": 1.0,\n      \"variants\": [\n        {\n          \"name\": \"Mặc định\",\n          \"price\": 70,\n          \"priceMin\": null,\n          \"priceMax\": null,\n          \"currency\": \"VND\",\n          \"confidence\": 1.0\n        }\n      ]\n    },\n    {\n      \"dishName\": \"HỦ TIẾU TỨ XUYÊN\",\n      \"normalizedName\": \"Hủ Tiếu Tứ Xuyên\",\n      \"category\": \"Món nước\",\n      \"description\": \"Four-Season Tofu Rice Noodle Soup\",\n      \"confidence\": 1.0,\n      \"variants\": [\n        {\n          \"name\": \"Mặc định\",\n          \"price\": 70,\n          \"priceMin\": null,\n          \"priceMax\": null,\n          \"currency\": \"VND\",\n          \"confidence\": 1.0\n        }\n      ]\n    },\n    {\n      \"dishName\": \"BÚN MỌC DỌC MÙNG\",\n      \"normalizedName\": \"Bún Mọc Dọc Mùng\",\n      \"category\": \"Món nước\",\n      \"description\": \"Clear Dumpling Rice Vermicelli\",\n      \"confidence\": 1.0,\n      \"variants\": [\n        {\n          \"name\": \"Mặc định\",\n          \"price\": 80,\n          \"priceMin\": null,\n          \"priceMax\": null,\n          \"currency\": \"VND\",\n          \"confidence\": 1.0\n        }\n      ]\n    },\n    {\n      \"dishName\": \"MÌ TRÙNG KHÁNH\",\n      \"normalizedName\": \"Mì Trùng Khánh\",\n      \"category\": \"Món nước\",\n      \"description\": \"Trung Khanh Style Egg Noodles\",\n      \"confidence\": 1.0,\n      \"variants\": [\n        {\n          \"name\": \"Mặc định\",\n          \"price\": 90,\n          \"priceMin\": null,\n          \"priceMax\": null,\n          \"currency\": \"VND\",\n          \"confidence\": 1.0\n        }\n      ]\n    },\n    {\n      \"dishName\": \"BÚN QUẤY\",\n      \"normalizedName\": \"Bún Quẩy\",\n      \"category\": \"Món nước\",\n      \"description\": \"Stir-Fried Rice Vermicelli\",\n      \"confidence\": 1.0,\n      \"variants\": [\n        {\n          \"name\": \"Mặc định\",\n          \"price\": 80,\n          \"priceMin\": null,\n          \"priceMax\": null,\n          \"currency\": \"VND\",\n          \"confidence\": 1.0\n        }\n      ]\n    },\n    {\n      \"dishName\": \"MÌ XÀO GIÒN\",\n      \"normalizedName\": \"Mì Xào Giòn\",\n      \"category\": \"Món Xào\",\n      \"description\": \"Crispy Fried Noodles\",\n      \"confidence\": 1.0,\n      \"variants\": [\n        {\n          \"name\": \"Mặc định\",\n          \"price\": 125,\n          \"priceMin\": null,\n          \"priceMax\": null,\n          \"currency\": \"VND\",\n          \"confidence\": 1.0\n        }\n      ]\n    }\n  ]\n}",
+        "role": "assistant",
+        "provider_specific_fields": {
+          "reasoning": null,
+          "refusal": null
+        }
+      },
+      "provider_specific_fields": {
+        "token_ids": null,
+        "routed_experts": null,
+        "stop_reason": null
+      }
+    }
+  ],
+  "usage": {
+    "completion_tokens": 1371,
+    "prompt_tokens": 1236,
+    "total_tokens": 2607
+  }
+}

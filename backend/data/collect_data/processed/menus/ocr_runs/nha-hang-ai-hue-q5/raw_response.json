@@ -1,0 +1,31 @@
+{
+  "id": "chatcmpl-b06ac4db922776a0",
+  "created": 1796908803,
+  "model": "Qwen-27B",
+  "object": "chat.completion",
+  "system_fingerprint": "vllm-0.28.0-tp2-ef742475",
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "{\n  \"items\": [\n    {\n      \"dishName\": \"SÒ ĐIẾP MỸ SAUCE GAN NGONG\",\n      \"normalizedName\": \"so-diep-my-sauce-gan-ngong\",\n      \"category\": null,\n      \"description\": \"Foie gras American scallops\",\n      \"confidence\": null,\n      \"variants\": [\n        {\n          \"name\": \"Mặc định\",\n          \"price\": null,\n          \"priceMin\": 450000,\n          \"priceMax\": 1350000,\n          \"currency\": \"VND\",\n          \"confidence\": null\n        }\n      ]\n    },\n    {\n      \"dishName\": \"CÀNG CUA BÁCH HOA\",\n      \"normalizedName\": \"cang-cua-bach-hoa\",\n      \"category\": null,\n      \"description\": \"Deep fried stuffed crab claws\",\n      \"confidence\": null,\n      \"variants\": [\n        {\n          \"name\": \"Mặc định\",\n          \"price\": 150000,\n          \"priceMin\": null,\n          \"priceMax\": null,\n          \"currency\": \"VND\",\n          \"confidence\": null\n        }\n      ]\n    },\n    {\n      \"dishName\": \"SÒ ĐIẾP NẤM ĐÙI GÀ SAUCE BÍCH NGỌC\",\n      \"normalizedName\": \"so-diep-nam-dui-ga-sauce-bich-ngoc\",\n      \"category\": null,\n      \"description\": \"Scallop mushroom w/ vegetable sauce\",\n      \"confidence\": null,\n      \"variants\": [\n        {\n          \"name\": \"Mặc định\",\n          \"price\": null,\n          \"priceMin\": 250000,\n          \"priceMax\": 750000,\n          \"currency\": \"VND\",\n          \"confidence\": null\n        }\n      ]\n    },\n    {\n      \"dishName\": \"SÒ ĐIẾP MỸ HẮC TÙNG LỘ MĂNG TÂY\",\n      \"normalizedName\": \"so-diep-my-hac-tung-lo-mang-tay\",\n      \"category\": null,\n      \"description\": \"Black truffle American Scallop asparagus\",\n      \"confidence\": null,\n      \"variants\": [\n        {\n          \"name\": \"Mặc định\",\n          \"price\": null,\n          \"priceMin\": 400000,\n          \"priceMax\": 1200000,\n          \"currency\": \"VND\",\n          \"confidence\": null\n        }\n      ]\n    },\n    {\n      \"dishName\": \"SÒ ĐIẾP MỸ HẤP HẮC TÙNG LỘ\",\n      \"normalizedName\": \"so-diep-my-hap-hac-tung-lo\",\n      \"category\": null,\n      \"description\": \"American scallops steamed black truffle\",\n      \"confidence\": null,\n      \"variants\": [\n        {\n          \"name\": \"Mặc định\",\n          \"price\": null,\n          \"priceMin\": 400000,\n          \"priceMax\": 1200000,\n          \"currency\": \"VND\",\n          \"confidence\": null\n        }\n      ]\n    },\n    {\n      \"dishName\": \"ĐẶT TRƯỚC - SÒ ĐIẾP MỸ RANG BÁNH CUỐN\",\n      \"normalizedName\": \"dat-truoc-so-diep-my-rang-banh-cuon\",\n      \"category\": null,\n      \"description\": \"American scallop rolls - Reserve\",\n      \"confidence\": null,\n      \"variants\": [\n        {\n          \"name\": \"Mặc định\",\n          \"price\": null,\n          \"priceMin\": 450000,\n          \"priceMax\": 1350000,\n          \"currency\": \"VND\",\n          \"confidence\": null\n        }\n      ]\n    },\n    {\n      \"dishName\": \"CHẢ TÔM CUỐN CHIÊN\",\n      \"normalizedName\": \"cha-tom-cuon-chien\",\n      \"category\": null,\n      \"description\": \"Deep fried shrimp patties\",\n      \"confidence\": null,\n      \"variants\": [\n        {\n          \"name\": \"Mặc định\",\n          \"price\": null,\n          \"priceMin\": 250000,\n          \"priceMax\": 750000,\n          \"currency\": \"VND\",\n          \"confidence\": null\n        }\n      ]\n    },\n    {\n      \"dishName\": \"SÒ ĐIẾP CHIÊN PHÔ MAI\",\n      \"normalizedName\": \"so-diep-chien-pho-mai\",\n      \"category\": null,\n      \"description\": \"Deep fried scallop w/cheese\",\n      \"confidence\": null,\n      \"variants\": [\n        {\n          \"name\": \"Mặc định\",\n          \"price\": null,\n          \"priceMin\": 300000,\n          \"priceMax\": 900000,\n          \"currency\": \"VND\",\n          \"confidence\": null\n        }\n      ]\n    },\n    {\n      \"dishName\": \"MỰC TƯƠI RANG TRỨNG MUỐI\",\n      \"normalizedName\": \"muc-tuoi-rang-trung-muoi\",\n      \"category\": null,\n      \"description\": \"Stir fried squid w/ salted eggs\",\n      \"confidence\": null,\n      \"variants\": [\n        {\n          \"name\": \"Mặc định\",\n          \"price\": null,\n          \"priceMin\": 200000,\n          \"priceMax\": 600000,\n          \"currency\": \"VND\",\n          \"confidence\": null\n        }\n      ]\n    },\n    {\n      \"dishName\": \"BÓNG CÁ CHẢ TÔM\",\n      \"normalizedName\": \"bong-ca-cha-tom\",\n      \"category\": null,\n      \"description\": \"Fish maw shrimp rolls\",\n      \"confidence\": null,\n      \"variants\": [\n        {\n          \"name\": \"Mặc định\",\n          \"price\": null,\n          \"priceMin\": 200000,\n          \"priceMax\": 600000,\n          \"currency\": \"VND\",\n          \"confidence\": null\n        }\n      ]\n    }\n  ]\n}",
+        "role": "assistant",
+        "provider_specific_fields": {
+          "reasoning": null,
+          "refusal": null
+        }
+      },
+      "provider_specific_fields": {
+        "token_ids": null,
+        "routed_experts": null,
+        "stop_reason": null
+      }
+    }
+  ],
+  "usage": {
+    "completion_tokens": 1504,
+    "prompt_tokens": 2137,
+    "total_tokens": 3641
+  }
+}

@@ -1,0 +1,277 @@
+{
+  "metadata": {
+    "generated_at": "2026-12-10T06:54:07Z",
+    "status": "needs_user_review",
+    "attribution": "© OpenStreetMap contributors",
+    "license": "ODbL 1.0"
+  },
+  "sources": [
+    {
+      "restaurant_id": "banh-mi-huynh-hoa-q1",
+      "primary_source": "https://www.openstreetmap.org/node/10288742609",
+      "secondary_source": "https://banhmihuynhhoa.vn/",
+      "secondary_source_status": "candidate_needs_user_review",
+      "opening_hours_raw": "Mo-Su 11:00-21:00",
+      "opening_hours_parse_status": "parsed",
+      "tag_sources": [
+        "manual_curation",
+        "osm_and_name"
+      ],
+      "review_status": "needs_user_review"
+    },
+    {
+      "restaurant_id": "bep-me-in-q1",
+      "primary_source": "https://www.openstreetmap.org/node/11616168569",
+      "secondary_source": "https://bepmein.com",
+      "secondary_source_status": "candidate_needs_user_review",
+      "opening_hours_raw": null,
+      "opening_hours_parse_status": "missing",
+      "tag_sources": [
+        "manual_curation",
+        "official_source"
+      ],
+      "review_status": "needs_user_review"
+    },
+    {
+      "restaurant_id": "com-ga-tam-ky-hong-nga-q1",
+      "primary_source": "https://www.openstreetmap.org/node/4369409590",
+      "secondary_source": "https://mobile.facebook.com/comgatamky.hongnga/",
+      "secondary_source_status": "candidate_needs_user_review",
+      "opening_hours_raw": "Mo-Su 07:00-22:00",
+      "opening_hours_parse_status": "parsed",
+      "tag_sources": [
+        "manual_curation",
+        "name_and_osm"
+      ],
+      "review_status": "needs_user_review"
+    },
+    {
+      "restaurant_id": "pizza-4p-s-thu-khoa-huan-q1",
+      "primary_source": "https://www.openstreetmap.org/node/6341024086",
+      "secondary_source": "https://pizza4ps.com/",
+      "secondary_source_status": "candidate_needs_user_review",
+      "opening_hours_raw": "Mo-Sa 10:00-02:00; Su 10:00-23:00",
+      "opening_hours_parse_status": "parsed",
+      "tag_sources": [
+        "manual_curation",
+        "name_and_osm",
+        "osm"
+      ],
+      "review_status": "needs_user_review"
+    },
+    {
+      "restaurant_id": "lau-mam-ba-du-q1",
+      "primary_source": "https://www.openstreetmap.org/node/4561370930",
+      "secondary_source": "http://laumambadu.vn",
+      "secondary_source_status": "candidate_needs_user_review",
+      "opening_hours_raw": "Mo-Su 10:00-22:00",
+      "opening_hours_parse_status": "parsed",
+      "tag_sources": [
+        "manual_curation",
+        "name",
+        "name_and_osm"
+      ],
+      "review_status": "needs_user_review"
+    },
+    {
+      "restaurant_id": "o-plant-based-q1",
+      "primary_source": "https://www.openstreetmap.org/node/12470978272",
+      "secondary_source": "https://oplantbased.vn",
+      "secondary_source_status": "candidate_needs_user_review",
+      "opening_hours_raw": "Mo-Su 08:00-22:00",
+      "opening_hours_parse_status": "parsed",
+      "tag_sources": [
+        "manual_curation",
+        "name_and_official_source",
+        "official_source"
+      ],
+      "review_status": "needs_user_review"
+    },
+    {
+      "restaurant_id": "pho-viet-nam-q1",
+      "primary_source": "https://www.openstreetmap.org/node/10289076109",
+      "secondary_source": "https://phovietnam.vn/",
+      "secondary_source_status": "candidate_needs_user_review",
+      "opening_hours_raw": "Mo-Su 06:00-03:00",
+      "opening_hours_parse_status": "parsed",
+      "tag_sources": [
+        "manual_curation",
+        "name",
+        "name_and_osm"
+      ],
+      "review_status": "needs_user_review"
+    },
+    {
+      "restaurant_id": "quan-bui-q1",
+      "primary_source": "https://www.openstreetmap.org/node/12759088201",
+      "secondary_source": "https://quan-bui.com/",
+      "secondary_source_status": "candidate_needs_user_review",
+      "opening_hours_raw": "Mo-Su 07:00-23:00",
+      "opening_hours_parse_status": "parsed",
+      "tag_sources": [
+        "manual_curation",
+        "osm"
+      ],
+      "review_status": "needs_user_review"
+    },
+    {
+      "restaurant_id": "pho-nhat-quan-q1",
+      "primary_source": "https://www.openstreetmap.org/node/5001507622",
+      "secondary_source": "http://phonhat.com",
+      "secondary_source_status": "candidate_needs_user_review",
+      "opening_hours_raw": "Mo-Su 09:00-23:00",
+      "opening_hours_parse_status": "parsed",
+      "tag_sources": [
+        "manual_curation",
+        "osm"
+      ],
+      "review_status": "needs_user_review"
+    },
+    {
+      "restaurant_id": "shanti-veggie-nha-hang-chay-q1",
+      "primary_source": "https://www.openstreetmap.org/node/11896756570",
+      "secondary_source": "https://shantiveggie.com",
+      "secondary_source_status": "candidate_needs_user_review",
+      "opening_hours_raw": "Mo-Su 09:00-21:00",
+      "opening_hours_parse_status": "parsed",
+      "tag_sources": [
+        "name_and_official_source",
+        "osm"
+      ],
+      "review_status": "needs_user_review"
+    },
+    {
+      "restaurant_id": "baoz-dimsum-q5",
+      "primary_source": "https://www.openstreetmap.org/way/1524793379",
+      "secondary_source": "https://baozdimsum.com/",
+      "secondary_source_status": "candidate_needs_user_review",
+      "opening_hours_raw": null,
+      "opening_hours_parse_status": "missing",
+      "tag_sources": [
+        "manual_curation",
+        "official_source"
+      ],
+      "review_status": "needs_user_review"
+    },
+    {
+      "restaurant_id": "buddha-chay-q5",
+      "primary_source": "https://www.openstreetmap.org/node/6315687793",
+      "secondary_source": "https://buddhachay.vn/lien-he",
+      "secondary_source_status": "candidate_needs_user_review",
+      "opening_hours_raw": null,
+      "opening_hours_parse_status": "missing",
+      "tag_sources": [
+        "official_source",
+        "osm"
+      ],
+      "review_status": "needs_user_review"
+    },
+    {
+      "restaurant_id": "nha-hang-ai-hue-q5",
+      "primary_source": "https://www.openstreetmap.org/way/1493380354",
+      "secondary_source": "https://nhahangaihue.com/",
+      "secondary_source_status": "candidate_needs_user_review",
+      "opening_hours_raw": null,
+      "opening_hours_parse_status": "missing",
+      "tag_sources": [
+        "official_source"
+      ],
+      "review_status": "needs_user_review"
+    },
+    {
+      "restaurant_id": "com-ga-dong-nguyen-q5",
+      "primary_source": "https://www.openstreetmap.org/way/1491399180",
+      "secondary_source": "https://comgadongnguyen.vn/pages/thuc-don",
+      "secondary_source_status": "candidate_needs_user_review",
+      "opening_hours_raw": null,
+      "opening_hours_parse_status": "missing",
+      "tag_sources": [
+        "manual_curation",
+        "name_and_official_source",
+        "official_source"
+      ],
+      "review_status": "needs_user_review"
+    },
+    {
+      "restaurant_id": "dim-tu-tac-q5",
+      "primary_source": "https://www.openstreetmap.org/node/14342230289",
+      "secondary_source": "https://dimtutac.com/",
+      "secondary_source_status": "candidate_needs_user_review",
+      "opening_hours_raw": null,
+      "opening_hours_parse_status": "missing",
+      "tag_sources": [
+        "manual_curation",
+        "official_source"
+      ],
+      "review_status": "needs_user_review"
+    },
+    {
+      "restaurant_id": "pho-le-q5",
+      "primary_source": "https://www.openstreetmap.org/way/1536912862",
+      "secondary_source": "https://phole.vn/about",
+      "secondary_source_status": "candidate_needs_user_review",
+      "opening_hours_raw": null,
+      "opening_hours_parse_status": "missing",
+      "tag_sources": [
+        "manual_curation",
+        "official_source",
+        "osm_and_official_source"
+      ],
+      "review_status": "needs_user_review"
+    },
+    {
+      "restaurant_id": "pizza-hut-nguyen-trai-q5",
+      "primary_source": "https://www.openstreetmap.org/node/2040064098",
+      "secondary_source": "https://pizzahut.vn/",
+      "secondary_source_status": "candidate_needs_user_review",
+      "opening_hours_raw": "10:00-22:00",
+      "opening_hours_parse_status": "parsed",
+      "tag_sources": [
+        "manual_curation",
+        "official_source",
+        "osm_and_official_source"
+      ],
+      "review_status": "needs_user_review"
+    },
+    {
+      "restaurant_id": "jollibee-tran-hung-dao-q5",
+      "primary_source": "https://www.openstreetmap.org/node/4332395699",
+      "secondary_source": "https://jollibee.com.vn/",
+      "secondary_source_status": "candidate_needs_user_review",
+      "opening_hours_raw": null,
+      "opening_hours_parse_status": "missing",
+      "tag_sources": [
+        "manual_curation",
+        "official_source"
+      ],
+      "review_status": "needs_user_review"
+    },
+    {
+      "restaurant_id": "lotteria-nguyen-tri-phuong-q5",
+      "primary_source": "https://www.openstreetmap.org/way/1524793387",
+      "secondary_source": "https://www.lotteria.vn/cua-hang-ap-dung-coupon-thanh-vien-moi",
+      "secondary_source_status": "candidate_needs_user_review",
+      "opening_hours_raw": null,
+      "opening_hours_parse_status": "missing",
+      "tag_sources": [
+        "manual_curation",
+        "official_source"
+      ],
+      "review_status": "needs_user_review"
+    },
+    {
+      "restaurant_id": "nha-hang-ut-ca-mau-q5",
+      "primary_source": "https://www.openstreetmap.org/node/4676482492",
+      "secondary_source": "https://www.utcamau.com/",
+      "secondary_source_status": "candidate_needs_user_review",
+      "opening_hours_raw": "Mo-Su 10:00-23:00",
+      "opening_hours_parse_status": "parsed",
+      "tag_sources": [
+        "manual_curation",
+        "official_source",
+        "osm_and_official_source"
+      ],
+      "review_status": "needs_user_review"
+    }
+  ]
+}

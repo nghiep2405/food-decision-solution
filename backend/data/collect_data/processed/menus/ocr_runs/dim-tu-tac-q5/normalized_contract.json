@@ -1,0 +1,52 @@
+{
+  "restaurantId": "dim-tu-tac-q5",
+  "menuVersionId": "menu-dim-tu-tac-q5-2026-12-10-v1",
+  "sourceType": "ocr_visual",
+  "updatedAt": null,
+  "confidence": null,
+  "verificationStatus": "unverified",
+  "items": [
+    {
+      "id": "5471a4de-63d7-44e2-a063-3e1f0b60dce8",
+      "category": null,
+      "name": "蜜汁叉燒",
+      "normalizedName": "Xá Xíu Nướng Mật Ong",
+      "description": "BBQ Honey Glazed Pork",
+      "availability": "unknown",
+      "confidence": 1.0,
+      "verificationStatus": "unverified",
+      "variants": [
+        {
+          "id": "69d56b35-33ad-4d27-93bf-3fd82aaa1d02",
+          "name": "Mặc định",
+          "price": 180000,
+          "priceRange": null,
+          "currency": "VND",
+          "confidence": 1.0,
+          "verificationStatus": "unverified"
+        }
+      ]
+    },
+    {
+      "id": "c1b63285-3309-4787-8e4f-3f25829d9b65",
+      "category": null,
+      "name": "澳門燒腩肉",
+      "normalizedName": "Thịt Heo Quay Kiểu Macau",
+      "description": "Roasted Pork Belly",
+      "availability": "unknown",
+      "confidence": 1.0,
+      "verificationStatus": "unverified",
+      "variants": [
+        {
+          "id": "89539cfb-0563-48d9-88b7-7b0694367f61",
+          "name": "Mặc định",
+          "price": 220000,
+          "priceRange": null,
+          "currency": "VND",
+          "confidence": 1.0,
+          "verificationStatus": "unverified"
+        }
+      ]
+    }
+  ]
+}

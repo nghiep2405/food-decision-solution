@@ -1,0 +1,174 @@
+{
+  "items": [
+    {
+      "dishName": "CROISSANT PLAIN",
+      "normalizedName": "Croissant Plain",
+      "category": "Laminated Pastries",
+      "description": null,
+      "confidence": 1.0,
+      "variants": [
+        {
+          "name": "Mặc định",
+          "price": 35000,
+          "priceMin": null,
+          "priceMax": null,
+          "currency": "VND",
+          "confidence": 1.0
+        }
+      ]
+    },
+    {
+      "dishName": "PAIN AU CHOCOLAT",
+      "normalizedName": "Pain Au Chocolat",
+      "category": "Laminated Pastries",
+      "description": null,
+      "confidence": 1.0,
+      "variants": [
+        {
+          "name": "Mặc định",
+          "price": 35000,
+          "priceMin": null,
+          "priceMax": null,
+          "currency": "VND",
+          "confidence": 1.0
+        }
+      ]
+    },
+    {
+      "dishName": "PATE CHAUD",
+      "normalizedName": "Pate Chaud",
+      "category": "Laminated Pastries",
+      "description": null,
+      "confidence": 1.0,
+      "variants": [
+        {
+          "name": "Mặc định",
+          "price": 30000,
+          "priceMin": null,
+          "priceMax": null,
+          "currency": "VND",
+          "confidence": 1.0
+        }
+      ]
+    },
+    {
+      "dishName": "APPLE DANISH",
+      "normalizedName": "Apple Danish",
+      "category": "Laminated Pastries",
+      "description": null,
+      "confidence": 1.0,
+      "variants": [
+        {
+          "name": "Mặc định",
+          "price": 30000,
+          "priceMin": null,
+          "priceMax": null,
+          "currency": "VND",
+          "confidence": 1.0
+        }
+      ]
+    },
+    {
+      "dishName": "PINEAPPLE DANISH",
+      "normalizedName": "Pineapple Danish",
+      "category": "Laminated Pastries",
+      "description": null,
+      "confidence": 1.0,
+      "variants": [
+        {
+          "name": "Mặc định",
+          "price": 30000,
+          "priceMin": null,
+          "priceMax": null,
+          "currency": "VND",
+          "confidence": 1.0
+        }
+      ]
+    },
+    {
+      "dishName": "MIXED VEGETABLE DANISH",
+      "normalizedName": "Mixed Vegetable Danish",
+      "category": "Laminated Pastries",
+      "description": null,
+      "confidence": 1.0,
+      "variants": [
+        {
+          "name": "Mặc định",
+          "price": 30000,
+          "priceMin": null,
+          "priceMax": null,
+          "currency": "VND",
+          "confidence": 1.0
+        }
+      ]
+    },
+    {
+      "dishName": "ORGANIC MUSHROOM DANISH",
+      "normalizedName": "Organic Mushroom Danish",
+      "category": "Laminated Pastries",
+      "description": null,
+      "confidence": 1.0,
+      "variants": [
+        {
+          "name": "Mặc định",
+          "price": 35000,
+          "priceMin": null,
+          "priceMax": null,
+          "currency": "VND",
+          "confidence": 1.0
+        }
+      ]
+    },
+    {
+      "dishName": "RAGU PUFF",
+      "normalizedName": "Ragu Puff",
+      "category": "Laminated Pastries",
+      "description": null,
+      "confidence": 1.0,
+      "variants": [
+        {
+          "name": "Mặc định",
+          "price": 35000,
+          "priceMin": null,
+          "priceMax": null,
+          "currency": "VND",
+          "confidence": 1.0
+        }
+      ]
+    },
+    {
+      "dishName": "\"CHICKEN\" POT HAND-PIE",
+      "normalizedName": "Chicken Pot Hand-Pie",
+      "category": "Laminated Pastries",
+      "description": null,
+      "confidence": 1.0,
+      "variants": [
+        {
+          "name": "Mặc định",
+          "price": 35000,
+          "priceMin": null,
+          "priceMax": null,
+          "currency": "VND",
+          "confidence": 1.0
+        }
+      ]
+    },
+    {
+      "dishName": "\"BUTTER\" CRESCENT ROLL",
+      "normalizedName": "Butter Crescent Roll",
+      "category": "Soft Bread",
+      "description": null,
+      "confidence": 1.0,
+      "variants": [
+        {
+          "name": "Mặc định",
+          "price": 27000,
+          "priceMin": null,
+          "priceMax": null,
+          "currency": "VND",
+          "confidence": 1.0
+        }
+      ]
+    }
+  ]
+}

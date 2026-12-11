@@ -1,0 +1,31 @@
+{
+  "id": "chatcmpl-89fc5ea3c904d371",
+  "created": 1796908195,
+  "model": "Qwen-27B",
+  "object": "chat.completion",
+  "system_fingerprint": "vllm-0.28.0-tp2-ef742475",
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "{\n  \"items\": [\n    {\n      \"dishName\": \"Cá viên\",\n      \"normalizedName\": \"ca-vien\",\n      \"category\": \"Đồ Chiên\",\n      \"description\": null,\n      \"confidence\": 1.0,\n      \"variants\": [\n        {\n          \"name\": \"Mặc định\",\n          \"price\": 15000,\n          \"priceMin\": null,\n          \"priceMax\": null,\n          \"currency\": \"VND\",\n          \"confidence\": 1.0\n        }\n      ]\n    },\n    {\n      \"dishName\": \"Xúc xích đức\",\n      \"normalizedName\": \"xuc-xich-duc\",\n      \"category\": \"Đồ Chiên\",\n      \"description\": null,\n      \"confidence\": 1.0,\n      \"variants\": [\n        {\n          \"name\": \"Mặc định\",\n          \"price\": 10000,\n          \"priceMin\": null,\n          \"priceMax\": null,\n          \"currency\": \"VND\",\n          \"confidence\": 1.0\n        }\n      ]\n    },\n    {\n      \"dishName\": \"Khoai tây lắc\",\n      \"normalizedName\": \"khoai-tay-lac\",\n      \"category\": \"Đồ Chiên\",\n      \"description\": null,\n      \"confidence\": 1.0,\n      \"variants\": [\n        {\n          \"name\": \"Mặc định\",\n          \"price\": 20000,\n          \"priceMin\": null,\n          \"priceMax\": null,\n          \"currency\": \"VND\",\n          \"confidence\": 1.0\n        }\n      ]\n    },\n    {\n      \"dishName\": \"Mật ong nhỏ\",\n      \"normalizedName\": \"mat-ong-nho\",\n      \"category\": \"Đồ Chiên\",\n      \"description\": null,\n      \"confidence\": 1.0,\n      \"variants\": [\n        {\n          \"name\": \"Mặc định\",\n          \"price\": 79000,\n          \"priceMin\": null,\n          \"priceMax\": null,\n          \"currency\": \"VND\",\n          \"confidence\": 1.0\n        }\n      ]\n    },\n    {\n      \"dishName\": \"Dùi gà rán\",\n      \"normalizedName\": \"dui-ga-ran\",\n      \"category\": \"Đồ Chiên\",\n      \"description\": null,\n      \"confidence\": 1.0,\n      \"variants\": [\n        {\n          \"name\": \"Mặc định\",\n          \"price\": 25000,\n          \"priceMin\": null,\n          \"priceMax\": null,\n          \"currency\": \"VND\",\n          \"confidence\": 1.0\n        }\n      ]\n    },\n    {\n      \"dishName\": \"Mi cay hải sản\",\n      \"normalizedName\": \"mi-cay-hai-san\",\n      \"category\": \"Đồ Ăn\",\n      \"description\": null,\n      \"confidence\": 1.0,\n      \"variants\": [\n        {\n          \"name\": \"Mặc định\",\n          \"price\": 35000,\n          \"priceMin\": null,\n          \"priceMax\": null,\n          \"currency\": \"VND\",\n          \"confidence\": 1.0\n        }\n      ]\n    },\n    {\n      \"dishName\": \"Mi cay đặc biệt\",\n      \"normalizedName\": \"mi-cay-dac-biet\",\n      \"category\": \"Đồ Ăn\",\n      \"description\": null,\n      \"confidence\": 1.0,\n      \"variants\": [\n        {\n          \"name\": \"Mặc định\",\n          \"price\": 50000,\n          \"priceMin\": null,\n          \"priceMax\": null,\n          \"currency\": \"VND\",\n          \"confidence\": 1.0\n        }\n      ]\n    },\n    {\n      \"dishName\": \"Chả ram tôm\",\n      \"normalizedName\": \"cha-ram-tom\",\n      \"category\": \"Đồ Ăn\",\n      \"description\": null,\n      \"confidence\": 1.0,\n      \"variants\": [\n        {\n          \"name\": \"Mặc định\",\n          \"price\": 59000,\n          \"priceMin\": null,\n          \"priceMax\": null,\n          \"currency\": \"VND\",\n          \"confidence\": 1.0\n        }\n      ]\n    },\n    {\n      \"dishName\": \"Bò nướng sa tế\",\n      \"normalizedName\": \"bo-nuong-sa-te\",\n      \"category\": \"Đồ Ăn\",\n      \"description\": null,\n      \"confidence\": 1.0,\n      \"variants\": [\n        {\n          \"name\": \"Mặc định\",\n          \"price\": 99000,\n          \"priceMin\": null,\n          \"priceMax\": null,\n          \"currency\": \"VND\",\n          \"confidence\": 1.0\n        }\n      ]\n    },\n    {\n      \"dishName\": \"Combo Lẩu\",\n      \"normalizedName\": \"combo-lau\",\n      \"category\": \"COMBO\",\n      \"description\": \"1 Lẩu tự chọn, 1 combo nướng, 2 ly nước tự chọn\",\n      \"confidence\": 1.0,\n      \"variants\": [\n        {\n          \"name\": \"Mặc định\",\n          \"price\": 259000,\n          \"priceMin\": null,\n          \"priceMax\": null,\n          \"currency\": \"VND\",\n          \"confidence\": 1.0\n        }\n      ]\n    }\n  ]\n}",
+        "role": "assistant",
+        "provider_specific_fields": {
+          "reasoning": null,
+          "refusal": null
+        }
+      },
+      "provider_specific_fields": {
+        "token_ids": null,
+        "routed_experts": null,
+        "stop_reason": null
+      }
+    }
+  ],
+  "usage": {
+    "completion_tokens": 1327,
+    "prompt_tokens": 904,
+    "total_tokens": 2231
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "restaurant_id": "lotteria-nguyen-tri-phuong-q5",
+  "asset_path": "raw/menu-assets/district-5/lotteria-nguyen-tri-phuong-q5__2026-12-10__01.jpg",
+  "asset_sha256": "b3f122eaca653d36ba3b30cc9cfb7adecda83a3250ad2b2775c274a0cf024203",
+  "submitted_asset_path": "processed/menu_assets_for_ocr/lotteria-nguyen-tri-phuong-q5__visual-full.jpg",
+  "submitted_asset_sha256": "c4c612fe2420da7d80207d80b060ec934e50d6662f83fed0649e90bc8007fad7",
+  "preprocessing": "full-image JPEG quality 85; maximum 1600x1600; no crop",
+  "method": "visual-full",
+  "model": "Qwen-27B",
+  "prompt_version": "visual-v1-representative-max10",
+  "run_at": "2026-12-10T13:26:22.957449+00:00",
+  "latency_ms": 67510.53,
+  "status": "success"
+}

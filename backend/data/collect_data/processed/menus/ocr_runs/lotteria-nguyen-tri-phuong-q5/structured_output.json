@@ -1,0 +1,214 @@
+{
+  "items": [
+    {
+      "dishName": "GÀ RÁN",
+      "normalizedName": "ga ran",
+      "category": "Chicken",
+      "description": "Fried Chicken",
+      "confidence": 0.95,
+      "variants": [
+        {
+          "name": "1 miếng",
+          "price": 36000,
+          "priceMin": null,
+          "priceMax": null,
+          "currency": "VND",
+          "confidence": 0.9
+        },
+        {
+          "name": "2 miếng",
+          "price": 103000,
+          "priceMin": null,
+          "priceMax": null,
+          "currency": "VND",
+          "confidence": 0.9
+        },
+        {
+          "name": "6 miếng",
+          "price": 209000,
+          "priceMin": null,
+          "priceMax": null,
+          "currency": "VND",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "dishName": "GÀ SÓT",
+      "normalizedName": "ga sot",
+      "category": "Chicken",
+      "description": "Sauce Chicken",
+      "confidence": 0.95,
+      "variants": [
+        {
+          "name": "1 miếng",
+          "price": 41000,
+          "priceMin": null,
+          "priceMax": null,
+          "currency": "VND",
+          "confidence": 0.9
+        },
+        {
+          "name": "2 miếng",
+          "price": 117000,
+          "priceMin": null,
+          "priceMax": null,
+          "currency": "VND",
+          "confidence": 0.9
+        },
+        {
+          "name": "6 miếng",
+          "price": 225000,
+          "priceMin": null,
+          "priceMax": null,
+          "currency": "VND",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "dishName": "GÀ RÁN PHẦN",
+      "normalizedName": "ga ran phan",
+      "category": "Chicken",
+      "description": null,
+      "confidence": 0.9,
+      "variants": [
+        {
+          "name": "1 miếng",
+          "price": 87000,
+          "priceMin": null,
+          "priceMax": null,
+          "currency": "VND",
+          "confidence": 0.9
+        },
+        {
+          "name": "2 miếng",
+          "price": 95000,
+          "priceMin": null,
+          "priceMax": null,
+          "currency": "VND",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "dishName": "CHICKEN BURGER",
+      "normalizedName": "chicken burger",
+      "category": "Burger",
+      "description": null,
+      "confidence": 0.95,
+      "variants": [
+        {
+          "name": "Mặc định",
+          "price": 52000,
+          "priceMin": null,
+          "priceMax": null,
+          "currency": "VND",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "dishName": "BURGER TÔM",
+      "normalizedName": "burger tom",
+      "category": "Burger",
+      "description": null,
+      "confidence": 0.95,
+      "variants": [
+        {
+          "name": "Mặc định",
+          "price": 49000,
+          "priceMin": null,
+          "priceMax": null,
+          "currency": "VND",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "dishName": "BURGER BULGOGI",
+      "normalizedName": "burger bulgogi",
+      "category": "Burger",
+      "description": null,
+      "confidence": 0.95,
+      "variants": [
+        {
+          "name": "Mặc định",
+          "price": 49000,
+          "priceMin": null,
+          "priceMax": null,
+          "currency": "VND",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "dishName": "BURGER PHÔ MAI",
+      "normalizedName": "burger pho mai",
+      "category": "Burger",
+      "description": null,
+      "confidence": 0.9,
+      "variants": [
+        {
+          "name": "Mặc định",
+          "price": 47000,
+          "priceMin": null,
+          "priceMax": null,
+          "currency": "VND",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "dishName": "BURGER BÒ TRỨNG",
+      "normalizedName": "burger bo trung",
+      "category": "Burger",
+      "description": null,
+      "confidence": 0.9,
+      "variants": [
+        {
+          "name": "Mặc định",
+          "price": 45000,
+          "priceMin": null,
+          "priceMax": null,
+          "currency": "VND",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "dishName": "Cơm",
+      "normalizedName": "com",
+      "category": "Rice & Spaghetti",
+      "description": null,
+      "confidence": 0.95,
+      "variants": [
+        {
+          "name": "Mặc định",
+          "price": 46000,
+          "priceMin": null,
+          "priceMax": null,
+          "currency": "VND",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "dishName": "Pepsi 1.5L",
+      "normalizedName": "pepsi 1.5l",
+      "category": "Drink",
+      "description": null,
+      "confidence": 0.9,
+      "variants": [
+        {
+          "name": "Mặc định",
+          "price": 22000,
+          "priceMin": null,
+          "priceMax": null,
+          "currency": "VND",
+          "confidence": 0.9
+        }
+      ]
+    }
+  ]
+}

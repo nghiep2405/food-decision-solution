@@ -1,0 +1,174 @@
+{
+  "items": [
+    {
+      "dishName": "SÒ ĐIẾP MỸ SAUCE GAN NGONG",
+      "normalizedName": "so-diep-my-sauce-gan-ngong",
+      "category": null,
+      "description": "Foie gras American scallops",
+      "confidence": null,
+      "variants": [
+        {
+          "name": "Mặc định",
+          "price": null,
+          "priceMin": 450000,
+          "priceMax": 1350000,
+          "currency": "VND",
+          "confidence": null
+        }
+      ]
+    },
+    {
+      "dishName": "CÀNG CUA BÁCH HOA",
+      "normalizedName": "cang-cua-bach-hoa",
+      "category": null,
+      "description": "Deep fried stuffed crab claws",
+      "confidence": null,
+      "variants": [
+        {
+          "name": "Mặc định",
+          "price": 150000,
+          "priceMin": null,
+          "priceMax": null,
+          "currency": "VND",
+          "confidence": null
+        }
+      ]
+    },
+    {
+      "dishName": "SÒ ĐIẾP NẤM ĐÙI GÀ SAUCE BÍCH NGỌC",
+      "normalizedName": "so-diep-nam-dui-ga-sauce-bich-ngoc",
+      "category": null,
+      "description": "Scallop mushroom w/ vegetable sauce",
+      "confidence": null,
+      "variants": [
+        {
+          "name": "Mặc định",
+          "price": null,
+          "priceMin": 250000,
+          "priceMax": 750000,
+          "currency": "VND",
+          "confidence": null
+        }
+      ]
+    },
+    {
+      "dishName": "SÒ ĐIẾP MỸ HẮC TÙNG LỘ MĂNG TÂY",
+      "normalizedName": "so-diep-my-hac-tung-lo-mang-tay",
+      "category": null,
+      "description": "Black truffle American Scallop asparagus",
+      "confidence": null,
+      "variants": [
+        {
+          "name": "Mặc định",
+          "price": null,
+          "priceMin": 400000,
+          "priceMax": 1200000,
+          "currency": "VND",
+          "confidence": null
+        }
+      ]
+    },
+    {
+      "dishName": "SÒ ĐIẾP MỸ HẤP HẮC TÙNG LỘ",
+      "normalizedName": "so-diep-my-hap-hac-tung-lo",
+      "category": null,
+      "description": "American scallops steamed black truffle",
+      "confidence": null,
+      "variants": [
+        {
+          "name": "Mặc định",
+          "price": null,
+          "priceMin": 400000,
+          "priceMax": 1200000,
+          "currency": "VND",
+          "confidence": null
+        }
+      ]
+    },
+    {
+      "dishName": "ĐẶT TRƯỚC - SÒ ĐIẾP MỸ RANG BÁNH CUỐN",
+      "normalizedName": "dat-truoc-so-diep-my-rang-banh-cuon",
+      "category": null,
+      "description": "American scallop rolls - Reserve",
+      "confidence": null,
+      "variants": [
+        {
+          "name": "Mặc định",
+          "price": null,
+          "priceMin": 450000,
+          "priceMax": 1350000,
+          "currency": "VND",
+          "confidence": null
+        }
+      ]
+    },
+    {
+      "dishName": "CHẢ TÔM CUỐN CHIÊN",
+      "normalizedName": "cha-tom-cuon-chien",
+      "category": null,
+      "description": "Deep fried shrimp patties",
+      "confidence": null,
+      "variants": [
+        {
+          "name": "Mặc định",
+          "price": null,
+          "priceMin": 250000,
+          "priceMax": 750000,
+          "currency": "VND",
+          "confidence": null
+        }
+      ]
+    },
+    {
+      "dishName": "SÒ ĐIẾP CHIÊN PHÔ MAI",
+      "normalizedName": "so-diep-chien-pho-mai",
+      "category": null,
+      "description": "Deep fried scallop w/cheese",
+      "confidence": null,
+      "variants": [
+        {
+          "name": "Mặc định",
+          "price": null,
+          "priceMin": 300000,
+          "priceMax": 900000,
+          "currency": "VND",
+          "confidence": null
+        }
+      ]
+    },
+    {
+      "dishName": "MỰC TƯƠI RANG TRỨNG MUỐI",
+      "normalizedName": "muc-tuoi-rang-trung-muoi",
+      "category": null,
+      "description": "Stir fried squid w/ salted eggs",
+      "confidence": null,
+      "variants": [
+        {
+          "name": "Mặc định",
+          "price": null,
+          "priceMin": 200000,
+          "priceMax": 600000,
+          "currency": "VND",
+          "confidence": null
+        }
+      ]
+    },
+    {
+      "dishName": "BÓNG CÁ CHẢ TÔM",
+      "normalizedName": "bong-ca-cha-tom",
+      "category": null,
+      "description": "Fish maw shrimp rolls",
+      "confidence": null,
+      "variants": [
+        {
+          "name": "Mặc định",
+          "price": null,
+          "priceMin": 200000,
+          "priceMax": 600000,
+          "currency": "VND",
+          "confidence": null
+        }
+      ]
+    }
+  ]
+}

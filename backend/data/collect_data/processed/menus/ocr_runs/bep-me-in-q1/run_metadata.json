@@ -1,0 +1,14 @@
+{
+  "restaurant_id": "bep-me-in-q1",
+  "asset_path": "raw/menu-assets/district-1/bep-me-in-q1__2026-12-10__01.png",
+  "asset_sha256": "5e3e1f30a322fa05ff79c4c10d898a7294be44c47e4af9b21cc54824885aa672",
+  "submitted_asset_path": "processed/menu_assets_for_ocr/bep-me-in-q1__visual-full.jpg",
+  "submitted_asset_sha256": "42267a01df9fd7fb6b44829d6fe5dd50f36ff159e0a4dcfe1c12fd4e88f4ef5d",
+  "preprocessing": "full-image JPEG quality 85; maximum 1600x1600; no crop",
+  "method": "visual-full",
+  "model": "Qwen-27B",
+  "prompt_version": "visual-v1-representative-max10",
+  "run_at": "2026-12-10T13:10:50.725819+00:00",
+  "latency_ms": 56204.74,
+  "status": "success"
+}

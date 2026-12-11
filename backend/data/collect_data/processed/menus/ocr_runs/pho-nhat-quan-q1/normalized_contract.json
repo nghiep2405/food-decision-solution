@@ -1,0 +1,136 @@
+{
+  "restaurantId": "pho-nhat-quan-q1",
+  "menuVersionId": "menu-pho-nhat-quan-q1-2026-12-10-v1",
+  "sourceType": "ocr_visual",
+  "updatedAt": null,
+  "confidence": null,
+  "verificationStatus": "unverified",
+  "items": [
+    {
+      "id": "d2f45ad9-9394-484e-9bb1-5b2f1c60a119",
+      "category": null,
+      "name": "LU07. Kanpachi Shio Yaki",
+      "normalizedName": "LU07. Kanpachi Shio Yaki",
+      "description": "Cá Cam Nướng muối tỏi",
+      "availability": "unknown",
+      "confidence": null,
+      "verificationStatus": "unverified",
+      "variants": [
+        {
+          "id": "1e9231c2-d887-4309-bb63-9e129eb033c4",
+          "name": "Mặc định",
+          "price": 55000,
+          "priceRange": null,
+          "currency": "VND",
+          "confidence": null,
+          "verificationStatus": "unverified"
+        }
+      ]
+    },
+    {
+      "id": "15f7ee3e-b45b-4d53-93ee-89650aad4238",
+      "category": null,
+      "name": "LU08. Kanpachi Terry Yaki",
+      "normalizedName": "LU08. Kanpachi Terry Yaki",
+      "description": "Cá Cam sốt Terry Nhật",
+      "availability": "unknown",
+      "confidence": null,
+      "verificationStatus": "unverified",
+      "variants": [
+        {
+          "id": "9648bbec-3711-48f7-aead-f0129d8d1161",
+          "name": "Mặc định",
+          "price": 60000,
+          "priceRange": null,
+          "currency": "VND",
+          "confidence": null,
+          "verificationStatus": "unverified"
+        }
+      ]
+    },
+    {
+      "id": "960b87f9-a785-4c53-8403-3c291204a57f",
+      "category": null,
+      "name": "LU09. Saba Shio Yaki",
+      "normalizedName": "LU09. Saba Shio Yaki",
+      "description": "Cá Saba nướng muối tỏi",
+      "availability": "unknown",
+      "confidence": null,
+      "verificationStatus": "unverified",
+      "variants": [
+        {
+          "id": "6aa9995d-a15a-4ef4-989c-9dfb209cf700",
+          "name": "Mặc định",
+          "price": 55000,
+          "priceRange": null,
+          "currency": "VND",
+          "confidence": null,
+          "verificationStatus": "unverified"
+        }
+      ]
+    },
+    {
+      "id": "52525aa7-3b57-4cd5-b9d9-3c6dd435cf50",
+      "category": null,
+      "name": "LU10. Saba Terry Yaki",
+      "normalizedName": "LU10. Saba Terry Yaki",
+      "description": "Cá Saba sốt terry Nhật",
+      "availability": "unknown",
+      "confidence": null,
+      "verificationStatus": "unverified",
+      "variants": [
+        {
+          "id": "bbf9d476-af90-4cfd-97d4-fc9f99db094c",
+          "name": "Mặc định",
+          "price": 60000,
+          "priceRange": null,
+          "currency": "VND",
+          "confidence": null,
+          "verificationStatus": "unverified"
+        }
+      ]
+    },
+    {
+      "id": "f00e5535-9072-4c9b-8691-9bffaa8b908c",
+      "category": null,
+      "name": "LU11. Saikoro Steak",
+      "normalizedName": "LU11. Saikoro Steak",
+      "description": "Bò áp chảo rượu vang",
+      "availability": "unknown",
+      "confidence": null,
+      "verificationStatus": "unverified",
+      "variants": [
+        {
+          "id": "6b8fadaf-ec70-4c40-bc9a-73882c0efd66",
+          "name": "Mặc định",
+          "price": 75000,
+          "priceRange": null,
+          "currency": "VND",
+          "confidence": null,
+          "verificationStatus": "unverified"
+        }
+      ]
+    },
+    {
+      "id": "8607d1b6-3b71-4254-b4ad-4ae1113aa513",
+      "category": null,
+      "name": "LU12. Onigiri-Udon",
+      "normalizedName": "LU12. Onigiri-Udon",
+      "description": "Cơm nắm cá hồi & mì Nhật",
+      "availability": "unknown",
+      "confidence": null,
+      "verificationStatus": "unverified",
+      "variants": [
+        {
+          "id": "2b33a51f-8c1a-4dd5-b500-1fd5b2358ffd",
+          "name": "Mặc định",
+          "price": 85000,
+          "priceRange": null,
+          "currency": "VND",
+          "confidence": null,
+          "verificationStatus": "unverified"
+        }
+      ]
+    }
+  ]
+}

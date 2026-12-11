@@ -1,0 +1,174 @@
+{
+  "items": [
+    {
+      "dishName": "PIZZA THỊT VỊ XÚC XÍCH",
+      "normalizedName": "Pizza thịt vị xúc xích",
+      "category": null,
+      "description": null,
+      "confidence": null,
+      "variants": [
+        {
+          "name": "Mặc định",
+          "price": null,
+          "priceMin": 129000,
+          "priceMax": 259000,
+          "currency": "VND",
+          "confidence": null
+        }
+      ]
+    },
+    {
+      "dishName": "PIZZA GÀ NƯỚNG NẤM",
+      "normalizedName": "Pizza gà nướng nấm",
+      "category": null,
+      "description": null,
+      "confidence": null,
+      "variants": [
+        {
+          "name": "Mặc định",
+          "price": null,
+          "priceMin": 119000,
+          "priceMax": 249000,
+          "currency": "VND",
+          "confidence": null
+        }
+      ]
+    },
+    {
+      "dishName": "PIZZA HẢI SẢN XỐT PESTO",
+      "normalizedName": "Pizza hải sản sốt pesto",
+      "category": null,
+      "description": null,
+      "confidence": null,
+      "variants": [
+        {
+          "name": "Mặc định",
+          "price": null,
+          "priceMin": 129000,
+          "priceMax": 259000,
+          "currency": "VND",
+          "confidence": null
+        }
+      ]
+    },
+    {
+      "dishName": "PIZZA HẢI SẢN XỐT TIEU BÊN",
+      "normalizedName": "Pizza hải sản sốt tiêu bên",
+      "category": null,
+      "description": null,
+      "confidence": null,
+      "variants": [
+        {
+          "name": "Mặc định",
+          "price": null,
+          "priceMin": 129000,
+          "priceMax": 259000,
+          "currency": "VND",
+          "confidence": null
+        }
+      ]
+    },
+    {
+      "dishName": "PIZZA HẢI SẢN VIÊN PHÔ MAI BA VỊ",
+      "normalizedName": "Pizza hải sản viên phô mai ba vị",
+      "category": null,
+      "description": null,
+      "confidence": null,
+      "variants": [
+        {
+          "name": "Mặc định",
+          "price": null,
+          "priceMin": 129000,
+          "priceMax": 259000,
+          "currency": "VND",
+          "confidence": null
+        }
+      ]
+    },
+    {
+      "dishName": "PIZZA HẢI VỊ",
+      "normalizedName": "Pizza hải vị",
+      "category": null,
+      "description": null,
+      "confidence": null,
+      "variants": [
+        {
+          "name": "Mặc định",
+          "price": null,
+          "priceMin": 279000,
+          "priceMax": 379000,
+          "currency": "VND",
+          "confidence": null
+        }
+      ]
+    },
+    {
+      "dishName": "PIZZA PHÔ MAI CÀ GÀO",
+      "normalizedName": "Pizza phô mai cà gào",
+      "category": null,
+      "description": null,
+      "confidence": null,
+      "variants": [
+        {
+          "name": "Mặc định",
+          "price": null,
+          "priceMin": 89000,
+          "priceMax": 279000,
+          "currency": "VND",
+          "confidence": null
+        }
+      ]
+    },
+    {
+      "dishName": "PIZZA PHÔ MAI BÒ NẤU MỀM MẬT ONG",
+      "normalizedName": "Pizza phô mai bò nấu mềm mật ong",
+      "category": null,
+      "description": null,
+      "confidence": null,
+      "variants": [
+        {
+          "name": "Mặc định",
+          "price": null,
+          "priceMin": 219000,
+          "priceMax": 329000,
+          "currency": "VND",
+          "confidence": null
+        }
+      ]
+    },
+    {
+      "dishName": "PIZZA RAO GỎ",
+      "normalizedName": "Pizza rao gỏ",
+      "category": null,
+      "description": null,
+      "confidence": null,
+      "variants": [
+        {
+          "name": "Mặc định",
+          "price": null,
+          "priceMin": 219000,
+          "priceMax": 329000,
+          "currency": "VND",
+          "confidence": null
+        }
+      ]
+    },
+    {
+      "dishName": "PIZZA TÔM XỐT TÔM",
+      "normalizedName": "Pizza tôm sốt tôm",
+      "category": null,
+      "description": null,
+      "confidence": null,
+      "variants": [
+        {
+          "name": "Mặc định",
+          "price": null,
+          "priceMin": 129000,
+          "priceMax": 259000,
+          "currency": "VND",
+          "confidence": null
+        }
+      ]
+    }
+  ]
+}

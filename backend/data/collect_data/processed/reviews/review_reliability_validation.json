@@ -1,0 +1,456 @@
+{
+  "dataset_type": "synthetic_evaluation_fixture",
+  "restaurant_count": 20,
+  "review_count": 360,
+  "required_flags": [
+    "duplicateContent",
+    "extremeRating",
+    "metadataOutlier",
+    "postingBurst",
+    "textRatingConflict"
+  ],
+  "valid_restaurant_count": 20,
+  "failed_restaurant_ids": [],
+  "results": [
+    {
+      "restaurant_id": "banh-mi-huynh-hoa-q1",
+      "review_count": 18,
+      "text_similarity_signal_count": 3,
+      "metadata_signal_count": 8,
+      "flag_counts": {
+        "duplicateContent": 3,
+        "extremeRating": 4,
+        "metadataOutlier": 2,
+        "postingBurst": 3,
+        "textRatingConflict": 2
+      },
+      "missing_required_flags": [],
+      "overview_counts": {
+        "positive": 5,
+        "negative": 5,
+        "neutral": 3,
+        "suspicious": 8,
+        "total": 18
+      },
+      "valid": true
+    },
+    {
+      "restaurant_id": "baoz-dimsum-q5",
+      "review_count": 18,
+      "text_similarity_signal_count": 3,
+      "metadata_signal_count": 9,
+      "flag_counts": {
+        "duplicateContent": 3,
+        "extremeRating": 4,
+        "metadataOutlier": 2,
+        "postingBurst": 3,
+        "textRatingConflict": 3
+      },
+      "missing_required_flags": [],
+      "overview_counts": {
+        "positive": 4,
+        "negative": 5,
+        "neutral": 3,
+        "suspicious": 9,
+        "total": 18
+      },
+      "valid": true
+    },
+    {
+      "restaurant_id": "bep-me-in-q1",
+      "review_count": 18,
+      "text_similarity_signal_count": 3,
+      "metadata_signal_count": 8,
+      "flag_counts": {
+        "duplicateContent": 3,
+        "extremeRating": 4,
+        "metadataOutlier": 2,
+        "postingBurst": 3,
+        "textRatingConflict": 2
+      },
+      "missing_required_flags": [],
+      "overview_counts": {
+        "positive": 5,
+        "negative": 5,
+        "neutral": 3,
+        "suspicious": 8,
+        "total": 18
+      },
+      "valid": true
+    },
+    {
+      "restaurant_id": "buddha-chay-q5",
+      "review_count": 18,
+      "text_similarity_signal_count": 3,
+      "metadata_signal_count": 9,
+      "flag_counts": {
+        "duplicateContent": 3,
+        "extremeRating": 4,
+        "metadataOutlier": 2,
+        "postingBurst": 3,
+        "textRatingConflict": 3
+      },
+      "missing_required_flags": [],
+      "overview_counts": {
+        "positive": 2,
+        "negative": 5,
+        "neutral": 5,
+        "suspicious": 9,
+        "total": 18
+      },
+      "valid": true
+    },
+    {
+      "restaurant_id": "com-ga-dong-nguyen-q5",
+      "review_count": 18,
+      "text_similarity_signal_count": 3,
+      "metadata_signal_count": 8,
+      "flag_counts": {
+        "duplicateContent": 3,
+        "extremeRating": 4,
+        "metadataOutlier": 2,
+        "postingBurst": 3,
+        "textRatingConflict": 2
+      },
+      "missing_required_flags": [],
+      "overview_counts": {
+        "positive": 5,
+        "negative": 5,
+        "neutral": 3,
+        "suspicious": 8,
+        "total": 18
+      },
+      "valid": true
+    },
+    {
+      "restaurant_id": "com-ga-tam-ky-hong-nga-q1",
+      "review_count": 18,
+      "text_similarity_signal_count": 3,
+      "metadata_signal_count": 8,
+      "flag_counts": {
+        "duplicateContent": 3,
+        "extremeRating": 4,
+        "metadataOutlier": 2,
+        "postingBurst": 3,
+        "textRatingConflict": 2
+      },
+      "missing_required_flags": [],
+      "overview_counts": {
+        "positive": 5,
+        "negative": 5,
+        "neutral": 3,
+        "suspicious": 8,
+        "total": 18
+      },
+      "valid": true
+    },
+    {
+      "restaurant_id": "dim-tu-tac-q5",
+      "review_count": 18,
+      "text_similarity_signal_count": 3,
+      "metadata_signal_count": 8,
+      "flag_counts": {
+        "duplicateContent": 3,
+        "extremeRating": 4,
+        "metadataOutlier": 2,
+        "postingBurst": 3,
+        "textRatingConflict": 2
+      },
+      "missing_required_flags": [],
+      "overview_counts": {
+        "positive": 5,
+        "negative": 5,
+        "neutral": 3,
+        "suspicious": 8,
+        "total": 18
+      },
+      "valid": true
+    },
+    {
+      "restaurant_id": "jollibee-tran-hung-dao-q5",
+      "review_count": 18,
+      "text_similarity_signal_count": 3,
+      "metadata_signal_count": 8,
+      "flag_counts": {
+        "duplicateContent": 3,
+        "extremeRating": 4,
+        "metadataOutlier": 2,
+        "postingBurst": 3,
+        "textRatingConflict": 2
+      },
+      "missing_required_flags": [],
+      "overview_counts": {
+        "positive": 5,
+        "negative": 5,
+        "neutral": 3,
+        "suspicious": 8,
+        "total": 18
+      },
+      "valid": true
+    },
+    {
+      "restaurant_id": "lau-mam-ba-du-q1",
+      "review_count": 18,
+      "text_similarity_signal_count": 3,
+      "metadata_signal_count": 8,
+      "flag_counts": {
+        "duplicateContent": 3,
+        "extremeRating": 4,
+        "metadataOutlier": 2,
+        "postingBurst": 3,
+        "textRatingConflict": 2
+      },
+      "missing_required_flags": [],
+      "overview_counts": {
+        "positive": 3,
+        "negative": 5,
+        "neutral": 5,
+        "suspicious": 8,
+        "total": 18
+      },
+      "valid": true
+    },
+    {
+      "restaurant_id": "lotteria-nguyen-tri-phuong-q5",
+      "review_count": 18,
+      "text_similarity_signal_count": 3,
+      "metadata_signal_count": 8,
+      "flag_counts": {
+        "duplicateContent": 3,
+        "extremeRating": 4,
+        "metadataOutlier": 2,
+        "postingBurst": 3,
+        "textRatingConflict": 2
+      },
+      "missing_required_flags": [],
+      "overview_counts": {
+        "positive": 5,
+        "negative": 5,
+        "neutral": 3,
+        "suspicious": 8,
+        "total": 18
+      },
+      "valid": true
+    },
+    {
+      "restaurant_id": "nha-hang-ai-hue-q5",
+      "review_count": 18,
+      "text_similarity_signal_count": 3,
+      "metadata_signal_count": 8,
+      "flag_counts": {
+        "duplicateContent": 3,
+        "extremeRating": 4,
+        "metadataOutlier": 2,
+        "postingBurst": 3,
+        "textRatingConflict": 2
+      },
+      "missing_required_flags": [],
+      "overview_counts": {
+        "positive": 5,
+        "negative": 5,
+        "neutral": 3,
+        "suspicious": 8,
+        "total": 18
+      },
+      "valid": true
+    },
+    {
+      "restaurant_id": "nha-hang-ut-ca-mau-q5",
+      "review_count": 18,
+      "text_similarity_signal_count": 3,
+      "metadata_signal_count": 8,
+      "flag_counts": {
+        "duplicateContent": 3,
+        "extremeRating": 4,
+        "metadataOutlier": 2,
+        "postingBurst": 3,
+        "textRatingConflict": 2
+      },
+      "missing_required_flags": [],
+      "overview_counts": {
+        "positive": 5,
+        "negative": 5,
+        "neutral": 3,
+        "suspicious": 8,
+        "total": 18
+      },
+      "valid": true
+    },
+    {
+      "restaurant_id": "o-plant-based-q1",
+      "review_count": 18,
+      "text_similarity_signal_count": 3,
+      "metadata_signal_count": 8,
+      "flag_counts": {
+        "duplicateContent": 3,
+        "extremeRating": 4,
+        "metadataOutlier": 2,
+        "postingBurst": 3,
+        "textRatingConflict": 2
+      },
+      "missing_required_flags": [],
+      "overview_counts": {
+        "positive": 5,
+        "negative": 5,
+        "neutral": 3,
+        "suspicious": 8,
+        "total": 18
+      },
+      "valid": true
+    },
+    {
+      "restaurant_id": "pho-le-q5",
+      "review_count": 18,
+      "text_similarity_signal_count": 3,
+      "metadata_signal_count": 9,
+      "flag_counts": {
+        "duplicateContent": 3,
+        "extremeRating": 4,
+        "metadataOutlier": 2,
+        "postingBurst": 3,
+        "textRatingConflict": 3
+      },
+      "missing_required_flags": [],
+      "overview_counts": {
+        "positive": 4,
+        "negative": 5,
+        "neutral": 3,
+        "suspicious": 9,
+        "total": 18
+      },
+      "valid": true
+    },
+    {
+      "restaurant_id": "pho-nhat-quan-q1",
+      "review_count": 18,
+      "text_similarity_signal_count": 3,
+      "metadata_signal_count": 8,
+      "flag_counts": {
+        "duplicateContent": 3,
+        "extremeRating": 4,
+        "metadataOutlier": 2,
+        "postingBurst": 3,
+        "textRatingConflict": 2
+      },
+      "missing_required_flags": [],
+      "overview_counts": {
+        "positive": 5,
+        "negative": 5,
+        "neutral": 3,
+        "suspicious": 8,
+        "total": 18
+      },
+      "valid": true
+    },
+    {
+      "restaurant_id": "pho-viet-nam-q1",
+      "review_count": 18,
+      "text_similarity_signal_count": 3,
+      "metadata_signal_count": 8,
+      "flag_counts": {
+        "duplicateContent": 3,
+        "extremeRating": 4,
+        "metadataOutlier": 2,
+        "postingBurst": 3,
+        "textRatingConflict": 2
+      },
+      "missing_required_flags": [],
+      "overview_counts": {
+        "positive": 5,
+        "negative": 5,
+        "neutral": 3,
+        "suspicious": 8,
+        "total": 18
+      },
+      "valid": true
+    },
+    {
+      "restaurant_id": "pizza-4p-s-thu-khoa-huan-q1",
+      "review_count": 18,
+      "text_similarity_signal_count": 3,
+      "metadata_signal_count": 8,
+      "flag_counts": {
+        "duplicateContent": 3,
+        "extremeRating": 4,
+        "metadataOutlier": 2,
+        "postingBurst": 3,
+        "textRatingConflict": 2
+      },
+      "missing_required_flags": [],
+      "overview_counts": {
+        "positive": 5,
+        "negative": 5,
+        "neutral": 3,
+        "suspicious": 8,
+        "total": 18
+      },
+      "valid": true
+    },
+    {
+      "restaurant_id": "pizza-hut-nguyen-trai-q5",
+      "review_count": 18,
+      "text_similarity_signal_count": 3,
+      "metadata_signal_count": 8,
+      "flag_counts": {
+        "duplicateContent": 3,
+        "extremeRating": 4,
+        "metadataOutlier": 2,
+        "postingBurst": 3,
+        "textRatingConflict": 2
+      },
+      "missing_required_flags": [],
+      "overview_counts": {
+        "positive": 5,
+        "negative": 5,
+        "neutral": 3,
+        "suspicious": 8,
+        "total": 18
+      },
+      "valid": true
+    },
+    {
+      "restaurant_id": "quan-bui-q1",
+      "review_count": 18,
+      "text_similarity_signal_count": 3,
+      "metadata_signal_count": 9,
+      "flag_counts": {
+        "duplicateContent": 3,
+        "extremeRating": 4,
+        "metadataOutlier": 2,
+        "postingBurst": 3,
+        "textRatingConflict": 3
+      },
+      "missing_required_flags": [],
+      "overview_counts": {
+        "positive": 4,
+        "negative": 5,
+        "neutral": 3,
+        "suspicious": 9,
+        "total": 18
+      },
+      "valid": true
+    },
+    {
+      "restaurant_id": "shanti-veggie-nha-hang-chay-q1",
+      "review_count": 18,
+      "text_similarity_signal_count": 3,
+      "metadata_signal_count": 8,
+      "flag_counts": {
+        "duplicateContent": 3,
+        "extremeRating": 4,
+        "metadataOutlier": 2,
+        "postingBurst": 3,
+        "textRatingConflict": 2
+      },
+      "missing_required_flags": [],
+      "overview_counts": {
+        "positive": 5,
+        "negative": 5,
+        "neutral": 3,
+        "suspicious": 8,
+        "total": 18
+      },
+      "valid": true
+    }
+  ]
+}

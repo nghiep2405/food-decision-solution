@@ -1,0 +1,11 @@
+{
+  "restaurant_id": "banh-mi-huynh-hoa-q1",
+  "asset_path": "raw/menu-assets/district-1/banh-mi-huynh-hoa-q1__2026-12-10__01.png",
+  "asset_sha256": "6926958fa9c5210648d46a52404b5a1a70b4abace0d09a314fd8462b81a7e479",
+  "method": "visual-full",
+  "model": "Qwen-27B",
+  "prompt_version": "visual-v1",
+  "run_at": "2026-12-10T09:47:36.407472+00:00",
+  "latency_ms": 38708.69,
+  "status": "success"
+}

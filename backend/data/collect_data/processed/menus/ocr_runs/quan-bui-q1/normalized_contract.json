@@ -1,0 +1,298 @@
+{
+  "restaurantId": "quan-bui-q1",
+  "menuVersionId": "menu-quan-bui-q1-2026-12-10-v1",
+  "sourceType": "ocr_visual",
+  "updatedAt": null,
+  "confidence": null,
+  "verificationStatus": "unverified",
+  "items": [
+    {
+      "id": "6036084d-af7b-4708-bea3-7b3286438ffe",
+      "category": "Vegetables Dishes",
+      "name": "RAU MUỐNG",
+      "normalizedName": "Rau Muống",
+      "description": "Morning glory",
+      "availability": "unknown",
+      "confidence": 1.0,
+      "verificationStatus": "unverified",
+      "variants": [
+        {
+          "id": "e5e4924f-7703-4f7d-8b25-4a8a691729dc",
+          "name": "Luộc",
+          "price": 79,
+          "priceRange": null,
+          "currency": "VND",
+          "confidence": 1.0,
+          "verificationStatus": "unverified"
+        },
+        {
+          "id": "0d11f851-6ef2-416d-b12a-9114ace6c836",
+          "name": "Xào Tỏi",
+          "price": 79,
+          "priceRange": null,
+          "currency": "VND",
+          "confidence": 1.0,
+          "verificationStatus": "unverified"
+        },
+        {
+          "id": "6506c2f7-5072-4198-88d0-4a08e941efe2",
+          "name": "Xào Bò",
+          "price": 155,
+          "priceRange": null,
+          "currency": "VND",
+          "confidence": 1.0,
+          "verificationStatus": "unverified"
+        },
+        {
+          "id": "122a2491-67ae-4ce2-82cd-a2aea3732b1d",
+          "name": "Xào Tôm",
+          "price": 165,
+          "priceRange": null,
+          "currency": "VND",
+          "confidence": 1.0,
+          "verificationStatus": "unverified"
+        }
+      ]
+    },
+    {
+      "id": "5dcc587d-6204-44f8-93d3-3c8573b11ac7",
+      "category": "Vegetables Dishes",
+      "name": "RAU BÓ XÔI",
+      "normalizedName": "Rau Bó Xôi",
+      "description": "Spinach",
+      "availability": "unknown",
+      "confidence": 1.0,
+      "verificationStatus": "unverified",
+      "variants": [
+        {
+          "id": "1f0861df-6387-4c7e-8c1d-d179c09ccf77",
+          "name": "Luộc",
+          "price": 79,
+          "priceRange": null,
+          "currency": "VND",
+          "confidence": 1.0,
+          "verificationStatus": "unverified"
+        },
+        {
+          "id": "55c7bd94-e289-4a07-9990-437085cf16c1",
+          "name": "Xào Tỏi",
+          "price": 79,
+          "priceRange": null,
+          "currency": "VND",
+          "confidence": 1.0,
+          "verificationStatus": "unverified"
+        },
+        {
+          "id": "037adbf2-427a-4827-89df-4366b6ed64e5",
+          "name": "Xào Bò",
+          "price": 155,
+          "priceRange": null,
+          "currency": "VND",
+          "confidence": 1.0,
+          "verificationStatus": "unverified"
+        },
+        {
+          "id": "7bde636f-b1ef-440a-a775-e91ca1025ccb",
+          "name": "Xào Tôm",
+          "price": 165,
+          "priceRange": null,
+          "currency": "VND",
+          "confidence": 1.0,
+          "verificationStatus": "unverified"
+        }
+      ]
+    },
+    {
+      "id": "da5ff24e-e6af-4b48-bbac-977dd08f65c0",
+      "category": "Vegetables Dishes",
+      "name": "ĐẬU BẮP",
+      "normalizedName": "Đậu Bắp",
+      "description": "Okra",
+      "availability": "unknown",
+      "confidence": 1.0,
+      "verificationStatus": "unverified",
+      "variants": [
+        {
+          "id": "02c73d0b-5981-4a9c-89c1-80a3dff43fc8",
+          "name": "Luộc",
+          "price": 79,
+          "priceRange": null,
+          "currency": "VND",
+          "confidence": 1.0,
+          "verificationStatus": "unverified"
+        },
+        {
+          "id": "129144e8-20bb-409b-982d-17885fa3fb19",
+          "name": "Xào Tỏi",
+          "price": 79,
+          "priceRange": null,
+          "currency": "VND",
+          "confidence": 1.0,
+          "verificationStatus": "unverified"
+        },
+        {
+          "id": "b860199d-2a44-4414-8d11-87cde28e5332",
+          "name": "Xào Bò",
+          "price": 155,
+          "priceRange": null,
+          "currency": "VND",
+          "confidence": 1.0,
+          "verificationStatus": "unverified"
+        },
+        {
+          "id": "4122a774-f1ba-44ac-a1d6-f06806099111",
+          "name": "Xào Tôm",
+          "price": 165,
+          "priceRange": null,
+          "currency": "VND",
+          "confidence": 1.0,
+          "verificationStatus": "unverified"
+        }
+      ]
+    },
+    {
+      "id": "6b84d773-ae40-4553-a848-d834386d98d9",
+      "category": "Vegetables Dishes",
+      "name": "ĐẬU VE",
+      "normalizedName": "Đậu Ve",
+      "description": "Green bean",
+      "availability": "unknown",
+      "confidence": 1.0,
+      "verificationStatus": "unverified",
+      "variants": [
+        {
+          "id": "81d89534-c755-46af-bd07-af304efdacad",
+          "name": "Luộc",
+          "price": 79,
+          "priceRange": null,
+          "currency": "VND",
+          "confidence": 1.0,
+          "verificationStatus": "unverified"
+        },
+        {
+          "id": "c0b2675d-5a75-4888-bd7d-d9f148ba49ac",
+          "name": "Xào Tỏi",
+          "price": 79,
+          "priceRange": null,
+          "currency": "VND",
+          "confidence": 1.0,
+          "verificationStatus": "unverified"
+        },
+        {
+          "id": "0a3f6960-9fed-4655-898b-ea459d22dbc5",
+          "name": "Xào Bò",
+          "price": 155,
+          "priceRange": null,
+          "currency": "VND",
+          "confidence": 1.0,
+          "verificationStatus": "unverified"
+        },
+        {
+          "id": "7f88f15a-65ff-4eac-aef4-ff51106a7069",
+          "name": "Xào Tôm",
+          "price": 165,
+          "priceRange": null,
+          "currency": "VND",
+          "confidence": 1.0,
+          "verificationStatus": "unverified"
+        }
+      ]
+    },
+    {
+      "id": "43fdb635-d51f-4211-8605-feb80ca6fff9",
+      "category": "Vegetables Dishes",
+      "name": "BÔNG SÚNG",
+      "normalizedName": "Bông Súng",
+      "description": "Water lily shoot",
+      "availability": "unknown",
+      "confidence": 1.0,
+      "verificationStatus": "unverified",
+      "variants": [
+        {
+          "id": "308c5798-2b94-46c7-b1b1-d1d766859870",
+          "name": "Luộc",
+          "price": 79,
+          "priceRange": null,
+          "currency": "VND",
+          "confidence": 1.0,
+          "verificationStatus": "unverified"
+        },
+        {
+          "id": "4181fd22-1dae-4bb7-b653-27cec7cf295d",
+          "name": "Xào Tỏi",
+          "price": 79,
+          "priceRange": null,
+          "currency": "VND",
+          "confidence": 1.0,
+          "verificationStatus": "unverified"
+        },
+        {
+          "id": "5acf5fbb-d34c-45f4-b958-dc44bf094fc5",
+          "name": "Xào Bò",
+          "price": 155,
+          "priceRange": null,
+          "currency": "VND",
+          "confidence": 1.0,
+          "verificationStatus": "unverified"
+        },
+        {
+          "id": "81ca21cf-5dc2-4083-b174-cc3a26a79c8f",
+          "name": "Xào Tôm",
+          "price": 165,
+          "priceRange": null,
+          "currency": "VND",
+          "confidence": 1.0,
+          "verificationStatus": "unverified"
+        }
+      ]
+    },
+    {
+      "id": "23a872e9-77d9-4d17-a267-20fbe9d97602",
+      "category": "Vegetables Dishes",
+      "name": "CẢI THÍA",
+      "normalizedName": "Cải Thía",
+      "description": "Bokchoy",
+      "availability": "unknown",
+      "confidence": 1.0,
+      "verificationStatus": "unverified",
+      "variants": [
+        {
+          "id": "5635c49f-de43-422f-b0c3-8fa1d0aa1a5b",
+          "name": "Luộc",
+          "price": 79,
+          "priceRange": null,
+          "currency": "VND",
+          "confidence": 1.0,
+          "verificationStatus": "unverified"
+        },
+        {
+          "id": "8abb1699-81ad-43a6-a8b5-155106bab5f1",
+          "name": "Xào Tỏi",
+          "price": 79,
+          "priceRange": null,
+          "currency": "VND",
+          "confidence": 1.0,
+          "verificationStatus": "unverified"
+        },
+        {
+          "id": "8b90e61d-2788-4d3e-97eb-5bfab23ef861",
+          "name": "Xào Bò",
+          "price": 155,
+          "priceRange": null,
+          "currency": "VND",
+          "confidence": 1.0,
+          "verificationStatus": "unverified"
+        },
+        {
+          "id": "9fa06a61-fb5b-49a5-aad0-f57d11de3352",
+          "name": "Xào Tôm",
+          "price": 165,
+          "priceRange": null,
+          "currency": "VND",
+          "confidence": 1.0,
+          "verificationStatus": "unverified"
+        }
+      ]
+    }
+  ]
+}

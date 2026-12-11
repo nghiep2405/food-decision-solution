@@ -1,0 +1,31 @@
+{
+  "id": "chatcmpl-a3a4daba5f69d78d",
+  "created": 1796908993,
+  "model": "Qwen-27B",
+  "object": "chat.completion",
+  "system_fingerprint": "vllm-0.28.0-tp2-ef742475",
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "{\n  \"items\": [\n    {\n      \"dishName\": \"PIZZA THỊT VỊ XÚC XÍCH\",\n      \"normalizedName\": \"Pizza thịt vị xúc xích\",\n      \"category\": null,\n      \"description\": null,\n      \"confidence\": null,\n      \"variants\": [\n        {\n          \"name\": \"Mặc định\",\n          \"price\": null,\n          \"priceMin\": 129000,\n          \"priceMax\": 259000,\n          \"currency\": \"VND\",\n          \"confidence\": null\n        }\n      ]\n    },\n    {\n      \"dishName\": \"PIZZA GÀ NƯỚNG NẤM\",\n      \"normalizedName\": \"Pizza gà nướng nấm\",\n      \"category\": null,\n      \"description\": null,\n      \"confidence\": null,\n      \"variants\": [\n        {\n          \"name\": \"Mặc định\",\n          \"price\": null,\n          \"priceMin\": 119000,\n          \"priceMax\": 249000,\n          \"currency\": \"VND\",\n          \"confidence\": null\n        }\n      ]\n    },\n    {\n      \"dishName\": \"PIZZA HẢI SẢN XỐT PESTO\",\n      \"normalizedName\": \"Pizza hải sản sốt pesto\",\n      \"category\": null,\n      \"description\": null,\n      \"confidence\": null,\n      \"variants\": [\n        {\n          \"name\": \"Mặc định\",\n          \"price\": null,\n          \"priceMin\": 129000,\n          \"priceMax\": 259000,\n          \"currency\": \"VND\",\n          \"confidence\": null\n        }\n      ]\n    },\n    {\n      \"dishName\": \"PIZZA HẢI SẢN XỐT TIEU BÊN\",\n      \"normalizedName\": \"Pizza hải sản sốt tiêu bên\",\n      \"category\": null,\n      \"description\": null,\n      \"confidence\": null,\n      \"variants\": [\n        {\n          \"name\": \"Mặc định\",\n          \"price\": null,\n          \"priceMin\": 129000,\n          \"priceMax\": 259000,\n          \"currency\": \"VND\",\n          \"confidence\": null\n        }\n      ]\n    },\n    {\n      \"dishName\": \"PIZZA HẢI SẢN VIÊN PHÔ MAI BA VỊ\",\n      \"normalizedName\": \"Pizza hải sản viên phô mai ba vị\",\n      \"category\": null,\n      \"description\": null,\n      \"confidence\": null,\n      \"variants\": [\n        {\n          \"name\": \"Mặc định\",\n          \"price\": null,\n          \"priceMin\": 129000,\n          \"priceMax\": 259000,\n          \"currency\": \"VND\",\n          \"confidence\": null\n        }\n      ]\n    },\n    {\n      \"dishName\": \"PIZZA HẢI VỊ\",\n      \"normalizedName\": \"Pizza hải vị\",\n      \"category\": null,\n      \"description\": null,\n      \"confidence\": null,\n      \"variants\": [\n        {\n          \"name\": \"Mặc định\",\n          \"price\": null,\n          \"priceMin\": 279000,\n          \"priceMax\": 379000,\n          \"currency\": \"VND\",\n          \"confidence\": null\n        }\n      ]\n    },\n    {\n      \"dishName\": \"PIZZA PHÔ MAI CÀ GÀO\",\n      \"normalizedName\": \"Pizza phô mai cà gào\",\n      \"category\": null,\n      \"description\": null,\n      \"confidence\": null,\n      \"variants\": [\n        {\n          \"name\": \"Mặc định\",\n          \"price\": null,\n          \"priceMin\": 89000,\n          \"priceMax\": 279000,\n          \"currency\": \"VND\",\n          \"confidence\": null\n        }\n      ]\n    },\n    {\n      \"dishName\": \"PIZZA PHÔ MAI BÒ NẤU MỀM MẬT ONG\",\n      \"normalizedName\": \"Pizza phô mai bò nấu mềm mật ong\",\n      \"category\": null,\n      \"description\": null,\n      \"confidence\": null,\n      \"variants\": [\n        {\n          \"name\": \"Mặc định\",\n          \"price\": null,\n          \"priceMin\": 219000,\n          \"priceMax\": 329000,\n          \"currency\": \"VND\",\n          \"confidence\": null\n        }\n      ]\n    },\n    {\n      \"dishName\": \"PIZZA RAO GỎ\",\n      \"normalizedName\": \"Pizza rao gỏ\",\n      \"category\": null,\n      \"description\": null,\n      \"confidence\": null,\n      \"variants\": [\n        {\n          \"name\": \"Mặc định\",\n          \"price\": null,\n          \"priceMin\": 219000,\n          \"priceMax\": 329000,\n          \"currency\": \"VND\",\n          \"confidence\": null\n        }\n      ]\n    },\n    {\n      \"dishName\": \"PIZZA TÔM XỐT TÔM\",\n      \"normalizedName\": \"Pizza tôm sốt tôm\",\n      \"category\": null,\n      \"description\": null,\n      \"confidence\": null,\n      \"variants\": [\n        {\n          \"name\": \"Mặc định\",\n          \"price\": null,\n          \"priceMin\": 129000,\n          \"priceMax\": 259000,\n          \"currency\": \"VND\",\n          \"confidence\": null\n        }\n      ]\n    }\n  ]\n}",
+        "role": "assistant",
+        "provider_specific_fields": {
+          "reasoning": null,
+          "refusal": null
+        }
+      },
+      "provider_specific_fields": {
+        "token_ids": null,
+        "routed_experts": null,
+        "stop_reason": null
+      }
+    }
+  ],
+  "usage": {
+    "completion_tokens": 1367,
+    "prompt_tokens": 723,
+    "total_tokens": 2090
+  }
+}

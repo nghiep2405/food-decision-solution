@@ -1,0 +1,220 @@
+{
+  "restaurantId": "o-plant-based-q1",
+  "menuVersionId": "menu-o-plant-based-q1-2026-12-10-v1",
+  "sourceType": "ocr_visual",
+  "updatedAt": null,
+  "confidence": null,
+  "verificationStatus": "unverified",
+  "items": [
+    {
+      "id": "f8543089-85c1-426b-a0e8-ea91e7be02a5",
+      "category": "Laminated Pastries",
+      "name": "CROISSANT PLAIN",
+      "normalizedName": "Croissant Plain",
+      "description": null,
+      "availability": "unknown",
+      "confidence": 1.0,
+      "verificationStatus": "unverified",
+      "variants": [
+        {
+          "id": "b5843bbb-c2d1-4472-acb0-9bdf0ef26652",
+          "name": "Mặc định",
+          "price": 35000,
+          "priceRange": null,
+          "currency": "VND",
+          "confidence": 1.0,
+          "verificationStatus": "unverified"
+        }
+      ]
+    },
+    {
+      "id": "0e676759-461c-4eb5-9f52-f8fd01e0ee09",
+      "category": "Laminated Pastries",
+      "name": "PAIN AU CHOCOLAT",
+      "normalizedName": "Pain Au Chocolat",
+      "description": null,
+      "availability": "unknown",
+      "confidence": 1.0,
+      "verificationStatus": "unverified",
+      "variants": [
+        {
+          "id": "e6baa2a5-06ed-42c5-8dda-d1f5d1dd9cbe",
+          "name": "Mặc định",
+          "price": 35000,
+          "priceRange": null,
+          "currency": "VND",
+          "confidence": 1.0,
+          "verificationStatus": "unverified"
+        }
+      ]
+    },
+    {
+      "id": "60f3f4e4-14e0-4966-a681-6572554f0cf9",
+      "category": "Laminated Pastries",
+      "name": "PATE CHAUD",
+      "normalizedName": "Pate Chaud",
+      "description": null,
+      "availability": "unknown",
+      "confidence": 1.0,
+      "verificationStatus": "unverified",
+      "variants": [
+        {
+          "id": "7b2c11cf-5d97-4bcb-ac00-79faee9aa869",
+          "name": "Mặc định",
+          "price": 30000,
+          "priceRange": null,
+          "currency": "VND",
+          "confidence": 1.0,
+          "verificationStatus": "unverified"
+        }
+      ]
+    },
+    {
+      "id": "cf763d71-3a21-4c12-aa89-f8571005f82a",
+      "category": "Laminated Pastries",
+      "name": "APPLE DANISH",
+      "normalizedName": "Apple Danish",
+      "description": null,
+      "availability": "unknown",
+      "confidence": 1.0,
+      "verificationStatus": "unverified",
+      "variants": [
+        {
+          "id": "c5cc20b3-9662-4a96-8dd8-79cfb31ba92f",
+          "name": "Mặc định",
+          "price": 30000,
+          "priceRange": null,
+          "currency": "VND",
+          "confidence": 1.0,
+          "verificationStatus": "unverified"
+        }
+      ]
+    },
+    {
+      "id": "284326b0-0fbc-48d2-b60f-96954bc3aa91",
+      "category": "Laminated Pastries",
+      "name": "PINEAPPLE DANISH",
+      "normalizedName": "Pineapple Danish",
+      "description": null,
+      "availability": "unknown",
+      "confidence": 1.0,
+      "verificationStatus": "unverified",
+      "variants": [
+        {
+          "id": "34cb8ad5-3a12-4335-9773-cdf4cfe0db22",
+          "name": "Mặc định",
+          "price": 30000,
+          "priceRange": null,
+          "currency": "VND",
+          "confidence": 1.0,
+          "verificationStatus": "unverified"
+        }
+      ]
+    },
+    {
+      "id": "d521fe05-6cfb-4ddf-824c-2ad2291cb813",
+      "category": "Laminated Pastries",
+      "name": "MIXED VEGETABLE DANISH",
+      "normalizedName": "Mixed Vegetable Danish",
+      "description": null,
+      "availability": "unknown",
+      "confidence": 1.0,
+      "verificationStatus": "unverified",
+      "variants": [
+        {
+          "id": "51452ced-a2e5-427d-9d1e-a4cc83b6ab4b",
+          "name": "Mặc định",
+          "price": 30000,
+          "priceRange": null,
+          "currency": "VND",
+          "confidence": 1.0,
+          "verificationStatus": "unverified"
+        }
+      ]
+    },
+    {
+      "id": "0516fbae-a580-40c1-8770-c5914928926a",
+      "category": "Laminated Pastries",
+      "name": "ORGANIC MUSHROOM DANISH",
+      "normalizedName": "Organic Mushroom Danish",
+      "description": null,
+      "availability": "unknown",
+      "confidence": 1.0,
+      "verificationStatus": "unverified",
+      "variants": [
+        {
+          "id": "67a61ac9-ae70-432b-a15d-24018688dbe6",
+          "name": "Mặc định",
+          "price": 35000,
+          "priceRange": null,
+          "currency": "VND",
+          "confidence": 1.0,
+          "verificationStatus": "unverified"
+        }
+      ]
+    },
+    {
+      "id": "eb3c4b5d-7b90-47a4-86a7-b663a7931e9d",
+      "category": "Laminated Pastries",
+      "name": "RAGU PUFF",
+      "normalizedName": "Ragu Puff",
+      "description": null,
+      "availability": "unknown",
+      "confidence": 1.0,
+      "verificationStatus": "unverified",
+      "variants": [
+        {
+          "id": "a5c6d925-97aa-4a43-bd1c-ae8668cb8d2b",
+          "name": "Mặc định",
+          "price": 35000,
+          "priceRange": null,
+          "currency": "VND",
+          "confidence": 1.0,
+          "verificationStatus": "unverified"
+        }
+      ]
+    },
+    {
+      "id": "ebaf9343-1623-4fc9-82a4-f9094e69ed6a",
+      "category": "Laminated Pastries",
+      "name": "\"CHICKEN\" POT HAND-PIE",
+      "normalizedName": "Chicken Pot Hand-Pie",
+      "description": null,
+      "availability": "unknown",
+      "confidence": 1.0,
+      "verificationStatus": "unverified",
+      "variants": [
+        {
+          "id": "a9eefa67-7225-41ad-bb9d-5ead83c13976",
+          "name": "Mặc định",
+          "price": 35000,
+          "priceRange": null,
+          "currency": "VND",
+          "confidence": 1.0,
+          "verificationStatus": "unverified"
+        }
+      ]
+    },
+    {
+      "id": "c6ed9e90-006d-4203-aaf2-b11975129e51",
+      "category": "Soft Bread",
+      "name": "\"BUTTER\" CRESCENT ROLL",
+      "normalizedName": "Butter Crescent Roll",
+      "description": null,
+      "availability": "unknown",
+      "confidence": 1.0,
+      "verificationStatus": "unverified",
+      "variants": [
+        {
+          "id": "2bbb1d17-1c15-4f3f-8c83-9a1c91d5b284",
+          "name": "Mặc định",
+          "price": 27000,
+          "priceRange": null,
+          "currency": "VND",
+          "confidence": 1.0,
+          "verificationStatus": "unverified"
+        }
+      ]
+    }
+  ]
+}

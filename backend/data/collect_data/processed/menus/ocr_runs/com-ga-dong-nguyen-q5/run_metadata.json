@@ -1,0 +1,14 @@
+{
+  "restaurant_id": "com-ga-dong-nguyen-q5",
+  "asset_path": "raw/menu-assets/district-5/com-ga-dong-nguyen-q5__2026-12-10__01.jpg",
+  "asset_sha256": "9267c87d51d22e5b000bc49f152e352d862b29ec635936818390a6162e73ce97",
+  "submitted_asset_path": "processed/menu_assets_for_ocr/com-ga-dong-nguyen-q5__visual-full.jpg",
+  "submitted_asset_sha256": "87cd7f07d8cc5d93cb38d5d739e73217c9c6f999582d63d6e80924d84b6c1321",
+  "preprocessing": "full-image JPEG quality 85; maximum 1600x1600; no crop",
+  "method": "visual-full",
+  "model": "Qwen-27B",
+  "prompt_version": "visual-v1-representative-max10",
+  "run_at": "2026-12-10T13:22:17.643992+00:00",
+  "latency_ms": 69283.95,
+  "status": "success"
+}

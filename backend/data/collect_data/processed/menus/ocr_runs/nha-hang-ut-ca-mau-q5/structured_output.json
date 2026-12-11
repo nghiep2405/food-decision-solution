@@ -1,0 +1,54 @@
+{
+  "items": [
+    {
+      "dishName": "SÒ DIỆP NHẬT /Scallop",
+      "normalizedName": "Sò điệp Nhật",
+      "category": null,
+      "description": null,
+      "confidence": null,
+      "variants": [
+        {
+          "name": "Đút lò phô mai / Grilled w. cheese",
+          "price": 48000,
+          "priceMin": null,
+          "priceMax": null,
+          "currency": "VND",
+          "confidence": null
+        },
+        {
+          "name": "Nướng mỡ hành / Grilled w. scallion oil",
+          "price": 48000,
+          "priceMin": null,
+          "priceMax": null,
+          "currency": "VND",
+          "confidence": null
+        }
+      ]
+    },
+    {
+      "dishName": "ỐC BULOT /Waved whelk",
+      "normalizedName": "Ốc Bulot",
+      "category": null,
+      "description": null,
+      "confidence": null,
+      "variants": [
+        {
+          "name": "Hấp sả / Steamed w. citronella",
+          "price": 170000,
+          "priceMin": null,
+          "priceMax": null,
+          "currency": "VND",
+          "confidence": null
+        },
+        {
+          "name": "Xào bơ cay / Fried w. butter",
+          "price": 170000,
+          "priceMin": null,
+          "priceMax": null,
+          "currency": "VND",
+          "confidence": null
+        }
+      ]
+    }
+  ]
+}

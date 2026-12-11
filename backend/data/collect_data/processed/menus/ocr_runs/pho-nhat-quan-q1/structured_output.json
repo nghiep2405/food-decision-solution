@@ -1,0 +1,106 @@
+{
+  "items": [
+    {
+      "dishName": "LU07. Kanpachi Shio Yaki",
+      "normalizedName": "LU07. Kanpachi Shio Yaki",
+      "category": null,
+      "description": "Cá Cam Nướng muối tỏi",
+      "confidence": null,
+      "variants": [
+        {
+          "name": "Mặc định",
+          "price": 55000,
+          "priceMin": null,
+          "priceMax": null,
+          "currency": "VND",
+          "confidence": null
+        }
+      ]
+    },
+    {
+      "dishName": "LU08. Kanpachi Terry Yaki",
+      "normalizedName": "LU08. Kanpachi Terry Yaki",
+      "category": null,
+      "description": "Cá Cam sốt Terry Nhật",
+      "confidence": null,
+      "variants": [
+        {
+          "name": "Mặc định",
+          "price": 60000,
+          "priceMin": null,
+          "priceMax": null,
+          "currency": "VND",
+          "confidence": null
+        }
+      ]
+    },
+    {
+      "dishName": "LU09. Saba Shio Yaki",
+      "normalizedName": "LU09. Saba Shio Yaki",
+      "category": null,
+      "description": "Cá Saba nướng muối tỏi",
+      "confidence": null,
+      "variants": [
+        {
+          "name": "Mặc định",
+          "price": 55000,
+          "priceMin": null,
+          "priceMax": null,
+          "currency": "VND",
+          "confidence": null
+        }
+      ]
+    },
+    {
+      "dishName": "LU10. Saba Terry Yaki",
+      "normalizedName": "LU10. Saba Terry Yaki",
+      "category": null,
+      "description": "Cá Saba sốt terry Nhật",
+      "confidence": null,
+      "variants": [
+        {
+          "name": "Mặc định",
+          "price": 60000,
+          "priceMin": null,
+          "priceMax": null,
+          "currency": "VND",
+          "confidence": null
+        }
+      ]
+    },
+    {
+      "dishName": "LU11. Saikoro Steak",
+      "normalizedName": "LU11. Saikoro Steak",
+      "category": null,
+      "description": "Bò áp chảo rượu vang",
+      "confidence": null,
+      "variants": [
+        {
+          "name": "Mặc định",
+          "price": 75000,
+          "priceMin": null,
+          "priceMax": null,
+          "currency": "VND",
+          "confidence": null
+        }
+      ]
+    },
+    {
+      "dishName": "LU12. Onigiri-Udon",
+      "normalizedName": "LU12. Onigiri-Udon",
+      "category": null,
+      "description": "Cơm nắm cá hồi & mì Nhật",
+      "confidence": null,
+      "variants": [
+        {
+          "name": "Mặc định",
+          "price": 85000,
+          "priceMin": null,
+          "priceMax": null,
+          "currency": "VND",
+          "confidence": null
+        }
+      ]
+    }
+  ]
+}

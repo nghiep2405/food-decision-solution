@@ -1,0 +1,14 @@
+{
+  "restaurant_id": "com-ga-tam-ky-hong-nga-q1",
+  "asset_path": "raw/menu-assets/district-1/com-ga-tam-ky-hong-nga-q1__2026-12-10__01.png",
+  "asset_sha256": "7de54f8fc8be2cd48d0e333c8bb06ede90e9797274eba5996f8dbd2a633d1f09",
+  "submitted_asset_path": "processed/menu_assets_for_ocr/com-ga-tam-ky-hong-nga-q1__visual-full.jpg",
+  "submitted_asset_sha256": "8ca0104716e4e1453ec145e12c47d263063819f2ef0e42f5da6028f5914b04e1",
+  "preprocessing": "full-image JPEG quality 85; maximum 1600x1600; no crop",
+  "method": "visual-full",
+  "model": "Qwen-27B",
+  "prompt_version": "visual-v1-representative-max6",
+  "run_at": "2026-12-10T13:29:03.899447+00:00",
+  "latency_ms": 56180.22,
+  "status": "success"
+}

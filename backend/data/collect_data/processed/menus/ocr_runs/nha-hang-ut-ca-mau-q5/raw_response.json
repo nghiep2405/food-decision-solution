@@ -1,0 +1,31 @@
+{
+  "id": "chatcmpl-afb9c38f89f60f0e",
+  "created": 1796909183,
+  "model": "Qwen-27B",
+  "object": "chat.completion",
+  "system_fingerprint": "vllm-0.28.0-tp2-ef742475",
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "{\n  \"items\": [\n    {\n      \"dishName\": \"SÒ DIỆP NHẬT /Scallop\",\n      \"normalizedName\": \"Sò điệp Nhật\",\n      \"category\": null,\n      \"description\": null,\n      \"confidence\": null,\n      \"variants\": [\n        {\n          \"name\": \"Đút lò phô mai / Grilled w. cheese\",\n          \"price\": 48000,\n          \"priceMin\": null,\n          \"priceMax\": null,\n          \"currency\": \"VND\",\n          \"confidence\": null\n        },\n        {\n          \"name\": \"Nướng mỡ hành / Grilled w. scallion oil\",\n          \"price\": 48000,\n          \"priceMin\": null,\n          \"priceMax\": null,\n          \"currency\": \"VND\",\n          \"confidence\": null\n        }\n      ]\n    },\n    {\n      \"dishName\": \"ỐC BULOT /Waved whelk\",\n      \"normalizedName\": \"Ốc Bulot\",\n      \"category\": null,\n      \"description\": null,\n      \"confidence\": null,\n      \"variants\": [\n        {\n          \"name\": \"Hấp sả / Steamed w. citronella\",\n          \"price\": 170000,\n          \"priceMin\": null,\n          \"priceMax\": null,\n          \"currency\": \"VND\",\n          \"confidence\": null\n        },\n        {\n          \"name\": \"Xào bơ cay / Fried w. butter\",\n          \"price\": 170000,\n          \"priceMin\": null,\n          \"priceMax\": null,\n          \"currency\": \"VND\",\n          \"confidence\": null\n        }\n      ]\n    }\n  ]\n}",
+        "role": "assistant",
+        "provider_specific_fields": {
+          "reasoning": null,
+          "refusal": null
+        }
+      },
+      "provider_specific_fields": {
+        "token_ids": null,
+        "routed_experts": null,
+        "stop_reason": null
+      }
+    }
+  ],
+  "usage": {
+    "completion_tokens": 416,
+    "prompt_tokens": 712,
+    "total_tokens": 1128
+  }
+}

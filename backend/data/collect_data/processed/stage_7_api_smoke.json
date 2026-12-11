@@ -1,0 +1,66 @@
+{
+  "valid": true,
+  "execution_mode": "offline_route_service_smoke_with_controlled_fallback",
+  "external_network_calls": 0,
+  "seed_counts": {
+    "restaurants": 20,
+    "menus": 20,
+    "reviews": 360
+  },
+  "checks": {
+    "required_api_paths_registered": true,
+    "admin_restaurant_count": true,
+    "all_restaurants_have_active_menu": true,
+    "q1_menu_non_empty": true,
+    "q5_menu_non_empty": true,
+    "q1_review_count": true,
+    "q5_review_count": true,
+    "review_analysis_suspicious": true,
+    "direct_result_non_empty": true,
+    "direct_budget_summary_present": true,
+    "recommendation_result_non_empty": true,
+    "direct_fallback_is_controlled": true,
+    "recommendation_fallback_is_controlled": true
+  },
+  "evidence": {
+    "registered_path_count": 16,
+    "admin_restaurant_count": 20,
+    "q1_menu_item_count": 7,
+    "q5_menu_item_count": 7,
+    "q1_review_counts": {
+      "positive": 5,
+      "negative": 5,
+      "neutral": 3,
+      "suspicious": 8,
+      "total": 18
+    },
+    "q5_review_counts": {
+      "positive": 4,
+      "negative": 5,
+      "neutral": 3,
+      "suspicious": 9,
+      "total": 18
+    },
+    "review_status": "potentially_suspicious",
+    "review_signal_counts": {
+      "textSimilarity": 3,
+      "metadataAnomaly": 8
+    },
+    "direct_result_count": 1,
+    "direct_top_restaurant_id": "banh-mi-huynh-hoa-q1",
+    "direct_top_budget_summary": {
+      "estimatedTotalMin": 76000,
+      "estimatedTotalMax": 156000,
+      "costPerPersonMin": 38000,
+      "costPerPersonMax": 78000,
+      "budgetDifferenceMin": 144000,
+      "budgetDifferenceMax": 224000,
+      "completeness": "complete",
+      "warnings": []
+    },
+    "direct_fallback_reason": "AI API credentials (AI_API_BASE_URL / AI_API_KEY) are not configured.",
+    "recommendation_result_count": 17,
+    "recommendation_top_restaurant_id": "baoz-dimsum-q5",
+    "recommendation_fallback_reason": "AI API credentials (AI_API_BASE_URL / AI_API_KEY) are not configured."
+  }
+}

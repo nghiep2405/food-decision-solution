@@ -1,0 +1,115 @@
+{
+  "restaurantId": "pizza-4p-s-thu-khoa-huan-q1",
+  "menuVersionId": "menu-pizza-4p-s-thu-khoa-huan-q1-2026-12-10-v1",
+  "sourceType": "ocr_visual",
+  "updatedAt": null,
+  "confidence": null,
+  "verificationStatus": "unverified",
+  "items": [
+    {
+      "id": "8ce34a5e-8f04-4480-9312-00b658495134",
+      "category": "Vegetarian Pizza",
+      "name": "4 Mushroom",
+      "normalizedName": "4 Mushroom",
+      "description": "4 loại nấm",
+      "availability": "unknown",
+      "confidence": 1.0,
+      "verificationStatus": "unverified",
+      "variants": [
+        {
+          "id": "a8215ff9-a7f2-4ce8-84a6-37a6992fc7f2",
+          "name": "Mặc định",
+          "price": 198000,
+          "priceRange": null,
+          "currency": "VND",
+          "confidence": 1.0,
+          "verificationStatus": "unverified"
+        }
+      ]
+    },
+    {
+      "id": "72392bda-e91c-4bea-82bd-b677df1011a1",
+      "category": "Vegetarian Pizza",
+      "name": "Kale with House-made Lemon Ricotta with olive and caper sauce",
+      "normalizedName": "Kale with House-made Lemon Ricotta with olive and caper sauce",
+      "description": "Rau cải xoăn kèm phô mai ricotta chanh nhà làm với ô liu và nước sốt hoa",
+      "availability": "unknown",
+      "confidence": 1.0,
+      "verificationStatus": "unverified",
+      "variants": [
+        {
+          "id": "96309a5a-afbe-4a43-8c84-82e92522213c",
+          "name": "Mặc định",
+          "price": 188000,
+          "priceRange": null,
+          "currency": "VND",
+          "confidence": 1.0,
+          "verificationStatus": "unverified"
+        }
+      ]
+    },
+    {
+      "id": "6eab20ea-e57e-4ba7-aa76-cfd72c7e69fc",
+      "category": "Vegetarian Pizza",
+      "name": "Zucchini Basil with House-made Lactic Cheese",
+      "normalizedName": "Zucchini Basil with House-made Lactic Cheese",
+      "description": "Xốt bí ngồi quốc tây với phô mai Lactic nhà làm",
+      "availability": "unknown",
+      "confidence": 1.0,
+      "verificationStatus": "unverified",
+      "variants": [
+        {
+          "id": "066a160f-7750-49b1-8a41-f1a31ba4b8e4",
+          "name": "Mặc định",
+          "price": 188000,
+          "priceRange": null,
+          "currency": "VND",
+          "confidence": 0.9,
+          "verificationStatus": "unverified"
+        }
+      ]
+    },
+    {
+      "id": "3b070fef-b150-46f7-81ea-d1c1dcd72b4b",
+      "category": "Vegetarian Pizza",
+      "name": "Eggplant Margherita",
+      "normalizedName": "Eggplant Margherita",
+      "description": "Margherita cà tím nướng",
+      "availability": "unknown",
+      "confidence": 1.0,
+      "verificationStatus": "unverified",
+      "variants": [
+        {
+          "id": "1bd6e31b-25c3-45e6-be7c-94ace78e0a33",
+          "name": "Mặc định",
+          "price": 198000,
+          "priceRange": null,
+          "currency": "VND",
+          "confidence": 1.0,
+          "verificationStatus": "unverified"
+        }
+      ]
+    },
+    {
+      "id": "2cbc2829-f073-49ee-a468-6322db391562",
+      "category": "Vegetarian Pizza",
+      "name": "Margherita",
+      "normalizedName": "Margherita",
+      "description": null,
+      "availability": "unknown",
+      "confidence": 1.0,
+      "verificationStatus": "unverified",
+      "variants": [
+        {
+          "id": "d15751be-1d97-4269-a5bf-75e22a1fc957",
+          "name": "Mặc định",
+          "price": 160000,
+          "priceRange": null,
+          "currency": "VND",
+          "confidence": 1.0,
+          "verificationStatus": "unverified"
+        }
+      ]
+    }
+  ]
+}

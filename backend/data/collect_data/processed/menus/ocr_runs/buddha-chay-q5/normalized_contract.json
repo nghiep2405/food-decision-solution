@@ -1,0 +1,220 @@
+{
+  "restaurantId": "buddha-chay-q5",
+  "menuVersionId": "menu-buddha-chay-q5-2026-12-10-v1",
+  "sourceType": "ocr_visual",
+  "updatedAt": null,
+  "confidence": null,
+  "verificationStatus": "unverified",
+  "items": [
+    {
+      "id": "fad546f2-86f6-4618-9159-69bc836991ef",
+      "category": "Cơm chiên",
+      "name": "Cơm chiên nấm chả bông",
+      "normalizedName": "com chien nam cha bong",
+      "description": "Vegan floss, shiitake mushroom",
+      "availability": "unknown",
+      "confidence": 0.95,
+      "verificationStatus": "unverified",
+      "variants": [
+        {
+          "id": "ab545000-bdb6-457e-9f76-4ca79a8ef6c7",
+          "name": "Mặc định",
+          "price": 80000,
+          "priceRange": null,
+          "currency": "VND",
+          "confidence": 0.95,
+          "verificationStatus": "unverified"
+        }
+      ]
+    },
+    {
+      "id": "f6bd144f-4577-430a-8620-276c8ac8f225",
+      "category": "Cơm chiên",
+      "name": "Cơm chiên hạt sen",
+      "normalizedName": "com chien hat sen",
+      "description": "Lotus seeds, red bell chilli",
+      "availability": "unknown",
+      "confidence": 0.95,
+      "verificationStatus": "unverified",
+      "variants": [
+        {
+          "id": "7874fcbf-32fa-4bf3-b845-22695152b991",
+          "name": "Mặc định",
+          "price": 80000,
+          "priceRange": null,
+          "currency": "VND",
+          "confidence": 0.95,
+          "verificationStatus": "unverified"
+        }
+      ]
+    },
+    {
+      "id": "71baa9fb-3c41-4166-85ab-6bf49b40d120",
+      "category": "Cơm chiên",
+      "name": "Cơm chiên ngũ sắc",
+      "normalizedName": "com chien ngu sac",
+      "description": "Red bell chilli, peas",
+      "availability": "unknown",
+      "confidence": 0.95,
+      "verificationStatus": "unverified",
+      "variants": [
+        {
+          "id": "b5e66825-5c7d-4f93-b48a-38047dad1563",
+          "name": "Mặc định",
+          "price": 80000,
+          "priceRange": null,
+          "currency": "VND",
+          "confidence": 0.95,
+          "verificationStatus": "unverified"
+        }
+      ]
+    },
+    {
+      "id": "6c534f98-e056-4885-9310-204d8dc3dcc3",
+      "category": "Cơm chiên",
+      "name": "Cơm chiên sốt cà ri",
+      "normalizedName": "com chien sot ca ri",
+      "description": "Vegan rolls, wood ear mushroom, curry sauce",
+      "availability": "unknown",
+      "confidence": 0.95,
+      "verificationStatus": "unverified",
+      "variants": [
+        {
+          "id": "fc68a313-9f0c-4484-992a-059e02f43dd2",
+          "name": "Mặc định",
+          "price": 80000,
+          "priceRange": null,
+          "currency": "VND",
+          "confidence": 0.95,
+          "verificationStatus": "unverified"
+        }
+      ]
+    },
+    {
+      "id": "35fc4bda-eac4-4143-b33d-574b7ca1afc9",
+      "category": "Cơm chiên",
+      "name": "Cơm chiên kiểu Thái",
+      "normalizedName": "com chien kieu thai",
+      "description": "Red bell chilli, chilli",
+      "availability": "unknown",
+      "confidence": 0.95,
+      "verificationStatus": "unverified",
+      "variants": [
+        {
+          "id": "e697dd47-b5bd-4690-b8d4-07b2b501cf46",
+          "name": "Mặc định",
+          "price": 80000,
+          "priceRange": null,
+          "currency": "VND",
+          "confidence": 0.95,
+          "verificationStatus": "unverified"
+        }
+      ]
+    },
+    {
+      "id": "db551937-2367-44b0-8a44-264bad45d080",
+      "category": "Cơm chiên",
+      "name": "Cơm chiên thơm",
+      "normalizedName": "com chien thom",
+      "description": "Sliced pineapple, red bell chilli",
+      "availability": "unknown",
+      "confidence": 0.95,
+      "verificationStatus": "unverified",
+      "variants": [
+        {
+          "id": "8357a998-cb77-4217-935f-19758268cd1d",
+          "name": "Mặc định",
+          "price": 80000,
+          "priceRange": null,
+          "currency": "VND",
+          "confidence": 0.95,
+          "verificationStatus": "unverified"
+        }
+      ]
+    },
+    {
+      "id": "b440718a-dc43-496e-83d1-ad3d8a663f95",
+      "category": "Cơm chiên",
+      "name": "Cơm chiên lá cẩm",
+      "normalizedName": "com chien la cam",
+      "description": "Indian basmati long grain rice, green beans, corn kernels, marigold color",
+      "availability": "unknown",
+      "confidence": 0.95,
+      "verificationStatus": "unverified",
+      "variants": [
+        {
+          "id": "328d6338-1909-4101-8fa6-7ebe5fdd9cc5",
+          "name": "Mặc định",
+          "price": 95000,
+          "priceRange": null,
+          "currency": "VND",
+          "confidence": 0.95,
+          "verificationStatus": "unverified"
+        }
+      ]
+    },
+    {
+      "id": "eaadedf8-a3bc-4a1e-a1a8-795f60acbbb3",
+      "category": "Cơm chiên",
+      "name": "Cơm cháy sốt nấm",
+      "normalizedName": "com chay sot nam",
+      "description": "Sorghed rice, mushroom",
+      "availability": "unknown",
+      "confidence": 0.95,
+      "verificationStatus": "unverified",
+      "variants": [
+        {
+          "id": "708f9b10-f2c4-4db2-9c38-54f39974a6a5",
+          "name": "Mặc định",
+          "price": 95000,
+          "priceRange": null,
+          "currency": "VND",
+          "confidence": 0.95,
+          "verificationStatus": "unverified"
+        }
+      ]
+    },
+    {
+      "id": "35acfca4-741b-4919-a893-b2a8b5aee5fa",
+      "category": "Cơm chiên",
+      "name": "Cơm cuốn sushi",
+      "normalizedName": "com cuon sushi",
+      "description": "Carrot, vegan rolls, majonise sauce",
+      "availability": "unknown",
+      "confidence": 0.95,
+      "verificationStatus": "unverified",
+      "variants": [
+        {
+          "id": "43b598e9-62cf-48e9-9632-5abc2b04bc94",
+          "name": "Mặc định",
+          "price": 95000,
+          "priceRange": null,
+          "currency": "VND",
+          "confidence": 0.95,
+          "verificationStatus": "unverified"
+        }
+      ]
+    },
+    {
+      "id": "af81c486-8656-4457-8150-b56094e02c5c",
+      "category": "Cơm trắng",
+      "name": "Cơm trắng (thố)",
+      "normalizedName": "com trang tho",
+      "description": null,
+      "availability": "unknown",
+      "confidence": 0.95,
+      "verificationStatus": "unverified",
+      "variants": [
+        {
+          "id": "cace69bb-9b2e-4baa-812c-982060ccd715",
+          "name": "Mặc định",
+          "price": 25000,
+          "priceRange": null,
+          "currency": "VND",
+          "confidence": 0.95,
+          "verificationStatus": "unverified"
+        }
+      ]
+    }
+  ]
+}

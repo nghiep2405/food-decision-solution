@@ -1,0 +1,877 @@
+﻿external_id,name,amenity,district,ward,address_line,latitude,longitude,cuisine,opening_hours,phone,official_url,osm_url,source_updated_at
+node/14292088306,115,fast_food,Quận 1,,115 Trần Khắc Chân,10.7953457,106.6907258,juice,,,,https://www.openstreetmap.org/node/14292088306,2026-10-17T04:23:41Z
+node/10649373448,18 BEER CLUB,restaurant,Quận 1,,18 Thủ Khoa Huân,10.7736329,106.6974832,vietnamese;coffee_shop,Mo-Su 17:00-4:00,+84 88 816 18 20,https://www.facebook.com/Eighteen.beerclub/,https://www.openstreetmap.org/node/10649373448,2023-02-18T01:48:21Z
+node/13100412057,21 Grams Chay,restaurant,Quận 1,,42 Nguyễn Huệ,10.7740948,106.7042586,vietnamese;asian,Mo-Su 10:00-22:00,0933 554 966,,https://www.openstreetmap.org/node/13100412057,2025-10-20T13:02:14Z
+node/2126941304,5KU Station,restaurant,Quận 1,,,10.7794464,106.7042294,grill,,,,https://www.openstreetmap.org/node/2126941304,2025-04-11T13:28:02Z
+node/12528272901,A Mà Kitchen Cong Quynh,restaurant,Quận 1,,,10.766959,106.6875044,,,,,https://www.openstreetmap.org/node/12528272901,2025-01-24T02:08:54Z
+node/13667047001,A Taste of Saigon,restaurant,Quận 1,,42 Tôn Thất Thiệp,10.773828,106.7021715,,,,,https://www.openstreetmap.org/node/13667047001,2026-03-21T14:53:36Z
+node/12344378620,Agave - Mexican Bistro,restaurant,Quận 1,,,10.7693499,106.7030191,,,,,https://www.openstreetmap.org/node/12344378620,2024-11-15T17:52:53Z
+node/12480650902,AKUNA Restaurant,restaurant,Quận 1,,"3C, Level 9",10.7797574,106.7073433,fine_dining,,,,https://www.openstreetmap.org/node/12480650902,2025-01-07T15:18:21Z
+node/12404630144,Al Sham,restaurant,Quận 1,,,10.7618912,106.6961881,,,,,https://www.openstreetmap.org/node/12404630144,2024-12-08T12:13:02Z
+way/1489501123,Allez Boo,fast_food,Quận 1,,197 Phạm Ngũ Lão,10.7685184,106.6932062,,,,,https://www.openstreetmap.org/way/1489501123,2026-03-16T15:38:10Z
+node/11738708869,Amigo Grill - Farewell dinner,restaurant,Quận 1,,,10.7729783,106.7045114,,,,,https://www.openstreetmap.org/node/11738708869,2024-04-15T01:46:23Z
+node/4585727871,Amitaba Cafe - Ẩm Thực Chay,restaurant,Quận 1,,180 Nguyen Duy Duong,10.7650602,106.6975009,vietnamese,"Mo-Su 06:00-14:00,16:00-21:30",+84 90 254 60 63,,https://www.openstreetmap.org/node/4585727871,2025-09-18T12:13:37Z
+node/11430454847,Anh Đào - Bánh Cuốn (20k),restaurant,Quận 1,,,10.764137,106.6960108,,,,,https://www.openstreetmap.org/node/11430454847,2023-12-19T05:25:29Z
+node/14287669488,Aniki,restaurant,Quận 1,,112 Trần Khắc Chân,10.7950881,106.6909592,japanese,10:00-22:00,,,https://www.openstreetmap.org/node/14287669488,2026-10-18T18:05:06Z
+node/13609184534,Atithi Indian Vegetarian,restaurant,Quận 1,,,10.771926,106.6940388,indian,Mo-Su 09:00-23:30,+84908869931,,https://www.openstreetmap.org/node/13609184534,2026-03-01T11:35:29Z
+node/12293737569,Atlantis Restaurant,restaurant,Quận 1,,31 Ðề Thám,10.7633263,106.6957869,vietnamese;pizza;sandwich;asian,24/7,84 91 356 65 31,https://happycorp.com.vn/,https://www.openstreetmap.org/node/12293737569,2026-05-13T13:42:43Z
+node/11909342969,Ba Xa Ch,restaurant,Quận 1,,178/4 Đường Pasteur,10.7785214,106.6986733,coffee_shop;regional;tea,Mo-Su 09:00-22:00,0899519915,https://chaybaxa.com/,https://www.openstreetmap.org/node/11909342969,2024-05-21T11:47:20Z
+node/13373758649,Bahn Mi 611,restaurant,Quận 1,,,10.7667125,106.6904605,,,,,https://www.openstreetmap.org/node/13373758649,2025-12-13T11:41:23Z
+node/9921308667,Bahn Mi Chim Chay,fast_food,Quận 1,,,10.7709754,106.6871085,,,,,https://www.openstreetmap.org/node/9921308667,2022-07-30T18:14:03Z
+node/13042675548,Bami Cô Xíu,fast_food,Quận 1,,,10.7628719,106.6924217,vietnamese,,,,https://www.openstreetmap.org/node/13042675548,2025-08-02T09:35:41Z
+node/13646640001,Banh mi 10k,fast_food,Quận 1,,77a Bùi Thị Xuân,10.7687619,106.6874473,,Mo-Su 06:00-21:00,,,https://www.openstreetmap.org/node/13646640001,2026-04-24T03:42:53Z
+node/12799857411,Banh Mi Grandma Lu's,restaurant,Quận 1,,,10.7800565,106.7038072,vietnamese,,,,https://www.openstreetmap.org/node/12799857411,2025-04-30T08:10:36Z
+node/11758037569,Banh mi que,fast_food,Quận 1,,,10.7890002,106.7037161,,,,,https://www.openstreetmap.org/node/11758037569,2025-05-31T10:01:41Z
+node/10813883806,BanhMi 362,restaurant,Quận 1,,,10.7838673,106.6971695,,,,,https://www.openstreetmap.org/node/10813883806,2024-01-19T14:51:14Z
+node/12630090786,Be An Bistro,restaurant,Quận 1,,,10.7733669,106.7038328,vietnamese;international,Mo-Su 10:00-21:30,+842839150098,,https://www.openstreetmap.org/node/12630090786,2025-03-02T11:21:47Z
+node/12357888665,Be An Vegetarian Cafe,restaurant,Quận 1,,,10.784408,106.6977612,vietnamese,Mo-Su 10:00-21:30,+842873093899,,https://www.openstreetmap.org/node/12357888665,2026-05-05T12:13:30Z
+node/9587486345,Beefsteak Hai Con Bò - Nguyễn Cư Trinh,restaurant,Quận 1,,,10.7637701,106.6901925,,,,,https://www.openstreetmap.org/node/9587486345,2022-03-18T10:18:59Z
+node/13523629182,Beer garden - Taste of India,restaurant,Quận 1,,,10.791194,106.6950547,,,,,https://www.openstreetmap.org/node/13523629182,2026-02-04T08:23:04Z
+node/13361117501,Belgo Nguyễn Văn Thủ - Belgian Craft Beer & Restaurant,restaurant,Quận 1,,159A Nguyễn Văn Thủ,10.7887704,106.697965,,,,,https://www.openstreetmap.org/node/13361117501,2025-12-08T09:32:59Z
+node/12568306801,Beo Oi! - Mon Ngon Ha Noi,restaurant,Quận 1,,,10.7852678,106.7011105,,,,,https://www.openstreetmap.org/node/12568306801,2025-02-08T13:34:33Z
+node/10694753745,Bep Me In,restaurant,Quận 1,,,10.7675414,106.698786,,Mo-Su 10:30-22:30,,,https://www.openstreetmap.org/node/10694753745,2023-02-26T12:57:35Z
+node/13787711101,Bombay Bites,restaurant,Quận 1,,31 Bùi Viện,10.7672491,106.6936396,indian,Mo-Su 15:00-03:00,+84948698765,,https://www.openstreetmap.org/node/13787711101,2026-05-02T18:18:34Z
+node/10736286030,Bon's vegan,restaurant,Quận 1,,127 Hàm Nghi,10.7707914,106.7003549,,,,,https://www.openstreetmap.org/node/10736286030,2024-10-03T11:46:28Z
+node/12545830801,Bon’s Vegan Bistro,restaurant,Quận 1,,,10.7703408,106.7020296,vietnamese;international,,,,https://www.openstreetmap.org/node/12545830801,2026-01-01T13:04:54Z
+node/6160638085,Brick & Barrel,restaurant,Quận 1,,171 Calmette,10.769485,106.6979082,spanish;tapas,Mo-Su 10:00-00:00,,,https://www.openstreetmap.org/node/6160638085,2023-01-09T10:06:52Z
+node/13303889782,Burger King,fast_food,Quận 1,,,10.7683548,106.6926343,burger,,,,https://www.openstreetmap.org/node/13303889782,2025-11-14T09:10:38Z
+node/6315288819,Burger King,fast_food,Quận 1,,,10.768326,106.6925979,burger,,,,https://www.openstreetmap.org/node/6315288819,2025-11-14T09:10:38Z
+node/5346289222,Bánh Canh Cua 87,restaurant,Quận 1,,87 Trần Khắc Chân,10.7948614,106.6908093,vietnamese;noodle;seafood,11:00-20:00,+84-0768-950-878,,https://www.openstreetmap.org/node/5346289222,2026-10-18T07:46:09Z
+node/12767970949,Bánh Canh Ghẹ Hẻm Mát,restaurant,Quận 1,,89/3 Hẻm 89 Nguyễn Trãi,10.7697455,106.6916041,vietnamese,"Mo-Fr,Su 10:00-21:00",,,https://www.openstreetmap.org/node/12767970949,2025-08-12T11:24:31Z
+node/1274090545,Bánh Canh Hoàng Ty,restaurant,Quận 1,,,10.7917311,106.6915979,regional,,,,https://www.openstreetmap.org/node/1274090545,2022-04-28T03:18:06Z
+node/4835913121,Bánh Canh Trảng Bàng Cô Ba,restaurant,Quận 1,,269 - 271 Hoàng Sa,10.7963491,106.6859114,fine_dining;breakfast;deli;diner;asian,Mo-Su 07:00-22:00,38481648,,https://www.openstreetmap.org/node/4835913121,2022-04-27T06:57:47Z
+node/6952929685,Bánh Cuốn Hồng Hạnh,restaurant,Quận 1,,17A Đường Nguyễn Thị Minh Khai,10.7854466,106.7003797,,,,,https://www.openstreetmap.org/node/6952929685,2022-05-09T07:40:23Z
+node/14292242099,Bánh Cuốn Nóng Hà Nội,restaurant,Quận 1,,12B Trần Khắc Chân,10.7925431,106.6913865,vietnamese,,+84-0946-673-135,,https://www.openstreetmap.org/node/14292242099,2026-10-18T08:56:01Z
+node/12878285648,Bánh Cuốn Nóng Hào Hoa,restaurant,Quận 1,,177/1 Hẻm 177 Lý Tự Trọng,10.7730605,106.6963254,vietnamese,,,,https://www.openstreetmap.org/node/12878285648,2025-06-01T05:33:18Z
+node/6652322685,Bánh Cuốn Thanh Trì Phương,restaurant,Quận 1,,Chu Mạnh Trinh,10.7823573,106.7039723,,,,,https://www.openstreetmap.org/node/6652322685,2022-05-09T07:40:23Z
+node/13075412253,Bánh Cuốn Tây Hồ 127,restaurant,Quận 1,,127 Đinh Tiên Hoàng,10.7907465,106.696988,vietnamese,Mo-Su 05:30-21:30,+84777749669,,https://www.openstreetmap.org/node/13075412253,2026-06-03T05:29:35Z
+node/4637013389,Bánh Gạo Hàn Quốc & Đồ Uống,fast_food,Quận 1,,83 Đường Cô Giang,10.7636383,106.695587,,,,,https://www.openstreetmap.org/node/4637013389,2022-04-16T12:53:55Z
+node/13523396347,Bánh mì,fast_food,Quận 1,,,10.7863772,106.7017244,,,,,https://www.openstreetmap.org/node/13523396347,2026-02-04T05:51:22Z
+node/10586384828,Bánh mì Bà Huynh,fast_food,Quận 1,,185K Cống Quỳnh,10.7663251,106.6881865,vietnamese,,,,https://www.openstreetmap.org/node/10586384828,2025-03-30T07:17:41Z
+node/11782344769,Bánh Mì Bảy Hổ,restaurant,Quận 1,,,10.7903791,106.6966453,,,,,https://www.openstreetmap.org/node/11782344769,2024-04-03T08:16:57Z
+node/13340269808,Bánh Mì Chay XANH,restaurant,Quận 1,,,10.7714741,106.69207,,,,,https://www.openstreetmap.org/node/13340269808,2025-11-29T12:52:03Z
+node/10288742609,Bánh Mì Huynh Hoa,restaurant,Quận 1,,26 Đường Lê Thị Riêng,10.7714689,106.692371,sandwich;vietnamese,Mo-Su 11:00-21:00,+84 089 6698811,https://banhmihuynhhoa.vn/,https://www.openstreetmap.org/node/10288742609,2023-01-02T16:18:21Z
+node/1985346070,Bánh Mì The One,fast_food,Quận 1,,53G Nguyễn Du,10.779859,106.700914,,Mo-Su 06:30-17:00,,,https://www.openstreetmap.org/node/1985346070,2024-12-25T05:32:54Z
+node/11915761969,Bánh Mì Xanh – Trần Hưng Đạo,fast_food,Quận 1,,28 Trần Hưng Ðạo,10.7696661,106.6966121,sandwich,Mo-Su 06:00-22:00,0926195195,https://bangmixanh.com,https://www.openstreetmap.org/node/11915761969,2024-05-18T10:47:34Z
+node/3506699501,Bánh Xèo 46A,restaurant,Quận 1,,46A Đinh Công Tráng,10.7896047,106.6912995,vietnamese,,,,https://www.openstreetmap.org/node/3506699501,2022-04-28T03:18:06Z
+node/10291273209,Bò né Bà Nũi,restaurant,Quận 1,,Nguyễn Thái Bình,10.7684873,106.6988672,vietnamese,Mo-Su 07:00-22:00,,,https://www.openstreetmap.org/node/10291273209,2022-12-28T12:09:26Z
+node/2041380423,Bún Bò Huế Gia Hội,restaurant,Quận 1,,19 Trần Cao Vân,10.78415,106.6975046,vietnamese,,,,https://www.openstreetmap.org/node/2041380423,2022-04-25T07:54:52Z
+node/6699136385,Bún Bò Huế Đông Ba,restaurant,Quận 1,,,10.7743939,106.6953077,,,,,https://www.openstreetmap.org/node/6699136385,2022-05-10T02:23:09Z
+node/11515846167,Bún Chả Hà Nội 26,restaurant,Quận 1,,,10.7791805,106.7051631,,,,,https://www.openstreetmap.org/node/11515846167,2024-01-14T09:59:02Z
+node/7144702185,Bún Chả Hồ Gươm,restaurant,Quận 1,,,10.7724791,106.7039146,vietnamese,,,,https://www.openstreetmap.org/node/7144702185,2022-05-10T02:23:09Z
+node/6873083888,Bún Chả Que Tre Bà Bảy,restaurant,Quận 1,,,10.7689734,106.6993762,,,,,https://www.openstreetmap.org/node/6873083888,2022-05-09T07:40:23Z
+node/14286666951,Bún Mắm Miền Tây,restaurant,Quận 1,,,10.7953455,106.6909106,vietnamese;noodle,,,,https://www.openstreetmap.org/node/14286666951,2026-10-15T10:41:58Z
+node/3641715416,Bún Nước Chị Ba,restaurant,Quận 1,,195 Đường Cô Giang,10.7611535,106.6927466,Vietnamese_vermicelli_grilled_pork,,,,https://www.openstreetmap.org/node/3641715416,2022-04-17T00:46:17Z
+node/4810074523,Bún riêu Nguyễn Cảnh Chân,fast_food,Quận 1,,Đường Nguyễn Cảnh Chân,10.7580032,106.6888134,,Mo-Su 11:00-19:00,,,https://www.openstreetmap.org/node/4810074523,2019-09-12T21:55:21Z
+node/6141692745,Bún Thịt Nướng - Chị Tuyền,restaurant,Quận 1,,,10.7619455,106.6935584,vietnamese,,,,https://www.openstreetmap.org/node/6141692745,2022-04-17T00:46:17Z
+node/12533508180,Bún Thịt Nướng Chả Giò,fast_food,Quận 1,,Nguyễn Trung Trực,10.7734647,106.6995844,vietnamese,,,,https://www.openstreetmap.org/node/12533508180,2025-01-26T06:58:25Z
+node/5338832321,Bún thịt nướng Kiều Bảo,restaurant,Quận 1,,139 Đường Ðề Thám,10.7651333,106.6948075,vietnamese,Mo-Su 11:00-21:00,0939609556;+84782307001,,https://www.openstreetmap.org/node/5338832321,2025-07-06T14:39:27Z
+node/6315671610,bún đậu cầu gõ,restaurant,Quận 1,,,10.7677691,106.6886656,,,,,https://www.openstreetmap.org/node/6315671610,2022-05-10T02:23:09Z
+node/6197458386,Bún Đậu Nhà Làm Home Made,restaurant,Quận 1,,,10.7697154,106.6925751,,,,,https://www.openstreetmap.org/node/6197458386,2022-05-10T02:23:09Z
+node/11616168569,Bếp Mẹ Ỉn,restaurant,Quận 1,,136/9 Lê Thánh Tôn,10.7739049,106.6981873,regional,,,https://bepmein.com,https://www.openstreetmap.org/node/11616168569,2025-11-28T23:28:22Z
+node/13294837801,Bề Bề Nội - Hương Vị Hà Nội Xưa,restaurant,Quận 1,,63/5 Hẻm 63 Pasteur,10.7748387,106.7003476,vietnamese;63/5_pasteur;breakfast;lunch;noodle;crab;mantis_shrimp;bún_riêu;bề_bề;tôm_tít;tôm_tích;hà_nội_xưa;hanoi;hanoi_old_quarter;local_food;traditional_food,Mo-Su 06:00-15:00,+84 398 566 899,,https://www.openstreetmap.org/node/13294837801,2025-11-10T16:29:36Z
+node/14293382265,Bột Chiên Khoai Môn Cô Hiền Đakao,fast_food,Quận 1,,3 Đường Trương Hán Siêu,10.7915284,106.6966891,vietnamese,11:00-23:00,+84-0982-812-349,,https://www.openstreetmap.org/node/14293382265,2026-10-17T16:07:37Z
+node/5250125852,Carl's Jr.,fast_food,Quận 1,,,10.7775563,106.7017777,burger,10:00-21:30,,,https://www.openstreetmap.org/node/5250125852,2023-09-07T20:27:33Z
+node/13092457902,CELA Nhà Hàng Chay,restaurant,Quận 1,,,10.7890424,106.6970289,japanese,"Mo-Su 11:00-15:00,18:00-23:00",+84949080725,,https://www.openstreetmap.org/node/13092457902,2025-08-23T14:41:55Z
+node/13533560501,Chay Diệu My,restaurant,Quận 1,,61 Ðề Thám,10.7638908,106.6954529,vietnamese,,,,https://www.openstreetmap.org/node/13533560501,2026-08-01T10:03:30Z
+node/13401311300,Chay Garden,restaurant,Quận 1,,,10.7849714,106.6998924,vietnamese,"Mo-Su 11:00-14:00,18:00-21:00",,,https://www.openstreetmap.org/node/13401311300,2025-12-24T12:23:32Z
+node/4454814943,Chay Việt An,restaurant,Quận 1,,11 Trần Nhật Duật,10.7927434,106.6897471,vietnamese,"Mo-Su 09:00-14:00,17:00-21:30",,,https://www.openstreetmap.org/node/4454814943,2026-01-22T10:11:33Z
+node/4338055391,Chuck's Burgers,fast_food,Quận 1,,71 Đường Pasteur,10.7751229,106.7006493,burger;american,,,https://www.cburgers.com/,https://www.openstreetmap.org/node/4338055391,2023-10-04T22:51:51Z
+node/7810212986,Cháo Ếch Singapore,restaurant,Quận 1,,,10.7695678,106.6881981,,,,,https://www.openstreetmap.org/node/7810212986,2022-05-10T07:02:23Z
+node/4248300590,Chả Cá Lã Vọng,restaurant,Quận 1,,36 Tôn Thất Thiệp,10.773666,106.7025664,,,,,https://www.openstreetmap.org/node/4248300590,2022-05-10T07:02:23Z
+node/14288765994,Cuong Hair Studio,fast_food,Quận 1,,,10.7914256,106.688107,,,,,https://www.openstreetmap.org/node/14288765994,2026-10-16T06:30:38Z
+node/13039147360,Curry-licious,restaurant,Quận 1,,,10.776982,106.7038982,indian,,,,https://www.openstreetmap.org/node/13039147360,2025-07-31T11:20:34Z
+node/4738216221,Cà Phê Milestone,restaurant,Quận 1,,210B Nguyễn Khắc Nhu,10.7639372,106.6929265,vietnamese,,,,https://www.openstreetmap.org/node/4738216221,2022-04-16T12:53:55Z
+node/5983038307,Cà Phê Nhà Hàng Journeys Sandwich,restaurant,Quận 1,,21 Nguyễn Văn Tráng,10.7701374,106.6923417,sandwich,Mo-Su 07:00-22:00,+84939383985,https://www.journeyssandwichcafe.com/,https://www.openstreetmap.org/node/5983038307,2022-05-13T09:23:51Z
+node/5289048828,Cà Phê The Note,restaurant,Quận 1,,,10.765998,106.6911254,,,,,https://www.openstreetmap.org/node/5289048828,2022-04-16T09:22:08Z
+node/14295359221,Cô Nhựt,fast_food,Quận 1,,,10.7951004,106.6908969,vietnamese,09:00-13:00,,,https://www.openstreetmap.org/node/14295359221,2026-10-18T04:30:20Z
+node/7501164408,Căn tin,restaurant,Quận 1,,,10.7820571,106.7037068,,,,,https://www.openstreetmap.org/node/7501164408,2022-10-21T05:02:55Z
+node/11758037469,Căn Tin 37,restaurant,Quận 1,,,10.7793435,106.7023879,vietnamese,Mo-Su 06:00-19:30,+84867428911,,https://www.openstreetmap.org/node/11758037469,2024-12-25T11:49:58Z
+node/12450973763,Căn Tin Berlin,restaurant,Quận 1,,,10.7815505,106.7007624,,,,,https://www.openstreetmap.org/node/12450973763,2024-12-25T11:54:26Z
+way/1344951216,Căng Tin Văn Khoa,restaurant,Quận 1,,,10.785851,106.7033589,vietnamese,Mo-Fr 06:30-19:00,,,https://www.openstreetmap.org/way/1344951216,2024-12-23T05:44:57Z
+node/4369409590,Cơm Gà Tam Kỳ Hồng Nga,restaurant,Quận 1,,158A Bùi Thị Xuân,10.7685706,106.6871539,chicken,Mo-Su 07:00-22:00,0822212777,https://mobile.facebook.com/comgatamky.hongnga/,https://www.openstreetmap.org/node/4369409590,2026-10-13T17:11:48Z
+node/3235657592,Cơm Tấm Cali,restaurant,Quận 1,,,10.7882189,106.6916737,,,,,https://www.openstreetmap.org/node/3235657592,2017-02-07T14:50:15Z
+node/13447450401,Cơm tấm Nguyễn Văn Cừ,restaurant,Quận 1,,74 Nguyễn Văn Cừ,10.7568815,106.6852208,vietnamese,Mo-Su 07:00-15:00,,,https://www.openstreetmap.org/node/13447450401,2026-01-11T05:10:16Z
+node/12426253410,Cơm tấm Đề Thám / Giá He,restaurant,Quận 1,,Hẻm 269 Đề Thám,10.7684189,106.6932742,vietnamese,Mo-Su 08:00-03:00,,,https://www.openstreetmap.org/node/12426253410,2026-03-16T15:38:10Z
+node/13124835051,Cục Gạch Chay,restaurant,Quận 1,,,10.7907933,106.6918273,vietnamese,,,,https://www.openstreetmap.org/node/13124835051,2025-09-07T11:51:24Z
+node/4707519389,Cục Gạch Quán,restaurant,Quận 1,,10 Đường Ðặng Tất,10.7929997,106.6889296,,Mo-Su 09:00-23:30,+84 838 480 144,,https://www.openstreetmap.org/node/4707519389,2025-04-02T03:24:44Z
+node/4810067538,Cửa Hàng Bánh Mì 37,fast_food,Quận 1,,Đường Nguyễn Trãi,10.7707164,106.6926468,,Mo-Su 17:00-19:30,,,https://www.openstreetmap.org/node/4810067538,2022-05-09T07:53:01Z
+node/3367232973,Cửa Hàng Le Jardin,fast_food,Quận 1,,,10.7801823,106.7034301,french,,,,https://www.openstreetmap.org/node/3367232973,2022-05-16T04:53:17Z
+node/5500219823,Cửa Hàng Pizza,restaurant,Quận 1,,,10.7644192,106.6952576,,,,,https://www.openstreetmap.org/node/5500219823,2022-04-16T09:22:08Z
+node/2139904216,Cửa Hàng Pizza 4P's,restaurant,Quận 1,,8/15 Lê Thánh Tôn,10.7818475,106.705108,pizza,,0120 789 4444,https://pizza4ps.com/,https://www.openstreetmap.org/node/2139904216,2022-05-19T02:14:38Z
+node/6341024086,Cửa Hàng Pizza 4P's,restaurant,Quận 1,,8 Thủ Khoa Huân,10.7733638,106.6976762,italian;japanese,Mo-Sa 10:00-02:00; Su 10:00-23:00,+842836220500,https://pizza4ps.com/,https://www.openstreetmap.org/node/6341024086,2026-10-05T04:11:54Z
+node/4766870921,Cửa hàng Pizza Esspy,restaurant,Quận 1,,,10.7658354,106.6898055,,,,,https://www.openstreetmap.org/node/4766870921,2022-04-17T00:46:17Z
+node/11490091270,D'Nyonya,restaurant,Quận 1,,56 Đông Du,10.7764578,106.7049642,,,,,https://www.openstreetmap.org/node/11490091270,2024-01-05T02:35:37Z
+node/13305571011,Day By Day,restaurant,Quận 1,,,10.7691858,106.6933369,,,,,https://www.openstreetmap.org/node/13305571011,2025-11-15T01:39:50Z
+node/13767407801,DETROIT PIZZA,restaurant,Quận 1,,,10.765407,106.6901273,korean;pasta;pizza,,,detroitpizzavn,https://www.openstreetmap.org/node/13767407801,2026-10-03T07:28:10Z
+node/2186742614,Domino's,fast_food,Quận 1,,,10.7926127,106.6959584,pizza,,39393030,,https://www.openstreetmap.org/node/2186742614,2023-09-07T20:26:17Z
+node/14296831501,Domino's Pizza,fast_food,Quận 1,,,10.7917828,106.6897593,,,,,https://www.openstreetmap.org/node/14296831501,2026-10-18T15:03:38Z
+node/11243042924,Dynasty House,restaurant,Quận 1,,,10.7737014,106.7058682,chinese,,,,https://www.openstreetmap.org/node/11243042924,2023-10-06T08:21:10Z
+node/12878607001,Eddie's New York Deli & Diner,restaurant,Quận 1,,Pasteur,10.7751007,106.7006098,western;american,,+842822122389,https://eddiesdiner.vn,https://www.openstreetmap.org/node/12878607001,2026-05-10T11:02:06Z
+node/6639606385,Elgin,restaurant,Quận 1,,27 Mạc Đĩnh Chi,10.7848935,106.6992746,,,,,https://www.openstreetmap.org/node/6639606385,2025-06-03T12:58:03Z
+node/12609032448,Filthy Vegan,restaurant,Quận 1,,,10.7648395,106.6949177,english,,,,https://www.openstreetmap.org/node/12609032448,2025-02-22T05:24:09Z
+node/12652732639,Fingerprint Chay,restaurant,Quận 1,,2/1i1 Nguyễn Thị Minh Khai,10.7914564,106.7049406,regional,,+84 0357555063,,https://www.openstreetmap.org/node/12652732639,2025-03-11T17:55:22Z
+node/10586444881,Fritz,restaurant,Quận 1,,,10.7661583,106.6895948,german,,,,https://www.openstreetmap.org/node/10586444881,2023-01-27T10:54:32Z
+node/11515859480,Gamagol,restaurant,Quận 1,,,10.779387,106.7046164,,,,,https://www.openstreetmap.org/node/11515859480,2024-01-14T09:59:02Z
+node/9650745819,Gartenstadt Restaurant,restaurant,Quận 1,,34 Ðồng Khởi,10.774512,106.704844,german,,,https://www.facebook.com/GartenstadtRestaurant/,https://www.openstreetmap.org/node/9650745819,2024-04-20T18:04:12Z
+node/13307638196,Gateway of India,restaurant,Quận 1,,,10.7718658,106.6928274,indian,,,,https://www.openstreetmap.org/node/13307638196,2025-11-16T04:57:46Z
+node/12479882506,GIFUYA Japanese Izakaya Restaurant,restaurant,Quận 1,,8A/A7 Đường Thái Văn Lung,10.7798254,106.704975,japanese,,,,https://www.openstreetmap.org/node/12479882506,2025-01-07T06:16:01Z
+node/9587113802,Godmother Bake & Brunch,restaurant,Quận 1,,,10.7734268,106.7061646,,,,,https://www.openstreetmap.org/node/9587113802,2022-03-18T06:57:05Z
+node/14314909101,Gogi House,restaurant,Quận 1,,,10.7925156,106.6957548,korean,,,,https://www.openstreetmap.org/node/14314909101,2026-10-24T08:25:58Z
+node/13743230101,Gotcha Saigon,restaurant,Quận 1,,267 Ðề Thám,10.7683685,106.6933655,burger;hot_dog;kebab;sandwich,24/7,+84834336966,,https://www.openstreetmap.org/node/13743230101,2026-09-26T10:04:04Z
+node/14408628312,Greek Souvlaki Nha Trang,restaurant,Quận 1,,,10.7686563,106.6938078,greek,,,,https://www.openstreetmap.org/node/14408628312,2026-11-23T06:43:45Z
+node/9587489376,Gyu Shige Ngưu Phồn - Hồ Tùng Mậu,restaurant,Quận 1,,,10.7732946,106.7029288,,,,,https://www.openstreetmap.org/node/9587489376,2022-03-18T10:12:54Z
+node/5951681385,Gà Quay Kiểu Pháp - Picoti Rotisserie,fast_food,Quận 1,,134 Cống Quỳnh,10.7655072,106.6900295,french;american,,,,https://www.openstreetmap.org/node/5951681385,2022-04-16T12:53:55Z
+node/12455793301,Gà Ta,restaurant,Quận 1,,,10.7828737,106.7020511,vietnamese,,,,https://www.openstreetmap.org/node/12455793301,2024-12-27T12:28:20Z
+way/607428554,Gấc Restaurant,restaurant,Quận 1,,5 Công Trường Mê Linh,10.7755388,106.7051131,vietnamese,,,,https://www.openstreetmap.org/way/607428554,2023-03-03T23:41:06Z
+node/6315673301,Hai Nam Chicken Rice 海南雞飯,restaurant,Quận 1,,205 Đường Calmette,10.7698472,106.6976699,,,,,https://www.openstreetmap.org/node/6315673301,2025-07-14T04:39:57Z
+way/804926010,Hanayuki,restaurant,Quận 1,,,10.7823596,106.7058217,japanese,,,,https://www.openstreetmap.org/way/804926010,2020-05-17T15:07:33Z
+node/12478224982,Happy Place,restaurant,Quận 1,,4 Cao Bá Nhạ,10.7633275,106.690358,taiwanese,,+8496 499 23 37,https://happyplace.vn,https://www.openstreetmap.org/node/12478224982,2025-02-28T11:05:05Z
+node/12528272701,Hello Saigon,restaurant,Quận 1,,,10.7685456,106.6938887,vietnamese,,,,https://www.openstreetmap.org/node/12528272701,2025-08-03T13:22:30Z
+way/801950748,Highlands Bưu Điện Thành Phố,restaurant,Quận 1,,02 Công trường Công xã Paris,10.7800928,106.6995,coffee_shop,Mo-Su 07:00-23:00,+84 28 7101 0002,https://www.highlandscoffee.com.vn/,https://www.openstreetmap.org/way/801950748,2026-04-22T05:52:16Z
+node/12495343935,Hikari,restaurant,Quận 1,,,10.7842586,106.7056833,japanese,Mo-Su 08:30-20:30,,,https://www.openstreetmap.org/node/12495343935,2025-01-12T05:17:13Z
+node/13741909302,Hoang's Kitchen,restaurant,Quận 1,,,10.7671732,106.6906538,vietnamese,,,,https://www.openstreetmap.org/node/13741909302,2026-04-19T07:23:12Z
+node/12528272202,Hua Wu Lou,restaurant,Quận 1,,,10.7682637,106.6869868,,,,,https://www.openstreetmap.org/node/12528272202,2025-01-24T02:08:57Z
+node/5247170920,"Hum Vegetarian, Lounge & Restaurant",restaurant,Quận 1,,,10.7766892,106.7060794,,,,,https://www.openstreetmap.org/node/5247170920,2022-03-18T06:57:05Z
+node/13541335702,Hung Map,restaurant,Quận 1,,,10.7661348,106.6879562,,,,,https://www.openstreetmap.org/node/13541335702,2026-02-10T17:03:01Z
+node/11515859478,hà Hàng Tori Soba Mutahiro,restaurant,Quận 1,,,10.7793342,106.7054839,,,,,https://www.openstreetmap.org/node/11515859478,2024-01-14T09:59:02Z
+node/14286724598,Hồng Ký Mì Gia,restaurant,Quận 1,,16A Trần Quý Khoách,10.793591,106.6884558,chinese;noodle,,+84-0796-820-985,,https://www.openstreetmap.org/node/14286724598,2026-10-15T15:23:34Z
+node/14280377374,Hủ Tiêu Chay Mỹ Tho Chị Ba,restaurant,Quận 1,,,10.7670305,106.6852064,vietnamese,Mo-Su 07:30-20:00,+84907523436,,https://www.openstreetmap.org/node/14280377374,2026-10-13T12:43:07Z
+node/13518425140,Hủ tiếu nam vang Thành Đạt,restaurant,Quận 1,,,10.7891169,106.6987866,,,,,https://www.openstreetmap.org/node/13518425140,2026-02-02T02:50:18Z
+node/4535343791,Hủ Tiếu Sườn Né Đào,restaurant,Quận 1,,Hẻm 6 Cách Mạng Tháng Tám,10.7712573,106.6932163,,,,,https://www.openstreetmap.org/node/4535343791,2026-12-09T07:02:14Z
+node/7018371466,Hủ Tiếu Thành Đạt - Cô Bắc,restaurant,Quận 1,,34 Đường Cô Bắc,10.7657017,106.6956594,,,,,https://www.openstreetmap.org/node/7018371466,2022-03-18T10:18:59Z
+node/11515846158,ICHIBANYA,restaurant,Quận 1,,,10.7799782,106.704803,japanese,,,,https://www.openstreetmap.org/node/11515846158,2024-01-14T09:59:02Z
+node/12479852901,Ippudo,restaurant,Quận 1,,17/5 Đường Lê Thánh Tôn,10.7801872,106.7044591,ramen,,,,https://www.openstreetmap.org/node/12479852901,2025-04-28T11:07:36Z
+node/6681094687,Italiani's Pizza Han Thuyen,restaurant,Quận 1,,17 Hàn Thuyên,10.7788383,106.6981831,italian_pizza;pizza,Mon-Sun 11:00- 21:45,0909974992,https://italianis.vn/,https://www.openstreetmap.org/node/6681094687,2022-09-30T09:37:05Z
+node/13255356828,iVegan Supershop,restaurant,Quận 1,,29 Lê Anh Xuân,10.7716659,106.6951726,international,Mo-Su 08:30-22:00,,https://ivegansupershop.com/,https://www.openstreetmap.org/node/13255356828,2026-04-30T10:19:31Z
+node/12879120901,Jimmy's Pizza,restaurant,Quận 1,,Ðặng Thị Nhu,10.7690948,106.6970218,,,,,https://www.openstreetmap.org/node/12879120901,2026-07-17T09:12:01Z
+node/9587269855,Jumbo Seafood,restaurant,Quận 1,,,10.7734792,106.7060951,,,,,https://www.openstreetmap.org/node/9587269855,2022-03-18T08:27:35Z
+node/9587489388,Jumbo Seafood,restaurant,Quận 1,,,10.7733489,106.7062496,,,,,https://www.openstreetmap.org/node/9587489388,2022-03-18T10:12:54Z
+node/3197129248,KFC,fast_food,Quận 1,,,10.792697,106.6972888,fried_chicken,,,,https://www.openstreetmap.org/node/3197129248,2025-04-28T11:07:36Z
+node/3227787560,KFC,fast_food,Quận 1,,,10.7641045,106.6871413,fried_chicken,,,,https://www.openstreetmap.org/node/3227787560,2025-03-29T05:59:07Z
+node/729602660,KFC,fast_food,Quận 1,,Đường Nguyễn Thái Học,10.7669666,106.6962301,fried_chicken,09:30-22:00,,,https://www.openstreetmap.org/node/729602660,2025-03-29T05:59:07Z
+node/729602661,KFC,fast_food,Quận 1,,,10.780868,106.6982351,fried_chicken,,,,https://www.openstreetmap.org/node/729602661,2025-04-28T11:07:36Z
+node/729602693,KFC,fast_food,Quận 1,,,10.7702226,106.6938718,fried_chicken,,,,https://www.openstreetmap.org/node/729602693,2025-04-28T11:07:36Z
+node/6319115311,Khè - Food Garden,restaurant,Quận 1,,,10.7675628,106.6882248,,,,,https://www.openstreetmap.org/node/6319115311,2022-03-17T09:22:59Z
+node/7041928949,King BBQ Buffet,restaurant,Quận 1,,,10.7725419,106.7036929,,,,,https://www.openstreetmap.org/node/7041928949,2019-12-08T15:50:54Z
+node/11515846162,KOME,restaurant,Quận 1,,,10.7796159,106.7052237,japanese,,,,https://www.openstreetmap.org/node/11515846162,2024-01-14T09:59:02Z
+node/12558742575,Krishna,restaurant,Quận 1,,99 Đường Yersin,10.76849,106.696619,indian,,,,https://www.openstreetmap.org/node/12558742575,2025-02-05T12:13:39Z
+node/9587113813,Kyung Bok Gung Korean Restaurant,restaurant,Quận 1,,,10.7771854,106.7045606,,,,,https://www.openstreetmap.org/node/9587113813,2022-03-18T06:57:05Z
+node/12462831311,L'Entrecôte,restaurant,Quận 1,,,10.7753856,106.7041456,,,,,https://www.openstreetmap.org/node/12462831311,2024-12-30T11:12:44Z
+node/11662155913,Lau Nam Chay,restaurant,Quận 1,,,10.7924146,106.6945777,,Mo-Sa 09:30-21:30,,http://launamchayannhien.com,https://www.openstreetmap.org/node/11662155913,2026-09-13T20:42:34Z
+node/11260084937,Lẩu Hồng Kông Ông Sủi,restaurant,Quận 1,,,10.7686414,106.69044,,,0878 204 204,https://www.facebook.com/lauongsui,https://www.openstreetmap.org/node/11260084937,2023-10-13T13:40:24Z
+node/10721522827,Le Comptoir,restaurant,Quận 1,,,10.7742088,106.7058054,local,,,,https://www.openstreetmap.org/node/10721522827,2023-03-08T14:36:29Z
+node/13568617956,Like Cofee - Banh Mi,fast_food,Quận 1,,175 Phạm Ngũ Lão,10.7688614,106.6940175,,Mo-Su 06:30-00:00,+84 347744365,https://www.instagram.com/lifeandlike.sgn,https://www.openstreetmap.org/node/13568617956,2026-02-16T02:07:05Z
+node/12458713280,Lim Veggie Bistro,restaurant,Quận 1,,,10.7811487,106.706086,vietnamese,Mo-Su 09:00-21:00,+888507068,https://www.limveggie.com/,https://www.openstreetmap.org/node/12458713280,2026-08-23T04:46:12Z
+node/12528272803,Little Bodhi Tree Saigon,restaurant,Quận 1,,,10.7683986,106.6939643,,,,,https://www.openstreetmap.org/node/12528272803,2025-01-24T02:08:58Z
+node/12511736327,Liên Tỏa,restaurant,Quận 1,,,10.7850672,106.7004867,vietnamese,Mo-Su 10:00-21:00,+84903073823,,https://www.openstreetmap.org/node/12511736327,2025-01-18T05:15:00Z
+node/729602639,Lotteria,fast_food,Quận 1,,,10.780071,106.7039377,burger,,,,https://www.openstreetmap.org/node/729602639,2022-05-16T04:01:26Z
+node/729602676,Lotteria,fast_food,Quận 1,,,10.7806494,106.6984325,burger,,,,https://www.openstreetmap.org/node/729602676,2023-03-07T10:03:09Z
+node/729602695,Lotteria,fast_food,Quận 1,,,10.7917715,106.6913899,burger,,,,https://www.openstreetmap.org/node/729602695,2022-04-28T02:31:17Z
+node/729602707,Lotteria,fast_food,Quận 1,,,10.7676493,106.6953831,burger,,,,https://www.openstreetmap.org/node/729602707,2022-05-16T07:00:13Z
+node/729602724,Lotteria,fast_food,Quận 1,,330 Đường Trần Hưng Ðạo,10.7567799,106.6852501,burger,,,,https://www.openstreetmap.org/node/729602724,2026-01-09T06:22:15Z
+node/729602730,Lotteria,fast_food,Quận 1,,11BIS Nguyễn Thị Minh Khai,10.7863467,106.7016034,burger,,,,https://www.openstreetmap.org/node/729602730,2022-05-16T07:00:13Z
+node/729602786,Lotteria,fast_food,Quận 1,,,10.7772651,106.7022543,burger,,,,https://www.openstreetmap.org/node/729602786,2022-05-16T07:00:13Z
+node/4248300589,Loving Hut,restaurant,Quận 1,,38 Huỳnh Khương Ninh,10.7894669,106.6953972,international,,,,https://www.openstreetmap.org/node/4248300589,2022-04-28T02:31:17Z
+node/14239078319,Lys Saigon,restaurant,Quận 1,,57-69F Đồng Khởi,10.7742524,106.7048234,french,Mon-Sun 18:00 - 23:00,+84 28 3823 6688,https://lyssaigon.com/,https://www.openstreetmap.org/node/14239078319,2026-10-01T12:06:59Z
+node/6585659185,Lâu Bò Tí Chuột,restaurant,Quận 1,,1-3 Đường Cống Quỳnh,10.7631704,106.6904216,,,0908907375,,https://www.openstreetmap.org/node/6585659185,2022-04-16T12:53:55Z
+node/5106951924,Lương Sơn Quán,restaurant,Quận 1,,,10.7796141,106.7026193,,,,,https://www.openstreetmap.org/node/5106951924,2017-12-29T06:57:29Z
+node/9587113808,Lạc Thái Restaurant,restaurant,Quận 1,,,10.7745358,106.7045405,,,,,https://www.openstreetmap.org/node/9587113808,2022-03-18T06:57:05Z
+node/2403090042,Lẩu Dê Kỳ Đồng,restaurant,Quận 1,,Nguyễn Văn Giai,10.7917958,106.6972343,vietnamese,,,,https://www.openstreetmap.org/node/2403090042,2015-10-02T05:02:21Z
+node/4561370930,Lẩu Mắm Bà Dú,restaurant,Quận 1,,19 Trần Khắc Chân,10.7927688,106.6913594,vietnamese,Mo-Su 10:00-22:00,84916489923,http://laumambadu.vn,https://www.openstreetmap.org/node/4561370930,2025-10-01T11:41:09Z
+node/13039147361,MAD ROOSTA,fast_food,Quận 1,,,10.7772663,106.7042149,burger,,,,https://www.openstreetmap.org/node/13039147361,2025-07-31T11:20:34Z
+node/12221756501,Mang's Mania Vegan Restaurant,restaurant,Quận 1,,86 Nguyễn Huệ,10.7751819,106.7027648,vietnamese,Mo-Sa 10:30-21:00,+84 915799733,https://mangsmania.vn/,https://www.openstreetmap.org/node/12221756501,2024-12-30T10:23:55Z
+node/13568617957,McDonald's,fast_food,Quận 1,,,10.7699361,106.6967625,burger,,,,https://www.openstreetmap.org/node/13568617957,2026-02-16T02:07:05Z
+way/1488642659,McDonald's,fast_food,Quận 1,,,10.7677662,106.6914757,burger,,,,https://www.openstreetmap.org/way/1488642659,2026-03-13T17:01:49Z
+way/410390689,McDonald's,fast_food,Quận 1,,,10.7925989,106.6987413,burger,24/7,,,https://www.openstreetmap.org/way/410390689,2025-05-30T15:26:10Z
+way/695895012,McDonald's,fast_food,Quận 1,,,10.7743593,106.7028424,burger,Su-Th 08:00-23:00; Fr-Sa 08:00-00:00,,,https://www.openstreetmap.org/way/695895012,2024-04-15T01:46:23Z
+node/3508216224,MIT rooftop bistro,restaurant,Quận 1,,33 Ðồng Khởi,10.7736594,106.7054779,,,,,https://www.openstreetmap.org/node/3508216224,2023-10-06T08:23:59Z
+node/12944535057,Morico,restaurant,Quận 1,,,10.7743273,106.700606,japanese,,,,https://www.openstreetmap.org/node/12944535057,2025-06-22T10:53:08Z
+node/14273195799,Mê Rau Buffet Lẩu Chay,restaurant,Quận 1,,,10.7870469,106.6961191,buffet;hotpot;vietnamese,,+84939747479,,https://www.openstreetmap.org/node/14273195799,2026-10-11T11:39:03Z
+node/11515846156,Mì Danbo Ramen,restaurant,Quận 1,,,10.7797429,106.7049066,japanese,,,,https://www.openstreetmap.org/node/11515846156,2024-01-14T09:59:02Z
+node/13415542101,MÌ Ý A.HOÀI - Do Chính A.HOÀI Đảm Trách,restaurant,Quận 1,,,10.7607761,106.690652,italian;italian_pizza,,,,https://www.openstreetmap.org/node/13415542101,2025-12-29T11:41:40Z
+node/12787531177,Mộc Vegetarian Cuisine,restaurant,Quận 1,,549 Trần Hưng Ðạo,10.7572469,106.6861967,vietnamese;international,,+84915840089,,https://www.openstreetmap.org/node/12787531177,2025-04-26T06:00:25Z
+node/6372334486,Nem Nướng Oanh Vy,restaurant,Quận 1,,4 Hẻm 233 Nguyễn Trãi,10.7646006,106.6877956,vietnamese,Mo-Su 10:00-22:00,+84 90 918 74 16,,https://www.openstreetmap.org/node/6372334486,2019-09-11T21:58:18Z
+node/13796156101,New Dehli,restaurant,Quận 1,,,10.7670591,106.6908884,indian,Mo-Su 10:00-01:00,+84584098248,,https://www.openstreetmap.org/node/13796156101,2026-05-04T17:19:59Z
+node/14380531001,Ngói Saigon - Vietnamese Restaurant,restaurant,Quận 1,,,10.7725694,106.694992,vietnamese,,,,https://www.openstreetmap.org/node/14380531001,2026-11-15T11:38:21Z
+node/3508233797,Nhà Hàn 3T Quán Nướng,restaurant,Quận 1,,29 Tôn Thất Thiệp,10.7732808,106.7017957,barbecue,,08 3821 1631,,https://www.openstreetmap.org/node/3508233797,2024-04-20T18:04:12Z
+node/7144527854,Nhà Hàng & Cà Phê CCCP,restaurant,Quận 1,,,10.7916599,106.7003624,,,,,https://www.openstreetmap.org/node/7144527854,2024-04-15T04:25:22Z
+node/7144558627,Nhà Hàng - Cà Phê Lá Vàng,restaurant,Quận 1,,,10.7661639,106.6912985,,,,,https://www.openstreetmap.org/node/7144558627,2022-04-17T00:46:17Z
+node/6939510232,Nhà Hàng - Cà Phê Lâm,restaurant,Quận 1,,,10.7659753,106.6910786,vietnamese;thai;korean;noodles;international,,,,https://www.openstreetmap.org/node/6939510232,2022-04-16T12:53:55Z
+node/6315687819,Nhà Hàng - Không Thể Thiếu Nhau,restaurant,Quận 1,,,10.7770498,106.6979588,,,,,https://www.openstreetmap.org/node/6315687819,2022-04-05T03:59:35Z
+node/6315688891,Nhà hàng 241,restaurant,Quận 1,,,10.7668464,106.6839392,,,,,https://www.openstreetmap.org/node/6315688891,2025-08-12T11:31:15Z
+node/5314379123,Nhà Hàng 3 Lá,restaurant,Quận 1,,,10.7625131,106.6898195,,,,,https://www.openstreetmap.org/node/5314379123,2022-04-17T13:27:51Z
+node/5375623229,Nhà Hàng 48 Bistro,restaurant,Quận 1,,52 Lê Thị Riêng,10.7714338,106.691936,regional;vietnamese,,,,https://www.openstreetmap.org/node/5375623229,2024-04-20T18:04:12Z
+node/1770597616,Nhà Hàng Alibaba,restaurant,Quận 1,,90 Hung Vuong,10.7743953,106.7040996,international;grill;coffee_shop;persian;asian;steak_house;beef_bowl;russian;donut;pancake;fish_and_chips;chicken;vietnamese;oriental;breakfast;savory_pancakes;tea;seafood;friture;chinese;kebab;barbecue,Mo-Su 09:00-00:00,+84 1252026241,,https://www.openstreetmap.org/node/1770597616,2022-12-30T17:58:03Z
+node/5338223322,Nhà Hàng Anan,restaurant,Quận 1,,,10.7714375,106.7030422,,,,,https://www.openstreetmap.org/node/5338223322,2022-05-09T04:56:44Z
+node/5527212821,Nhà Hàng Anh Mập,restaurant,Quận 1,,,10.767438,106.6927451,,,,,https://www.openstreetmap.org/node/5527212821,2022-05-09T05:04:33Z
+node/6952929585,Nhà Hàng Anjisen Ramen,restaurant,Quận 1,,,10.7850823,106.6962802,,,,,https://www.openstreetmap.org/node/6952929585,2022-04-25T09:27:07Z
+node/4138523708,Nhà Hàng Asian Kitchen,restaurant,Quận 1,,"Next to ""Yen Trang 2 Hotel"" Hẻm 40 Bùi Viện",10.7683337,106.6940202,vietnamese;local;regional,,,,https://www.openstreetmap.org/node/4138523708,2022-05-09T06:48:50Z
+node/729602781,Nhà Hàng Au Tresor,restaurant,Quận 1,,,10.772698,106.7048299,,,,,https://www.openstreetmap.org/node/729602781,2022-05-09T06:48:50Z
+node/9585162925,Nhà Hàng Baozi,restaurant,Quận 1,,,10.7719222,106.7036619,,,,,https://www.openstreetmap.org/node/9585162925,2022-05-09T08:26:52Z
+node/3756711935,Nhà Hàng Basilico,restaurant,Quận 1,,,10.7814055,106.7011626,italian,Mo-Su 06:30-21:30,,,https://www.openstreetmap.org/node/3756711935,2024-12-23T05:38:53Z
+node/2139900977,Nhà Hàng Beirut,restaurant,Quận 1,,74/13D Hai Bà Trưng,10.7780733,106.7039174,lebanese,,08 3822 2188,https://www.beirut.vn/,https://www.openstreetmap.org/node/2139900977,2023-10-20T00:14:07Z
+node/6780199287,Nhà Hàng Bia Bỉ Belgo -The Belgian Craft Beer Brewery,restaurant,Quận 1,,,10.7885585,106.6981074,,,,,https://www.openstreetmap.org/node/6780199287,2022-04-25T07:54:52Z
+node/7529106461,Nhà Hàng Bishin,restaurant,Quận 1,,,10.7823364,106.7058901,,,,,https://www.openstreetmap.org/node/7529106461,2022-05-09T13:08:09Z
+node/2176976133,Nhà Hàng Blanchy Street,restaurant,Quận 1,,74 Hai Bà Trưng,10.7780081,106.7038501,fusion,,08 3823 8793,http://www.blanchystreet.com,https://www.openstreetmap.org/node/2176976133,2022-05-09T13:08:09Z
+node/2674331160,Nhà Hàng Bon,restaurant,Quận 1,,62 Đường Nguyễn Công Trứ,10.768989,106.699256,,,,,https://www.openstreetmap.org/node/2674331160,2022-05-10T02:23:09Z
+node/1969579887,Nhà Hàng Bornga,restaurant,Quận 1,,,10.7788067,106.7020073,korean,,,https://www.theborn.co.kr/,https://www.openstreetmap.org/node/1969579887,2022-05-28T23:31:32Z
+node/7095767785,Nhà Hàng Bum Cha,restaurant,Quận 1,,,10.7900228,106.7011029,,24/7,,,https://www.openstreetmap.org/node/7095767785,2022-05-10T02:23:09Z
+node/5003536418,Nhà Hàng Bông Súng,restaurant,Quận 1,,,10.7782363,106.6990416,vietnamese;asian,,,,https://www.openstreetmap.org/node/5003536418,2024-12-14T16:37:03Z
+node/6203333885,nhà hàng bún bò nam bộ,restaurant,Quận 1,,,10.7688924,106.699275,,,,,https://www.openstreetmap.org/node/6203333885,2022-05-10T02:23:09Z
+node/4550175291,Nhà Hàng Chaba Thai,restaurant,Quận 1,,,10.7734967,106.6973611,thai,,,,https://www.openstreetmap.org/node/4550175291,2022-05-10T07:02:23Z
+node/3902968379,Nhà Hàng Chabad Vietnam,restaurant,Quận 1,,5 Hẻm 5a Nguyễn Ðình Chiểu,10.7892923,106.7014657,schnitzel;_falafel,09:00-21:00,,,https://www.openstreetmap.org/node/3902968379,2022-05-10T07:02:23Z
+node/5333005523,Nhà Hàng Chay An Lạc,restaurant,Quận 1,,Đường Phạm Ngũ Lão,10.7687422,106.6941956,mexican;italian;vietnamese,,,,https://www.openstreetmap.org/node/5333005523,2022-05-09T04:56:44Z
+node/13788690000,Nhà Hàng Chay Hoa Khai,restaurant,Quận 1,,,10.7638049,106.6894993,vietnamese,,+842836021025,,https://www.openstreetmap.org/node/13788690000,2026-05-03T05:09:22Z
+node/12987546312,Nhà Hàng Chay Hoa Ưu Đàm,restaurant,Quận 1,,8A Đường Nguyễn Cảnh Chân,10.7601734,106.6861777,vietnamese,"Mo-Su 10:00-14:00,16:00-20:00",+84707238338,,https://www.openstreetmap.org/node/12987546312,2025-07-08T11:33:49Z
+node/4348630592,Nhà Hàng Chay Phi Nhung,restaurant,Quận 1,,31 Ðặng Tất,10.7927744,106.6881528,vietnamese,Mo-Su 10:00-21:00,+84 28 3526 5138,,https://www.openstreetmap.org/node/4348630592,2024-12-27T10:43:50Z
+node/13157747549,Nhà Hàng Chay San May,restaurant,Quận 1,,,10.789009,106.6982345,vietnamese,,,,https://www.openstreetmap.org/node/13157747549,2025-09-20T09:56:07Z
+node/13307627507,Nhà Hàng Chay Sesame,restaurant,Quận 1,,,10.7732977,106.7019193,vietnamese,,,,https://www.openstreetmap.org/node/13307627507,2025-11-16T04:44:01Z
+node/13403787791,Nhà Hàng Chay Soha,restaurant,Quận 1,,,10.7667351,106.6940144,vietnamese,,,,https://www.openstreetmap.org/node/13403787791,2025-12-25T05:58:43Z
+node/13495601982,Nhà Hàng Chay Tâm,restaurant,Quận 1,,,10.7635604,106.6886168,vietnamese;asian,,+84938008735,,https://www.openstreetmap.org/node/13495601982,2026-01-26T12:01:36Z
+node/13713659477,Nhà Hàng Chay Yukikitchen,restaurant,Quận 1,,,10.7935352,106.6897081,vietnamese,,,,https://www.openstreetmap.org/node/13713659477,2026-04-07T12:22:12Z
+node/2276291867,Nhà Hàng Ciao Bella,restaurant,Quận 1,,11 Đông Du,10.7762605,106.7049669,italian_pizza,,,,https://www.openstreetmap.org/node/2276291867,2023-03-20T17:01:04Z
+node/5314379121,Nhà Hàng Cocochin,restaurant,Quận 1,,,10.7732989,106.7041107,,,,,https://www.openstreetmap.org/node/5314379121,2022-05-11T04:31:14Z
+node/1138694903,Nhà Hàng Crazy Buffalo,restaurant,Quận 1,,,10.767375,106.6941425,,,,,https://www.openstreetmap.org/node/1138694903,2022-05-11T09:03:48Z
+node/1770305230,Nhà Hàng Cung Đình Rex,restaurant,Quận 1,,146 Đường Pasteur,10.7754972,106.7007063,vietnamese,,,,https://www.openstreetmap.org/node/1770305230,2022-05-17T08:05:49Z
+node/4213285689,Nhà Hàng Cycloresto,restaurant,Quận 1,,Unit 28 Hẻm 6 Cách Mạng Tháng Tám,10.7721513,106.6936449,,,0866804235,,https://www.openstreetmap.org/node/4213285689,2022-05-12T02:38:40Z
+node/4267995190,Nhà Hàng Cà Phê Hồ Chí Minh,restaurant,Quận 1,,171 Đường Calmette,10.7696927,106.6977556,,,,,https://www.openstreetmap.org/node/4267995190,2022-05-10T03:35:57Z
+node/6315683496,Nhà hàng Công Đoàn,restaurant,Quận 1,,85-87 Cách Mạng Tháng Tám,10.772436,106.6911662,,06:00-21:00,+84 38395006,https://nhakhachcongdoan.com.vn,https://www.openstreetmap.org/node/6315683496,2026-06-24T02:05:09Z
+node/4582219091,Nhà Hàng Cơm Nhà Homemade Meals,restaurant,Quận 1,,151 Ðồng Khởi,10.7758733,106.7034298,,,,,https://www.openstreetmap.org/node/4582219091,2022-05-11T05:00:57Z
+node/3899274116,Nhà Hàng D'Green Salad Food Drink,restaurant,Quận 1,,,10.769733,106.693061,,,,,https://www.openstreetmap.org/node/3899274116,2022-05-12T02:38:40Z
+node/9587113803,Nhà Hàng Dim Tu Tac,restaurant,Quận 1,,,10.7755305,106.7043576,,,,,https://www.openstreetmap.org/node/9587113803,2024-12-30T11:06:18Z
+node/5333005524,Nhà Hàng Dinh Y,restaurant,Quận 1,,Cống Quỳnh,10.7663544,106.6888404,vietnamese,,,,https://www.openstreetmap.org/node/5333005524,2022-04-17T00:46:17Z
+node/4554031994,Nhà Hàng Don Chicken,restaurant,Quận 1,,,10.7705516,106.7044952,,,,,https://www.openstreetmap.org/node/4554031994,2022-05-12T07:53:55Z
+node/5375650946,Nhà Hàng Don Chicken,restaurant,Quận 1,,67-69 Đường Cách Mạng Tháng Tám,10.7720053,106.692075,fast_food,,,,https://www.openstreetmap.org/node/5375650946,2024-04-20T18:04:12Z
+node/7144525963,Nhà Hàng Downtown Steakhouse,restaurant,Quận 1,,,10.7740005,106.7042278,,,,,https://www.openstreetmap.org/node/7144525963,2022-05-12T07:53:55Z
+node/2676547956,Nhà Hàng Dragon Steak,restaurant,Quận 1,,,10.773364,106.702516,steak_house,,,,https://www.openstreetmap.org/node/2676547956,2022-05-12T07:53:55Z
+node/5594543521,Nhà Hàng Dì Năm Sa Đéc,restaurant,Quận 1,,83D Bùi Thị Xuân,10.7682523,106.6868828,regional;vietnamese,,,,https://www.openstreetmap.org/node/5594543521,2022-05-12T03:51:37Z
+node/7178342885,Nhà Hàng El Camino Korean Tacos,restaurant,Quận 1,,90 Nguyễn Văn Thủ,10.7889453,106.6979385,,,,,https://www.openstreetmap.org/node/7178342885,2022-04-28T02:31:17Z
+node/2138695625,Nhà Hàng El Gaucho,restaurant,Quận 1,,Hai Bà Trưng,10.7780321,106.7036328,argentinian,,,,https://www.openstreetmap.org/node/2138695625,2022-05-17T08:05:49Z
+node/3248010584,Nhà Hàng El Gaucho,restaurant,Quận 1,,5D Nguyễn Siêu,10.7777314,106.7045057,argentinian,,08 38 251 879,https://elgaucho.asia/,https://www.openstreetmap.org/node/3248010584,2022-05-28T23:30:58Z
+node/4782415922,Nhà Hàng Five Oysters,restaurant,Quận 1,,,10.7659253,106.6909232,,,,,https://www.openstreetmap.org/node/4782415922,2022-04-17T00:46:17Z
+node/7144564242,Nhà Hàng Funny Beef,restaurant,Quận 1,,,10.7741495,106.7042153,,,,,https://www.openstreetmap.org/node/7144564242,2022-05-12T08:28:44Z
+node/5588422723,Nhà Hàng Gaxeo Chicken,restaurant,Quận 1,,,10.7734747,106.7027802,chicken,,,,https://www.openstreetmap.org/node/5588422723,2022-05-12T08:57:03Z
+node/5660274325,Nhà Hàng Ghém,restaurant,Quận 1,,,10.7782608,106.6982021,vietnamese,,,,https://www.openstreetmap.org/node/5660274325,2022-05-12T08:57:03Z
+node/6786567202,Nhà Hàng Gold One 5,restaurant,Quận 1,,45 Đường Nguyễn Thái Học,10.7659379,106.696495,hải_sản;đồ_nhật,,0908 183 185,https://goldone.vn,https://www.openstreetmap.org/node/6786567202,2026-05-04T10:36:14Z
+node/3257659065,Nhà Hàng Golden Elephant,restaurant,Quận 1,,34 Hai Bà Trưng,10.7769534,106.704788,thai,,,,https://www.openstreetmap.org/node/3257659065,2022-05-13T02:44:01Z
+node/2978049992,Nhà Hàng Goldfish,restaurant,Quận 1,,73 Mạc Thị Bưởi,10.7746812,106.7042541,vietnamese,,,,https://www.openstreetmap.org/node/2978049992,2022-05-13T02:44:01Z
+node/5310057521,Nhà Hàng Grand Castella,restaurant,Quận 1,,,10.7721857,106.7036654,,,,,https://www.openstreetmap.org/node/5310057521,2026-10-29T10:57:48Z
+node/6300904389,Nhà Hàng Gánh,restaurant,Quận 1,,91 Hai Bà Trưng,10.7772353,106.7042485,vietnamese,10:00-22:00,,,https://www.openstreetmap.org/node/6300904389,2025-07-31T11:20:34Z
+node/939234266,Nhà Hàng Hai Lúa Sài Gòn,restaurant,Quận 1,,,10.7807008,106.7067111,,,,,https://www.openstreetmap.org/node/939234266,2022-05-13T02:44:01Z
+node/7502711476,Nhà Hàng Haji Idris,restaurant,Quận 1,,,10.7717777,106.6969744,,,,,https://www.openstreetmap.org/node/7502711476,2022-05-13T02:44:01Z
+node/7502711477,Nhà Hàng Haji Osman,restaurant,Quận 1,,,10.7717408,106.6969067,,,,,https://www.openstreetmap.org/node/7502711477,2022-05-13T02:44:01Z
+node/6315288826,Nhà Hàng Halal Amin,restaurant,Quận 1,,,10.7716774,106.6968134,,,,,https://www.openstreetmap.org/node/6315288826,2022-05-12T05:04:52Z
+node/1770305180,Nhà Hàng Halal Sai Gon,restaurant,Quận 1,,31 Đông Du,10.7760297,106.7047293,asian,10:00-22:00,,http://www.halalsaigon.com.vn/,https://www.openstreetmap.org/node/1770305180,2022-05-13T02:44:01Z
+node/2176976134,Nhà Hàng Hoa Túc,restaurant,Quận 1,,74 Hai Bà Trưng,10.7783472,106.7038891,,,3825 1676,,https://www.openstreetmap.org/node/2176976134,2022-05-13T07:34:28Z
+node/6512253808,Nhà Hàng Hoa Viên Brauhaus,restaurant,Quận 1,,,10.7859602,106.6991774,,,,,https://www.openstreetmap.org/node/6512253808,2022-04-25T07:54:52Z
+node/13342318673,Nhà Hàng Hoang,restaurant,Quận 1,,,10.7742806,106.6967475,vietnamese,,,,https://www.openstreetmap.org/node/13342318673,2025-11-30T11:57:28Z
+node/2084249434,Nhà Hàng Hoằng Long,restaurant,Quận 1,,,10.7768249,106.703813,,,,,https://www.openstreetmap.org/node/2084249434,2022-05-13T07:34:28Z
+node/4212531394,Nhà Hàng Hummus And Grill Lebanese,restaurant,Quận 1,,175/16 Đường Phạm Ngũ Lão,10.7684387,106.6942563,middle_eastern,09:00-02:00,,,https://www.openstreetmap.org/node/4212531394,2024-04-20T18:04:12Z
+node/12218545648,Nhà hàng Hàn Quốc Choi Go Jip,restaurant,Quận 1,,161 Hàm Nghi,10.770807,106.6997189,asian;korean,,,,https://www.openstreetmap.org/node/12218545648,2024-10-03T11:46:28Z
+node/3508237297,Nhà Hàng Hương Lài,restaurant,Quận 1,,38 Lý Tự Trọng,10.77734,106.700248,vietnamese,,(84-8)3822-6814,http://huonglai2001saigon.com,https://www.openstreetmap.org/node/3508237297,2022-05-13T08:41:56Z
+node/6184098085,Nhà Hàng Hương Việt,restaurant,Quận 1,,,10.769572,106.6898831,vietnamese,,,,https://www.openstreetmap.org/node/6184098085,2022-05-13T08:41:56Z
+node/6873081186,Nhà Hàng Hương Vy II,restaurant,Quận 1,,,10.7682101,106.6944222,,,,,https://www.openstreetmap.org/node/6873081186,2022-05-12T07:53:55Z
+node/2041384535,Nhà Hàng Hồ Tây,restaurant,Quận 1,,20 Trần Cao Vân,10.784324,106.697355,vietnamese,,,,https://www.openstreetmap.org/node/2041384535,2022-04-25T07:54:52Z
+node/7529106290,Nhà Hàng IPPUDO,restaurant,Quận 1,,,10.7797911,106.7038529,,,,,https://www.openstreetmap.org/node/7529106290,2022-05-13T09:23:51Z
+node/6342504985,Nhà Hàng Italiani Homemade Pizza,restaurant,Quận 1,,,10.7714995,106.6934199,,,,,https://www.openstreetmap.org/node/6342504985,2022-05-13T09:23:51Z
+node/1711502024,Nhà Hàng Jaspas,restaurant,Quận 1,,,10.778168,106.7037041,,,,,https://www.openstreetmap.org/node/1711502024,2022-05-13T09:23:51Z
+node/7529106460,Nhà Hàng Katsu,restaurant,Quận 1,,2A Lê Thánh Tôn,10.7821981,106.7059216,,,,,https://www.openstreetmap.org/node/7529106460,2022-05-16T02:58:11Z
+node/6252354289,Nhà Hàng Kim Hiển,restaurant,Quận 1,,,10.7922708,106.6958688,,,,,https://www.openstreetmap.org/node/6252354289,2022-04-28T02:31:17Z
+node/7513029992,Nhà Hàng Kyu Shige,restaurant,Quận 1,,,10.7731525,106.7022993,grill,,,,https://www.openstreetmap.org/node/7513029992,2022-05-16T04:01:26Z
+node/5433672124,Nhà Hàng Kậu Ba Quân,restaurant,Quận 1,,,10.79259,106.70189,,,,,https://www.openstreetmap.org/node/5433672124,2026-11-18T13:22:31Z
+node/4245717091,Nhà Hàng L'usine,restaurant,Quận 1,,70B Lê Lợi,10.7731015,106.6994604,,07:00-22:30,+84835210702,https://lusinespace.com/,https://www.openstreetmap.org/node/4245717091,2023-10-20T00:16:32Z
+node/5164798028,Nhà Hàng La Fiesta,restaurant,Quận 1,,33 Đường Ðặng Thị Nhu,10.7691924,106.6972256,mexican,,,,https://www.openstreetmap.org/node/5164798028,2022-05-16T04:01:26Z
+node/4158758194,Nhà Hàng Lamenda,restaurant,Quận 1,,,10.7740352,106.6970177,,,,,https://www.openstreetmap.org/node/4158758194,2023-08-01T09:18:45Z
+node/2176976136,Nhà Hàng Le Bouchon De Saïgon,restaurant,Quận 1,,,10.7803707,106.7035032,french,,,,https://www.openstreetmap.org/node/2176976136,2022-05-16T04:53:17Z
+node/2286005157,Nhà Hàng Le Bourgeois,restaurant,Quận 1,,,10.7768577,106.7024065,,,,,https://www.openstreetmap.org/node/2286005157,2022-05-16T04:53:17Z
+node/6709865203,Nhà Hàng Le Corto,restaurant,Quận 1,,Nguyễn Siêu,10.7778906,106.7046314,french;vietnamese,,,,https://www.openstreetmap.org/node/6709865203,2022-05-09T06:48:50Z
+node/2480865074,Nhà Hàng Lemongrass,restaurant,Quận 1,,,10.7754055,106.7033338,vietnamese,,,,https://www.openstreetmap.org/node/2480865074,2022-05-16T04:53:17Z
+node/1985346073,Nhà Hàng Lion Beer,restaurant,Quận 1,,11-13 Công trường Lam Sơn,10.776619,106.7039069,international,,,,https://www.openstreetmap.org/node/1985346073,2022-05-16T07:00:13Z
+node/6924913985,Nhà Hàng Little Viet,restaurant,Quận 1,,,10.7721763,106.6919054,,,,,https://www.openstreetmap.org/node/6924913985,2022-05-16T07:00:13Z
+node/5324090929,Nhà Hàng Lẩu và Nướng Grill Riverside,restaurant,Quận 1,,357 - 359 Hoàng Sa,10.7939164,106.6862258,,Mo-Su 10:00-00:00,0938022123,http://grillriverside.vn,https://www.openstreetmap.org/node/5324090929,2022-04-27T04:24:05Z
+node/6873083988,Nhà Hàng Mai Xuân Canh,restaurant,Quận 1,,,10.779395,106.7005031,,,,,https://www.openstreetmap.org/node/6873083988,2022-05-16T08:17:24Z
+node/5296799822,Nhà Hàng Mandarine,restaurant,Quận 1,,11A Ngô Văn Năm,10.7810609,106.7062097,,,,,https://www.openstreetmap.org/node/5296799822,2022-05-16T08:17:24Z
+node/5333009921,Nhà Hàng Margherita,restaurant,Quận 1,,Đường Phạm Ngũ Lão,10.768706,106.6942217,vietnamese;italian;mexican,,,,https://www.openstreetmap.org/node/5333009921,2022-05-16T08:17:24Z
+node/6315685196,Nhà Hàng Marukame Udon & Tempura,restaurant,Quận 1,,,10.7728885,106.6956522,,,,,https://www.openstreetmap.org/node/6315685196,2022-05-16T08:48:20Z
+node/9584838625,Nhà Hàng Matchandeul Korean BBQ,restaurant,Quận 1,,,10.7690243,106.6897956,,,,,https://www.openstreetmap.org/node/9584838625,2022-05-16T08:48:20Z
+node/5331404021,Nhà Hàng May And Lounge,restaurant,Quận 1,,,10.7711838,106.6896281,,,,,https://www.openstreetmap.org/node/5331404021,2022-05-16T08:48:20Z
+node/5375766600,Nhà Hàng Meat & Meet,restaurant,Quận 1,,8 Lê Thị Riêng,10.7714463,106.692749,barbecue;korean;pizza,,,,https://www.openstreetmap.org/node/5375766600,2024-04-20T18:04:12Z
+node/5621040421,Nhà Hàng Mekong Kitchen,restaurant,Quận 1,,,10.7678212,106.6981206,vietnamese,,,,https://www.openstreetmap.org/node/5621040421,2022-05-16T09:19:06Z
+node/7784316986,Nhà Hàng Menya Takeichi & Yakitori Shindo,restaurant,Quận 1,,,10.7696694,106.6908274,,,,,https://www.openstreetmap.org/node/7784316986,2022-05-12T03:16:21Z
+node/5701447521,Nhà Hàng Miyama,restaurant,Quận 1,,65 Lê Lợi,10.7736479,106.7009196,japanese,,,https://miyamacafe.com/,https://www.openstreetmap.org/node/5701447521,2026-04-23T02:50:02Z
+node/7502711481,Nhà Hàng Musakariem,restaurant,Quận 1,,,10.771617,106.6967243,,,,,https://www.openstreetmap.org/node/7502711481,2022-05-12T05:04:52Z
+node/4246077218,Nhà Hàng My Bahn Mi,restaurant,Quận 1,,57 Nguyễn Du,10.7794971,106.7005803,,,,,https://www.openstreetmap.org/node/4246077218,2022-05-17T03:09:10Z
+node/3235660156,Nhà Hàng Món Huế,restaurant,Quận 1,,,10.7890805,106.6905927,,,,,https://www.openstreetmap.org/node/3235660156,2022-04-28T02:31:17Z
+node/4583480189,Nhà Hàng Nam Giao,restaurant,Quận 1,,,10.7746281,106.6982991,regional,,,,https://www.openstreetmap.org/node/4583480189,2022-05-17T03:09:10Z
+node/2286005155,Nhà Hàng Namo,restaurant,Quận 1,,74/6 Hai Bà Trưng,10.777874,106.7037686,italian,,,,https://www.openstreetmap.org/node/2286005155,2022-05-16T04:01:26Z
+node/7112231585,Nhà Hàng Nanna's,restaurant,Quận 1,,,10.7692421,106.6934409,,,,,https://www.openstreetmap.org/node/7112231585,2022-05-09T06:48:50Z
+node/2126937272,Nhà Hàng Neighborhood Meal,restaurant,Quận 1,,,10.7805082,106.7057315,vietnamese,,,,https://www.openstreetmap.org/node/2126937272,2022-05-17T03:53:11Z
+node/1985346231,Nhà Hàng Ngon,restaurant,Quận 1,,160 Pasteur,10.7773464,106.6996325,vietnamese,,08 3827 7131,,https://www.openstreetmap.org/node/1985346231,2022-05-09T06:48:50Z
+way/466321736,Nhà Hàng Ngọc Lan,restaurant,Quận 1,,,10.7657686,106.6866478,,,,,https://www.openstreetmap.org/way/466321736,2022-04-16T07:19:39Z
+node/2138695626,Nhà Hàng Nhật Annz,restaurant,Quận 1,,,10.7781923,106.7039909,japanese,,,,https://www.openstreetmap.org/node/2138695626,2022-05-09T05:29:16Z
+node/7084165785,Nhà Hàng Nhật Manmaru,restaurant,Quận 1,,,10.788194,106.6956215,japanese,,,,https://www.openstreetmap.org/node/7084165785,2026-10-20T13:19:52Z
+node/4635264574,Nhà Hàng Non La Guys,restaurant,Quận 1,,24 Hẻm 40 Bùi Viện,10.7682032,106.694152,asian;mexican;korean;local,Mo-Su 12:00-21:00,+84-90 560 0090,https://facebook.com/Nonlaguys,https://www.openstreetmap.org/node/4635264574,2024-04-20T18:04:12Z
+node/1985832654,Nhà Hàng Nướng Barbecue Garden,restaurant,Quận 1,,135 Nam Kỳ Khởi Nghĩa,10.7748184,106.6992492,,,,,https://www.openstreetmap.org/node/1985832654,2022-05-09T08:26:52Z
+way/802069380,Nhà Hàng Nướng Barbecue Garden,restaurant,Quận 1,,134 Nam Kỳ Khởi Nghĩa,10.7773263,106.6977697,,,,,https://www.openstreetmap.org/way/802069380,2023-09-25T09:48:19Z
+node/5764668354,Nhà Hàng Nướng Phổ Đình,restaurant,Quận 1,,,10.772251,106.7004683,,,,,https://www.openstreetmap.org/node/5764668354,2022-03-18T06:57:05Z
+way/165887841,Nhà hàng Ocean Palace,restaurant,Quận 1,,2 Lê Duẩn,10.7873251,106.7045296,chinese,,,,https://www.openstreetmap.org/way/165887841,2024-06-24T08:49:30Z
+node/5333272821,Nhà Hàng Osaka Ramen,restaurant,Quận 1,,18 Thái Văn Lung,10.7799558,106.7038817,japanese;noodles,,028-5412-3940,,https://www.openstreetmap.org/node/5333272821,2022-05-16T04:01:26Z
+node/6010064885,Nhà Hàng Pasta Box,restaurant,Quận 1,,,10.7910656,106.7054032,,,,,https://www.openstreetmap.org/node/6010064885,2022-05-18T07:07:20Z
+node/2613016553,Nhà Hàng Pháp Hidden,restaurant,Quận 1,,84/32 Hẻm 84 Bùi Viện,10.7674081,106.6930818,french,,,https://www.facebook.com/84.32.Bui.Vien,https://www.openstreetmap.org/node/2613016553,2022-05-13T04:54:40Z
+node/3508226903,Nhà Hàng Pháp La Fourchette,restaurant,Quận 1,,9 Ngô Ðức Kế,10.7738554,106.7056571,french,,08 3829 8143,http://www.lafourchettesg.com,https://www.openstreetmap.org/node/3508226903,2022-05-13T09:23:51Z
+node/6315687014,Nhà Hàng Phúc An Khang,restaurant,Quận 1,,,10.7653975,106.6820352,,,,,https://www.openstreetmap.org/node/6315687014,2022-03-17T16:07:35Z
+node/5244079022,Nhà Hàng Phúc Quang Chay,restaurant,Quận 1,,,10.770467,106.6908778,asian;vietnamese,Mo-Su 16:00-21:00,,,https://www.openstreetmap.org/node/5244079022,2022-05-18T10:07:27Z
+node/1138696083,Nhà Hàng Pizza Fixme,restaurant,Quận 1,,,10.7680337,106.6938158,,,,,https://www.openstreetmap.org/node/1138696083,2022-05-12T08:28:44Z
+node/6259592485,Nhà Hàng Poke Saigon,restaurant,Quận 1,,42 Lý Tự Trọng,10.7772881,106.7000639,poke;hawaiian,Mo-Fr 10:00-21:00,+84 902474388,,https://www.openstreetmap.org/node/6259592485,2025-08-21T10:01:22Z
+node/5090995221,Nhà Hàng Poki Grill,restaurant,Quận 1,,82 Hồ Tùng Mậu,10.7724389,106.7037699,korean,,,,https://www.openstreetmap.org/node/5090995221,2022-05-19T02:14:38Z
+node/3246513532,Nhà Hàng Portofino,restaurant,Quận 1,,15 Đông Du,10.776223,106.7048961,,,08 3823 3597,,https://www.openstreetmap.org/node/3246513532,2022-05-19T02:35:51Z
+node/4183849494,Nhà Hàng Propaganda Saigon Bistro,restaurant,Quận 1,,21 Hàn Thuyên,10.778708,106.6980884,sandwich,Mo-Su 07:30-23:00,+84838229048,http://www.propaganda.vn/,https://www.openstreetmap.org/node/4183849494,2026-10-20T13:06:05Z
+node/3473955573,Nhà Hàng Pundjab,restaurant,Quận 1,,,10.7680371,106.6941696,indian,,,,https://www.openstreetmap.org/node/3473955573,2022-05-19T02:35:51Z
+node/9584932183,Nhà Hàng Qui Cuisine Mixology,restaurant,Quận 1,,,10.7806505,106.7046277,,,,,https://www.openstreetmap.org/node/9584932183,2022-05-17T08:05:49Z
+node/6520653697,Nhà Hàng RIO,restaurant,Quận 1,,10AB Thái Văn Lung,10.7797521,106.7041192,steak_house;brazilian,,,,https://www.openstreetmap.org/node/6520653697,2022-05-18T08:15:04Z
+node/939234243,Nhà Hàng Riverside Saigon,restaurant,Quận 1,,,10.7728736,106.7062835,,,,,https://www.openstreetmap.org/node/939234243,2022-05-19T03:56:42Z
+node/7529106466,Nhà Hàng Riêu Cá Chép,restaurant,Quận 1,,,10.782478,106.705707,,,,,https://www.openstreetmap.org/node/7529106466,2022-05-19T03:56:42Z
+node/4646080095,Nhà Hàng Royal Saigon,restaurant,Quận 1,,201 Đường Bùi Viện,10.7658624,106.6909327,vietnamese;buncha;pho;healthyfood,Mo-Su 10:30-22:30,+84 962921773,https://royalsaigon.blog/,https://www.openstreetmap.org/node/4646080095,2024-04-20T18:04:12Z
+node/9584833434,Nhà Hàng Ru Nam D'or,restaurant,Quận 1,,,10.7792416,106.6989688,,,,,https://www.openstreetmap.org/node/9584833434,2022-05-17T08:05:49Z
+node/5416326461,Nhà Hàng Runam Bistro,restaurant,Quận 1,,Tôn Đức Thắng,10.7734472,106.7063334,,,,,https://www.openstreetmap.org/node/5416326461,2022-05-19T03:56:42Z
+node/4157231191,Nhà Hàng Saigon Garden,restaurant,Quận 1,,99 Nguyễn Huệ,10.7755232,106.702529,,,,,https://www.openstreetmap.org/node/4157231191,2022-05-16T04:53:17Z
+node/4120750189,Nhà Hàng Saigon Green House,restaurant,Quận 1,,52 Trương Định,10.7724714,106.6958298,,10:00-22:00,,,https://www.openstreetmap.org/node/4120750189,2022-05-19T04:43:18Z
+node/4688667439,Nhà Hàng Saigon Night,restaurant,Quận 1,,,10.7753264,106.6975453,vietnamese,,,,https://www.openstreetmap.org/node/4688667439,2022-05-19T04:43:18Z
+node/4620367590,Nhà Hàng Salima Halal,restaurant,Quận 1,,,10.7720393,106.6973647,,,,,https://www.openstreetmap.org/node/4620367590,2022-05-16T02:58:11Z
+node/4138542394,Nhà Hàng Sando's,restaurant,Quận 1,,25 Hẻm 28 Bùi Viện,10.7681633,106.6944511,vietnamese;sandwich;regional;local,,,,https://www.openstreetmap.org/node/4138542394,2022-05-12T07:53:55Z
+node/6259606086,Nhà Hàng Secret Cottage Café Dining,restaurant,Quận 1,,12-14 Nguyễn Thiệp,10.7752236,106.7033247,,,,,https://www.openstreetmap.org/node/6259606086,2022-05-19T07:02:13Z
+node/5158204822,Nhà Hàng Secret Garden,restaurant,Quận 1,,158 Bis Pasteur Street,10.7773229,106.6998263,,,0909904621,,https://www.openstreetmap.org/node/5158204822,2022-05-09T06:48:50Z
+node/6534620920,Nhà Hàng Shamoji,restaurant,Quận 1,,,10.7745701,106.7026895,,,,,https://www.openstreetmap.org/node/6534620920,2022-05-19T07:02:13Z
+node/7529106343,Nhà Hàng Shang Palace,restaurant,Quận 1,,,10.7807397,106.7038268,,,,,https://www.openstreetmap.org/node/7529106343,2022-05-19T07:02:13Z
+node/6973301694,Nhà Hàng Shanti Indian Cuisine,restaurant,Quận 1,,,10.7670963,106.6893396,indian,,,,https://www.openstreetmap.org/node/6973301694,2022-05-19T07:02:13Z
+node/2286005140,Nhà Hàng Skewers,restaurant,Quận 1,,9a Thái Văn Lung,10.7790115,106.7047525,mediterranean,,,,https://www.openstreetmap.org/node/2286005140,2022-05-19T07:16:27Z
+node/2286005151,Nhà Hàng Som Tum Thai,restaurant,Quận 1,,29 Lê Thánh Tôn,10.7792532,106.7038786,japanese,,,,https://www.openstreetmap.org/node/2286005151,2022-05-17T08:05:49Z
+node/4983142021,Nhà Hàng Song Ngư,restaurant,Quận 1,,,10.7726596,106.6896406,,,,,https://www.openstreetmap.org/node/4983142021,2022-05-19T07:58:11Z
+node/4453321310,Nhà Hàng Soul Burger,restaurant,Quận 1,,4 Phan Bội Châu,10.7724373,106.6988409,burger,,,,https://www.openstreetmap.org/node/4453321310,2022-05-16T08:48:20Z
+node/7149191085,Nhà Hàng Soul Bến Thành,restaurant,Quận 1,,7 Thủ Khoa Huân,10.7731967,106.6975865,,,,,https://www.openstreetmap.org/node/7149191085,2022-05-18T05:06:24Z
+node/2957025634,Nhà Hàng Soya Pudding,restaurant,Quận 1,,172 Bùi Thị Xuân,10.767854,106.686372,,,,,https://www.openstreetmap.org/node/2957025634,2022-05-17T03:09:10Z
+node/3350023231,Nhà Hàng StormP Saigon,restaurant,Quận 1,,5B Nguyễn Siêu,10.7776676,106.7044489,danish,,08 38 27 47 38,http://www.stormp.vn/,https://www.openstreetmap.org/node/3350023231,2022-05-09T06:48:50Z
+node/6205235785,Nhà Hàng Sushi Sun,restaurant,Quận 1,,,10.7644905,106.6914365,,,,,https://www.openstreetmap.org/node/6205235785,2022-04-16T09:22:08Z
+node/3508231614,Nhà Hàng Temple Club,restaurant,Quận 1,,29 Tôn Thất Thiệp,10.7732582,106.7017621,vietnamese,,08 3829 9244,https://www.templeclub.com.vn/,https://www.openstreetmap.org/node/3508231614,2024-04-20T18:04:12Z
+node/4603099589,Nhà Hàng Thanh Mai,restaurant,Quận 1,,,10.7715838,106.6965092,vietnamese,,,,https://www.openstreetmap.org/node/4603099589,2022-05-20T07:55:46Z
+node/3893466778,Nhà Hàng Thanh Thìn,restaurant,Quận 1,,,10.7676305,106.7000487,,,,,https://www.openstreetmap.org/node/3893466778,2022-05-20T07:55:46Z
+node/7834113885,Nhà Hàng The 7P,restaurant,Quận 1,,15/14 Nguyễn Thị Minh Khai,10.7851277,106.7010816,italian,,,,https://www.openstreetmap.org/node/7834113885,2022-05-19T02:35:51Z
+node/6137251655,Nhà Hàng The Daun,restaurant,Quận 1,,,10.7713719,106.6968416,,,+84 764243229;+84 932027578,https://thedaun.com/,https://www.openstreetmap.org/node/6137251655,2022-05-20T08:56:11Z
+node/4904103821,Nhà Hàng The Fish Sauce,restaurant,Quận 1,,41 Lê Duẩn,10.7811468,106.6994239,,,,,https://www.openstreetmap.org/node/4904103821,2022-05-20T08:56:11Z
+node/9584806610,Nhà Hàng The Gangs,restaurant,Quận 1,,,10.7868339,106.6976992,,,,,https://www.openstreetmap.org/node/9584806610,2022-04-25T05:17:20Z
+node/4216846603,Nhà Hàng The Lunch Lady,restaurant,Quận 1,,,10.7915811,106.7042222,,,,,https://www.openstreetmap.org/node/4216846603,2022-05-20T09:10:06Z
+node/3704159196,Nhà Hàng The Organic,restaurant,Quận 1,,,10.7916099,106.693465,,,,,https://www.openstreetmap.org/node/3704159196,2022-04-28T02:31:17Z
+node/5833958885,Nhà Hàng The Organic House,restaurant,Quận 1,,7F Nguyễn Thị Minh Khai,10.7875452,106.7027718,indonesian;tea;vietnamese;coffee_shop,Tu-Su 10:00-22:00,+8490 957 68 98,https://m.facebook.com/TheOrganikHouse/,https://www.openstreetmap.org/node/5833958885,2022-05-20T09:10:06Z
+node/5333005522,Nhà Hàng The Racha Room,restaurant,Quận 1,,10 Mạc Thị Bưởi,10.7759009,106.705138,,,,,https://www.openstreetmap.org/node/5333005522,2026-01-09T08:45:19Z
+node/13805971504,Nhà Hàng Thuần Chay Quán Âm,restaurant,Quận 1,,,10.7939097,106.6867967,vietnamese,,+842862923398,https://www.chayquanam.com,https://www.openstreetmap.org/node/13805971504,2026-05-07T11:36:58Z
+node/5291670128,Nhà Hàng Thái Blah Blah,restaurant,Quận 1,,,10.7613958,106.6898965,thai,,,,https://www.openstreetmap.org/node/5291670128,2022-04-16T09:22:08Z
+node/6039322885,Nhà Hàng Thái Hjh Basiroh,restaurant,Quận 1,,Nguyễn An Ninh,10.7717555,106.6969429,thai,,,,https://www.openstreetmap.org/node/6039322885,2022-05-13T02:44:01Z
+node/6798168685,Nhà Hàng Thóc,restaurant,Quận 1,,110 Ðề Thám,10.76482,106.6949607,barbecue;vietnamese;seafood,,,,https://www.openstreetmap.org/node/6798168685,2022-04-16T09:22:08Z
+node/1770597595,Nhà Hàng Tiệc Cưới 108 Nguyễn Du,restaurant,Quận 1,,,10.7754764,106.6956779,vietnamese,,,,https://www.openstreetmap.org/node/1770597595,2022-05-17T08:05:49Z
+way/1527716792,Nhà hàng tiệc cưới Grand Palace,restaurant,Quận 1,,,10.7875242,106.696086,,,,,https://www.openstreetmap.org/way/1527716792,2026-06-09T04:21:11Z
+node/4552050889,Nhà Hàng TNT BBQ,restaurant,Quận 1,,3 Đặng Trần Côn,10.7722284,106.6942795,american;barbecue,,,,https://www.openstreetmap.org/node/4552050889,2022-05-25T03:00:32Z
+node/4588416998,Nhà Hàng Tokyo Deli,restaurant,Quận 1,,31 Ngô Ðức Kế,10.7734735,106.7053749,,Mo-Su 11:00-22:00,,,https://www.openstreetmap.org/node/4588416998,2022-05-25T03:00:32Z
+node/5584409522,Nhà Hàng Tân Hải Vân,restaurant,Quận 1,,158-162 Đường Nguyễn Trãi,10.769362,106.6902884,chinese,,,,https://www.openstreetmap.org/node/5584409522,2022-03-17T08:31:10Z
+node/7144562726,Nhà Hàng Tê Tê & Phê Quán,restaurant,Quận 1,,,10.7888308,106.6979008,,,,,https://www.openstreetmap.org/node/7144562726,2022-04-28T02:31:17Z
+node/7144993913,Nhà Hàng Union Jack's Fish & Chips,restaurant,Quận 1,,130 Ton That Dam,10.7730705,106.7025314,fish_and_chips,Mo-Su 18:00+,+84 76 7286183,https://union-jacks.co/,https://www.openstreetmap.org/node/7144993913,2024-04-20T18:04:12Z
+node/5085677221,Nhà Hàng Urban Basemet - Craft Beer & Kitchen,restaurant,Quận 1,,,10.7826757,106.7054387,,,,,https://www.openstreetmap.org/node/5085677221,2022-05-25T07:32:35Z
+node/4709826791,Nhà Hàng Veggi,restaurant,Quận 1,,,10.7682015,106.69456,vietnamese,,,,https://www.openstreetmap.org/node/4709826791,2024-12-14T16:01:29Z
+node/6183084986,Nhà Hàng Veggie Saigon,restaurant,Quận 1,,,10.7634372,106.6958344,vietnamese,Mo-Su 08:00-22:00,+84 96 810 77 88,https://veggiesaigon.com/,https://www.openstreetmap.org/node/6183084986,2022-12-26T13:17:09Z
+node/1606198933,Nhà Hàng Vietnamese Kitchen,restaurant,Quận 1,,,10.7666137,106.6922676,,,,,https://www.openstreetmap.org/node/1606198933,2022-05-09T07:40:23Z
+node/3607020510,Nhà Hàng Vỹ Dạ,restaurant,Quận 1,,,10.7749047,106.6980099,,,,,https://www.openstreetmap.org/node/3607020510,2022-05-19T03:36:24Z
+node/6111679646,Nhà Hàng Warda,restaurant,Quận 1,,71 Mạc Thị Bưởi,10.7745038,106.7043696,lebanese,,,,https://www.openstreetmap.org/node/6111679646,2024-04-20T18:04:12Z
+node/960246638,Nhà Hàng Wrap&Roll,restaurant,Quận 1,,,10.7732882,106.7040253,,,,,https://www.openstreetmap.org/node/960246638,2022-05-26T04:22:28Z
+node/3246513533,Nhà Hàng Xu,restaurant,Quận 1,,Hai Bà Trưng,10.7769624,106.7044959,,,,,https://www.openstreetmap.org/node/3246513533,2022-05-26T04:22:28Z
+node/9584833468,Nhà Hàng Xẻng - Mồi & Bia,restaurant,Quận 1,,,10.7904912,106.701245,,,,,https://www.openstreetmap.org/node/9584833468,2022-05-26T04:22:28Z
+node/5299734821,Nhà Hàng Yummy And Cheap!,restaurant,Quận 1,,,10.7673128,106.6931455,vietnamese,,,,https://www.openstreetmap.org/node/5299734821,2024-07-23T12:24:30Z
+node/2286005129,Nhà Hàng Zanzbar,restaurant,Quận 1,,,10.7759751,106.7046722,,,,,https://www.openstreetmap.org/node/2286005129,2022-05-26T04:25:36Z
+node/7529106380,Nhà Hàng Zen,restaurant,Quận 1,,,10.7814234,106.705009,,,,,https://www.openstreetmap.org/node/7529106380,2022-05-12T02:12:57Z
+node/5637404821,Nhà Hàng Zeus,restaurant,Quận 1,,,10.7660671,106.6896212,,,,,https://www.openstreetmap.org/node/5637404821,2022-04-16T09:22:08Z
+node/5469211522,Nhà Hàng Zeytun,restaurant,Quận 1,,,10.7660019,106.6910157,,,,,https://www.openstreetmap.org/node/5469211522,2022-04-16T09:22:08Z
+node/5313087921,Nhà Hàng Zone 87,restaurant,Quận 1,,,10.7732787,106.7038317,,,,,https://www.openstreetmap.org/node/5313087921,2022-05-26T04:25:36Z
+node/4335331201,Nhà Hàng Zìn Ký,restaurant,Quận 1,,Đường Nguyễn Trãi,10.7692725,106.6904171,,24/7,,,https://www.openstreetmap.org/node/4335331201,2022-05-26T04:25:36Z
+node/7216115222,Nhà Hàng Âu Lạc - Healthy World,restaurant,Quận 1,,,10.7700134,106.6913019,vietnamese;asian;sandwich,Mo-Su 10:00-22:00,,,https://www.openstreetmap.org/node/7216115222,2022-05-09T06:48:50Z
+node/6520653685,Nhà Hàng Út Cà Mau,restaurant,Quận 1,,512 Đường Nguyễn Thị Minh Khai,10.7659641,106.6823741,vietnamese;seafood,,,,https://www.openstreetmap.org/node/6520653685,2022-04-14T11:03:19Z
+node/4396108093,Nhà Hàng Ý Mumtaz,restaurant,Quận 1,,226 Đường Bùi Viện,10.7659975,106.6909905,indian,,,,https://www.openstreetmap.org/node/4396108093,2022-04-17T00:46:17Z
+node/5641597022,Nhà Hàng Đèn Lồng,restaurant,Quận 1,,130 Đường Nguyễn Trãi,10.7696483,106.6907927,,,,,https://www.openstreetmap.org/node/5641597022,2022-05-12T03:16:21Z
+node/4577236192,Nhà Hàng Đùi Cừu Thuận Tuấn,restaurant,Quận 1,,Nguyễn Văn Thủ,10.7923047,106.7015974,,,,,https://www.openstreetmap.org/node/4577236192,2022-05-12T07:53:55Z
+node/1198177163,Nhà Hàng Đồ Ăn Việt Nam Aroma,restaurant,Quận 1,,175/10-12 Đường Phạm Ngũ Lão,10.7684684,106.6938884,vietnamese,,+84838370447,,https://www.openstreetmap.org/node/1198177163,2022-05-09T06:48:50Z
+node/7513022959,Nhà Hàng Đồng Nhân,restaurant,Quận 1,,,10.7734311,106.7026178,,,,,https://www.openstreetmap.org/node/7513022959,2022-05-12T07:53:55Z
+node/5211544999,Nhà Hàng Ấn Độ Baba's Kitchen,restaurant,Quận 1,,164 Đường Bùi Viện,10.7666611,106.6921932,indian,,,,https://www.openstreetmap.org/node/5211544999,2022-05-09T07:40:23Z
+node/1770305170,Nhà Hàng Ấn Độ Curry Rice,restaurant,Quận 1,,66 Đông Du,10.7762829,106.7042247,indian,,,,https://www.openstreetmap.org/node/1770305170,2022-05-13T09:23:51Z
+node/7258203786,Nhà Hàng Ấn Độ Gujarat,restaurant,Quận 1,,,10.7673132,106.6909915,indian,,,,https://www.openstreetmap.org/node/7258203786,2022-05-13T02:44:01Z
+node/4800699522,Nhà Hàng Ấn Độ Natraj,restaurant,Quận 1,,,10.7712663,106.6898911,indian,,+842866795267,,https://www.openstreetmap.org/node/4800699522,2025-12-03T11:45:00Z
+node/3406085807,Nhà Hàng Ẩm Thực Việt Nam,restaurant,Quận 1,,,10.766989,106.693433,vietnamese,,,,https://www.openstreetmap.org/node/3406085807,2022-05-26T02:43:46Z
+node/6645617788,Nhà hàng Ếch Xanh,restaurant,Quận 1,,371D Đường Nguyễn Cảnh Chân,10.7600848,106.6859042,vietnamese,10:00,+84 1900 633650,,https://www.openstreetmap.org/node/6645617788,2025-07-08T11:36:08Z
+node/13411764853,Nâunâu,restaurant,Quận 1,,,10.7667991,106.6907291,thai,Mo-Su 06:00-20:00,,,https://www.openstreetmap.org/node/13411764853,2025-12-28T04:26:54Z
+node/13751835701,nâunâu Vegan,restaurant,Quận 1,,,10.7666113,106.690904,vietnamese,Mo-Sa 09:00-21:00,,,https://www.openstreetmap.org/node/13751835701,2026-04-22T05:57:10Z
+node/14293800585,Nôm Cultural Dining,restaurant,Quận 1,,,10.7940474,106.6896202,,,,,https://www.openstreetmap.org/node/14293800585,2026-10-17T16:16:59Z
+node/12570727098,Nấm,restaurant,Quận 1,,63A Đinh Công Tráng,10.788854,106.6916879,vietnamese;international,,+84911025282,https://www.namvegetarian.com,https://www.openstreetmap.org/node/12570727098,2025-02-09T10:44:57Z
+node/12470978272,O Plant Based,restaurant,Quận 1,,69/4 Tôn Thất Ðạm,10.7713047,106.7029679,vietnamese,Mo-Su 08:00-22:00,+84763 211 169,https://oplantbased.vn,https://www.openstreetmap.org/node/12470978272,2025-01-03T10:39:52Z
+node/13541335703,Oc Dao,restaurant,Quận 1,,,10.7652142,106.6846551,seafood,,,,https://www.openstreetmap.org/node/13541335703,2026-02-10T17:03:06Z
+node/12584978109,Om,restaurant,Quận 1,,,10.7890844,106.690899,international;vietnamese;western,Mo-Su 10:00-22:00,+84938923330,,https://www.openstreetmap.org/node/12584978109,2026-01-03T06:21:55Z
+node/10804107493,Pasta Danza Cafe,restaurant,Quận 1,,,10.7687232,106.7012824,pizza,,,,https://www.openstreetmap.org/node/10804107493,2023-04-12T10:01:04Z
+node/5382941625,Pasteur Street Brewing Co,restaurant,Quận 1,,,10.7739304,106.6973809,,,,,https://www.openstreetmap.org/node/5382941625,2023-11-02T02:28:08Z
+node/7144561421,Pepper Lunch,fast_food,Quận 1,,,10.7780355,106.7017976,teppanyaki,,,,https://www.openstreetmap.org/node/7144561421,2022-05-12T02:12:57Z
+node/13668312701,Phin Vietnamese Food & Coffee,restaurant,Quận 1,,,10.7686953,106.6937927,,,,,https://www.openstreetmap.org/node/13668312701,2026-03-22T06:21:19Z
+node/10586926805,Pho Hai thien,restaurant,Quận 1,,Hẻm 12 Bùi Viện,10.7678297,106.6950547,,,,,https://www.openstreetmap.org/node/10586926805,2023-01-27T15:18:13Z
+node/6315390434,Pho Hien,restaurant,Quận 1,,,10.7641797,106.6873551,,,,,https://www.openstreetmap.org/node/6315390434,2026-02-10T17:02:54Z
+node/13672126201,Pho thang,restaurant,Quận 1,,108b Phạm Viết Chánh,10.767565,106.6847937,,Mo-Su 09:00-02:00,,,https://www.openstreetmap.org/node/13672126201,2026-03-23T16:10:42Z
+node/12545967801,Pho Viet Nam,restaurant,Quận 1,,,10.7712561,106.69608,vietnamese,,,,https://www.openstreetmap.org/node/12545967801,2025-01-31T07:49:36Z
+node/7095767685,PHU24,restaurant,Quận 1,,,10.7883681,106.6994147,,24/7,,,https://www.openstreetmap.org/node/7095767685,2022-10-21T05:02:55Z
+node/14298270062,Phó Hiền Miến Gà,restaurant,Quận 1,,86 Trần Khắc Chân,10.794471,106.6910371,vietnamese;noodle,,,,https://www.openstreetmap.org/node/14298270062,2026-10-19T16:25:46Z
+node/12385759028,Phương Thanh,restaurant,Quận 1,,,10.7645356,106.695117,,,,,https://www.openstreetmap.org/node/12385759028,2024-11-30T06:30:58Z
+node/13437016701,Phượng Hoàng,restaurant,Quận 1,,Ðề Thám,10.7670725,106.6940993,vietnamese,,,,https://www.openstreetmap.org/node/13437016701,2026-01-07T05:29:10Z
+node/12692283090,Phạm Nghiêm Trai,restaurant,Quận 1,,199 Đường Nguyễn Trãi,10.766393,106.6881849,sushi;japanese;international,Mo-Su 08:00-22:00,+842839251115,https://www.phamnghiemtraishop.vn/,https://www.openstreetmap.org/node/12692283090,2025-03-23T06:07:32Z
+node/5001507622,Phố Nhật Quán,restaurant,Quận 1,,39 Đường Nguyễn Thái Học,10.7653734,106.6968847,ramen;soba;curry;sushi;asian;japanese;grill;seafood;fish;diner,Mo-Su 09:00-23:00,02822499888,http://phonhat.com,https://www.openstreetmap.org/node/5001507622,2022-04-16T12:53:55Z
+way/1223486849,Phổ Đình Uraetei Yakiniku,restaurant,Quận 1,,545-547 Trần Hưng Ðạo,10.757335,106.6862733,barbecue;japanese,,,,https://www.openstreetmap.org/way/1223486849,2023-11-14T15:25:03Z
+node/1985346309,Phở 24,restaurant,Quận 1,,,10.7718553,106.6975823,vietnamese;noodle,,,,https://www.openstreetmap.org/node/1985346309,2022-05-18T08:15:04Z
+node/3250177299,Phở 24,restaurant,Quận 1,,,10.7745474,106.7046273,vietnamese;noodle,,,,https://www.openstreetmap.org/node/3250177299,2022-05-06T02:24:44Z
+node/6690808887,Phở 24,restaurant,Quận 1,,,10.7779136,106.7019753,vietnamese;noodle,,,,https://www.openstreetmap.org/node/6690808887,2022-05-12T02:12:57Z
+node/7502330326,Phở 24,restaurant,Quận 1,,,10.7771167,106.6996747,vietnamese;noodle,,,,https://www.openstreetmap.org/node/7502330326,2022-05-09T06:48:50Z
+node/4740076021,Phở Bác Hai,restaurant,Quận 1,,,10.764493,106.6942283,vietnamese,,0933452455,,https://www.openstreetmap.org/node/4740076021,2022-04-16T12:53:55Z
+node/2037626761,Phở Bắc Hải,restaurant,Quận 1,,25 Nguyễn Thị Minh Khai,10.7838752,106.6992161,vietnamese,,,,https://www.openstreetmap.org/node/2037626761,2012-11-28T07:58:02Z
+node/5004996021,Phở Cao Vân,restaurant,Quận 1,,25 Mạc Đĩnh Chi,10.7847219,106.6994425,vietnamese,Mo-Su 05:00-22:00,+8438220509,,https://www.openstreetmap.org/node/5004996021,2024-12-23T05:38:32Z
+node/3235634694,Phở Hùng,restaurant,Quận 1,,,10.7857396,106.6949916,,,,,https://www.openstreetmap.org/node/3235634694,2014-12-15T05:04:00Z
+node/14284430037,Phở Hải,restaurant,Quận 1,,,10.7943259,106.6911917,noodle;vietnamese,,,,https://www.openstreetmap.org/node/14284430037,2026-10-14T18:04:19Z
+node/7041626589,Phở Muslim,restaurant,Quận 1,,,10.7576354,106.687285,vietnamese,,,,https://www.openstreetmap.org/node/7041626589,2024-06-06T11:56:18Z
+way/1525684372,Phở Quỳnh,restaurant,Quận 1,,323 Phạm Ngũ Lão,10.7674648,106.6906724,vietnamese,,,,https://www.openstreetmap.org/way/1525684372,2026-06-03T07:16:18Z
+node/12486420401,PHỞ SOL - Q1 (Phở & Các Món Ngon Từ Phở) Phở Thìn - By SOL,restaurant,Quận 1,,27 Hải Triều,10.7717143,106.7050647,vietnamese,,,,https://www.openstreetmap.org/node/12486420401,2025-01-09T12:34:54Z
+node/411918246,Phở Số 1 Hà Nội,fast_food,Quận 1,,,10.7848583,106.700098,,,,,https://www.openstreetmap.org/node/411918246,2022-05-18T08:15:04Z
+node/12586924530,Phở Thịnh,restaurant,Quận 1,,,10.7711103,106.6875105,,,,,https://www.openstreetmap.org/node/12586924530,2025-02-14T05:31:14Z
+node/10289076109,Phở Việt Nam,restaurant,Quận 1,,14 Phạm Hồng Thái,10.771252,106.6962092,vietnamese,Mo-Su 06:00-03:00,+84 090 2682214,https://phovietnam.vn/,https://www.openstreetmap.org/node/10289076109,2023-01-02T16:18:17Z
+way/1489501125,Phở Ông Cát,fast_food,Quận 1,,201 Phạm Ngũ Lão,10.7684699,106.6931328,vietnamese;noodle,24/7,,,https://www.openstreetmap.org/way/1489501125,2026-03-16T15:38:10Z
+node/12995338830,Pi Bistro,restaurant,Quận 1,,15 Hẻm 187 Đường Điện Biên Phủ,10.7864857,106.6942466,international;western,,+842862799920,,https://www.openstreetmap.org/node/12995338830,2026-10-29T10:57:48Z
+node/13206148822,Pizza Belga - Phan Ke Binh,restaurant,Quận 1,,9a Phan Ke binh,10.789697,106.6994356,italian;pizza,,+84379018883,https://pizzabelga.com/,https://www.openstreetmap.org/node/13206148822,2025-10-10T04:35:58Z
+node/4089342074,Pizza Hut,restaurant,Quận 1,,34 Lê Duẩn,10.7807736,106.6982429,pizza,10:00-22:00,,,https://www.openstreetmap.org/node/4089342074,2024-04-20T18:04:12Z
+node/4089385463,Pizza Hut,restaurant,Quận 1,,235 Nguyễn Văn Cừ,10.7641929,106.6824701,pizza,,,,https://www.openstreetmap.org/node/4089385463,2022-04-27T08:34:44Z
+node/2671787196,Popeyes,fast_food,Quận 1,,,10.7927545,106.6993341,chicken,,,,https://www.openstreetmap.org/node/2671787196,2022-05-19T02:14:38Z
+node/3235666537,Popeyes,fast_food,Quận 1,,,10.7901054,106.6893026,chicken,,,,https://www.openstreetmap.org/node/3235666537,2022-04-28T02:31:17Z
+node/12295997501,Prem Bistro,restaurant,Quận 1,,15 Hẻm 187 Đường Điện Biên Phủ,10.786495,106.6942548,international,"10:00-15:00,17:00-22:00",+842862799920,https://www.prembistro.com,https://www.openstreetmap.org/node/12295997501,2025-07-12T05:39:20Z
+node/12727090568,Quan Bui,restaurant,Quận 1,,,10.7808839,106.7063054,vietnamese,,,,https://www.openstreetmap.org/node/12727090568,2025-04-04T00:26:25Z
+node/10734176205,Quan nem,restaurant,Quận 1,,Nguyễn Thị Minh Khai,10.7858018,106.7009098,vietnamese,Mo-Su 10:00-22:00,,,https://www.openstreetmap.org/node/10734176205,2025-06-25T12:13:06Z
+node/12759088201,Quán Bụi,restaurant,Quận 1,,222-224 Lê Thánh Tôn,10.7725831,106.6965385,vietnamese;regional,Mo-Su 07:00-23:00,,https://quan-bui.com/,https://www.openstreetmap.org/node/12759088201,2025-11-14T03:05:34Z
+node/6235215186,Quán Bụi,restaurant,Quận 1,,39 Lý Tự Trọng,10.7791849,106.7022879,vietnamese,Mo-Su 08:00-23:00,+84 28 3602 2241,https://quan-bui.com,https://www.openstreetmap.org/node/6235215186,2022-05-19T03:36:24Z
+node/6328934385,Quán Bụi,restaurant,Quận 1,,,10.7852403,106.702824,vietnamese,,,,https://www.openstreetmap.org/node/6328934385,2019-03-10T14:34:13Z
+node/12599897502,Quán Chay 103,restaurant,Quận 1,,,10.7689793,106.6994925,vietnamese,,+842838216854,,https://www.openstreetmap.org/node/12599897502,2025-09-21T05:14:41Z
+node/7239177092,Quán Chay 20,restaurant,Quận 1,,20 Đường Trần Ðình Xu,10.7592442,106.692266,vietnamese,,,,https://www.openstreetmap.org/node/7239177092,2024-03-04T12:13:29Z
+node/6690830385,Quán Chay Chị Củ,restaurant,Quận 1,,4/7 Đường Trần Ðình Xu,10.7592259,106.6921641,,,+84 0936 32 3351,,https://www.openstreetmap.org/node/6690830385,2024-03-04T12:13:29Z
+node/10617498505,Quán Chay Nhà Tôi,restaurant,Quận 1,,,10.7884577,106.6975684,vietnamese,,+84901426471,,https://www.openstreetmap.org/node/10617498505,2026-03-29T12:10:31Z
+node/3641669041,Quán Chả Giò Cua Biển 94,restaurant,Quận 1,,84 Đinh Tiên Hoàng,10.7903516,106.6976096,vietnamese,,,,https://www.openstreetmap.org/node/3641669041,2022-04-28T02:31:17Z
+node/6187223785,Quán Cơm Chay Sala,restaurant,Quận 1,,71c Nguyễn Thị Minh Khai,10.7730809,106.6891054,andwich;vietnamese,Mo-Su 06:00-21:00,+84919777703,https://chaysala.com,https://www.openstreetmap.org/node/6187223785,2026-01-06T12:32:44Z
+node/7503285303,Quán Cơm Gà Hải Nam,restaurant,Quận 1,,,10.7700564,106.7004318,,,,,https://www.openstreetmap.org/node/7503285303,2022-05-11T05:00:57Z
+node/7503285135,Quán Cơm Halal,restaurant,Quận 1,,,10.7699602,106.7014537,,,,,https://www.openstreetmap.org/node/7503285135,2022-05-19T03:36:24Z
+node/6576935962,Quán Cơm Tâm Mộc,restaurant,Quận 1,,,10.7745395,106.6978834,,,,,https://www.openstreetmap.org/node/6576935962,2022-05-11T05:00:57Z
+node/7124090286,Quán Cơm Tấm Bụi SG,restaurant,Quận 1,,,10.790824,106.6915329,,,,,https://www.openstreetmap.org/node/7124090286,2020-01-11T10:25:50Z
+node/5404230421,Quán Cơm Tấm Thuận Kiều,restaurant,Quận 1,,24 Tôn Thất Tùng,10.769197,106.689399,,,,,https://www.openstreetmap.org/node/5404230421,2024-01-25T01:18:58Z
+node/4213319189,Quán Cơm Đo Đo,restaurant,Quận 1,,10/14 Hẻm 2 Lương Hữu Khanh,10.7698049,106.6867841,,,,,https://www.openstreetmap.org/node/4213319189,2022-05-19T03:36:24Z
+node/13525519578,Quán Nga - Bún thịt nướng,restaurant,Quận 1,,,10.7917587,106.6909826,,,,,https://www.openstreetmap.org/node/13525519578,2026-02-18T02:17:30Z
+way/802069379,Quán Ngon 138,restaurant,Quận 1,,138 Nam Kỳ Khởi Nghĩa,10.7775674,106.6975662,,,,,https://www.openstreetmap.org/way/802069379,2024-01-06T16:02:20Z
+node/6793172413,Quán Nhà,restaurant,Quận 1,,24 Đường Võ Văn Kiệt,10.7668609,106.7010004,,,,,https://www.openstreetmap.org/node/6793172413,2022-03-17T11:15:44Z
+node/9584833475,Quán Nhớ Tuyết,restaurant,Quận 1,,,10.7665673,106.7008501,,,,,https://www.openstreetmap.org/node/9584833475,2022-03-17T08:26:23Z
+node/7151907386,Quán Phở 1954,restaurant,Quận 1,,31 Trương Định,10.7718726,106.6961063,vietnamese,,,,https://www.openstreetmap.org/node/7151907386,2022-05-18T08:15:04Z
+node/1969599008,Quán Phở 2000,restaurant,Quận 1,,,10.7718157,106.697747,vietnamese,,,,https://www.openstreetmap.org/node/1969599008,2022-05-18T08:15:04Z
+node/5830786091,Quán Phở 32,restaurant,Quận 1,,32 Lê Thị Riêng,10.7714039,106.6923216,,,,,https://www.openstreetmap.org/node/5830786091,2024-04-20T18:04:12Z
+node/5388552521,Quán Phở Hùng,restaurant,Quận 1,,241-243 Đường Nguyễn Trãi,10.764853,106.6876056,vietnamese;asian,Mo-Su 08:00-23:30,(28) 3838 5089,https://phohung.com.vn/,https://www.openstreetmap.org/node/5388552521,2026-05-13T13:42:29Z
+node/6315672796,Quán Thịt Nướng Hàn Quốc,restaurant,Quận 1,,,10.7685768,106.6948596,,,,,https://www.openstreetmap.org/node/6315672796,2022-05-11T05:00:57Z
+node/10799072559,Quán Út Hương,restaurant,Quận 1,,,10.7579166,106.6889111,vietnamese,,+842838372459,,https://www.openstreetmap.org/node/10799072559,2024-05-28T13:39:47Z
+node/13415653401,Quán ăn 257,restaurant,Quận 1,,,10.759643,106.6932764,vietnamese,,,,https://www.openstreetmap.org/node/13415653401,2025-12-29T12:50:54Z
+node/6952929587,Quán Ăn Bún Thịt Nướng,restaurant,Quận 1,,88 Mạc Đĩnh Chi,10.7878849,106.6962102,,,,,https://www.openstreetmap.org/node/6952929587,2022-04-25T07:54:52Z
+node/5134726833,Quán Ăn Cô Tấm,restaurant,Quận 1,,,10.7719681,106.7037155,,,,,https://www.openstreetmap.org/node/5134726833,2022-05-11T04:31:14Z
+node/4385234889,Quán Ăn Dim Sum House,restaurant,Quận 1,,164 Lê Lai,10.7688832,106.6907172,chinese;asian,,,,https://www.openstreetmap.org/node/4385234889,2022-05-12T05:04:52Z
+node/3213739749,Quán Ăn DimSum,restaurant,Quận 1,,,10.7896434,106.7041204,chinese,,,,https://www.openstreetmap.org/node/3213739749,2022-05-12T05:04:52Z
+node/7206055885,Quán ăn gia đình 79,restaurant,Quận 1,,,10.7635434,106.6957721,vietnamese,,,,https://www.openstreetmap.org/node/7206055885,2020-02-12T13:40:12Z
+node/6276236486,Quán Ăn Mì Quảng,restaurant,Quận 1,,,10.7891129,106.6989388,,,,,https://www.openstreetmap.org/node/6276236486,2022-04-28T02:31:17Z
+node/6912030999,Quán Ăn Ruông,restaurant,Quận 1,,33 Nguyễn Trung Trực,10.7749562,106.6979121,vietnamese,,,,https://www.openstreetmap.org/node/6912030999,2022-05-19T03:56:42Z
+node/6099290687,Quán Ăn Tú Điệp,restaurant,Quận 1,,,10.7684298,106.7006584,,,,,https://www.openstreetmap.org/node/6099290687,2024-05-10T09:19:09Z
+node/9585149609,Quán Ốc Khánh,restaurant,Quận 1,,,10.7878273,106.7038536,,,,,https://www.openstreetmap.org/node/9585149609,2022-03-17T11:22:25Z
+node/10692906351,Rau Ơi,restaurant,Quận 1,,55/15 Le Thi Hong Gam,10.768605,106.6979483,,,+84 704558581,,https://www.openstreetmap.org/node/10692906351,2024-12-22T10:41:46Z
+node/12404705319,Restaurant Ngói,restaurant,Quận 1,,,10.7602379,106.6944889,,,,,https://www.openstreetmap.org/node/12404705319,2024-12-08T12:28:53Z
+node/13073542040,Roots Plant-based Cafe,restaurant,Quận 1,,,10.7740117,106.6973898,western,Mo-Su 07:30-22:30,,,https://www.openstreetmap.org/node/13073542040,2025-09-28T09:08:40Z
+node/7535619142,Ruth's House (Taste of Vietnam),restaurant,Quận 1,,24 Trương Định,10.7718587,106.6963065,vietnamese,,,,https://www.openstreetmap.org/node/7535619142,2026-08-27T09:22:55Z
+node/12825104006,Rôu Vegetarian,restaurant,Quận 1,,567A Đường Trần Hưng Ðạo,10.756692,106.6857088,vietnamese,,+84 28 6276 1613,,https://www.openstreetmap.org/node/12825104006,2025-05-10T05:47:44Z
+node/10607223987,Saigon Cafe,restaurant,Quận 1,,Aqua 2,10.7867196,106.7111343,,Mo-Su 09:00-21:00,,,https://www.openstreetmap.org/node/10607223987,2023-02-05T04:38:52Z
+node/5346580821,Saigon Grill Restaurant,restaurant,Quận 1,,91 Pasteur,10.7769262,106.6993038,,,,,https://www.openstreetmap.org/node/5346580821,2022-03-18T08:27:35Z
+way/802069385,Saigon Sakura,restaurant,Quận 1,,100 Nguyễn Du,10.7773876,106.6981091,japanese,,,,https://www.openstreetmap.org/way/802069385,2020-05-10T02:53:25Z
+node/11969073930,Secret Garden,restaurant,Quận 1,,131 Calmette,10.7689156,106.6983666,vietnamese,,+84 28 3821 1288,,https://www.openstreetmap.org/node/11969073930,2024-06-10T13:31:32Z
+node/6315388812,Shang Garden,restaurant,Quận 1,,,10.7692531,106.6890134,,,,,https://www.openstreetmap.org/node/6315388812,2026-12-03T07:09:01Z
+node/11896756570,Shanti Veggie – Nhà Hàng Chay,restaurant,Quận 1,,8 Lương Hữu Khánh,10.7699832,106.6867286,chinese;vietnamese,Mo-Su 09:00-21:00,0922532532,https://shantiveggie.com,https://www.openstreetmap.org/node/11896756570,2025-09-21T11:22:36Z
+node/14286474386,Sinh Tố Hồng,fast_food,Quận 1,,,10.7951615,106.6907531,smoothie,,,,https://www.openstreetmap.org/node/14286474386,2026-10-15T13:34:12Z
+node/14284008075,Sinh Tố Nhung,fast_food,Quận 1,,,10.7951967,106.6907469,smoothie,Mo-Su 08:00-00:00,+84-0349-053-232;+84-0868-180-409,,https://www.openstreetmap.org/node/14284008075,2026-10-24T09:13:00Z
+node/12632989030,SoHa Nhà Chay,restaurant,Quận 1,,61 Đặng Dung,10.7924268,106.6895766,vietnamese,,+84981139039,,https://www.openstreetmap.org/node/12632989030,2025-03-03T10:22:22Z
+node/13190504585,Soha Nhà Chay,restaurant,Quận 1,,,10.7721912,106.6962704,vietnamese,,+84903001800,,https://www.openstreetmap.org/node/13190504585,2025-10-03T11:47:56Z
+node/12057391969,Sol Kitchen & Bar,restaurant,Quận 1,,112 Lý Tự Trọng,10.7740621,106.6970863,,,,,https://www.openstreetmap.org/node/12057391969,2024-07-16T14:35:44Z
+node/11515846168,sorimmara,restaurant,Quận 1,,,10.7797644,106.7041842,,,,,https://www.openstreetmap.org/node/11515846168,2024-01-14T09:59:02Z
+node/12692763830,Star Anise Saigon,restaurant,Quận 1,,24 Nguyễn Thái Bình,10.7700574,106.7005236,vietnamese,Mo-Su 10:00-22:00,+84943668779,,https://www.openstreetmap.org/node/12692763830,2025-03-23T10:22:46Z
+node/13760293401,Station Sports Bar,restaurant,Quận 1,,135 Bùi Viện,10.7664308,106.691926,burger;pizza;vietnamese,24/7,+84815135137,https://www.stationsportbar.com/,https://www.openstreetmap.org/node/13760293401,2026-04-25T08:19:33Z
+node/2672661845,Subway,fast_food,Quận 1,,,10.780084,106.70412,sandwich,,,,https://www.openstreetmap.org/node/2672661845,2022-05-16T04:01:26Z
+node/12606277101,Sukiya,restaurant,Quận 1,,,10.7797798,106.704174,japanese,,,,https://www.openstreetmap.org/node/12606277101,2025-05-06T20:36:59Z
+node/6202766785,Sup Cua Hanh,restaurant,Quận 1,,,10.7678228,106.7003836,,,,,https://www.openstreetmap.org/node/6202766785,2022-10-21T05:02:55Z
+node/9584652596,Sushi Hokkaido Sachi - Nguyễn Trãi,restaurant,Quận 1,,,10.7692705,106.690576,,,,,https://www.openstreetmap.org/node/9584652596,2022-10-21T05:02:55Z
+node/9584833435,Sushi Hokkaido Sachi - Pasteur,restaurant,Quận 1,,,10.7784255,106.6986185,,,,,https://www.openstreetmap.org/node/9584833435,2022-10-21T05:02:55Z
+node/9586890720,Sushi Hokkaido Sachi - Đông Du,restaurant,Quận 1,,,10.7764843,106.704855,,,,,https://www.openstreetmap.org/node/9586890720,2022-03-18T02:42:23Z
+node/5251808622,Sushi World,restaurant,Quận 1,,25 Tôn Thất Thiệp,10.7733218,106.7021836,japanese;sushi,,,,https://www.openstreetmap.org/node/5251808622,2022-10-21T05:02:55Z
+node/5809753853,Sushi world,restaurant,Quận 1,,,10.7905235,106.7050922,japanese,,,http://www.sushiworld.com.vn,https://www.openstreetmap.org/node/5809753853,2023-06-11T11:46:35Z
+node/13250263995,SẠC,restaurant,Quận 1,,,10.7689879,106.6959074,,,,,https://www.openstreetmap.org/node/13250263995,2025-10-22T17:17:21Z
+node/13368938119,Tacoleo,restaurant,Quận 1,,,10.7660499,106.693945,,,,,https://www.openstreetmap.org/node/13368938119,2025-12-11T07:54:01Z
+node/4393480889,Taj Mahal,restaurant,Quận 1,,,10.7680805,106.6925388,curry;indian,,(08)62738496,,https://www.openstreetmap.org/node/4393480889,2022-10-21T05:02:55Z
+node/12828211777,Tanishq Indian Vegetarian,restaurant,Quận 1,,,10.7719036,106.6939806,indian,,,,https://www.openstreetmap.org/node/12828211777,2025-05-11T11:38:52Z
+node/12428791500,Tartine,restaurant,Quận 1,,,10.7726624,106.6956445,,Mo-Su 07:00-22:00,,,https://www.openstreetmap.org/node/12428791500,2024-12-18T02:48:27Z
+node/12942486190,Tartine,restaurant,Quận 1,,25 Nguyễn Ðình Chiểu,10.788584,106.6998954,international;western,Mo-Su 07:00-22:00,+84903990438,,https://www.openstreetmap.org/node/12942486190,2025-06-21T12:57:16Z
+node/6315288900,Texas Chicken,fast_food,Quận 1,,,10.7675643,106.6955132,chicken,,,,https://www.openstreetmap.org/node/6315288900,2023-09-07T20:06:39Z
+node/13302874015,Thanh Thiên,fast_food,Quận 1,,,10.7690846,106.694509,regional,,,,https://www.openstreetmap.org/node/13302874015,2025-11-14T03:16:59Z
+node/13436595454,The Alley Cat,restaurant,Quận 1,,,10.7677912,106.6926312,,,,,https://www.openstreetmap.org/node/13436595454,2026-01-06T23:43:33Z
+node/13245328601,The Bí Mành - Bánh Mì Heo Quay - Trần Nguyên Đán,fast_food,Quận 1,,Hẻm 7 Trần Nguyên Đán,10.7926055,106.6936197,sandwich;vietnamese,Mo-Su 06:00-21:00,0345 042 027,,https://www.openstreetmap.org/node/13245328601,2025-10-20T07:26:39Z
+node/13413110301,The Crab Shack Central,restaurant,Quận 1,,84 Ký Con,10.7664912,106.6986439,,,,,https://www.openstreetmap.org/node/13413110301,2025-12-28T12:08:14Z
+node/6315672476,The Gangs,restaurant,Quận 1,,,10.7865809,106.6976742,,,,,https://www.openstreetmap.org/node/6315672476,2025-06-05T12:06:37Z
+node/13272234765,The Joi Factory,restaurant,Quận 1,,,10.765341,106.6865537,vietnamese,,,,https://www.openstreetmap.org/node/13272234765,2025-10-31T13:38:14Z
+node/11533134437,The Log Restaurant,restaurant,Quận 1,,,10.7900066,106.7023183,,,,,https://www.openstreetmap.org/node/11533134437,2024-01-20T05:24:36Z
+node/9587269856,The Long @ Times Square,restaurant,Quận 1,,,10.7737956,106.7045987,,,,,https://www.openstreetmap.org/node/9587269856,2022-03-18T08:27:35Z
+node/4594359489,The Pizza Company,fast_food,Quận 1,,,10.7674139,106.6956438,pizza,,,,https://www.openstreetmap.org/node/4594359489,2022-05-20T09:10:06Z
+node/9587113804,The Running Bean - Mạc Thị Bưởi,restaurant,Quận 1,,,10.7752612,106.7048694,,,,,https://www.openstreetmap.org/node/9587113804,2022-03-18T06:57:05Z
+node/13140342470,Thiền Trúc,restaurant,Quận 1,,,10.793772,106.6901861,vietnamese,,,,https://www.openstreetmap.org/node/13140342470,2025-09-13T04:53:57Z
+node/12495334162,Thiện Quang 2,restaurant,Quận 1,,,10.7839727,106.7054068,vietnamese,Mo-Su 07:00-13:30,,,https://www.openstreetmap.org/node/12495334162,2025-01-12T05:50:11Z
+node/11515767083,Thuan Kieu Vietnamese restaurant,restaurant,Quận 1,,,10.7675946,106.6973498,,,,https://comtamthuankieu.com.vn/,https://www.openstreetmap.org/node/11515767083,2024-01-14T08:45:29Z
+node/13084187301,Thúy Hiền,restaurant,Quận 1,,,10.7876478,106.6965101,,,,,https://www.openstreetmap.org/node/13084187301,2025-08-20T10:44:38Z
+node/3704159197,Tib Chay,restaurant,Quận 1,,,10.7906521,106.6983394,,,,,https://www.openstreetmap.org/node/3704159197,2022-11-05T17:39:04Z
+node/14128372301,Tiêm Câphê Sài Gòn Xua,restaurant,Quận 1,,101-101a Phạm Ngũ Lão,10.7697845,106.6962572,coffee_shop;vietnamese,,,,https://www.openstreetmap.org/node/14128372301,2026-09-02T16:13:14Z
+node/5598130321,Tiệm Bánh Ngọt Pháp,fast_food,Quận 1,,234 Đường Lê Thánh Tôn,10.7724185,106.6964525,french,Mo-Sa 07:00-19:30,,,https://www.openstreetmap.org/node/5598130321,2022-05-19T07:02:13Z
+node/12839797359,Tiệm Chay Mộc Lâm Duyên,restaurant,Quận 1,,D9 Hẻm 212B Nguyễn Trãi,10.7653387,106.6856668,vietnamese;cantonese;chinese,"Mo-Su 08:00-14:00,16:00-22:00",+84907377388,,https://www.openstreetmap.org/node/12839797359,2025-11-29T13:00:02Z
+node/7239180058,Tiệm Cơm Chay Pháp Hoa,restaurant,Quận 1,,,10.7632075,106.6880568,vietnamese,,,,https://www.openstreetmap.org/node/7239180058,2022-04-14T11:03:19Z
+node/13514157355,Tiệm Lẩu Trứ Danh,restaurant,Quận 1,,,10.7625249,106.6881969,,,,,https://www.openstreetmap.org/node/13514157355,2026-01-31T11:38:07Z
+node/14141945228,Tiệm Mì Chay Chan Chan,restaurant,Quận 1,,,10.7811102,106.7061355,chinese;vietnamese;noodle,,,,https://www.openstreetmap.org/node/14141945228,2026-09-02T11:37:20Z
+node/6002601785,Tiệm Mì Vịt Tiềm,restaurant,Quận 1,,,10.7662615,106.6963583,,,,,https://www.openstreetmap.org/node/6002601785,2022-04-16T12:53:55Z
+way/609516431,Tokyo Deli Tran Hung Dao,restaurant,Quận 1,,120 Đường Trần Hưng Ðạo,10.7653025,106.6926482,japanese;sushi;fish;noodle,Mo-Su 10:00-22:00,,,https://www.openstreetmap.org/way/609516431,2024-04-20T18:04:12Z
+node/11515846166,Torasan,restaurant,Quận 1,,,10.7794442,106.7048775,japanese,,,,https://www.openstreetmap.org/node/11515846166,2024-01-14T09:59:02Z
+node/12690477953,Trần Pizza,restaurant,Quận 1,,215B Nguyễn Trãi,10.7654521,106.6883293,pizza,,,,https://www.openstreetmap.org/node/12690477953,2025-03-22T09:18:28Z
+node/13378303020,Tu Li Ku Su,restaurant,Quận 1,,,10.7651524,106.6914875,,,,,https://www.openstreetmap.org/node/13378303020,2025-12-15T14:47:12Z
+node/9587269860,TukTuk Thai Bistro,restaurant,Quận 1,,,10.7775128,106.7003806,thai,,,,https://www.openstreetmap.org/node/9587269860,2022-03-18T08:27:35Z
+node/13302871326,Tung's,restaurant,Quận 1,,230 Lê Thánh Tôn,10.7724964,106.6965364,regional;vietnamese,,,,https://www.openstreetmap.org/node/13302871326,2026-04-30T09:06:09Z
+node/13100443359,Tuệ Marina Chay,restaurant,Quận 1,,,10.7815956,106.7080781,vietnamese;asian;international,,+84923093838,,https://www.openstreetmap.org/node/13100443359,2025-08-30T13:00:20Z
+node/9584838622,Tân Lập Quán,restaurant,Quận 1,,,10.7718195,106.6956418,,,,,https://www.openstreetmap.org/node/9584838622,2022-03-17T08:31:10Z
+node/4817287122,Vee ayy,restaurant,Quận 1,,,10.7603474,106.6896858,,,,,https://www.openstreetmap.org/node/4817287122,2017-04-26T05:13:04Z
+node/4430531890,Viet Village,restaurant,Quận 1,,,10.7886408,106.6992852,,,,,https://www.openstreetmap.org/node/4430531890,2025-05-31T10:54:50Z
+node/14302421202,VIET VILLAGE RESTAURANT,restaurant,Quận 1,,6 Mạc Đĩnh Chi,10.7841589,106.7010632,vietnamese;regional,6h30-22h,0909 089 525,https://vietvillage.com.vn/,https://www.openstreetmap.org/node/14302421202,2026-10-21T03:38:27Z
+node/10824331070,Vo roof,restaurant,Quận 1,,,10.7721804,106.7027227,,,,,https://www.openstreetmap.org/node/10824331070,2023-04-19T13:04:49Z
+node/13185847339,Vườn Chay Giác Duyên,restaurant,Quận 1,,,10.7926915,106.6911673,vietnamese;hotpot,,+84961180979,,https://www.openstreetmap.org/node/13185847339,2025-10-01T11:40:37Z
+node/5609998737,Vườn Chay Giác Duyên,restaurant,Quận 1,,"13 Trần Khắc Trân, Phường Tân Định, Quận 1, TP Hồ Chí Minh",10.7927472,106.6912041,,,,,https://www.openstreetmap.org/node/5609998737,2026-01-23T12:04:30Z
+node/9584806616,Warning Zone Garden - Nguyễn Đình Chiểu,restaurant,Quận 1,,,10.7859848,106.6973784,,,,,https://www.openstreetmap.org/node/9584806616,2026-06-29T04:29:25Z
+node/14302564610,We Desi Tadka,restaurant,Quận 1,,,10.768254,106.6940153,indian,,+84773961150,https://www.wedesitadka.com,https://www.openstreetmap.org/node/14302564610,2026-10-20T10:58:16Z
+node/13077669801,Xích Lô,restaurant,Quận 1,,,10.7666487,106.6944624,,,,,https://www.openstreetmap.org/node/13077669801,2025-08-18T08:53:56Z
+node/9584838621,Xích Lô Quán,restaurant,Quận 1,,,10.7668787,106.6946896,,,,,https://www.openstreetmap.org/node/9584838621,2022-03-17T08:31:10Z
+node/11493123269,Xôi Gà Number One,fast_food,Quận 1,,,10.7737822,106.6992243,,06:30-20:30,+84 908265767,,https://www.openstreetmap.org/node/11493123269,2025-11-15T12:23:56Z
+node/12452709085,Yen Sushi and Sake Pub,restaurant,Quận 1,,,10.7835349,106.7010172,japanese,,,,https://www.openstreetmap.org/node/12452709085,2024-12-26T08:52:11Z
+node/10293027910,Ănăn Saigon,restaurant,Quận 1,,Tôn Thất Ðạm,10.7718032,106.7029748,seafood;vietnamese,,,https://anansaigon.com/,https://www.openstreetmap.org/node/10293027910,2025-04-02T11:05:25Z
+node/12553735569,Đu Đủ Xanh,restaurant,Quận 1,,178B Hai Bà Trưng,10.7861999,106.6945848,,,+933022626,,https://www.openstreetmap.org/node/12553735569,2025-02-03T12:03:44Z
+node/14177674636,Đẩt Mẹ Cafe Chay,restaurant,Quận 1,,,10.771504,106.6971096,vietnamese,,,,https://www.openstreetmap.org/node/14177674636,2026-09-13T11:08:18Z
+node/12759026101,Ресторан вьетнамской кухни,restaurant,Quận 1,,222-224 Lê Thánh Tôn,10.7724432,106.6966602,vietnamese,Mo-Su 07:00-23:00,,,https://www.openstreetmap.org/node/12759026101,2025-04-16T06:50:51Z
+node/12343421911,Ẩm Thực Chay,restaurant,Quận 1,,,10.7801263,106.7037071,vietnamese,,,,https://www.openstreetmap.org/node/12343421911,2024-11-15T10:39:02Z
+node/4882951122,Ẩm Thực Chay Chân Nhu II,restaurant,Quận 1,,,10.7650979,106.6948465,vietnamese,,,,https://www.openstreetmap.org/node/4882951122,2024-10-29T12:34:39Z
+node/12600591571,Ẩm Thực Chay Parami,restaurant,Quận 1,,,10.7874045,106.6975936,vietnamese,,,,https://www.openstreetmap.org/node/12600591571,2025-02-19T12:17:12Z
+node/12684298397,Ẩm Thực Chay Tuệ,restaurant,Quận 1,,,10.7920064,106.698333,vietnamese;international,,+84907259988,https://amthucthaytue.com,https://www.openstreetmap.org/node/12684298397,2026-04-27T12:06:19Z
+node/9584806612,Ốc Ghe,restaurant,Quận 1,,,10.7868756,106.6975129,,,,,https://www.openstreetmap.org/node/9584806612,2022-03-17T08:21:36Z
+node/13375722301,Ốc Singapore - Hải Sản Bình Dân,restaurant,Quận 1,,144 Cô Giang,10.7622276,106.6939335,seafood;vietnamese,,+84901678051,,https://www.openstreetmap.org/node/13375722301,2025-12-14T11:37:32Z
+node/4620440191,Ốc Trang,restaurant,Quận 1,,,10.7648007,106.6906853,,,,,https://www.openstreetmap.org/node/4620440191,2026-11-02T10:57:36Z
+node/2489015987,Ốc Tý,restaurant,Quận 1,,56,10.7868712,106.7071606,,,,,https://www.openstreetmap.org/node/2489015987,2016-02-29T02:48:00Z
+node/7502711473,Ốc Vân,restaurant,Quận 1,,,10.7718561,106.6971119,,,,,https://www.openstreetmap.org/node/7502711473,2020-05-10T08:18:13Z
+node/11515859479,とり皮みつますホーチミン,restaurant,Quận 1,,,10.7793412,106.7053498,japanese,,,,https://www.openstreetmap.org/node/11515859479,2024-01-14T09:59:02Z
+node/11515759840,丸亀製麺,restaurant,Quận 1,,,10.7727729,106.6956468,japanese;udon,,,,https://www.openstreetmap.org/node/11515759840,2024-01-14T08:39:14Z
+node/11515846164,割烹多ま,restaurant,Quận 1,,,10.7794935,106.7052172,japanese,,,,https://www.openstreetmap.org/node/11515846164,2024-01-14T09:59:02Z
+node/11515759839,宇奈とと,restaurant,Quận 1,,,10.7725346,106.6957833,japanese,,,https://unatotovietnam.com/,https://www.openstreetmap.org/node/11515759839,2024-01-14T08:39:14Z
+node/11515859473,諭吉ラーメン,restaurant,Quận 1,,,10.7798854,106.7056858,japanese,,,,https://www.openstreetmap.org/node/11515859473,2024-01-14T09:59:02Z
+node/11515846159,麺屋ふた葉,restaurant,Quận 1,,,10.7798863,106.7049238,japanese,,,,https://www.openstreetmap.org/node/11515846159,2024-01-14T09:59:02Z
+node/10295999609,맛찬들 소금구이,restaurant,Quận 1,,,10.7673838,106.6911045,,,,,https://www.openstreetmap.org/node/10295999609,2022-12-30T22:38:15Z
+way/1545385143,138 Dimsum,restaurant,Quận 5,,195-197 Đường Trần Hưng Ðạo,10.7522302,106.6651742,chinese,,,,https://www.openstreetmap.org/way/1545385143,2026-07-28T12:01:20Z
+node/13359804522,157,restaurant,Quận 5,,155-157-159-161 Đường Nguyễn Tri Phương,10.7557038,106.6694325,seafood,,,,https://www.openstreetmap.org/node/13359804522,2025-12-07T16:39:11Z
+way/1456717177,4-Q,restaurant,Quận 5,,6 Đường Phước Hưng,10.754871,106.6689598,barbecue,,,,https://www.openstreetmap.org/way/1456717177,2025-12-07T17:11:03Z
+way/1533383932,868,restaurant,Quận 5,,868 Đường Trần Hưng Ðạo,10.7537526,106.6746002,,,,,https://www.openstreetmap.org/way/1533383932,2026-07-07T15:32:52Z
+way/1539963909,A Châu,restaurant,Quận 5,,212 Đường Trần Hưng Ðạo,10.7525562,106.6661706,,,,,https://www.openstreetmap.org/way/1539963909,2026-11-30T07:04:44Z
+way/1463680056,A Mẹt,restaurant,Quận 5,,109 Đường Trần Bình Trọng,10.7561478,106.6810206,,,,,https://www.openstreetmap.org/way/1463680056,2026-01-09T15:33:50Z
+node/14189548912,A Tài,restaurant,Quận 5,,69 Đường Tản Đà,10.752515,106.664236,,,,,https://www.openstreetmap.org/node/14189548912,2026-09-17T15:41:16Z
+way/1469357722,An An,restaurant,Quận 5,,593 Đường Nguyễn Trãi,10.7538573,106.6668732,sandwich,,,,https://www.openstreetmap.org/way/1469357722,2026-01-22T05:23:49Z
+way/1469357723,An An,restaurant,Quận 5,,595 Đường Nguyễn Trãi,10.7538519,106.6668357,seafood,,,,https://www.openstreetmap.org/way/1469357723,2026-01-22T05:23:49Z
+way/1498171789,An An,restaurant,Quận 5,,382 Đường Trần Hưng Ðạo,10.7521246,106.6609695,vietnamese,,,,https://www.openstreetmap.org/way/1498171789,2026-04-10T11:22:18Z
+way/1570099308,An Duyên,restaurant,Quận 5,,10-12 Đường Nguyễn Tri Phương,10.7512922,106.6695846,,,,,https://www.openstreetmap.org/way/1570099308,2026-10-20T15:36:27Z
+node/13521003827,Anh Thư,restaurant,Quận 5,,1029B Đường Nguyễn Trãi,10.752833,106.6521073,vietnamese,,,,https://www.openstreetmap.org/node/13521003827,2026-02-03T06:07:01Z
+node/12803901853,Archie's,restaurant,Quận 5,,624 Võ Văn Kiệt,10.754109,106.6864973,pizza;american;wings,,+84 364 177 341,,https://www.openstreetmap.org/node/12803901853,2025-05-06T06:45:13Z
+way/1586339683,Asan,restaurant,Quận 5,,831-833 Đường Trần Hưng Ðạo,10.7549089,106.680525,,,,,https://www.openstreetmap.org/way/1586339683,2026-11-29T13:58:22Z
+node/5951707086,Banh Canh Cua 14,restaurant,Quận 5,,Đường Trần Bình Trọng,10.7593678,106.6802421,,,,,https://www.openstreetmap.org/node/5951707086,2019-09-05T22:52:42Z
+way/1524793379,Baoz Dimsum,restaurant,Quận 5,,82-84-86-88 Đường Nguyễn Tri Phương,10.7531396,106.6697152,,,,,https://www.openstreetmap.org/way/1524793379,2026-05-31T02:41:32Z
+way/1529565501,Bia Đối chứng 818,restaurant,Quận 5,,818-820 Đường Trần Hưng Ðạo,10.7540764,106.6756361,vietnamese,,,,https://www.openstreetmap.org/way/1529565501,2026-06-15T07:31:17Z
+way/1538943238,Biển Dương,restaurant,Quận 5,,103-105 Đường Nguyễn Tri Phương,10.7540389,106.669312,seafood,,,,https://www.openstreetmap.org/way/1538943238,2026-07-14T03:12:52Z
+way/1473510526,Biển Dương 1,restaurant,Quận 5,,113-115 Đường Nguyễn Tri Phương,10.7541716,106.6693006,seafood,,,,https://www.openstreetmap.org/way/1473510526,2026-09-29T00:42:02Z
+node/6315687793,Buddha Chay,restaurant,Quận 5,,5 Đường Nguyễn Chí Thanh,10.7606123,106.6730074,vietnamese,,+84888303000,,https://www.openstreetmap.org/node/6315687793,2025-05-29T13:29:33Z
+way/1563941372,Bà Bé,restaurant,Quận 5,,2 Đường Tản Đà,10.7507805,106.6648676,,,,,https://www.openstreetmap.org/way/1563941372,2026-10-01T01:17:56Z
+way/1465244513,Bà Xã,restaurant,Quận 5,,636 Đường Nguyễn Trãi,10.754245,106.6669596,,,,,https://www.openstreetmap.org/way/1465244513,2026-01-08T05:30:03Z
+way/1463053909,Bánh bao Thuý Đỗ,fast_food,Quận 5,,151 Đường Nguyễn Trãi,10.7573478,106.67895,,,,,https://www.openstreetmap.org/way/1463053909,2025-12-31T08:07:35Z
+way/1468659819,Bánh bao Thành Phát 99,fast_food,Quận 5,,284 Đường Trần Hưng Ðạo,10.7523158,106.6631171,chinese,,,,https://www.openstreetmap.org/way/1468659819,2026-01-20T07:45:36Z
+way/1524793381,Bánh bao Thọ Phát,restaurant,Quận 5,,78-80 Đường Nguyễn Tri Phương,10.7530327,106.6697182,chinese,,,,https://www.openstreetmap.org/way/1524793381,2026-05-31T02:41:32Z
+node/729602679,Bánh Bao Đức Ký,fast_food,Quận 5,,,10.7567772,106.6534012,,,,,https://www.openstreetmap.org/node/729602679,2022-05-09T07:40:23Z
+way/1525682052,Bánh canh Chả cá Phan Thiết,restaurant,Quận 5,,52 Đường Huỳnh Mẫn Đạt,10.7548903,106.6768276,,,,,https://www.openstreetmap.org/way/1525682052,2026-06-22T12:46:09Z
+way/1525682039,Bánh canh cua,restaurant,Quận 5,,46 Đường Huỳnh Mẫn Đạt,10.7548205,106.6768118,vietnamese,,,,https://www.openstreetmap.org/way/1525682039,2026-06-03T07:04:54Z
+way/1529700693,Bánh canh cây,restaurant,Quận 5,,136 Đường Bùi Hữu Nghĩa,10.7553918,106.6744918,,,,,https://www.openstreetmap.org/way/1529700693,2026-06-15T13:31:59Z
+way/1536912883,Bánh canh giò heo 487,restaurant,Quận 5,,487 Đường Nguyễn Trãi,10.7549756,106.6721708,,,,,https://www.openstreetmap.org/way/1536912883,2026-07-09T16:56:27Z
+node/13754414105,Bánh cuốn Quảng Đông,restaurant,Quận 5,,669 Đường Nguyễn Trãi,10.7530683,106.662237,chinese,,,,https://www.openstreetmap.org/node/13754414105,2026-04-23T07:49:19Z
+way/1529700718,Bánh cuốn Quảng Đông,restaurant,Quận 5,,512-514 Đường Phan Văn Trị,10.7548568,106.6747026,vietnamese,,,,https://www.openstreetmap.org/way/1529700718,2026-06-19T08:15:46Z
+way/1493380335,Bánh hạt dẻ Bongsubi,restaurant,Quận 5,,775 Đường Nguyễn Trãi,10.7528895,106.6594294,,,,,https://www.openstreetmap.org/way/1493380335,2026-03-27T10:11:52Z
+way/1587327891,Bánh hỏi - Bún Đồng Khánh,restaurant,Quận 5,,488 Đường Trần Hưng Ðạo,10.7522099,106.6576196,,,,,https://www.openstreetmap.org/way/1587327891,2026-12-01T10:01:51Z
+way/1525682043,Bánh mì 24,restaurant,Quận 5,,74 Đường Huỳnh Mẫn Đạt,10.75524,106.6766879,vietnamese,,,,https://www.openstreetmap.org/way/1525682043,2026-06-03T07:04:54Z
+node/13657260894,Bánh mì chay Nguyễn Trãi,restaurant,Quận 5,,836-838 Đường Nguyễn Trãi,10.7530131,106.6571361,vietnamese,,,,https://www.openstreetmap.org/node/13657260894,2026-03-18T00:20:08Z
+way/1470052568,Bánh mì Hà Nội,restaurant,Quận 5,,563A Đường Nguyễn Trãi,10.7540746,106.6676514,vietnamese,,,,https://www.openstreetmap.org/way/1470052568,2026-08-18T06:36:41Z
+node/14013685379,Bánh trứng gà non Hồng Kông,restaurant,Quận 5,,354 Đường Trần Phú,10.75348,106.6692134,,,,,https://www.openstreetmap.org/node/14013685379,2026-07-14T03:12:52Z
+node/6743834885,Bánh Tằm Bì Đồng Tháp,restaurant,Quận 5,,352 Đường Nguyễn Trãi,10.7554922,106.6735592,,,,,https://www.openstreetmap.org/node/6743834885,2019-08-28T20:59:35Z
+way/1529565475,Bánh xèo Bà Tin,restaurant,Quận 5,,515 Đường Phan Văn Trị,10.7546063,106.6746746,vietnamese,,,,https://www.openstreetmap.org/way/1529565475,2026-06-15T13:31:59Z
+node/13948642775,Bánh ướt,restaurant,Quận 5,,97 Đường Huỳnh Mẫn Đạt,10.7550452,106.6765227,,,,,https://www.openstreetmap.org/node/13948642775,2026-06-17T21:59:57Z
+way/1472036875,Bãi Sậy,restaurant,Quận 5,,566 Đường Nguyễn Trãi,10.7545746,106.6683925,noodle,,,,https://www.openstreetmap.org/way/1472036875,2026-08-20T05:25:15Z
+way/1583599535,Bé Nhỏ,restaurant,Quận 5,,871 Đường Trần Hưng Ðạo,10.7548204,106.6799327,,,,,https://www.openstreetmap.org/way/1583599535,2026-11-23T08:15:02Z
+node/13906319100,Bún bò Huế 0 Hương,restaurant,Quận 5,,003 Lô A Đường Lê Hồng Phong,10.7560915,106.6783334,,,,,https://www.openstreetmap.org/node/13906319100,2026-06-03T07:04:54Z
+way/1535643318,Bún bò Huế Phú Vang,restaurant,Quận 5,,932 Đường Trần Hưng Ðạo,10.7534285,106.6732841,vietnamese,,,,https://www.openstreetmap.org/way/1535643318,2026-07-07T15:32:52Z
+node/14358930891,Bún bò Huế Vinh Thanh,restaurant,Quận 5,,959 Đường Trần Hưng Ðạo,10.7540798,106.6769985,,,,,https://www.openstreetmap.org/node/14358930891,2026-11-08T11:59:49Z
+way/1574914354,Bún cá Châu Đốc,restaurant,Quận 5,,52 Đường Bùi Hữu Nghĩa,10.7530821,106.6751051,vietnamese,,,,https://www.openstreetmap.org/way/1574914354,2026-11-03T06:08:41Z
+node/14342002869,Bún cá nước lèo,restaurant,Quận 5,,1153 Đường Trần Hưng Ðạo,10.7528486,106.6725456,,,,,https://www.openstreetmap.org/node/14342002869,2026-11-02T16:31:05Z
+node/13906319091,Bún cá rô,restaurant,Quận 5,,018 Lô A Đường Lê Hồng Phong,10.7567173,106.6781127,vietnamese,,,,https://www.openstreetmap.org/node/13906319091,2026-06-03T07:04:54Z
+way/1587327895,Bún Cô Bê,restaurant,Quận 5,,478G Đường Trần Hưng Ðạo,10.7521241,106.6578104,,,,,https://www.openstreetmap.org/way/1587327895,2026-12-01T10:01:51Z
+way/1538958791,Bún mắm Chị Năm,restaurant,Quận 5,,404 Đường Trần Phú,10.7530931,106.6682797,,,,,https://www.openstreetmap.org/way/1538958791,2026-07-14T04:58:11Z
+node/14167985562,Bún Mắm Cô Bình,restaurant,Quận 5,,Đường Nguyễn Trãi,10.754833,106.6677511,vietnamese,,+84 902 007 747,,https://www.openstreetmap.org/node/14167985562,2026-09-10T02:05:01Z
+node/4571339489,Bún Mắm Vy,restaurant,Quận 5,,,10.7591873,106.6741732,regional,,,,https://www.openstreetmap.org/node/4571339489,2017-01-21T10:33:34Z
+way/1586339687,Bún thang Cậu Ba,restaurant,Quận 5,,829 Đường Trần Hưng Ðạo,10.7549236,106.6805754,,,,,https://www.openstreetmap.org/way/1586339687,2026-11-29T13:58:22Z
+way/1533417485,Bún Tám Nga,restaurant,Quận 5,,80/24 Đường Lê Hồng Phong,10.7565462,106.6789037,,,,,https://www.openstreetmap.org/way/1533417485,2026-06-29T04:04:47Z
+way/1482251710,Bảo Bình,restaurant,Quận 5,,33 Đường Học Lạc,10.7530876,106.654315,,,,,https://www.openstreetmap.org/way/1482251710,2026-02-23T15:19:46Z
+way/1486116597,Bếp Bé Ke,restaurant,Quận 5,,93 Đường An Điềm,10.7514158,106.664862,,,,,https://www.openstreetmap.org/way/1486116597,2026-03-06T17:35:16Z
+node/14013685374,Bột chiên Trung Ký,restaurant,Quận 5,,378 Đường Trần Phú,10.7532683,106.6688105,chinese,,,,https://www.openstreetmap.org/node/14013685374,2026-07-14T03:12:52Z
+way/1530568990,Bửu Lợi Ký Quán Chay,restaurant,Quận 5,,425 Đường Phan Văn Trị,10.7550769,106.6761551,,,,,https://www.openstreetmap.org/way/1530568990,2026-06-18T11:21:42Z
+way/1417141539,Canteen SGU,fast_food,Quận 5,,,10.7596203,106.6820291,vietnamese;ice_cream;coffee_shop;noodle;bubble_tea;brunch;breakfast,,,,https://www.openstreetmap.org/way/1417141539,2026-06-24T14:53:50Z
+way/1489994564,Cari Việt Ấn,restaurant,Quận 5,,871 Đường Nguyễn Trãi,10.7527926,106.6565222,indian,,,,https://www.openstreetmap.org/way/1489994564,2026-03-18T00:52:23Z
+node/13948642717,Chay Thôi Kệ,restaurant,Quận 5,,77A Đường Huỳnh Mẫn Đạt,10.7544182,106.6766848,,,,,https://www.openstreetmap.org/node/13948642717,2026-06-17T21:59:57Z
+way/1543936736,Chuchu,restaurant,Quận 5,,431/19 Đường Phan Văn Trị,10.7545227,106.6763015,,,,,https://www.openstreetmap.org/way/1543936736,2026-07-24T04:19:19Z
+way/1463054016,Cháo Bò Viên 568,restaurant,Quận 5,,568 Đường Trần Hưng Ðạo,10.7552988,106.6803751,vietnamese,,,,https://www.openstreetmap.org/way/1463054016,2025-12-31T08:07:35Z
+way/1530022325,Cháo lòng 283,restaurant,Quận 5,,283 Đường Nguyễn Trãi,10.7562453,106.6761677,vietnamese,,,,https://www.openstreetmap.org/way/1530022325,2026-06-22T12:46:09Z
+way/1530464402,Cháo mẹ nấu,restaurant,Quận 5,,113 Đường Huỳnh Mẫn Đạt,10.7555641,106.6763101,,,,,https://www.openstreetmap.org/way/1530464402,2026-06-23T15:31:06Z
+way/1456717251,Cháo Sò Huyết,restaurant,Quận 5,,207 Đường Nguyễn Tri Phương,10.7570584,106.6692041,,,,,https://www.openstreetmap.org/way/1456717251,2025-12-07T16:39:11Z
+way/1456717236,Cháo thập cẩm nấu Kỷ Ngon,restaurant,Quận 5,,546 Đường Nguyễn Trãi,10.7546531,106.6689153,vietnamese,,,,https://www.openstreetmap.org/way/1456717236,2026-02-02T05:04:42Z
+way/1527714270,"Cháo trắng với món ăn kèm, cơm giò heo, đồ ăn khuya",restaurant,Quận 5,,82 Đường Huỳnh Mẫn Đạt,10.7555541,106.6766075,chinese,,,,https://www.openstreetmap.org/way/1527714270,2026-06-09T03:54:09Z
+way/1587327896,Chè cột điện,restaurant,Quận 5,,476 Đường Trần Hưng Ðạo,10.7521259,106.6580205,,,,,https://www.openstreetmap.org/way/1587327896,2026-12-01T10:01:51Z
+way/1587327887,Chè Lâm Thạnh,restaurant,Quận 5,,486 Đường Trần Hưng Ðạo,10.752177,106.6576651,,,,,https://www.openstreetmap.org/way/1587327887,2026-12-01T10:01:51Z
+way/1465244530,Chè Sầu riêng Simi,restaurant,Quận 5,,634A Đường Nguyễn Trãi,10.7542937,106.666996,,,,,https://www.openstreetmap.org/way/1465244530,2026-01-08T05:30:03Z
+node/13897994012,Chú Thòn,restaurant,Quận 5,,44 Đường Trần Hưng Ðạo,10.7529575,106.6709164,chinese,,,,https://www.openstreetmap.org/node/13897994012,2026-05-31T02:41:32Z
+way/1530464388,Chả mực Hạ Long Yến,restaurant,Quận 5,,117 Đường Huỳnh Mẫn Đạt,10.7556605,106.6763315,,,,,https://www.openstreetmap.org/way/1530464388,2026-06-17T21:59:57Z
+node/6315688487,Co Hoa,restaurant,Quận 5,,,10.7588745,106.6714475,,,,,https://www.openstreetmap.org/node/6315688487,2019-03-04T09:21:36Z
+way/1533383915,Cá viên chiên 151,restaurant,Quận 5,,151 Đường Bùi Hữu Nghĩa,10.754525,106.6743256,,,,,https://www.openstreetmap.org/way/1533383915,2026-06-29T01:26:50Z
+way/1536253269,Cát Tường Savoury,restaurant,Quận 5,,986 Đường Trần Hưng Ðạo,10.7531672,106.672244,,,,,https://www.openstreetmap.org/way/1536253269,2026-07-07T15:32:52Z
+way/1486116599,Cây Me,restaurant,Quận 5,,34A Đường Tản Đà,10.751397,106.6647233,,,,,https://www.openstreetmap.org/way/1486116599,2026-03-06T17:35:16Z
+node/14352893602,Cô Cô My,restaurant,Quận 5,,997 Đường Trần Hưng Ðạo,10.7538027,106.6760203,,,,,https://www.openstreetmap.org/node/14352893602,2026-11-05T17:59:09Z
+way/1487080250,Cô Cư Chè quán,restaurant,Quận 5,,949 Đường Nguyễn Trãi,10.7526686,106.6548703,chinese,,,,https://www.openstreetmap.org/way/1487080250,2026-03-10T05:31:54Z
+way/1530524980,Cô Khoai 499,fast_food,Quận 5,,499 Đường Phan Văn Trị,10.754737,106.6750075,,,,,https://www.openstreetmap.org/way/1530524980,2026-06-18T07:13:29Z
+way/1529565473,Cô Lan,restaurant,Quận 5,,86 Đường Bùi Hữu Nghĩa,10.7542408,106.6747237,,,,,https://www.openstreetmap.org/way/1529565473,2026-06-15T07:31:17Z
+way/1570099291,Cô Lan,restaurant,Quận 5,,32 Đường Nguyễn Tri Phương,10.7517445,106.6696104,vietnamese,,,,https://www.openstreetmap.org/way/1570099291,2026-10-20T15:36:27Z
+way/1525682051,Cô Tư 257,restaurant,Quận 5,,52 Đường Huỳnh Mẫn Đạt,10.7549267,106.6767712,,,,,https://www.openstreetmap.org/way/1525682051,2026-06-03T07:04:54Z
+way/1184231456,Căn Tin Ngọc Huệ,fast_food,Quận 5,,235 Nguyễn Văn Cừ,10.7633486,106.68081,,Mo-Fr 07:00-17:00,,,https://www.openstreetmap.org/way/1184231456,2026-07-07T09:24:44Z
+node/13521003828,Cơm 67,restaurant,Quận 5,,1029E-1029F Đường Nguyễn Trãi,10.7528617,106.651994,vietnamese,,,,https://www.openstreetmap.org/node/13521003828,2026-02-03T06:07:01Z
+way/1551376098,Cơm bình dân,restaurant,Quận 5,,74 Đường Ký Hòa,10.7545179,106.6606767,,,,,https://www.openstreetmap.org/way/1551376098,2026-08-21T18:46:48Z
+way/1543155922,Cơm chay Hảo Tâm,restaurant,Quận 5,,171 Đường Trần Hưng Ðạo,10.7521971,106.6657466,,,,,https://www.openstreetmap.org/way/1543155922,2026-12-01T08:45:45Z
+way/1529700706,Cơm giò heo Long Giang,restaurant,Quận 5,,126 Đường Bùi Hữu Nghĩa,10.7552077,106.6745233,,,,,https://www.openstreetmap.org/way/1529700706,2026-06-15T13:31:59Z
+way/1527620007,Cơm gà Hiền Ký,restaurant,Quận 5,,90 Đường Huỳnh Mẫn Đạt,10.7557246,106.6765368,chinese,,,,https://www.openstreetmap.org/way/1527620007,2026-06-09T03:54:09Z
+way/1527759225,Cơm gà Hoàng Ký,restaurant,Quận 5,,98-100 Đường Huỳnh Mẫn Đạt,10.7560235,106.6764653,chinese,,,,https://www.openstreetmap.org/way/1527759225,2026-06-09T07:23:24Z
+way/1527759226,Cơm gà Hoàng Ký,restaurant,Quận 5,,94 Đường Huỳnh Mẫn Đạt,10.7559001,106.6764744,chinese,,,,https://www.openstreetmap.org/way/1527759226,2026-06-09T07:23:24Z
+way/1536253286,Cơm gà Hải Nam,restaurant,Quận 5,,934 Đường Trần Hưng Ðạo,10.7534463,106.6732366,chinese,,,,https://www.openstreetmap.org/way/1536253286,2026-07-07T15:32:52Z
+way/1491399180,Cơm gà Đông Nguyên,restaurant,Quận 5,,87-89-91 Đường Châu Văn Liêm,10.7528918,106.6585692,,,,,https://www.openstreetmap.org/way/1491399180,2026-03-22T07:53:20Z
+way/1536253287,Cơm niêu tay cầm,restaurant,Quận 5,,936 Đường Trần Hưng Ðạo,10.7534427,106.6731931,chinese,,,,https://www.openstreetmap.org/way/1536253287,2026-07-07T15:32:52Z
+way/1545402613,Cơm thố Tiến Phát,restaurant,Quận 5,,237 Đường Trần Hưng Ðạo,10.752041,106.6637046,,,,,https://www.openstreetmap.org/way/1545402613,2026-12-01T08:45:45Z
+way/1528388802,Cơm tấm 115,restaurant,Quận 5,,115 Đường Lê Hồng Phong,10.7554534,106.6785628,vietnamese,,,,https://www.openstreetmap.org/way/1528388802,2026-06-11T07:01:54Z
+node/5121406322,Cơm Tấm 419,restaurant,Quận 5,,,10.7582104,106.6769392,,,,,https://www.openstreetmap.org/node/5121406322,2022-04-15T11:27:24Z
+node/13928095035,Cơm tấm BiBi,restaurant,Quận 5,,002 Lô C Đường Lê Hồng Phong,10.755631,106.6785564,vietnamese,,,,https://www.openstreetmap.org/node/13928095035,2026-06-26T05:16:14Z
+node/13722505442,Cơm Tấm Chay 253,restaurant,Quận 5,,,10.7588579,106.6717884,vietnamese,,,,https://www.openstreetmap.org/node/13722505442,2026-04-11T06:17:50Z
+node/14013685373,Cơm tấm Hoa Lý,restaurant,Quận 5,,366 Đường Trần Phú,10.7533724,106.6690074,,,,,https://www.openstreetmap.org/node/14013685373,2026-07-14T03:12:52Z
+way/1538943230,Cơm tấm Mỹ Dung,restaurant,Quận 5,,87 Đường Nguyễn Tri Phương,10.7537305,106.6692913,,,,,https://www.openstreetmap.org/way/1538943230,2026-07-14T03:12:52Z
+way/1539963902,Cơm tấm Ngô Quyền,restaurant,Quận 5,,218H Đường Trần Hưng Ðạo,10.7526069,106.6658044,,,,,https://www.openstreetmap.org/way/1539963902,2026-07-17T08:32:12Z
+way/1481721912,Cơm tấm Nhi,restaurant,Quận 5,,21 Đường Phú Hữu,10.7522281,106.6531911,,,,,https://www.openstreetmap.org/way/1481721912,2026-12-04T16:04:24Z
+way/1529700705,Cơm tấm Ty Na,restaurant,Quận 5,,128 Đường Bùi Hữu Nghĩa,10.7552256,106.6744952,,,,,https://www.openstreetmap.org/way/1529700705,2026-06-15T13:31:59Z
+way/1559934740,Cường Ký,restaurant,Quận 5,,51 Đường Tản Đà,10.7517387,106.6643207,,,,,https://www.openstreetmap.org/way/1559934740,2026-09-17T15:41:16Z
+node/5508614122,Cửa Hàng Đồ Chay Phước Duyên,restaurant,Quận 5,,,10.7549721,106.6839695,,,,,https://www.openstreetmap.org/node/5508614122,2022-04-16T03:28:08Z
+way/1529565498,Cửu Long Quán,restaurant,Quận 5,,74-76 Đường Bùi Hữu Nghĩa,10.7540579,106.6748945,,,,,https://www.openstreetmap.org/way/1529565498,2026-07-05T17:09:42Z
+node/14435938866,Dao Teppanyaki,restaurant,Quận 5,,126 Đường Nguyễn Tri Phương,10.7540585,106.669706,chinese,,,,https://www.openstreetmap.org/node/14435938866,2026-12-01T08:45:45Z
+way/1043358641,Demon Kitchen Tai Pai Dong,restaurant,Quận 5,,,10.7607979,106.6828231,chinese,"07:00-14:00,17:00-24:00",+84908333911,,https://www.openstreetmap.org/way/1043358641,2026-06-24T14:53:50Z
+node/14342230289,Dim Tu Tac,restaurant,Quận 5,,29B Đường Trần Hưng Ðạo,10.7527574,106.6714076,,,,,https://www.openstreetmap.org/node/14342230289,2026-11-02T18:58:39Z
+node/14026302231,Dong Seoul,restaurant,Quận 5,,258 Đường Trần Hưng Ðạo,10.752388,106.6647608,korean,,,,https://www.openstreetmap.org/node/14026302231,2026-07-19T07:53:36Z
+node/14436144000,Dragon-K,restaurant,Quận 5,,464-466 Đường Trần Hưng Ðạo,10.7520671,106.6582735,,,,,https://www.openstreetmap.org/node/14436144000,2026-12-01T10:01:51Z
+way/1489994541,Dân Ích,restaurant,Quận 5,,99 Đường Châu Văn Liêm,10.7530962,106.658537,,,,,https://www.openstreetmap.org/way/1489994541,2026-03-21T17:56:54Z
+way/1491292432,Dân Ích,restaurant,Quận 5,,790 Đường Nguyễn Trãi,10.7531479,106.6584523,,,,,https://www.openstreetmap.org/way/1491292432,2026-08-20T05:25:15Z
+way/1491292433,Dân Ích,restaurant,Quận 5,,792 Đường Nguyễn Trãi,10.7531376,106.6584048,,,,,https://www.openstreetmap.org/way/1491292433,2026-08-20T05:25:15Z
+way/1583547646,Fang Chao Niu,restaurant,Quận 5,,873A Đường Trần Hưng Ðạo,10.7547899,106.679818,chinese,,,,https://www.openstreetmap.org/way/1583547646,2026-11-23T08:15:02Z
+way/1524793380,G-Luxe,restaurant,Quận 5,,90-92 Đường Nguyễn Tri Phương,10.7532566,106.6697133,,,,,https://www.openstreetmap.org/way/1524793380,2026-05-31T02:41:32Z
+way/1524793377,Giai Ký,restaurant,Quận 5,,451 Đường Trần Phú,10.7534145,106.6697535,noodle,,,,https://www.openstreetmap.org/way/1524793377,2026-12-01T08:45:45Z
+way/1524793383,Giò chả Đắc Tô,restaurant,Quận 5,,104 Đường Trần Hưng Ðạo,10.7529317,106.6697742,chinese,,,,https://www.openstreetmap.org/way/1524793383,2026-05-31T02:41:32Z
+way/1463053917,Gold,restaurant,Quận 5,,155-157 Đường Nguyễn Trãi,10.7572212,106.6787621,,,,,https://www.openstreetmap.org/way/1463053917,2025-12-31T08:07:35Z
+node/13667388817,Gà nướng Bia hơi Hồng Kông,restaurant,Quận 5,,798A Đường Nguyễn Trãi,10.7530657,106.6582278,chinese,,,,https://www.openstreetmap.org/node/13667388817,2026-03-21T17:56:54Z
+way/1533383929,Gà nướng Nhất Tâm,restaurant,Quận 5,,543 Đường Phan Văn Trị,10.7543484,106.6739927,,,,,https://www.openstreetmap.org/way/1533383929,2026-06-29T01:26:50Z
+way/1538958788,Gà rán Ông Lee,restaurant,Quận 5,,410 Đường Trần Phú,10.7530415,106.6681819,chicken,,,,https://www.openstreetmap.org/way/1538958788,2026-07-14T04:58:11Z
+node/6646675191,Gỏi cuốn Ngon Ngon,restaurant,Quận 5,,322/15 Đường An Dương Vương,10.7599404,106.6794454,vietnamese,,,,https://www.openstreetmap.org/node/6646675191,2019-08-20T18:40:37Z
+node/13364319483,Hai Lúa,restaurant,Quận 5,,648 Đường Nguyễn Trãi,10.7538391,106.6642327,,,,,https://www.openstreetmap.org/node/13364319483,2026-08-20T05:25:15Z
+way/1472036857,Hipu,restaurant,Quận 5,,560 Đường Nguyễn Trãi,10.754589,106.6685172,,,,,https://www.openstreetmap.org/way/1472036857,2026-08-20T05:25:15Z
+way/1435603844,Hoa Thiện,restaurant,Quận 5,,1M Đường Bà Triệu,10.757101,106.6622986,vietnamese,,,,https://www.openstreetmap.org/way/1435603844,2025-11-24T04:24:00Z
+node/14102222983,Hoàng Dung,restaurant,Quận 5,,639 Đường Nguyễn Trãi,10.7533767,106.6639507,,,,,https://www.openstreetmap.org/node/14102222983,2026-08-18T02:35:22Z
+way/1531675820,Hoành thánh - Bún xào - Gỏi cuốn,restaurant,Quận 5,,440/16 Đường Phan Văn Trị,10.7555113,106.675894,vietnamese,,,,https://www.openstreetmap.org/way/1531675820,2026-06-23T16:16:04Z
+way/1538958793,Hào Huê Quán,restaurant,Quận 5,,412-414-416 Đường Trần Phú,10.7529936,106.6681284,,,,,https://www.openstreetmap.org/way/1538958793,2026-07-14T04:58:11Z
+way/1571409548,Hào Ký Mì Gia,restaurant,Quận 5,,49B Đường Trần Hưng Ðạo,10.7526168,106.6704943,noodle,,,,https://www.openstreetmap.org/way/1571409548,2026-10-24T17:24:25Z
+way/1551376012,Há cảo Bàn Cờ,restaurant,Quận 5,,86 Đường Ký Hòa,10.7544473,106.6604414,chinese,,,,https://www.openstreetmap.org/way/1551376012,2026-08-21T18:46:48Z
+node/13359804543,Hân,restaurant,Quận 5,,135 Đường Nguyễn Tri Phương,10.7551849,106.6694082,seafood,,,,https://www.openstreetmap.org/node/13359804543,2025-12-07T16:39:11Z
+way/1543155939,Hưng Ký Lạp Vị,restaurant,Quận 5,,119-121 Đường Trần Hưng Ðạo,10.7523316,106.666842,,,,,https://www.openstreetmap.org/way/1543155939,2026-12-01T08:45:45Z
+way/1502769152,Hải Dương Quán,restaurant,Quận 5,,118A Đường Triệu Quang Phục,10.7527553,106.6616443,,,,,https://www.openstreetmap.org/way/1502769152,2026-07-20T04:07:56Z
+way/1529700668,Hải Ký Mì Gia,restaurant,Quận 5,,349A Đường Nguyễn Trãi,10.7556847,106.6748916,,,,,https://www.openstreetmap.org/way/1529700668,2026-06-15T13:31:59Z
+way/1529700680,Hải Ký Mì Gia,restaurant,Quận 5,,351 Đường Nguyễn Trãi,10.7556583,106.6748149,,,,,https://www.openstreetmap.org/way/1529700680,2026-06-15T13:31:59Z
+way/1536912832,Hải Thanh,restaurant,Quận 5,,167 Đường Bùi Hữu Nghĩa,10.7549709,106.6742962,chinese,,,,https://www.openstreetmap.org/way/1536912832,2026-07-09T16:56:27Z
+way/1539658746,Hảo,restaurant,Quận 5,,418A Đường Trần Phú,10.7528369,106.6679221,,,,,https://www.openstreetmap.org/way/1539658746,2026-07-16T05:59:49Z
+way/1463054022,Hậu (Chi nhánh 3),restaurant,Quận 5,,550 Đường Trần Hưng Ðạo,10.7554846,106.6808258,vietnamese,,,,https://www.openstreetmap.org/way/1463054022,2025-12-31T08:07:35Z
+way/1552317910,Hồng,restaurant,Quận 5,,75 Đường Phù Đổng Thiên Vương,10.7540498,106.6625438,vietnamese,,,,https://www.openstreetmap.org/way/1552317910,2026-08-25T15:50:53Z
+way/1572360962,Hủ tiếu 117,restaurant,Quận 5,,117 Đường An Bình,10.7519128,106.6723871,,,,,https://www.openstreetmap.org/way/1572360962,2026-10-28T04:36:34Z
+way/1532742908,Hủ tiếu mì Dê Nai,restaurant,Quận 5,,368 Đường Phan Văn Trị,10.7557456,106.6774021,,,,,https://www.openstreetmap.org/way/1532742908,2026-06-26T14:18:16Z
+node/13904378356,Hủ tiếu mì Hòa Phát,restaurant,Quận 5,,728 Đường Trần Hưng Ðạo,10.7544817,106.6774996,vietnamese,,,,https://www.openstreetmap.org/node/13904378356,2026-06-02T11:58:08Z
+way/1547517690,Hủ tiếu mì ngon,restaurant,Quận 5,,335 Đường Trần Hưng Ðạo,10.7518575,106.6618146,,,,,https://www.openstreetmap.org/way/1547517690,2026-08-05T17:29:08Z
+node/13636192263,Hủ tiếu mì Thuận Lợi,restaurant,Quận 5,,900 Đường Nguyễn Trãi,10.7529547,106.6558354,vietnamese,,,,https://www.openstreetmap.org/node/13636192263,2026-08-16T20:02:17Z
+node/14358930892,Hủ tiếu mực Gia Nguyễn,restaurant,Quận 5,,961 Đường Trần Hưng Ðạo,10.754072,106.6769707,vietnamese,,,,https://www.openstreetmap.org/node/14358930892,2026-11-08T11:59:49Z
+node/13906319093,Hủ tiếu Nam Vang,restaurant,Quận 5,,016 Lô A Đường Lê Hồng Phong,10.7566391,106.6781403,,,,,https://www.openstreetmap.org/node/13906319093,2026-06-03T07:04:54Z
+way/1551376014,Hủ tiếu Nam Vang,restaurant,Quận 5,,92 Đường Ký Hòa,10.7544528,106.6603376,,,,,https://www.openstreetmap.org/way/1551376014,2026-08-21T18:46:48Z
+way/1571409534,Hủ tiếu Đạt Thành,restaurant,Quận 5,,31 Đường Trần Hưng Ðạo,10.7526691,106.6709903,,,,,https://www.openstreetmap.org/way/1571409534,2026-10-24T17:24:25Z
+node/14013685371,Hủ tíu Nam Vang Phượng,restaurant,Quận 5,,358-360 Đường Trần Phú,10.753437,106.6691319,vietnamese,,,,https://www.openstreetmap.org/node/14013685371,2026-07-14T03:12:52Z
+node/14110801351,Indomie,restaurant,Quận 5,,155 Đường Triệu Quang Phục,10.7544472,106.6614396,noodle,,,,https://www.openstreetmap.org/node/14110801351,2026-08-21T18:46:48Z
+way/1583599532,Jollibee,fast_food,Quận 5,,875 Đường Trần Hưng Ðạo,10.754751,106.6797968,burger;chicken,,,,https://www.openstreetmap.org/way/1583599532,2026-11-23T08:15:02Z
+node/4332395699,Jolliebee Trần Hưng Đạo,fast_food,Quận 5,,354-356 Đường Trần Hưng Ðạo,10.7564895,106.6849749,burger,,,https://www.jollibee.com.vn/,https://www.openstreetmap.org/node/4332395699,2023-10-04T22:52:28Z
+way/1529700704,Khổ qua cà ớt,restaurant,Quận 5,,120 Đường Bùi Hữu Nghĩa,10.75511,106.6745535,,,,,https://www.openstreetmap.org/way/1529700704,2026-06-15T13:31:59Z
+way/1499809213,Kim Lý,restaurant,Quận 5,,670 Đường Nguyễn Trãi,10.7533427,106.6624526,,,,,https://www.openstreetmap.org/way/1499809213,2026-08-20T05:25:15Z
+way/1529565482,Kim Ngọc,fast_food,Quận 5,,511 Đường Phan Văn Trị,10.7545856,106.6747488,noodle,,,,https://www.openstreetmap.org/way/1529565482,2026-06-18T07:13:29Z
+way/1493380329,Kim Phát,restaurant,Quận 5,,757 Đường Nguyễn Trãi,10.7529107,106.6597184,noodle,,,,https://www.openstreetmap.org/way/1493380329,2026-08-18T02:35:22Z
+way/1551376095,Ký Hòa Mì gia,restaurant,Quận 5,,64-66 Đường Ký Hòa,10.7544949,106.6608476,chinese,,,,https://www.openstreetmap.org/way/1551376095,2026-08-21T18:46:48Z
+way/1525476341,Lai,restaurant,Quận 5,,700 Đường Trần Hưng Ðạo,10.7547535,106.6779216,vietnamese,,,,https://www.openstreetmap.org/way/1525476341,2026-06-02T11:58:08Z
+way/1482251733,Lai Ký Mì Gia,restaurant,Quận 5,,936 Đường Nguyễn Trãi,10.7529462,106.6541389,noodle,,,,https://www.openstreetmap.org/way/1482251733,2026-02-23T15:19:46Z
+way/1525476340,Lam Ngọc,restaurant,Quận 5,,708 Đường Trần Hưng Ðạo,10.7547227,106.6778432,vietnamese,,,,https://www.openstreetmap.org/way/1525476340,2026-06-02T11:58:08Z
+node/729602709,Lotteria,fast_food,Quận 5,,,10.7559824,106.6628075,burger,,,,https://www.openstreetmap.org/node/729602709,2022-04-15T00:55:19Z
+way/1524793387,Lotteria,fast_food,Quận 5,,114 Đường Trần Hưng Ðạo,10.7528607,106.6695894,burger,,,,https://www.openstreetmap.org/way/1524793387,2026-06-06T08:53:46Z
+way/1491399165,Lái Ky Sa tế,restaurant,Quận 5,,815B Đường Nguyễn Trãi,10.7528401,106.6579551,chinese,,,,https://www.openstreetmap.org/way/1491399165,2026-03-22T07:53:20Z
+way/1538958792,Lão Hương Thân,restaurant,Quận 5,,402 Đường Trần Phú,10.7531103,106.6683124,,,,,https://www.openstreetmap.org/way/1538958792,2026-07-14T04:58:11Z
+node/13668396353,Lý Hòa Trân Lạp vị gia,restaurant,Quận 5,,200B Đường Phùng Hưng,10.7528654,106.6574836,chinese,,,,https://www.openstreetmap.org/node/13668396353,2026-03-22T07:53:20Z
+way/1457214650,Lẩu bò nhúng giấm,restaurant,Quận 5,,646F Đường Nguyễn Trãi,10.7539342,106.6652227,,,,,https://www.openstreetmap.org/way/1457214650,2026-08-20T05:25:15Z
+node/13638074226,Lẩu Chay Diệu Tài,restaurant,Quận 5,,,10.7497784,106.6752706,hotpot;cantonese;vietnamese,,,,https://www.openstreetmap.org/node/13638074226,2026-03-11T11:27:35Z
+way/1545385148,Lẩu gà Lá é Phú Yên,restaurant,Quận 5,,213 Đường Trần Hưng Ðạo,10.7521009,106.6648679,vietnamese,,,,https://www.openstreetmap.org/way/1545385148,2026-07-28T12:01:20Z
+way/1574771495,Lẩu sữa Ông Mã,restaurant,Quận 5,,1061-1063-1065 Đường Trần Hưng Ðạo,10.7532812,106.6745293,,,,,https://www.openstreetmap.org/way/1574771495,2026-11-02T18:58:39Z
+way/1457214648,Lắc Kiu,restaurant,Quận 5,,646H Đường Nguyễn Trãi,10.7539203,106.6651511,,,,,https://www.openstreetmap.org/way/1457214648,2025-12-09T19:13:27Z
+way/1456717152,Lục Diệp,restaurant,Quận 5,,149/19 Đường Nguyễn Tri Phương,10.7553346,106.6690064,,,,,https://www.openstreetmap.org/way/1456717152,2025-12-07T16:39:11Z
+way/1543155936,Lục Nguyên,restaurant,Quận 5,,109 Đường Trần Hưng Ðạo,10.7523073,106.667104,steak_house,,,,https://www.openstreetmap.org/way/1543155936,2026-07-23T07:09:04Z
+way/1486116567,Maika,restaurant,Quận 5,,26-28 Đường Tản Đà,10.7512643,106.6647932,,,,,https://www.openstreetmap.org/way/1486116567,2026-07-09T17:20:12Z
+node/9921296284,Manwah Taiwanese Hot Pot,restaurant,Quận 5,,,10.7568503,106.6715768,,,,,https://www.openstreetmap.org/node/9921296284,2022-07-30T18:13:58Z
+node/9587246052,Manwah Taiwanese Hotpot - An Dương Vương,restaurant,Quận 5,,,10.7569381,106.6716432,,,,,https://www.openstreetmap.org/node/9587246052,2022-03-18T07:50:09Z
+way/1486116591,May Kitchen,restaurant,Quận 5,,77 Đường An Điềm,10.7514639,106.6651663,,,,,https://www.openstreetmap.org/way/1486116591,2026-03-06T17:35:16Z
+node/14189548918,Minh Ký,restaurant,Quận 5,,69 Đường Tản Đà,10.7528325,106.6641757,,,,,https://www.openstreetmap.org/node/14189548918,2026-09-17T15:41:16Z
+node/13469966590,Minh Phát,restaurant,Quận 5,,639 Đường Nguyễn Trãi,10.7533117,106.6635382,,,,,https://www.openstreetmap.org/node/13469966590,2026-08-18T02:35:22Z
+way/1525682050,Minh Phát,restaurant,Quận 5,,54-56 Đường Huỳnh Mẫn Đạt,10.7549574,106.6767916,,,,,https://www.openstreetmap.org/way/1525682050,2026-06-03T07:04:54Z
+way/1472036882,Minh Tâm,restaurant,Quận 5,,592 Đường Nguyễn Trãi,10.7544204,106.6679254,,,,,https://www.openstreetmap.org/way/1472036882,2026-08-20T05:25:15Z
+way/1532551035,Mosaic,fast_food,Quận 5,,377 Đường Phan Văn Trị,10.7554067,106.6771079,pizza,,,,https://www.openstreetmap.org/way/1532551035,2026-06-26T05:16:14Z
+way/1463680057,Mr. Bisteak,restaurant,Quận 5,,115A Đường Trần Bình Trọng,10.7563626,106.6809074,,,,,https://www.openstreetmap.org/way/1463680057,2026-01-09T15:33:50Z
+way/1456717213,Mì bò Đài Loan - Sủi cảo chiên,restaurant,Quận 5,,185 Đường An Dương Vương,10.7563349,106.6688814,,,,,https://www.openstreetmap.org/way/1456717213,2026-06-23T17:25:12Z
+way/1530524937,Mì Gia Tâm Đinh,restaurant,Quận 5,,413 Đường Phan Văn Trị,10.7551238,106.6763485,,,,,https://www.openstreetmap.org/way/1530524937,2026-06-18T11:21:42Z
+way/1539658745,Mì gà Ngu Long,restaurant,Quận 5,,418B-418C Đường Trần Phú,10.7528456,106.6678578,,,,,https://www.openstreetmap.org/way/1539658745,2026-07-16T05:59:49Z
+node/14056246157,Mì trộn Mimi,restaurant,Quận 5,,257 Đường Trần Hưng Ðạo,10.7520973,106.6633345,,,,,https://www.openstreetmap.org/node/14056246157,2026-12-01T08:45:45Z
+node/13469966556,Mì vịt tiềm Dương Ký,restaurant,Quận 5,,639 Đường Nguyễn Trãi,10.7533873,106.6640077,,,,,https://www.openstreetmap.org/node/13469966556,2026-08-18T02:35:22Z
+node/13359804524,Mìng Sấm,restaurant,Quận 5,,173 Đường Nguyễn Tri Phương,10.7559957,106.6694462,,,,,https://www.openstreetmap.org/node/13359804524,2025-12-08T04:15:01Z
+way/1591146212,Mình Là Bún,restaurant,Quận 5,,489 Đường Trần Hưng Ðạo,10.7518662,106.6566341,,,,,https://www.openstreetmap.org/way/1591146212,2026-12-08T08:56:07Z
+way/1536912904,Nam Ký,restaurant,Quận 5,,393 Đường Trần Phú,10.7549216,106.6719643,,,,,https://www.openstreetmap.org/way/1536912904,2026-07-09T16:56:27Z
+node/14013685383,Nem nướng Nha Trang Yến,restaurant,Quận 5,,85 Đường Nguyễn Tri Phương,10.7536632,106.6693322,,,,,https://www.openstreetmap.org/node/14013685383,2026-07-14T03:12:52Z
+way/1463053946,Ngon Mê Ly,restaurant,Quận 5,,82 Đường Lê Hồng Phong,10.7564888,106.6784703,,,,,https://www.openstreetmap.org/way/1463053946,2025-12-31T08:07:35Z
+way/1470052605,Nguyên Phát II,restaurant,Quận 5,,581 Đường Nguyễn Trãi,10.7539328,106.6673045,vietnamese,,,,https://www.openstreetmap.org/way/1470052605,2026-01-24T15:32:18Z
+way/1538943224,Ngưu Ma Vương,restaurant,Quận 5,,89 Đường Nguyễn Tri Phương,10.7537551,106.6692323,,,,,https://www.openstreetmap.org/way/1538943224,2026-07-14T03:12:52Z
+way/1530524968,Ngọc Minh Food,restaurant,Quận 5,,469 Đường Phan Văn Trị,10.7548496,106.6754995,,,,,https://www.openstreetmap.org/way/1530524968,2026-06-18T07:13:29Z
+node/14342002871,Ngọc Vân,restaurant,Quận 5,,1157 Đường Trần Hưng Ðạo,10.7528303,106.6724771,,,,,https://www.openstreetmap.org/node/14342002871,2026-11-02T16:31:05Z
+way/1456717235,Nhà hàng 544,restaurant,Quận 5,,544 Đường Nguyễn Trãi,10.7546543,106.6689632,,,,,https://www.openstreetmap.org/way/1456717235,2026-02-02T05:04:42Z
+node/4600025690,Nhà hàng Cố Đô,restaurant,Quận 5,,,10.7589694,106.6784957,,,,,https://www.openstreetmap.org/node/4600025690,2022-04-14T09:04:16Z
+node/7944770285,Nhà Hàng Hotspot Story,restaurant,Quận 5,,,10.7544659,106.6564135,,,,,https://www.openstreetmap.org/node/7944770285,2022-04-21T05:54:53Z
+node/5676727924,Nhà Hàng Sushi MH,restaurant,Quận 5,,193 Nguyễn Văn Cừ,10.7591014,106.6839301,japanese;vietnamese;sushi;asian,Mo-Su 18:00-22:00,,,https://www.openstreetmap.org/node/5676727924,2022-04-14T09:04:16Z
+node/4676482492,Nhà Hàng Út Cà Mau,restaurant,Quận 5,,512 Đường Nguyễn Thị Minh Khai,10.7618187,106.6808856,vietnamese,Mo-Su 10:00-23:00,0909795512,https://www.utcamau.com/,https://www.openstreetmap.org/node/4676482492,2022-05-28T23:28:46Z
+way/1536912819,Nhã Vân,restaurant,Quận 5,,119 Đường Bùi Hữu Nghĩa,10.7540156,106.6745206,chinese,,,,https://www.openstreetmap.org/way/1536912819,2026-07-09T16:56:27Z
+node/14182053350,Như Ý,restaurant,Quận 5,,559 Đường Hồng Bàng,10.7532612,106.651972,,,,,https://www.openstreetmap.org/node/14182053350,2026-09-15T03:01:04Z
+way/1469357725,OMG,fast_food,Quận 5,,599 Đường Nguyễn Trãi,10.7538411,106.6667609,chicken,,,,https://www.openstreetmap.org/way/1469357725,2026-01-22T05:23:49Z
+way/1570099245,Osaka,restaurant,Quận 5,,53 Đường Nguyễn Thời Trung,10.7521278,106.6697151,japanese,,,,https://www.openstreetmap.org/way/1570099245,2026-10-20T15:36:27Z
+way/1547517684,Papa Dashi,restaurant,Quận 5,,319 Đường Trần Hưng Ðạo,10.7519045,106.6621358,porridge,,,,https://www.openstreetmap.org/way/1547517684,2026-08-05T17:29:08Z
+way/1539963928,Parrot Burger,restaurant,Quận 5,,216D Đường Trần Hưng Ðạo,10.752617,106.6659342,burger,,,,https://www.openstreetmap.org/way/1539963928,2026-11-30T07:04:44Z
+way/1525476352,Phong Phú,restaurant,Quận 5,,672 Đường Trần Hưng Ðạo,10.7548231,106.6785758,,,,,https://www.openstreetmap.org/way/1525476352,2026-06-02T11:58:08Z
+way/1551376115,Phá lấu bò 36 Ký Hòa,restaurant,Quận 5,,36 Đường Ký Hòa,10.7544907,106.6616142,,,,,https://www.openstreetmap.org/way/1551376115,2026-08-21T18:46:48Z
+way/1529700692,Phát Thành,restaurant,Quận 5,,132 Đường Bùi Hữu Nghĩa,10.755311,106.6745061,,,,,https://www.openstreetmap.org/way/1529700692,2026-06-15T13:31:59Z
+way/1533234100,Phát Thành,restaurant,Quận 5,,524 Đường Phan Văn Trị,10.7547629,106.6743391,,,,,https://www.openstreetmap.org/way/1533234100,2026-06-28T14:19:50Z
+node/13967075965,Phương Quỳnh,restaurant,Quận 5,,006 Lô B Đường Phan Văn Trị,10.7557568,106.678093,,,,,https://www.openstreetmap.org/node/13967075965,2026-06-26T05:16:14Z
+way/1463053974,Phố Việt,restaurant,Quận 5,,46 Đường Lê Hồng Phong,10.7553093,106.6789014,vietnamese,,,,https://www.openstreetmap.org/way/1463053974,2026-01-03T10:15:31Z
+way/1530464349,Phở Khôi Nguyên,restaurant,Quận 5,,83 Đường Huỳnh Mẫn Đạt,10.7546373,106.6766399,vietnamese,,,,https://www.openstreetmap.org/way/1530464349,2026-06-17T21:59:57Z
+way/1532555342,Phở Liêm,restaurant,Quận 5,,388 Đường Phan Văn Trị,10.7556233,106.6770466,,,,,https://www.openstreetmap.org/way/1532555342,2026-06-26T14:18:16Z
+way/1536912862,Phở Lệ,restaurant,Quận 5,,413-415 Đường Nguyễn Trãi,10.7552589,106.673526,vietnamese,,,,https://www.openstreetmap.org/way/1536912862,2026-07-09T16:56:27Z
+node/2040064098,Pizza Hut Nguyễn Trãi,fast_food,Quận 5,,264 Đường Nguyễn Trãi,10.7565031,106.6760642,pizza,10:00-22:00,,,https://www.openstreetmap.org/node/2040064098,2026-06-15T13:31:59Z
+way/1529565513,Prince,restaurant,Quận 5,,800-802 Đường Trần Hưng Ðạo,10.7541298,106.6759091,,,,,https://www.openstreetmap.org/way/1529565513,2026-06-15T07:31:17Z
+way/1449964789,Quán 04,restaurant,Quận 5,,4 Đường Lý Thường Kiệt,10.7575222,106.6621157,,,,,https://www.openstreetmap.org/way/1449964789,2025-11-12T07:50:02Z
+way/1528388805,Quán 109,restaurant,Quận 5,,109 Đường Lê Hồng Phong,10.755336,106.6786497,,,,,https://www.openstreetmap.org/way/1528388805,2026-06-11T07:01:54Z
+way/1435603849,Quán 29,restaurant,Quận 5,,25 Đường Nguyễn Kim,10.7572401,106.662849,,,,,https://www.openstreetmap.org/way/1435603849,2025-11-24T04:24:00Z
+way/1502769158,Quán 645,restaurant,Quận 5,,645 Đường Nguyễn Trãi,10.753125,106.6626806,vietnamese,,,,https://www.openstreetmap.org/way/1502769158,2026-08-18T02:35:22Z
+way/1525476308,Quán cô Thì,restaurant,Quận 5,,718 Đường Trần Hưng Ðạo,10.7545959,106.6776446,,,,,https://www.openstreetmap.org/way/1525476308,2026-06-02T11:58:08Z
+node/5201534721,Quán Lẩu Bàu Sen,restaurant,Quận 5,,132 Đường Lê Hồng Phong,10.7576984,106.678182,vietnamese;grill,,,,https://www.openstreetmap.org/node/5201534721,2022-04-14T09:04:16Z
+way/1487080253,Quán phở bò 931B,restaurant,Quận 5,,931B Đường Nguyễn Trãi,10.752627,106.6550218,vietnamese,,,,https://www.openstreetmap.org/way/1487080253,2026-12-02T17:08:13Z
+way/1435603835,Quán ăn 86,restaurant,Quận 5,,1A Đường Bà Triệu,10.7571826,106.6626931,,,,,https://www.openstreetmap.org/way/1435603835,2025-11-24T04:24:00Z
+way/1527620022,Quán ốc CK,restaurant,Quận 5,,404-406 Đường Phan Văn Trị,10.7555066,106.6767581,,,,,https://www.openstreetmap.org/way/1527620022,2026-06-08T18:07:30Z
+way/1583547644,Saigon 2,restaurant,Quận 5,,877-879 Đường Trần Hưng Ðạo,10.7547007,106.6796701,chinese,,,,https://www.openstreetmap.org/way/1583547644,2026-11-23T08:15:02Z
+way/1536253288,Saigon Xiaomei,restaurant,Quận 5,,938 Đường Trần Hưng Ðạo,10.7534391,106.6731495,chinese,,,,https://www.openstreetmap.org/way/1536253288,2026-07-07T15:32:52Z
+way/1552317898,Shan Dimsum,restaurant,Quận 5,,57-59 Đường Phù Đổng Thiên Vương,10.7537378,106.6625614,chinese,,,,https://www.openstreetmap.org/way/1552317898,2026-08-25T15:50:53Z
+way/1533234098,Song Nguyên Mì Gia,restaurant,Quận 5,,173-175 Đường Bùi Hữu Nghĩa,10.7550847,106.67427,noodle,,,,https://www.openstreetmap.org/way/1533234098,2026-07-09T16:56:27Z
+way/1531591170,Speit,restaurant,Quận 5,,349/16 Đường Nguyễn Trãi,10.7552392,106.6749694,,,,,https://www.openstreetmap.org/way/1531591170,2026-06-23T09:14:49Z
+way/1574914389,Sushi 79,restaurant,Quận 5,,1039 Đường Trần Hưng Ðạo,10.7535092,106.6751186,sushi,,,,https://www.openstreetmap.org/way/1574914389,2026-11-03T06:08:41Z
+way/1463633176,Sushi Phố Chợ Bàu Sen,restaurant,Quận 5,,127 Đường Trần Bình Trọng,10.7570275,106.6807932,japanese,,,,https://www.openstreetmap.org/way/1463633176,2026-01-02T06:29:43Z
+way/1463053964,Sông,restaurant,Quận 5,,56-58 Đường Lê Hồng Phong,10.7557276,106.6787957,chinese,,,,https://www.openstreetmap.org/way/1463053964,2026-01-12T05:17:14Z
+way/1546857406,Súp cua Hồng Hoa,restaurant,Quận 5,,275 Đường Trần Hưng Ðạo,10.7519662,106.6629388,,,,,https://www.openstreetmap.org/way/1546857406,2026-08-03T01:27:51Z
+way/1473780164,Sương Mai 1007,restaurant,Quận 5,,1007-1009 Đường Nguyễn Trãi,10.7526034,106.6525483,,,,,https://www.openstreetmap.org/way/1473780164,2026-02-22T10:54:26Z
+node/13995545021,Sủi cảo Đông Bắc thủ công hương vị nhà,restaurant,Quận 5,,964 Đường Trần Hưng Ðạo,10.7531819,106.6726682,,,,,https://www.openstreetmap.org/node/13995545021,2026-07-07T15:32:52Z
+way/1493380322,Sủi cảo Đại Nương,restaurant,Quận 5,,771-773 Đường Nguyễn Trãi,10.7529166,106.6594773,chinese,,,,https://www.openstreetmap.org/way/1493380322,2026-08-18T02:35:22Z
+way/1539963903,Sữa chua Đà Lạt,restaurant,Quận 5,,216E Đường Trần Hưng Ðạo,10.752562,106.665908,,,,,https://www.openstreetmap.org/way/1539963903,2026-07-17T08:32:12Z
+way/1468659822,Tam's Burger,restaurant,Quận 5,,278 Đường Trần Hưng Ðạo,10.7523266,106.6632311,,,,,https://www.openstreetmap.org/way/1468659822,2026-11-30T07:04:44Z
+node/14021751769,Tawaza,restaurant,Quận 5,,180 Đường Trần Hưng Ðạo,10.7526041,106.6668808,,,,,https://www.openstreetmap.org/node/14021751769,2026-11-30T07:04:44Z
+way/1529565479,Thanh Tâm,restaurant,Quận 5,,98 Đường Bùi Hữu Nghĩa,10.7544622,106.67468,,,,,https://www.openstreetmap.org/way/1529565479,2026-06-15T07:31:17Z
+way/1528379265,Thi Thi,restaurant,Quận 5,,195 Đường Nguyễn Trãi,10.7568229,106.6775831,,,,,https://www.openstreetmap.org/way/1528379265,2026-06-11T06:19:30Z
+way/1536912877,Thiêm Huy Mì Gia,restaurant,Quận 5,,457-459 Đường Nguyễn Trãi,10.7551006,106.6727217,noodle,,,,https://www.openstreetmap.org/way/1536912877,2026-07-09T16:56:27Z
+way/1574771492,Thiên Du Sky Sushi,restaurant,Quận 5,,1089 Đường Trần Hưng Ðạo,10.7531625,106.6740528,sushi,,,,https://www.openstreetmap.org/way/1574771492,2026-11-02T18:58:39Z
+node/14056127819,Thiên Hồng,restaurant,Quận 5,,52-56 Đường Tản Đà,10.7522001,106.6646303,vietnamese,,,,https://www.openstreetmap.org/node/14056127819,2026-07-28T12:01:20Z
+way/1492074398,Thiên Lộc Hương,restaurant,Quận 5,,784 Đường Nguyễn Trãi,10.7531608,106.6590298,vietnamese,,,,https://www.openstreetmap.org/way/1492074398,2026-08-20T05:25:15Z
+node/14189548913,Thiên Thiên,restaurant,Quận 5,,69 Đường Tản Đà,10.7526698,106.6642066,,,,,https://www.openstreetmap.org/node/14189548913,2026-09-17T15:41:16Z
+way/1474137786,Thuận Kiều,restaurant,Quận 5,,49 Đường Phú Hữu,10.7532639,106.6533783,chinese,,,,https://www.openstreetmap.org/way/1474137786,2026-12-04T16:04:24Z
+way/1589885505,Thuận Phát,restaurant,Quận 5,,588 Đường Trần Hưng Ðạo,10.7520962,106.655074,,,,,https://www.openstreetmap.org/way/1589885505,2026-12-04T16:04:24Z
+node/14013685378,Thành Ký Mì Gia,restaurant,Quận 5,,364 Đường Trần Phú,10.7533897,106.6690402,,,,,https://www.openstreetmap.org/node/14013685378,2026-07-14T03:12:52Z
+way/1571409559,Thí Bán Bún,restaurant,Quận 5,,59B Đường Trần Hưng Ðạo,10.752581,106.6700296,vietnamese,,,,https://www.openstreetmap.org/way/1571409559,2026-10-24T17:24:25Z
+way/1540713962,Thọ Phát,restaurant,Quận 5,,366 Đường Trần Hưng Ðạo,10.7521669,106.6615474,,,,,https://www.openstreetmap.org/way/1540713962,2026-07-20T04:07:56Z
+way/1551376067,Tiến Phát,restaurant,Quận 5,,18 Đường Ký Hòa,10.7545759,106.6622509,,,,,https://www.openstreetmap.org/way/1551376067,2026-08-21T18:46:48Z
+node/4208881489,Tiệm Mì Huê Ký,restaurant,Quận 5,,59C Đường Thuận Kiều,10.7572242,106.6583557,,,,,https://www.openstreetmap.org/node/4208881489,2022-04-15T00:55:19Z
+way/1533383919,Trang Phát,restaurant,Quận 5,,147 Đường Bùi Hữu Nghĩa,10.7544724,106.6743952,,,,,https://www.openstreetmap.org/way/1533383919,2026-07-09T16:56:27Z
+way/1575891865,Triều Ký,restaurant,Quận 5,,975 Đường Trần Hưng Ðạo,10.7537301,106.676475,chinese,,,,https://www.openstreetmap.org/way/1575891865,2026-11-05T17:59:09Z
+way/1525682032,Truyền thuyết Champong,restaurant,Quận 5,,197 Đường Nguyễn Trãi,10.7567601,106.6775767,noodle,,,,https://www.openstreetmap.org/way/1525682032,2026-06-11T06:19:30Z
+way/1530568993,Tuyền,restaurant,Quận 5,,431 Đường Phan Văn Trị,10.7550202,106.676056,vietnamese,,,,https://www.openstreetmap.org/way/1530568993,2026-06-18T11:21:42Z
+way/1530765898,Tuyền,restaurant,Quận 5,,440 Đường Phan Văn Trị,10.7552369,106.6759748,,,,,https://www.openstreetmap.org/way/1530765898,2026-06-23T16:16:04Z
+node/14453504865,Tàu hũ tươi CoVang,restaurant,Quận 5,,25E Đường Học Lạc,10.7523692,106.6543404,,,,,https://www.openstreetmap.org/node/14453504865,2026-12-04T16:04:24Z
+way/1539963913,Táo Tào,restaurant,Quận 5,,202 Đường Trần Hưng Ðạo,10.752609,106.6663446,chinese,,,,https://www.openstreetmap.org/way/1539963913,2026-07-17T08:32:12Z
+way/1583157585,Tâm Ký,restaurant,Quận 5,,909 Đường Trần Hưng Ðạo,10.7545,106.6789466,,,,,https://www.openstreetmap.org/way/1583157585,2026-11-22T12:04:34Z
+node/13668396348,Tâm Ký Phá lấu,restaurant,Quận 5,,823 Đường Nguyễn Trãi,10.7528718,106.6576888,chinese,,,,https://www.openstreetmap.org/node/13668396348,2026-03-22T07:53:20Z
+way/1527759208,Tâm Trọc,restaurant,Quận 5,,106-108 Đường Huỳnh Mẫn Đạt,10.7561511,106.6764219,,,,,https://www.openstreetmap.org/way/1527759208,2026-06-09T07:23:24Z
+way/1587308945,Tân Ký Mì Gia,restaurant,Quận 5,,453 Đường Trần Phú,10.7534227,106.669719,noodle,,,,https://www.openstreetmap.org/way/1587308945,2026-12-01T08:45:45Z
+way/1536912839,Tô Chấn Mì Gia,restaurant,Quận 5,,187 Đường Bùi Hữu Nghĩa,10.7552983,106.6741996,noodle,,,,https://www.openstreetmap.org/way/1536912839,2026-07-09T16:56:27Z
+node/13667388873,Tăng,restaurant,Quận 5,,822 Đường Nguyễn Trãi,10.7530403,106.6574822,vietnamese,,,,https://www.openstreetmap.org/node/13667388873,2026-03-21T17:56:54Z
+way/1486116594,Tường Phong,restaurant,Quận 5,,83 Đường An Điềm,10.7514491,106.6650549,chinese,,,,https://www.openstreetmap.org/way/1486116594,2026-03-06T17:35:16Z
+way/1525682049,Tường Viên,restaurant,Quận 5,,58-62 Đường Huỳnh Mẫn Đạt,10.7550135,106.6767678,,,,,https://www.openstreetmap.org/way/1525682049,2026-06-03T07:04:54Z
+way/1497591461,Uy Lợi,restaurant,Quận 5,,713 Đường Nguyễn Trãi,10.7528577,106.6608224,noodle,,,,https://www.openstreetmap.org/way/1497591461,2026-08-18T02:35:22Z
+way/1525476289,Va Thành,restaurant,Quận 5,,40 Đường Huỳnh Mẫn Đạt,10.7546035,106.6769365,taiwanese,,,,https://www.openstreetmap.org/way/1525476289,2026-06-02T11:58:08Z
+way/1559934739,Việt Thái,restaurant,Quận 5,,53 Đường Tản Đà,10.7517766,106.6643127,,,,,https://www.openstreetmap.org/way/1559934739,2026-09-17T15:41:16Z
+way/1451242349,Vô Thường,restaurant,Quận 5,,1 Đường Tăng Bạt Hổ,10.7578711,106.6627975,vietnamese,,,,https://www.openstreetmap.org/way/1451242349,2025-11-17T02:34:34Z
+way/1540713691,Văn Hoa,restaurant,Quận 5,,68-70-72-74-76 Đường Tản Đà,10.7526794,106.6645062,,,,,https://www.openstreetmap.org/way/1540713691,2026-09-17T12:43:46Z
+way/1533383930,Vĩnh Phong,restaurant,Quận 5,,523-525 Đường Phan Văn Trị,10.7544824,106.6743173,,,,,https://www.openstreetmap.org/way/1533383930,2026-06-29T01:26:50Z
+way/1524297436,Vịt quay Quốc Ký,restaurant,Quận 5,,471 Đường Trần Phú,10.7529412,106.6688221,,,,,https://www.openstreetmap.org/way/1524297436,2026-05-29T08:50:33Z
+way/1538943208,Vịt quay Trần Quang Ký,restaurant,Quận 5,,388-390-392 Đường Trần Phú,10.7531752,106.6685201,,,,,https://www.openstreetmap.org/way/1538943208,2026-11-30T07:04:44Z
+way/1535643309,Xiao Yu,restaurant,Quận 5,,878 Đường Trần Hưng Ðạo,10.7537489,106.6743867,chinese,,,,https://www.openstreetmap.org/way/1535643309,2026-07-07T15:32:52Z
+way/1473780209,Xôi Châu,restaurant,Quận 5,,1073 Đường Nguyễn Trãi,10.7531392,106.650848,vietnamese,,,,https://www.openstreetmap.org/way/1473780209,2026-02-03T06:07:01Z
+node/13941830365,Xôi Lá Chuối,restaurant,Quận 5,,762 Đường Trần Hưng Ðạo,10.7542897,106.6766398,vietnamese,,,,https://www.openstreetmap.org/node/13941830365,2026-06-15T07:31:17Z
+node/13995545089,Zan Tai Wei,restaurant,Quận 5,,922 Đường Trần Hưng Ðạo,10.7534264,106.6735634,taiwanese,,,,https://www.openstreetmap.org/node/13995545089,2026-07-07T15:32:52Z
+way/1493380354,Ái Huê,restaurant,Quận 5,,412-418 Đường Trần Hưng Ðạo,10.7522259,106.6596193,,,,,https://www.openstreetmap.org/way/1493380354,2026-11-30T07:04:44Z
+way/1540713670,Ái Huê 2,restaurant,Quận 5,,338-350 Đường Trần Hưng Ðạo,10.7523304,106.6618786,,,,,https://www.openstreetmap.org/way/1540713670,2026-07-19T07:53:36Z
+way/1494472521,Ăn Mì Ngon,restaurant,Quận 5,,741 Đường Nguyễn Trãi,10.7528744,106.6601168,noodle,,,,https://www.openstreetmap.org/way/1494472521,2026-03-31T00:31:07Z
+way/1491399174,Đông Nguyên,restaurant,Quận 5,,801 Đường Nguyễn Trãi,10.7528361,106.6583336,,,,,https://www.openstreetmap.org/way/1491399174,2026-08-18T02:35:22Z
+node/13897981065,Đại Thống,restaurant,Quận 5,,46-48 Đường Trần Hưng Ðạo,10.752953,106.670864,chinese,,,,https://www.openstreetmap.org/node/13897981065,2026-05-31T02:41:32Z
+node/13893552810,Đồng Khánh Restaurant,restaurant,Quận 5,,2 Đường Trần Hưng Ðạo,10.7530064,106.6717824,,,,,https://www.openstreetmap.org/node/13893552810,2026-05-29T10:23:22Z
+node/5280164925,法國麵包,restaurant,Quận 5,,,10.7566907,106.6761001,,,,,https://www.openstreetmap.org/node/5280164925,2017-12-12T17:55:58Z

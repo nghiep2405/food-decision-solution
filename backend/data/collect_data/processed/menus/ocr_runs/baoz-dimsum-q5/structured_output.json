@@ -1,0 +1,106 @@
+{
+  "items": [
+    {
+      "dishName": "49. Cơm Xá Xiu",
+      "normalizedName": "Cơm Xá Xiu",
+      "category": "Cơm",
+      "description": "Char Siu Rice",
+      "confidence": 1.0,
+      "variants": [
+        {
+          "name": "Mặc định",
+          "price": 98000,
+          "priceMin": null,
+          "priceMax": null,
+          "currency": "VND",
+          "confidence": 1.0
+        }
+      ]
+    },
+    {
+      "dishName": "50. Cơm Vịt Quay",
+      "normalizedName": "Cơm Vịt Quay",
+      "category": "Cơm",
+      "description": "Roasted Duck Rice",
+      "confidence": 1.0,
+      "variants": [
+        {
+          "name": "Mặc định",
+          "price": 98000,
+          "priceMin": null,
+          "priceMax": null,
+          "currency": "VND",
+          "confidence": 1.0
+        }
+      ]
+    },
+    {
+      "dishName": "51. Cơm Gà Xí Dầu",
+      "normalizedName": "Cơm Gà Xí Dầu",
+      "category": "Cơm",
+      "description": "Soy Sauce Chicken Rice",
+      "confidence": 1.0,
+      "variants": [
+        {
+          "name": "Mặc định",
+          "price": 98000,
+          "priceMin": null,
+          "priceMax": null,
+          "currency": "VND",
+          "confidence": 1.0
+        }
+      ]
+    },
+    {
+      "dishName": "52. Bông Trùng Thảo Hầm Bạch Quả",
+      "normalizedName": "Bông Trùng Thảo Hầm Bạch Quả",
+      "category": "Canh Theo Ngày",
+      "description": "Soup with Yartsa Gumbu Flower and Ginkgo",
+      "confidence": 1.0,
+      "variants": [
+        {
+          "name": "Mặc định",
+          "price": 49000,
+          "priceMin": null,
+          "priceMax": null,
+          "currency": "VND",
+          "confidence": 1.0
+        }
+      ]
+    },
+    {
+      "dishName": "53. Canh Vịt Hầm Bí",
+      "normalizedName": "Canh Vịt Hầm Bí",
+      "category": "Canh Theo Ngày",
+      "description": "Soup with Duck and Pumpkin",
+      "confidence": 1.0,
+      "variants": [
+        {
+          "name": "Mặc định",
+          "price": 49000,
+          "priceMin": null,
+          "priceMax": null,
+          "currency": "VND",
+          "confidence": 1.0
+        }
+      ]
+    },
+    {
+      "dishName": "54. Canh Cá Bông Trùng Thảo",
+      "normalizedName": "Canh Cá Bông Trùng Thảo",
+      "category": "Canh Theo Ngày",
+      "description": "Soup with Fish & Yartsa Gumbu Flower",
+      "confidence": 1.0,
+      "variants": [
+        {
+          "name": "Mặc định",
+          "price": 68000,
+          "priceMin": null,
+          "priceMax": null,
+          "currency": "VND",
+          "confidence": 1.0
+        }
+      ]
+    }
+  ]
+}

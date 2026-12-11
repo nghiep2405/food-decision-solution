@@ -1,0 +1,31 @@
+{
+  "id": "chatcmpl-a052a9ec525d6de5",
+  "created": 1796908742,
+  "model": "Qwen-27B",
+  "object": "chat.completion",
+  "system_fingerprint": "vllm-0.28.0-tp2-ef742475",
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "{\n  \"items\": [\n    {\n      \"dishName\": \"Cơm chiên nấm chả bông\",\n      \"normalizedName\": \"com chien nam cha bong\",\n      \"category\": \"Cơm chiên\",\n      \"description\": \"Vegan floss, shiitake mushroom\",\n      \"confidence\": 0.95,\n      \"variants\": [\n        {\n          \"name\": \"Mặc định\",\n          \"price\": 80000,\n          \"priceMin\": 80000,\n          \"priceMax\": 80000,\n          \"currency\": \"VND\",\n          \"confidence\": 0.95\n        }\n      ]\n    },\n    {\n      \"dishName\": \"Cơm chiên hạt sen\",\n      \"normalizedName\": \"com chien hat sen\",\n      \"category\": \"Cơm chiên\",\n      \"description\": \"Lotus seeds, red bell chilli\",\n      \"confidence\": 0.95,\n      \"variants\": [\n        {\n          \"name\": \"Mặc định\",\n          \"price\": 80000,\n          \"priceMin\": 80000,\n          \"priceMax\": 80000,\n          \"currency\": \"VND\",\n          \"confidence\": 0.95\n        }\n      ]\n    },\n    {\n      \"dishName\": \"Cơm chiên ngũ sắc\",\n      \"normalizedName\": \"com chien ngu sac\",\n      \"category\": \"Cơm chiên\",\n      \"description\": \"Red bell chilli, peas\",\n      \"confidence\": 0.95,\n      \"variants\": [\n        {\n          \"name\": \"Mặc định\",\n          \"price\": 80000,\n          \"priceMin\": 80000,\n          \"priceMax\": 80000,\n          \"currency\": \"VND\",\n          \"confidence\": 0.95\n        }\n      ]\n    },\n    {\n      \"dishName\": \"Cơm chiên sốt cà ri\",\n      \"normalizedName\": \"com chien sot ca ri\",\n      \"category\": \"Cơm chiên\",\n      \"description\": \"Vegan rolls, wood ear mushroom, curry sauce\",\n      \"confidence\": 0.95,\n      \"variants\": [\n        {\n          \"name\": \"Mặc định\",\n          \"price\": 80000,\n          \"priceMin\": 80000,\n          \"priceMax\": 80000,\n          \"currency\": \"VND\",\n          \"confidence\": 0.95\n        }\n      ]\n    },\n    {\n      \"dishName\": \"Cơm chiên kiểu Thái\",\n      \"normalizedName\": \"com chien kieu thai\",\n      \"category\": \"Cơm chiên\",\n      \"description\": \"Red bell chilli, chilli\",\n      \"confidence\": 0.95,\n      \"variants\": [\n        {\n          \"name\": \"Mặc định\",\n          \"price\": 80000,\n          \"priceMin\": 80000,\n          \"priceMax\": 80000,\n          \"currency\": \"VND\",\n          \"confidence\": 0.95\n        }\n      ]\n    },\n    {\n      \"dishName\": \"Cơm chiên thơm\",\n      \"normalizedName\": \"com chien thom\",\n      \"category\": \"Cơm chiên\",\n      \"description\": \"Sliced pineapple, red bell chilli\",\n      \"confidence\": 0.95,\n      \"variants\": [\n        {\n          \"name\": \"Mặc định\",\n          \"price\": 80000,\n          \"priceMin\": 80000,\n          \"priceMax\": 80000,\n          \"currency\": \"VND\",\n          \"confidence\": 0.95\n        }\n      ]\n    },\n    {\n      \"dishName\": \"Cơm chiên lá cẩm\",\n      \"normalizedName\": \"com chien la cam\",\n      \"category\": \"Cơm chiên\",\n      \"description\": \"Indian basmati long grain rice, green beans, corn kernels, marigold color\",\n      \"confidence\": 0.95,\n      \"variants\": [\n        {\n          \"name\": \"Mặc định\",\n          \"price\": 95000,\n          \"priceMin\": 95000,\n          \"priceMax\": 95000,\n          \"currency\": \"VND\",\n          \"confidence\": 0.95\n        }\n      ]\n    },\n    {\n      \"dishName\": \"Cơm cháy sốt nấm\",\n      \"normalizedName\": \"com chay sot nam\",\n      \"category\": \"Cơm chiên\",\n      \"description\": \"Sorghed rice, mushroom\",\n      \"confidence\": 0.95,\n      \"variants\": [\n        {\n          \"name\": \"Mặc định\",\n          \"price\": 95000,\n          \"priceMin\": 95000,\n          \"priceMax\": 95000,\n          \"currency\": \"VND\",\n          \"confidence\": 0.95\n        }\n      ]\n    },\n    {\n      \"dishName\": \"Cơm cuốn sushi\",\n      \"normalizedName\": \"com cuon sushi\",\n      \"category\": \"Cơm chiên\",\n      \"description\": \"Carrot, vegan rolls, majonise sauce\",\n      \"confidence\": 0.95,\n      \"variants\": [\n        {\n          \"name\": \"Mặc định\",\n          \"price\": 95000,\n          \"priceMin\": 95000,\n          \"priceMax\": 95000,\n          \"currency\": \"VND\",\n          \"confidence\": 0.95\n        }\n      ]\n    },\n    {\n      \"dishName\": \"Cơm trắng (thố)\",\n      \"normalizedName\": \"com trang tho\",\n      \"category\": \"Cơm trắng\",\n      \"description\": null,\n      \"confidence\": 0.95,\n      \"variants\": [\n        {\n          \"name\": \"Mặc định\",\n          \"price\": 25000,\n          \"priceMin\": 25000,\n          \"priceMax\": 25000,\n          \"currency\": \"VND\",\n          \"confidence\": 0.95\n        }\n      ]\n    }\n  ]\n}",
+        "role": "assistant",
+        "provider_specific_fields": {
+          "reasoning": null,
+          "refusal": null
+        }
+      },
+      "provider_specific_fields": {
+        "token_ids": null,
+        "routed_experts": null,
+        "stop_reason": null
+      }
+    }
+  ],
+  "usage": {
+    "completion_tokens": 1509,
+    "prompt_tokens": 1613,
+    "total_tokens": 3122
+  }
+}

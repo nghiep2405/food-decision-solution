@@ -1,0 +1,250 @@
+{
+  "restaurantId": "pizza-hut-nguyen-trai-q5",
+  "menuVersionId": "menu-pizza-hut-nguyen-trai-q5-2026-12-10-v1",
+  "sourceType": "ocr_visual",
+  "updatedAt": null,
+  "confidence": null,
+  "verificationStatus": "unverified",
+  "items": [
+    {
+      "id": "aa379def-efd1-4b7e-a239-77e3fac126b1",
+      "category": null,
+      "name": "PIZZA THỊT VỊ XÚC XÍCH",
+      "normalizedName": "Pizza thịt vị xúc xích",
+      "description": null,
+      "availability": "unknown",
+      "confidence": null,
+      "verificationStatus": "unverified",
+      "variants": [
+        {
+          "id": "4a45277d-117d-4564-a18c-c32ad266def4",
+          "name": "Mặc định",
+          "price": null,
+          "priceRange": {
+            "min": 129000,
+            "max": 259000
+          },
+          "currency": "VND",
+          "confidence": null,
+          "verificationStatus": "unverified"
+        }
+      ]
+    },
+    {
+      "id": "942936ee-2ff3-42c2-829d-96d4518fdde5",
+      "category": null,
+      "name": "PIZZA GÀ NƯỚNG NẤM",
+      "normalizedName": "Pizza gà nướng nấm",
+      "description": null,
+      "availability": "unknown",
+      "confidence": null,
+      "verificationStatus": "unverified",
+      "variants": [
+        {
+          "id": "7f9a1cfc-29d7-4596-a813-ec730f558096",
+          "name": "Mặc định",
+          "price": null,
+          "priceRange": {
+            "min": 119000,
+            "max": 249000
+          },
+          "currency": "VND",
+          "confidence": null,
+          "verificationStatus": "unverified"
+        }
+      ]
+    },
+    {
+      "id": "7d1f7ffe-9947-4b90-a619-ba0b2b870916",
+      "category": null,
+      "name": "PIZZA HẢI SẢN XỐT PESTO",
+      "normalizedName": "Pizza hải sản sốt pesto",
+      "description": null,
+      "availability": "unknown",
+      "confidence": null,
+      "verificationStatus": "unverified",
+      "variants": [
+        {
+          "id": "5ae1fc72-8392-4e70-b4a2-1ad338400b7b",
+          "name": "Mặc định",
+          "price": null,
+          "priceRange": {
+            "min": 129000,
+            "max": 259000
+          },
+          "currency": "VND",
+          "confidence": null,
+          "verificationStatus": "unverified"
+        }
+      ]
+    },
+    {
+      "id": "3783c398-a215-4bff-8a1e-2a6a300f770a",
+      "category": null,
+      "name": "PIZZA HẢI SẢN XỐT TIEU BÊN",
+      "normalizedName": "Pizza hải sản sốt tiêu bên",
+      "description": null,
+      "availability": "unknown",
+      "confidence": null,
+      "verificationStatus": "unverified",
+      "variants": [
+        {
+          "id": "ab28ddef-bc9d-4ee8-9c78-5af94d2b3170",
+          "name": "Mặc định",
+          "price": null,
+          "priceRange": {
+            "min": 129000,
+            "max": 259000
+          },
+          "currency": "VND",
+          "confidence": null,
+          "verificationStatus": "unverified"
+        }
+      ]
+    },
+    {
+      "id": "2bfc0c52-b913-4ba0-b034-e3418ca4d2e3",
+      "category": null,
+      "name": "PIZZA HẢI SẢN VIÊN PHÔ MAI BA VỊ",
+      "normalizedName": "Pizza hải sản viên phô mai ba vị",
+      "description": null,
+      "availability": "unknown",
+      "confidence": null,
+      "verificationStatus": "unverified",
+      "variants": [
+        {
+          "id": "78e23df1-b436-47ea-9961-15933a9e2321",
+          "name": "Mặc định",
+          "price": null,
+          "priceRange": {
+            "min": 129000,
+            "max": 259000
+          },
+          "currency": "VND",
+          "confidence": null,
+          "verificationStatus": "unverified"
+        }
+      ]
+    },
+    {
+      "id": "ec0a58e7-e444-4826-97ad-8e117784f46e",
+      "category": null,
+      "name": "PIZZA HẢI VỊ",
+      "normalizedName": "Pizza hải vị",
+      "description": null,
+      "availability": "unknown",
+      "confidence": null,
+      "verificationStatus": "unverified",
+      "variants": [
+        {
+          "id": "53834a43-16c3-44a9-bd75-bbb8efe2b757",
+          "name": "Mặc định",
+          "price": null,
+          "priceRange": {
+            "min": 279000,
+            "max": 379000
+          },
+          "currency": "VND",
+          "confidence": null,
+          "verificationStatus": "unverified"
+        }
+      ]
+    },
+    {
+      "id": "389db3a3-8a7b-4709-a5e6-8d7ef6931431",
+      "category": null,
+      "name": "PIZZA PHÔ MAI CÀ GÀO",
+      "normalizedName": "Pizza phô mai cà gào",
+      "description": null,
+      "availability": "unknown",
+      "confidence": null,
+      "verificationStatus": "unverified",
+      "variants": [
+        {
+          "id": "cf01ffb3-8dc7-413f-b747-86e4cd23e085",
+          "name": "Mặc định",
+          "price": null,
+          "priceRange": {
+            "min": 89000,
+            "max": 279000
+          },
+          "currency": "VND",
+          "confidence": null,
+          "verificationStatus": "unverified"
+        }
+      ]
+    },
+    {
+      "id": "2b8cff89-b267-4edf-a599-cc9448b105a5",
+      "category": null,
+      "name": "PIZZA PHÔ MAI BÒ NẤU MỀM MẬT ONG",
+      "normalizedName": "Pizza phô mai bò nấu mềm mật ong",
+      "description": null,
+      "availability": "unknown",
+      "confidence": null,
+      "verificationStatus": "unverified",
+      "variants": [
+        {
+          "id": "a31ea464-0306-4f72-b5a0-6e26ac96f950",
+          "name": "Mặc định",
+          "price": null,
+          "priceRange": {
+            "min": 219000,
+            "max": 329000
+          },
+          "currency": "VND",
+          "confidence": null,
+          "verificationStatus": "unverified"
+        }
+      ]
+    },
+    {
+      "id": "7552f3c1-0f86-4d71-8eff-d180aff147cb",
+      "category": null,
+      "name": "PIZZA RAO GỎ",
+      "normalizedName": "Pizza rao gỏ",
+      "description": null,
+      "availability": "unknown",
+      "confidence": null,
+      "verificationStatus": "unverified",
+      "variants": [
+        {
+          "id": "5878a7b4-c3b3-4c80-9af8-86eeceeab7bf",
+          "name": "Mặc định",
+          "price": null,
+          "priceRange": {
+            "min": 219000,
+            "max": 329000
+          },
+          "currency": "VND",
+          "confidence": null,
+          "verificationStatus": "unverified"
+        }
+      ]
+    },
+    {
+      "id": "688f4671-bdb9-4ea1-9a3f-ddc350098618",
+      "category": null,
+      "name": "PIZZA TÔM XỐT TÔM",
+      "normalizedName": "Pizza tôm sốt tôm",
+      "description": null,
+      "availability": "unknown",
+      "confidence": null,
+      "verificationStatus": "unverified",
+      "variants": [
+        {
+          "id": "538c80f0-3177-41e0-ad33-329222e268ad",
+          "name": "Mặc định",
+          "price": null,
+          "priceRange": {
+            "min": 129000,
+            "max": 259000
+          },
+          "currency": "VND",
+          "confidence": null,
+          "verificationStatus": "unverified"
+        }
+      ]
+    }
+  ]
+}

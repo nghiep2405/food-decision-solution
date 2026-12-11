@@ -1,0 +1,157 @@
+{
+  "restaurantId": "pho-le-q5",
+  "menuVersionId": "menu-pho-le-q5-2026-12-10-v1",
+  "sourceType": "ocr_visual",
+  "updatedAt": null,
+  "confidence": null,
+  "verificationStatus": "unverified",
+  "items": [
+    {
+      "id": "5306e2d8-a938-4f18-9181-98b6ee5ceadb",
+      "category": null,
+      "name": "PHỞ THẬP CẢM",
+      "normalizedName": "Phở Thập Cảm",
+      "description": "Miscellaneous",
+      "availability": "unknown",
+      "confidence": null,
+      "verificationStatus": "unverified",
+      "variants": [
+        {
+          "id": "c844aad4-ecd0-4937-aafa-71fd06771b6b",
+          "name": "Mặc định",
+          "price": 100000,
+          "priceRange": null,
+          "currency": "VND",
+          "confidence": null,
+          "verificationStatus": "unverified"
+        }
+      ]
+    },
+    {
+      "id": "61d11215-e8d3-48be-809b-73251aa855f2",
+      "category": null,
+      "name": "PHỞ BÒ VIÊN",
+      "normalizedName": "Phở Bò Viên",
+      "description": "Meatballs Noodles",
+      "availability": "unknown",
+      "confidence": null,
+      "verificationStatus": "unverified",
+      "variants": [
+        {
+          "id": "72f275b4-19cb-4e4f-8051-6b3215d0dee6",
+          "name": "Mặc định",
+          "price": 90000,
+          "priceRange": null,
+          "currency": "VND",
+          "confidence": null,
+          "verificationStatus": "unverified"
+        }
+      ]
+    },
+    {
+      "id": "bac13ef3-987e-4ed3-a10f-e5e703fc7d14",
+      "category": null,
+      "name": "PHỞ TÁI VIÊN",
+      "normalizedName": "Phở Tái Viên",
+      "description": "Filet Mignon & Meatballs Noodles",
+      "availability": "unknown",
+      "confidence": null,
+      "verificationStatus": "unverified",
+      "variants": [
+        {
+          "id": "a7bfde41-453d-47e0-943a-dc3fa2647ef9",
+          "name": "Mặc định",
+          "price": 90000,
+          "priceRange": null,
+          "currency": "VND",
+          "confidence": null,
+          "verificationStatus": "unverified"
+        }
+      ]
+    },
+    {
+      "id": "7900374f-d63f-4ddb-bb27-577a2cb76d63",
+      "category": null,
+      "name": "PHỞ NAM VIÊN",
+      "normalizedName": "Phở Nam Viên",
+      "description": "Brisket & Meatballs Noodles",
+      "availability": "unknown",
+      "confidence": null,
+      "verificationStatus": "unverified",
+      "variants": [
+        {
+          "id": "e0df8dd5-e341-4f4d-9902-9ca2a4565c35",
+          "name": "Mặc định",
+          "price": 90000,
+          "priceRange": null,
+          "currency": "VND",
+          "confidence": null,
+          "verificationStatus": "unverified"
+        }
+      ]
+    },
+    {
+      "id": "e56ce484-6620-48fc-819a-f812aac7e8a8",
+      "category": null,
+      "name": "PHỞ TÁI",
+      "normalizedName": "Phở Tái",
+      "description": "Filet Mignon Noodles",
+      "availability": "unknown",
+      "confidence": null,
+      "verificationStatus": "unverified",
+      "variants": [
+        {
+          "id": "ac97f711-576a-483a-9cfa-c4c95e535ee6",
+          "name": "Mặc định",
+          "price": 90000,
+          "priceRange": null,
+          "currency": "VND",
+          "confidence": null,
+          "verificationStatus": "unverified"
+        }
+      ]
+    },
+    {
+      "id": "213b42be-de1c-4a74-8247-ae0e479d404a",
+      "category": null,
+      "name": "PHỞ NAM",
+      "normalizedName": "Phở Nam",
+      "description": "Brisket Noodles",
+      "availability": "unknown",
+      "confidence": null,
+      "verificationStatus": "unverified",
+      "variants": [
+        {
+          "id": "79243d26-1863-4213-8e62-fdbd7f3c7fe7",
+          "name": "Mặc định",
+          "price": 90000,
+          "priceRange": null,
+          "currency": "VND",
+          "confidence": null,
+          "verificationStatus": "unverified"
+        }
+      ]
+    },
+    {
+      "id": "19584e98-38e7-4f11-831e-c18fbbc421d1",
+      "category": null,
+      "name": "PHỞ TÁI NAM",
+      "normalizedName": "Phở Tái Nam",
+      "description": "Filet Mignon & Brisket Noodles",
+      "availability": "unknown",
+      "confidence": null,
+      "verificationStatus": "unverified",
+      "variants": [
+        {
+          "id": "7555b6f9-50a0-4027-82ca-107fb2bd679a",
+          "name": "Mặc định",
+          "price": 90000,
+          "priceRange": null,
+          "currency": "VND",
+          "confidence": null,
+          "verificationStatus": "unverified"
+        }
+      ]
+    }
+  ]
+}

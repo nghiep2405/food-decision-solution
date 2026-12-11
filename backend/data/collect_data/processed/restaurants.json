@@ -1,0 +1,1868 @@
+[
+  {
+    "id": "banh-mi-huynh-hoa-q1",
+    "external_provider": "osm",
+    "external_id": "node/10288742609",
+    "name": "Bánh Mì Huynh Hoa",
+    "address_line": "26 Đường Lê Thị Riêng",
+    "ward": null,
+    "district": "Quận 1",
+    "city": "TP. Hồ Chí Minh",
+    "latitude": 10.7714689,
+    "longitude": 106.692371,
+    "phone": "+84896698811",
+    "rating": null,
+    "review_count": null,
+    "price_level": null,
+    "data_status": "partial",
+    "source_name": "OpenStreetMap contributors",
+    "source_url": "https://www.openstreetmap.org/node/10288742609",
+    "collected_at": "2026-12-10T06:37:04Z",
+    "updated_at": "2023-01-02T16:18:21Z",
+    "is_active": 1,
+    "hours": [
+      {
+        "weekday": 0,
+        "open_time": "11:00",
+        "close_time": "21:00",
+        "crosses_midnight": false,
+        "status": "known"
+      },
+      {
+        "weekday": 1,
+        "open_time": "11:00",
+        "close_time": "21:00",
+        "crosses_midnight": false,
+        "status": "known"
+      },
+      {
+        "weekday": 2,
+        "open_time": "11:00",
+        "close_time": "21:00",
+        "crosses_midnight": false,
+        "status": "known"
+      },
+      {
+        "weekday": 3,
+        "open_time": "11:00",
+        "close_time": "21:00",
+        "crosses_midnight": false,
+        "status": "known"
+      },
+      {
+        "weekday": 4,
+        "open_time": "11:00",
+        "close_time": "21:00",
+        "crosses_midnight": false,
+        "status": "known"
+      },
+      {
+        "weekday": 5,
+        "open_time": "11:00",
+        "close_time": "21:00",
+        "crosses_midnight": false,
+        "status": "known"
+      },
+      {
+        "weekday": 6,
+        "open_time": "11:00",
+        "close_time": "21:00",
+        "crosses_midnight": false,
+        "status": "known"
+      }
+    ],
+    "tags": [
+      {
+        "type": "cuisine",
+        "value": "vietnamese",
+        "source": "osm_and_name",
+        "confidence": 0.95
+      },
+      {
+        "type": "dish_category",
+        "value": "bread",
+        "source": "osm_and_name",
+        "confidence": 0.95
+      },
+      {
+        "type": "occasion",
+        "value": "quick-lunch",
+        "source": "manual_curation",
+        "confidence": 0.8
+      }
+    ]
+  },
+  {
+    "id": "bep-me-in-q1",
+    "external_provider": "osm",
+    "external_id": "node/11616168569",
+    "name": "Bếp Mẹ Ỉn",
+    "address_line": "136/9 Lê Thánh Tôn",
+    "ward": null,
+    "district": "Quận 1",
+    "city": "TP. Hồ Chí Minh",
+    "latitude": 10.7739049,
+    "longitude": 106.6981873,
+    "phone": null,
+    "rating": null,
+    "review_count": null,
+    "price_level": null,
+    "data_status": "partial",
+    "source_name": "OpenStreetMap contributors",
+    "source_url": "https://www.openstreetmap.org/node/11616168569",
+    "collected_at": "2026-12-10T06:37:04Z",
+    "updated_at": "2025-11-28T23:28:22Z",
+    "is_active": 1,
+    "hours": [
+      {
+        "weekday": 0,
+        "open_time": null,
+        "close_time": null,
+        "crosses_midnight": false,
+        "status": "unknown"
+      },
+      {
+        "weekday": 1,
+        "open_time": null,
+        "close_time": null,
+        "crosses_midnight": false,
+        "status": "unknown"
+      },
+      {
+        "weekday": 2,
+        "open_time": null,
+        "close_time": null,
+        "crosses_midnight": false,
+        "status": "unknown"
+      },
+      {
+        "weekday": 3,
+        "open_time": null,
+        "close_time": null,
+        "crosses_midnight": false,
+        "status": "unknown"
+      },
+      {
+        "weekday": 4,
+        "open_time": null,
+        "close_time": null,
+        "crosses_midnight": false,
+        "status": "unknown"
+      },
+      {
+        "weekday": 5,
+        "open_time": null,
+        "close_time": null,
+        "crosses_midnight": false,
+        "status": "unknown"
+      },
+      {
+        "weekday": 6,
+        "open_time": null,
+        "close_time": null,
+        "crosses_midnight": false,
+        "status": "unknown"
+      }
+    ],
+    "tags": [
+      {
+        "type": "cuisine",
+        "value": "vietnamese",
+        "source": "official_source",
+        "confidence": 0.9
+      },
+      {
+        "type": "occasion",
+        "value": "group",
+        "source": "manual_curation",
+        "confidence": 0.75
+      }
+    ]
+  },
+  {
+    "id": "com-ga-tam-ky-hong-nga-q1",
+    "external_provider": "osm",
+    "external_id": "node/4369409590",
+    "name": "Cơm Gà Tam Kỳ Hồng Nga",
+    "address_line": "158A Bùi Thị Xuân",
+    "ward": null,
+    "district": "Quận 1",
+    "city": "TP. Hồ Chí Minh",
+    "latitude": 10.7685706,
+    "longitude": 106.6871539,
+    "phone": "+84822212777",
+    "rating": null,
+    "review_count": null,
+    "price_level": null,
+    "data_status": "partial",
+    "source_name": "OpenStreetMap contributors",
+    "source_url": "https://www.openstreetmap.org/node/4369409590",
+    "collected_at": "2026-12-10T06:37:04Z",
+    "updated_at": "2026-10-13T17:11:48Z",
+    "is_active": 1,
+    "hours": [
+      {
+        "weekday": 0,
+        "open_time": "07:00",
+        "close_time": "22:00",
+        "crosses_midnight": false,
+        "status": "known"
+      },
+      {
+        "weekday": 1,
+        "open_time": "07:00",
+        "close_time": "22:00",
+        "crosses_midnight": false,
+        "status": "known"
+      },
+      {
+        "weekday": 2,
+        "open_time": "07:00",
+        "close_time": "22:00",
+        "crosses_midnight": false,
+        "status": "known"
+      },
+      {
+        "weekday": 3,
+        "open_time": "07:00",
+        "close_time": "22:00",
+        "crosses_midnight": false,
+        "status": "known"
+      },
+      {
+        "weekday": 4,
+        "open_time": "07:00",
+        "close_time": "22:00",
+        "crosses_midnight": false,
+        "status": "known"
+      },
+      {
+        "weekday": 5,
+        "open_time": "07:00",
+        "close_time": "22:00",
+        "crosses_midnight": false,
+        "status": "known"
+      },
+      {
+        "weekday": 6,
+        "open_time": "07:00",
+        "close_time": "22:00",
+        "crosses_midnight": false,
+        "status": "known"
+      }
+    ],
+    "tags": [
+      {
+        "type": "cuisine",
+        "value": "vietnamese",
+        "source": "name_and_osm",
+        "confidence": 0.9
+      },
+      {
+        "type": "dish_category",
+        "value": "rice",
+        "source": "name_and_osm",
+        "confidence": 0.95
+      },
+      {
+        "type": "occasion",
+        "value": "quick-lunch",
+        "source": "manual_curation",
+        "confidence": 0.8
+      }
+    ]
+  },
+  {
+    "id": "pizza-4p-s-thu-khoa-huan-q1",
+    "external_provider": "osm",
+    "external_id": "node/6341024086",
+    "name": "Pizza 4P's - Thủ Khoa Huân",
+    "address_line": "8 Thủ Khoa Huân",
+    "ward": null,
+    "district": "Quận 1",
+    "city": "TP. Hồ Chí Minh",
+    "latitude": 10.7733638,
+    "longitude": 106.6976762,
+    "phone": "+842836220500",
+    "rating": null,
+    "review_count": null,
+    "price_level": null,
+    "data_status": "partial",
+    "source_name": "OpenStreetMap contributors",
+    "source_url": "https://www.openstreetmap.org/node/6341024086",
+    "collected_at": "2026-12-10T06:37:04Z",
+    "updated_at": "2026-10-05T04:11:54Z",
+    "is_active": 1,
+    "hours": [
+      {
+        "weekday": 0,
+        "open_time": "10:00",
+        "close_time": "02:00",
+        "crosses_midnight": true,
+        "status": "known"
+      },
+      {
+        "weekday": 1,
+        "open_time": "10:00",
+        "close_time": "02:00",
+        "crosses_midnight": true,
+        "status": "known"
+      },
+      {
+        "weekday": 2,
+        "open_time": "10:00",
+        "close_time": "02:00",
+        "crosses_midnight": true,
+        "status": "known"
+      },
+      {
+        "weekday": 3,
+        "open_time": "10:00",
+        "close_time": "02:00",
+        "crosses_midnight": true,
+        "status": "known"
+      },
+      {
+        "weekday": 4,
+        "open_time": "10:00",
+        "close_time": "02:00",
+        "crosses_midnight": true,
+        "status": "known"
+      },
+      {
+        "weekday": 5,
+        "open_time": "10:00",
+        "close_time": "02:00",
+        "crosses_midnight": true,
+        "status": "known"
+      },
+      {
+        "weekday": 6,
+        "open_time": "10:00",
+        "close_time": "23:00",
+        "crosses_midnight": false,
+        "status": "known"
+      }
+    ],
+    "tags": [
+      {
+        "type": "cuisine",
+        "value": "japanese",
+        "source": "osm",
+        "confidence": 0.85
+      },
+      {
+        "type": "cuisine",
+        "value": "western",
+        "source": "osm",
+        "confidence": 0.85
+      },
+      {
+        "type": "dish_category",
+        "value": "pizza",
+        "source": "name_and_osm",
+        "confidence": 0.95
+      },
+      {
+        "type": "occasion",
+        "value": "group",
+        "source": "manual_curation",
+        "confidence": 0.8
+      }
+    ]
+  },
+  {
+    "id": "lau-mam-ba-du-q1",
+    "external_provider": "osm",
+    "external_id": "node/4561370930",
+    "name": "Lẩu Mắm Bà Dú",
+    "address_line": "19 Trần Khắc Chân",
+    "ward": null,
+    "district": "Quận 1",
+    "city": "TP. Hồ Chí Minh",
+    "latitude": 10.7927688,
+    "longitude": 106.6913594,
+    "phone": "+84916489923",
+    "rating": null,
+    "review_count": null,
+    "price_level": null,
+    "data_status": "partial",
+    "source_name": "OpenStreetMap contributors",
+    "source_url": "https://www.openstreetmap.org/node/4561370930",
+    "collected_at": "2026-12-10T06:37:04Z",
+    "updated_at": "2025-10-01T11:41:09Z",
+    "is_active": 1,
+    "hours": [
+      {
+        "weekday": 0,
+        "open_time": "10:00",
+        "close_time": "22:00",
+        "crosses_midnight": false,
+        "status": "known"
+      },
+      {
+        "weekday": 1,
+        "open_time": "10:00",
+        "close_time": "22:00",
+        "crosses_midnight": false,
+        "status": "known"
+      },
+      {
+        "weekday": 2,
+        "open_time": "10:00",
+        "close_time": "22:00",
+        "crosses_midnight": false,
+        "status": "known"
+      },
+      {
+        "weekday": 3,
+        "open_time": "10:00",
+        "close_time": "22:00",
+        "crosses_midnight": false,
+        "status": "known"
+      },
+      {
+        "weekday": 4,
+        "open_time": "10:00",
+        "close_time": "22:00",
+        "crosses_midnight": false,
+        "status": "known"
+      },
+      {
+        "weekday": 5,
+        "open_time": "10:00",
+        "close_time": "22:00",
+        "crosses_midnight": false,
+        "status": "known"
+      },
+      {
+        "weekday": 6,
+        "open_time": "10:00",
+        "close_time": "22:00",
+        "crosses_midnight": false,
+        "status": "known"
+      }
+    ],
+    "tags": [
+      {
+        "type": "cuisine",
+        "value": "vietnamese",
+        "source": "name_and_osm",
+        "confidence": 0.95
+      },
+      {
+        "type": "dish_category",
+        "value": "hotpot",
+        "source": "name",
+        "confidence": 0.9
+      },
+      {
+        "type": "occasion",
+        "value": "group",
+        "source": "manual_curation",
+        "confidence": 0.85
+      }
+    ]
+  },
+  {
+    "id": "o-plant-based-q1",
+    "external_provider": "osm",
+    "external_id": "node/12470978272",
+    "name": "O Plant Based",
+    "address_line": "69/4 Tôn Thất Đạm",
+    "ward": null,
+    "district": "Quận 1",
+    "city": "TP. Hồ Chí Minh",
+    "latitude": 10.7713047,
+    "longitude": 106.7029679,
+    "phone": "+84763211169",
+    "rating": null,
+    "review_count": null,
+    "price_level": null,
+    "data_status": "partial",
+    "source_name": "OpenStreetMap contributors",
+    "source_url": "https://www.openstreetmap.org/node/12470978272",
+    "collected_at": "2026-12-10T06:37:04Z",
+    "updated_at": "2025-01-03T10:39:52Z",
+    "is_active": 1,
+    "hours": [
+      {
+        "weekday": 0,
+        "open_time": "08:00",
+        "close_time": "22:00",
+        "crosses_midnight": false,
+        "status": "known"
+      },
+      {
+        "weekday": 1,
+        "open_time": "08:00",
+        "close_time": "22:00",
+        "crosses_midnight": false,
+        "status": "known"
+      },
+      {
+        "weekday": 2,
+        "open_time": "08:00",
+        "close_time": "22:00",
+        "crosses_midnight": false,
+        "status": "known"
+      },
+      {
+        "weekday": 3,
+        "open_time": "08:00",
+        "close_time": "22:00",
+        "crosses_midnight": false,
+        "status": "known"
+      },
+      {
+        "weekday": 4,
+        "open_time": "08:00",
+        "close_time": "22:00",
+        "crosses_midnight": false,
+        "status": "known"
+      },
+      {
+        "weekday": 5,
+        "open_time": "08:00",
+        "close_time": "22:00",
+        "crosses_midnight": false,
+        "status": "known"
+      },
+      {
+        "weekday": 6,
+        "open_time": "08:00",
+        "close_time": "22:00",
+        "crosses_midnight": false,
+        "status": "known"
+      }
+    ],
+    "tags": [
+      {
+        "type": "cuisine",
+        "value": "vegetarian",
+        "source": "official_source",
+        "confidence": 0.9
+      },
+      {
+        "type": "diet",
+        "value": "vegetarian",
+        "source": "name_and_official_source",
+        "confidence": 0.95
+      },
+      {
+        "type": "occasion",
+        "value": "quiet",
+        "source": "manual_curation",
+        "confidence": 0.7
+      }
+    ]
+  },
+  {
+    "id": "pho-viet-nam-q1",
+    "external_provider": "osm",
+    "external_id": "node/10289076109",
+    "name": "Phở Việt Nam",
+    "address_line": "14 Phạm Hồng Thái",
+    "ward": null,
+    "district": "Quận 1",
+    "city": "TP. Hồ Chí Minh",
+    "latitude": 10.771252,
+    "longitude": 106.6962092,
+    "phone": "+84902682214",
+    "rating": null,
+    "review_count": null,
+    "price_level": null,
+    "data_status": "partial",
+    "source_name": "OpenStreetMap contributors",
+    "source_url": "https://www.openstreetmap.org/node/10289076109",
+    "collected_at": "2026-12-10T06:37:04Z",
+    "updated_at": "2023-01-02T16:18:17Z",
+    "is_active": 1,
+    "hours": [
+      {
+        "weekday": 0,
+        "open_time": "06:00",
+        "close_time": "03:00",
+        "crosses_midnight": true,
+        "status": "known"
+      },
+      {
+        "weekday": 1,
+        "open_time": "06:00",
+        "close_time": "03:00",
+        "crosses_midnight": true,
+        "status": "known"
+      },
+      {
+        "weekday": 2,
+        "open_time": "06:00",
+        "close_time": "03:00",
+        "crosses_midnight": true,
+        "status": "known"
+      },
+      {
+        "weekday": 3,
+        "open_time": "06:00",
+        "close_time": "03:00",
+        "crosses_midnight": true,
+        "status": "known"
+      },
+      {
+        "weekday": 4,
+        "open_time": "06:00",
+        "close_time": "03:00",
+        "crosses_midnight": true,
+        "status": "known"
+      },
+      {
+        "weekday": 5,
+        "open_time": "06:00",
+        "close_time": "03:00",
+        "crosses_midnight": true,
+        "status": "known"
+      },
+      {
+        "weekday": 6,
+        "open_time": "06:00",
+        "close_time": "03:00",
+        "crosses_midnight": true,
+        "status": "known"
+      }
+    ],
+    "tags": [
+      {
+        "type": "cuisine",
+        "value": "vietnamese",
+        "source": "name_and_osm",
+        "confidence": 0.95
+      },
+      {
+        "type": "dish_category",
+        "value": "noodle",
+        "source": "name",
+        "confidence": 0.95
+      },
+      {
+        "type": "dish_category",
+        "value": "soup",
+        "source": "name",
+        "confidence": 0.9
+      },
+      {
+        "type": "occasion",
+        "value": "quick-lunch",
+        "source": "manual_curation",
+        "confidence": 0.75
+      }
+    ]
+  },
+  {
+    "id": "quan-bui-q1",
+    "external_provider": "osm",
+    "external_id": "node/12759088201",
+    "name": "Quán Bụi",
+    "address_line": "222-224 Lê Thánh Tôn",
+    "ward": null,
+    "district": "Quận 1",
+    "city": "TP. Hồ Chí Minh",
+    "latitude": 10.7725831,
+    "longitude": 106.6965385,
+    "phone": null,
+    "rating": null,
+    "review_count": null,
+    "price_level": null,
+    "data_status": "partial",
+    "source_name": "OpenStreetMap contributors",
+    "source_url": "https://www.openstreetmap.org/node/12759088201",
+    "collected_at": "2026-12-10T06:37:04Z",
+    "updated_at": "2025-11-14T03:05:34Z",
+    "is_active": 1,
+    "hours": [
+      {
+        "weekday": 0,
+        "open_time": "07:00",
+        "close_time": "23:00",
+        "crosses_midnight": false,
+        "status": "known"
+      },
+      {
+        "weekday": 1,
+        "open_time": "07:00",
+        "close_time": "23:00",
+        "crosses_midnight": false,
+        "status": "known"
+      },
+      {
+        "weekday": 2,
+        "open_time": "07:00",
+        "close_time": "23:00",
+        "crosses_midnight": false,
+        "status": "known"
+      },
+      {
+        "weekday": 3,
+        "open_time": "07:00",
+        "close_time": "23:00",
+        "crosses_midnight": false,
+        "status": "known"
+      },
+      {
+        "weekday": 4,
+        "open_time": "07:00",
+        "close_time": "23:00",
+        "crosses_midnight": false,
+        "status": "known"
+      },
+      {
+        "weekday": 5,
+        "open_time": "07:00",
+        "close_time": "23:00",
+        "crosses_midnight": false,
+        "status": "known"
+      },
+      {
+        "weekday": 6,
+        "open_time": "07:00",
+        "close_time": "23:00",
+        "crosses_midnight": false,
+        "status": "known"
+      }
+    ],
+    "tags": [
+      {
+        "type": "cuisine",
+        "value": "vietnamese",
+        "source": "osm",
+        "confidence": 0.95
+      },
+      {
+        "type": "occasion",
+        "value": "group",
+        "source": "manual_curation",
+        "confidence": 0.8
+      }
+    ]
+  },
+  {
+    "id": "pho-nhat-quan-q1",
+    "external_provider": "osm",
+    "external_id": "node/5001507622",
+    "name": "Phố Nhật Quán",
+    "address_line": "39 Đường Nguyễn Thái Học",
+    "ward": null,
+    "district": "Quận 1",
+    "city": "TP. Hồ Chí Minh",
+    "latitude": 10.7653734,
+    "longitude": 106.6968847,
+    "phone": "+842822499888",
+    "rating": null,
+    "review_count": null,
+    "price_level": null,
+    "data_status": "partial",
+    "source_name": "OpenStreetMap contributors",
+    "source_url": "https://www.openstreetmap.org/node/5001507622",
+    "collected_at": "2026-12-10T06:37:04Z",
+    "updated_at": "2022-04-16T12:53:55Z",
+    "is_active": 1,
+    "hours": [
+      {
+        "weekday": 0,
+        "open_time": "09:00",
+        "close_time": "23:00",
+        "crosses_midnight": false,
+        "status": "known"
+      },
+      {
+        "weekday": 1,
+        "open_time": "09:00",
+        "close_time": "23:00",
+        "crosses_midnight": false,
+        "status": "known"
+      },
+      {
+        "weekday": 2,
+        "open_time": "09:00",
+        "close_time": "23:00",
+        "crosses_midnight": false,
+        "status": "known"
+      },
+      {
+        "weekday": 3,
+        "open_time": "09:00",
+        "close_time": "23:00",
+        "crosses_midnight": false,
+        "status": "known"
+      },
+      {
+        "weekday": 4,
+        "open_time": "09:00",
+        "close_time": "23:00",
+        "crosses_midnight": false,
+        "status": "known"
+      },
+      {
+        "weekday": 5,
+        "open_time": "09:00",
+        "close_time": "23:00",
+        "crosses_midnight": false,
+        "status": "known"
+      },
+      {
+        "weekday": 6,
+        "open_time": "09:00",
+        "close_time": "23:00",
+        "crosses_midnight": false,
+        "status": "known"
+      }
+    ],
+    "tags": [
+      {
+        "type": "cuisine",
+        "value": "japanese",
+        "source": "osm",
+        "confidence": 0.95
+      },
+      {
+        "type": "dish_category",
+        "value": "noodle",
+        "source": "osm",
+        "confidence": 0.9
+      },
+      {
+        "type": "occasion",
+        "value": "group",
+        "source": "manual_curation",
+        "confidence": 0.75
+      }
+    ]
+  },
+  {
+    "id": "shanti-veggie-nha-hang-chay-q1",
+    "external_provider": "osm",
+    "external_id": "node/11896756570",
+    "name": "Shanti Veggie – Nhà Hàng Chay",
+    "address_line": "8 Lương Hữu Khánh",
+    "ward": null,
+    "district": "Quận 1",
+    "city": "TP. Hồ Chí Minh",
+    "latitude": 10.7699832,
+    "longitude": 106.6867286,
+    "phone": "+84922532532",
+    "rating": null,
+    "review_count": null,
+    "price_level": null,
+    "data_status": "partial",
+    "source_name": "OpenStreetMap contributors",
+    "source_url": "https://www.openstreetmap.org/node/11896756570",
+    "collected_at": "2026-12-10T06:37:04Z",
+    "updated_at": "2025-09-21T11:22:36Z",
+    "is_active": 1,
+    "hours": [
+      {
+        "weekday": 0,
+        "open_time": "09:00",
+        "close_time": "21:00",
+        "crosses_midnight": false,
+        "status": "known"
+      },
+      {
+        "weekday": 1,
+        "open_time": "09:00",
+        "close_time": "21:00",
+        "crosses_midnight": false,
+        "status": "known"
+      },
+      {
+        "weekday": 2,
+        "open_time": "09:00",
+        "close_time": "21:00",
+        "crosses_midnight": false,
+        "status": "known"
+      },
+      {
+        "weekday": 3,
+        "open_time": "09:00",
+        "close_time": "21:00",
+        "crosses_midnight": false,
+        "status": "known"
+      },
+      {
+        "weekday": 4,
+        "open_time": "09:00",
+        "close_time": "21:00",
+        "crosses_midnight": false,
+        "status": "known"
+      },
+      {
+        "weekday": 5,
+        "open_time": "09:00",
+        "close_time": "21:00",
+        "crosses_midnight": false,
+        "status": "known"
+      },
+      {
+        "weekday": 6,
+        "open_time": "09:00",
+        "close_time": "21:00",
+        "crosses_midnight": false,
+        "status": "known"
+      }
+    ],
+    "tags": [
+      {
+        "type": "cuisine",
+        "value": "vegetarian",
+        "source": "name_and_official_source",
+        "confidence": 0.95
+      },
+      {
+        "type": "diet",
+        "value": "vegetarian",
+        "source": "name_and_official_source",
+        "confidence": 0.95
+      },
+      {
+        "type": "cuisine",
+        "value": "vietnamese",
+        "source": "osm",
+        "confidence": 0.85
+      }
+    ]
+  },
+  {
+    "id": "baoz-dimsum-q5",
+    "external_provider": "osm",
+    "external_id": "way/1524793379",
+    "name": "Baoz Dimsum",
+    "address_line": "82-84-86-88 Đường Nguyễn Tri Phương",
+    "ward": null,
+    "district": "Quận 5",
+    "city": "TP. Hồ Chí Minh",
+    "latitude": 10.7531396,
+    "longitude": 106.6697152,
+    "phone": null,
+    "rating": null,
+    "review_count": null,
+    "price_level": null,
+    "data_status": "partial",
+    "source_name": "OpenStreetMap contributors",
+    "source_url": "https://www.openstreetmap.org/way/1524793379",
+    "collected_at": "2026-12-10T06:37:04Z",
+    "updated_at": "2026-05-31T02:41:32Z",
+    "is_active": 1,
+    "hours": [
+      {
+        "weekday": 0,
+        "open_time": null,
+        "close_time": null,
+        "crosses_midnight": false,
+        "status": "unknown"
+      },
+      {
+        "weekday": 1,
+        "open_time": null,
+        "close_time": null,
+        "crosses_midnight": false,
+        "status": "unknown"
+      },
+      {
+        "weekday": 2,
+        "open_time": null,
+        "close_time": null,
+        "crosses_midnight": false,
+        "status": "unknown"
+      },
+      {
+        "weekday": 3,
+        "open_time": null,
+        "close_time": null,
+        "crosses_midnight": false,
+        "status": "unknown"
+      },
+      {
+        "weekday": 4,
+        "open_time": null,
+        "close_time": null,
+        "crosses_midnight": false,
+        "status": "unknown"
+      },
+      {
+        "weekday": 5,
+        "open_time": null,
+        "close_time": null,
+        "crosses_midnight": false,
+        "status": "unknown"
+      },
+      {
+        "weekday": 6,
+        "open_time": null,
+        "close_time": null,
+        "crosses_midnight": false,
+        "status": "unknown"
+      }
+    ],
+    "tags": [
+      {
+        "type": "cuisine",
+        "value": "chinese",
+        "source": "official_source",
+        "confidence": 0.95
+      },
+      {
+        "type": "dish_category",
+        "value": "dimsum",
+        "source": "official_source",
+        "confidence": 0.95
+      },
+      {
+        "type": "occasion",
+        "value": "group",
+        "source": "manual_curation",
+        "confidence": 0.8
+      }
+    ]
+  },
+  {
+    "id": "buddha-chay-q5",
+    "external_provider": "osm",
+    "external_id": "node/6315687793",
+    "name": "Buddha Chay",
+    "address_line": "5 Đường Nguyễn Chí Thanh",
+    "ward": null,
+    "district": "Quận 5",
+    "city": "TP. Hồ Chí Minh",
+    "latitude": 10.7606123,
+    "longitude": 106.6730074,
+    "phone": "+84888303000",
+    "rating": null,
+    "review_count": null,
+    "price_level": null,
+    "data_status": "partial",
+    "source_name": "OpenStreetMap contributors",
+    "source_url": "https://www.openstreetmap.org/node/6315687793",
+    "collected_at": "2026-12-10T06:37:04Z",
+    "updated_at": "2025-05-29T13:29:33Z",
+    "is_active": 1,
+    "hours": [
+      {
+        "weekday": 0,
+        "open_time": null,
+        "close_time": null,
+        "crosses_midnight": false,
+        "status": "unknown"
+      },
+      {
+        "weekday": 1,
+        "open_time": null,
+        "close_time": null,
+        "crosses_midnight": false,
+        "status": "unknown"
+      },
+      {
+        "weekday": 2,
+        "open_time": null,
+        "close_time": null,
+        "crosses_midnight": false,
+        "status": "unknown"
+      },
+      {
+        "weekday": 3,
+        "open_time": null,
+        "close_time": null,
+        "crosses_midnight": false,
+        "status": "unknown"
+      },
+      {
+        "weekday": 4,
+        "open_time": null,
+        "close_time": null,
+        "crosses_midnight": false,
+        "status": "unknown"
+      },
+      {
+        "weekday": 5,
+        "open_time": null,
+        "close_time": null,
+        "crosses_midnight": false,
+        "status": "unknown"
+      },
+      {
+        "weekday": 6,
+        "open_time": null,
+        "close_time": null,
+        "crosses_midnight": false,
+        "status": "unknown"
+      }
+    ],
+    "tags": [
+      {
+        "type": "cuisine",
+        "value": "vegetarian",
+        "source": "official_source",
+        "confidence": 0.95
+      },
+      {
+        "type": "diet",
+        "value": "vegetarian",
+        "source": "official_source",
+        "confidence": 0.95
+      },
+      {
+        "type": "cuisine",
+        "value": "vietnamese",
+        "source": "osm",
+        "confidence": 0.85
+      }
+    ]
+  },
+  {
+    "id": "nha-hang-ai-hue-q5",
+    "external_provider": "osm",
+    "external_id": "way/1493380354",
+    "name": "Nhà Hàng Ái Huê",
+    "address_line": "412-418 Đường Trần Hưng Đạo",
+    "ward": null,
+    "district": "Quận 5",
+    "city": "TP. Hồ Chí Minh",
+    "latitude": 10.7522259,
+    "longitude": 106.6596193,
+    "phone": null,
+    "rating": null,
+    "review_count": null,
+    "price_level": null,
+    "data_status": "partial",
+    "source_name": "OpenStreetMap contributors",
+    "source_url": "https://www.openstreetmap.org/way/1493380354",
+    "collected_at": "2026-12-10T06:37:04Z",
+    "updated_at": "2026-11-30T07:04:44Z",
+    "is_active": 1,
+    "hours": [
+      {
+        "weekday": 0,
+        "open_time": null,
+        "close_time": null,
+        "crosses_midnight": false,
+        "status": "unknown"
+      },
+      {
+        "weekday": 1,
+        "open_time": null,
+        "close_time": null,
+        "crosses_midnight": false,
+        "status": "unknown"
+      },
+      {
+        "weekday": 2,
+        "open_time": null,
+        "close_time": null,
+        "crosses_midnight": false,
+        "status": "unknown"
+      },
+      {
+        "weekday": 3,
+        "open_time": null,
+        "close_time": null,
+        "crosses_midnight": false,
+        "status": "unknown"
+      },
+      {
+        "weekday": 4,
+        "open_time": null,
+        "close_time": null,
+        "crosses_midnight": false,
+        "status": "unknown"
+      },
+      {
+        "weekday": 5,
+        "open_time": null,
+        "close_time": null,
+        "crosses_midnight": false,
+        "status": "unknown"
+      },
+      {
+        "weekday": 6,
+        "open_time": null,
+        "close_time": null,
+        "crosses_midnight": false,
+        "status": "unknown"
+      }
+    ],
+    "tags": [
+      {
+        "type": "cuisine",
+        "value": "chinese",
+        "source": "official_source",
+        "confidence": 0.95
+      },
+      {
+        "type": "occasion",
+        "value": "group",
+        "source": "official_source",
+        "confidence": 0.9
+      }
+    ]
+  },
+  {
+    "id": "com-ga-dong-nguyen-q5",
+    "external_provider": "osm",
+    "external_id": "way/1491399180",
+    "name": "Cơm gà Đông Nguyên",
+    "address_line": "87-89-91 Đường Châu Văn Liêm",
+    "ward": null,
+    "district": "Quận 5",
+    "city": "TP. Hồ Chí Minh",
+    "latitude": 10.7528918,
+    "longitude": 106.6585692,
+    "phone": null,
+    "rating": null,
+    "review_count": null,
+    "price_level": null,
+    "data_status": "partial",
+    "source_name": "OpenStreetMap contributors",
+    "source_url": "https://www.openstreetmap.org/way/1491399180",
+    "collected_at": "2026-12-10T06:37:04Z",
+    "updated_at": "2026-03-22T07:53:20Z",
+    "is_active": 1,
+    "hours": [
+      {
+        "weekday": 0,
+        "open_time": null,
+        "close_time": null,
+        "crosses_midnight": false,
+        "status": "unknown"
+      },
+      {
+        "weekday": 1,
+        "open_time": null,
+        "close_time": null,
+        "crosses_midnight": false,
+        "status": "unknown"
+      },
+      {
+        "weekday": 2,
+        "open_time": null,
+        "close_time": null,
+        "crosses_midnight": false,
+        "status": "unknown"
+      },
+      {
+        "weekday": 3,
+        "open_time": null,
+        "close_time": null,
+        "crosses_midnight": false,
+        "status": "unknown"
+      },
+      {
+        "weekday": 4,
+        "open_time": null,
+        "close_time": null,
+        "crosses_midnight": false,
+        "status": "unknown"
+      },
+      {
+        "weekday": 5,
+        "open_time": null,
+        "close_time": null,
+        "crosses_midnight": false,
+        "status": "unknown"
+      },
+      {
+        "weekday": 6,
+        "open_time": null,
+        "close_time": null,
+        "crosses_midnight": false,
+        "status": "unknown"
+      }
+    ],
+    "tags": [
+      {
+        "type": "cuisine",
+        "value": "chinese",
+        "source": "official_source",
+        "confidence": 0.9
+      },
+      {
+        "type": "cuisine",
+        "value": "vietnamese",
+        "source": "official_source",
+        "confidence": 0.85
+      },
+      {
+        "type": "dish_category",
+        "value": "rice",
+        "source": "name_and_official_source",
+        "confidence": 0.95
+      },
+      {
+        "type": "occasion",
+        "value": "quick-lunch",
+        "source": "manual_curation",
+        "confidence": 0.8
+      }
+    ]
+  },
+  {
+    "id": "dim-tu-tac-q5",
+    "external_provider": "osm",
+    "external_id": "node/14342230289",
+    "name": "Dim Tu Tac",
+    "address_line": "29B Đường Trần Hưng Đạo",
+    "ward": null,
+    "district": "Quận 5",
+    "city": "TP. Hồ Chí Minh",
+    "latitude": 10.7527574,
+    "longitude": 106.6714076,
+    "phone": null,
+    "rating": null,
+    "review_count": null,
+    "price_level": null,
+    "data_status": "partial",
+    "source_name": "OpenStreetMap contributors",
+    "source_url": "https://www.openstreetmap.org/node/14342230289",
+    "collected_at": "2026-12-10T06:37:04Z",
+    "updated_at": "2026-11-02T18:58:39Z",
+    "is_active": 1,
+    "hours": [
+      {
+        "weekday": 0,
+        "open_time": null,
+        "close_time": null,
+        "crosses_midnight": false,
+        "status": "unknown"
+      },
+      {
+        "weekday": 1,
+        "open_time": null,
+        "close_time": null,
+        "crosses_midnight": false,
+        "status": "unknown"
+      },
+      {
+        "weekday": 2,
+        "open_time": null,
+        "close_time": null,
+        "crosses_midnight": false,
+        "status": "unknown"
+      },
+      {
+        "weekday": 3,
+        "open_time": null,
+        "close_time": null,
+        "crosses_midnight": false,
+        "status": "unknown"
+      },
+      {
+        "weekday": 4,
+        "open_time": null,
+        "close_time": null,
+        "crosses_midnight": false,
+        "status": "unknown"
+      },
+      {
+        "weekday": 5,
+        "open_time": null,
+        "close_time": null,
+        "crosses_midnight": false,
+        "status": "unknown"
+      },
+      {
+        "weekday": 6,
+        "open_time": null,
+        "close_time": null,
+        "crosses_midnight": false,
+        "status": "unknown"
+      }
+    ],
+    "tags": [
+      {
+        "type": "cuisine",
+        "value": "chinese",
+        "source": "official_source",
+        "confidence": 0.95
+      },
+      {
+        "type": "dish_category",
+        "value": "dimsum",
+        "source": "official_source",
+        "confidence": 0.95
+      },
+      {
+        "type": "occasion",
+        "value": "group",
+        "source": "manual_curation",
+        "confidence": 0.85
+      }
+    ]
+  },
+  {
+    "id": "pho-le-q5",
+    "external_provider": "osm",
+    "external_id": "way/1536912862",
+    "name": "Phở Lệ",
+    "address_line": "413-415 Đường Nguyễn Trãi",
+    "ward": null,
+    "district": "Quận 5",
+    "city": "TP. Hồ Chí Minh",
+    "latitude": 10.7552589,
+    "longitude": 106.673526,
+    "phone": null,
+    "rating": null,
+    "review_count": null,
+    "price_level": null,
+    "data_status": "partial",
+    "source_name": "OpenStreetMap contributors",
+    "source_url": "https://www.openstreetmap.org/way/1536912862",
+    "collected_at": "2026-12-10T06:37:04Z",
+    "updated_at": "2026-07-09T16:56:27Z",
+    "is_active": 1,
+    "hours": [
+      {
+        "weekday": 0,
+        "open_time": null,
+        "close_time": null,
+        "crosses_midnight": false,
+        "status": "unknown"
+      },
+      {
+        "weekday": 1,
+        "open_time": null,
+        "close_time": null,
+        "crosses_midnight": false,
+        "status": "unknown"
+      },
+      {
+        "weekday": 2,
+        "open_time": null,
+        "close_time": null,
+        "crosses_midnight": false,
+        "status": "unknown"
+      },
+      {
+        "weekday": 3,
+        "open_time": null,
+        "close_time": null,
+        "crosses_midnight": false,
+        "status": "unknown"
+      },
+      {
+        "weekday": 4,
+        "open_time": null,
+        "close_time": null,
+        "crosses_midnight": false,
+        "status": "unknown"
+      },
+      {
+        "weekday": 5,
+        "open_time": null,
+        "close_time": null,
+        "crosses_midnight": false,
+        "status": "unknown"
+      },
+      {
+        "weekday": 6,
+        "open_time": null,
+        "close_time": null,
+        "crosses_midnight": false,
+        "status": "unknown"
+      }
+    ],
+    "tags": [
+      {
+        "type": "cuisine",
+        "value": "vietnamese",
+        "source": "osm_and_official_source",
+        "confidence": 0.95
+      },
+      {
+        "type": "dish_category",
+        "value": "noodle",
+        "source": "official_source",
+        "confidence": 0.95
+      },
+      {
+        "type": "dish_category",
+        "value": "soup",
+        "source": "official_source",
+        "confidence": 0.9
+      },
+      {
+        "type": "occasion",
+        "value": "quick-lunch",
+        "source": "manual_curation",
+        "confidence": 0.8
+      }
+    ]
+  },
+  {
+    "id": "pizza-hut-nguyen-trai-q5",
+    "external_provider": "osm",
+    "external_id": "node/2040064098",
+    "name": "Pizza Hut Nguyễn Trãi",
+    "address_line": "264 Đường Nguyễn Trãi",
+    "ward": null,
+    "district": "Quận 5",
+    "city": "TP. Hồ Chí Minh",
+    "latitude": 10.7565031,
+    "longitude": 106.6760642,
+    "phone": null,
+    "rating": null,
+    "review_count": null,
+    "price_level": null,
+    "data_status": "partial",
+    "source_name": "OpenStreetMap contributors",
+    "source_url": "https://www.openstreetmap.org/node/2040064098",
+    "collected_at": "2026-12-10T06:37:04Z",
+    "updated_at": "2026-06-15T13:31:59Z",
+    "is_active": 1,
+    "hours": [
+      {
+        "weekday": 0,
+        "open_time": "10:00",
+        "close_time": "22:00",
+        "crosses_midnight": false,
+        "status": "known"
+      },
+      {
+        "weekday": 1,
+        "open_time": "10:00",
+        "close_time": "22:00",
+        "crosses_midnight": false,
+        "status": "known"
+      },
+      {
+        "weekday": 2,
+        "open_time": "10:00",
+        "close_time": "22:00",
+        "crosses_midnight": false,
+        "status": "known"
+      },
+      {
+        "weekday": 3,
+        "open_time": "10:00",
+        "close_time": "22:00",
+        "crosses_midnight": false,
+        "status": "known"
+      },
+      {
+        "weekday": 4,
+        "open_time": "10:00",
+        "close_time": "22:00",
+        "crosses_midnight": false,
+        "status": "known"
+      },
+      {
+        "weekday": 5,
+        "open_time": "10:00",
+        "close_time": "22:00",
+        "crosses_midnight": false,
+        "status": "known"
+      },
+      {
+        "weekday": 6,
+        "open_time": "10:00",
+        "close_time": "22:00",
+        "crosses_midnight": false,
+        "status": "known"
+      }
+    ],
+    "tags": [
+      {
+        "type": "cuisine",
+        "value": "western",
+        "source": "official_source",
+        "confidence": 0.95
+      },
+      {
+        "type": "dish_category",
+        "value": "pizza",
+        "source": "osm_and_official_source",
+        "confidence": 0.95
+      },
+      {
+        "type": "occasion",
+        "value": "group",
+        "source": "manual_curation",
+        "confidence": 0.8
+      }
+    ]
+  },
+  {
+    "id": "jollibee-tran-hung-dao-q5",
+    "external_provider": "osm",
+    "external_id": "node/4332395699",
+    "name": "Jollibee Trần Hưng Đạo",
+    "address_line": "354-356 Đường Trần Hưng Đạo",
+    "ward": null,
+    "district": "Quận 5",
+    "city": "TP. Hồ Chí Minh",
+    "latitude": 10.7564895,
+    "longitude": 106.6849749,
+    "phone": null,
+    "rating": null,
+    "review_count": null,
+    "price_level": null,
+    "data_status": "partial",
+    "source_name": "OpenStreetMap contributors",
+    "source_url": "https://www.openstreetmap.org/node/4332395699",
+    "collected_at": "2026-12-10T06:37:04Z",
+    "updated_at": "2023-10-04T22:52:28Z",
+    "is_active": 1,
+    "hours": [
+      {
+        "weekday": 0,
+        "open_time": null,
+        "close_time": null,
+        "crosses_midnight": false,
+        "status": "unknown"
+      },
+      {
+        "weekday": 1,
+        "open_time": null,
+        "close_time": null,
+        "crosses_midnight": false,
+        "status": "unknown"
+      },
+      {
+        "weekday": 2,
+        "open_time": null,
+        "close_time": null,
+        "crosses_midnight": false,
+        "status": "unknown"
+      },
+      {
+        "weekday": 3,
+        "open_time": null,
+        "close_time": null,
+        "crosses_midnight": false,
+        "status": "unknown"
+      },
+      {
+        "weekday": 4,
+        "open_time": null,
+        "close_time": null,
+        "crosses_midnight": false,
+        "status": "unknown"
+      },
+      {
+        "weekday": 5,
+        "open_time": null,
+        "close_time": null,
+        "crosses_midnight": false,
+        "status": "unknown"
+      },
+      {
+        "weekday": 6,
+        "open_time": null,
+        "close_time": null,
+        "crosses_midnight": false,
+        "status": "unknown"
+      }
+    ],
+    "tags": [
+      {
+        "type": "cuisine",
+        "value": "western",
+        "source": "official_source",
+        "confidence": 0.9
+      },
+      {
+        "type": "dish_category",
+        "value": "fast-food",
+        "source": "official_source",
+        "confidence": 0.95
+      },
+      {
+        "type": "occasion",
+        "value": "quick-lunch",
+        "source": "manual_curation",
+        "confidence": 0.85
+      }
+    ]
+  },
+  {
+    "id": "lotteria-nguyen-tri-phuong-q5",
+    "external_provider": "osm",
+    "external_id": "way/1524793387",
+    "name": "Lotteria Nguyễn Tri Phương",
+    "address_line": "114 Đường Trần Hưng Đạo",
+    "ward": null,
+    "district": "Quận 5",
+    "city": "TP. Hồ Chí Minh",
+    "latitude": 10.7528607,
+    "longitude": 106.6695894,
+    "phone": null,
+    "rating": null,
+    "review_count": null,
+    "price_level": null,
+    "data_status": "partial",
+    "source_name": "OpenStreetMap contributors",
+    "source_url": "https://www.openstreetmap.org/way/1524793387",
+    "collected_at": "2026-12-10T06:37:04Z",
+    "updated_at": "2026-06-06T08:53:46Z",
+    "is_active": 1,
+    "hours": [
+      {
+        "weekday": 0,
+        "open_time": null,
+        "close_time": null,
+        "crosses_midnight": false,
+        "status": "unknown"
+      },
+      {
+        "weekday": 1,
+        "open_time": null,
+        "close_time": null,
+        "crosses_midnight": false,
+        "status": "unknown"
+      },
+      {
+        "weekday": 2,
+        "open_time": null,
+        "close_time": null,
+        "crosses_midnight": false,
+        "status": "unknown"
+      },
+      {
+        "weekday": 3,
+        "open_time": null,
+        "close_time": null,
+        "crosses_midnight": false,
+        "status": "unknown"
+      },
+      {
+        "weekday": 4,
+        "open_time": null,
+        "close_time": null,
+        "crosses_midnight": false,
+        "status": "unknown"
+      },
+      {
+        "weekday": 5,
+        "open_time": null,
+        "close_time": null,
+        "crosses_midnight": false,
+        "status": "unknown"
+      },
+      {
+        "weekday": 6,
+        "open_time": null,
+        "close_time": null,
+        "crosses_midnight": false,
+        "status": "unknown"
+      }
+    ],
+    "tags": [
+      {
+        "type": "cuisine",
+        "value": "western",
+        "source": "official_source",
+        "confidence": 0.9
+      },
+      {
+        "type": "dish_category",
+        "value": "fast-food",
+        "source": "official_source",
+        "confidence": 0.95
+      },
+      {
+        "type": "occasion",
+        "value": "quick-lunch",
+        "source": "manual_curation",
+        "confidence": 0.85
+      }
+    ]
+  },
+  {
+    "id": "nha-hang-ut-ca-mau-q5",
+    "external_provider": "osm",
+    "external_id": "node/4676482492",
+    "name": "Nhà Hàng Út Cà Mau",
+    "address_line": "512 Đường Nguyễn Thị Minh Khai",
+    "ward": null,
+    "district": "Quận 5",
+    "city": "TP. Hồ Chí Minh",
+    "latitude": 10.7618187,
+    "longitude": 106.6808856,
+    "phone": "+84909795512",
+    "rating": null,
+    "review_count": null,
+    "price_level": null,
+    "data_status": "partial",
+    "source_name": "OpenStreetMap contributors",
+    "source_url": "https://www.openstreetmap.org/node/4676482492",
+    "collected_at": "2026-12-10T06:37:04Z",
+    "updated_at": "2022-05-28T23:28:46Z",
+    "is_active": 1,
+    "hours": [
+      {
+        "weekday": 0,
+        "open_time": "10:00",
+        "close_time": "23:00",
+        "crosses_midnight": false,
+        "status": "known"
+      },
+      {
+        "weekday": 1,
+        "open_time": "10:00",
+        "close_time": "23:00",
+        "crosses_midnight": false,
+        "status": "known"
+      },
+      {
+        "weekday": 2,
+        "open_time": "10:00",
+        "close_time": "23:00",
+        "crosses_midnight": false,
+        "status": "known"
+      },
+      {
+        "weekday": 3,
+        "open_time": "10:00",
+        "close_time": "23:00",
+        "crosses_midnight": false,
+        "status": "known"
+      },
+      {
+        "weekday": 4,
+        "open_time": "10:00",
+        "close_time": "23:00",
+        "crosses_midnight": false,
+        "status": "known"
+      },
+      {
+        "weekday": 5,
+        "open_time": "10:00",
+        "close_time": "23:00",
+        "crosses_midnight": false,
+        "status": "known"
+      },
+      {
+        "weekday": 6,
+        "open_time": "10:00",
+        "close_time": "23:00",
+        "crosses_midnight": false,
+        "status": "known"
+      }
+    ],
+    "tags": [
+      {
+        "type": "cuisine",
+        "value": "vietnamese",
+        "source": "osm_and_official_source",
+        "confidence": 0.95
+      },
+      {
+        "type": "dish_category",
+        "value": "seafood",
+        "source": "official_source",
+        "confidence": 0.85
+      },
+      {
+        "type": "occasion",
+        "value": "group",
+        "source": "manual_curation",
+        "confidence": 0.85
+      }
+    ]
+  }
+]

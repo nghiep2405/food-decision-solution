@@ -1,0 +1,38 @@
+{
+  "items": [
+    {
+      "dishName": "蜜汁叉燒",
+      "normalizedName": "Xá Xíu Nướng Mật Ong",
+      "category": null,
+      "description": "BBQ Honey Glazed Pork",
+      "confidence": 1.0,
+      "variants": [
+        {
+          "name": "Mặc định",
+          "price": 180000,
+          "priceMin": null,
+          "priceMax": null,
+          "currency": "VND",
+          "confidence": 1.0
+        }
+      ]
+    },
+    {
+      "dishName": "澳門燒腩肉",
+      "normalizedName": "Thịt Heo Quay Kiểu Macau",
+      "category": null,
+      "description": "Roasted Pork Belly",
+      "confidence": 1.0,
+      "variants": [
+        {
+          "name": "Mặc định",
+          "price": 220000,
+          "priceMin": null,
+          "priceMax": null,
+          "currency": "VND",
+          "confidence": 1.0
+        }
+      ]
+    }
+  ]
+}

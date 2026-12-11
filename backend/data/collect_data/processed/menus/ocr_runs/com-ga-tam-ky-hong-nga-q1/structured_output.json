@@ -1,0 +1,186 @@
+{
+  "items": [
+    {
+      "dishName": "GÀ CHẶT",
+      "normalizedName": "ga chat",
+      "category": "MÓN GÀ",
+      "description": null,
+      "confidence": null,
+      "variants": [
+        {
+          "name": "Nguyên con",
+          "price": 320000,
+          "priceMin": null,
+          "priceMax": null,
+          "currency": "VND",
+          "confidence": null
+        },
+        {
+          "name": "1/2 con",
+          "price": 165000,
+          "priceMin": null,
+          "priceMax": null,
+          "currency": "VND",
+          "confidence": null
+        },
+        {
+          "name": "1/3 con",
+          "price": 130000,
+          "priceMin": null,
+          "priceMax": null,
+          "currency": "VND",
+          "confidence": null
+        },
+        {
+          "name": "1/4 con",
+          "price": 100000,
+          "priceMin": null,
+          "priceMax": null,
+          "currency": "VND",
+          "confidence": null
+        }
+      ]
+    },
+    {
+      "dishName": "GÁ XÉ RAU RĂM",
+      "normalizedName": "ga xe rau ram",
+      "category": "MÓN GÀ",
+      "description": null,
+      "confidence": null,
+      "variants": [
+        {
+          "name": "Nguyên con",
+          "price": 335000,
+          "priceMin": null,
+          "priceMax": null,
+          "currency": "VND",
+          "confidence": null
+        },
+        {
+          "name": "1/2 con",
+          "price": 175000,
+          "priceMin": null,
+          "priceMax": null,
+          "currency": "VND",
+          "confidence": null
+        },
+        {
+          "name": "1/3 con",
+          "price": 140000,
+          "priceMin": null,
+          "priceMax": null,
+          "currency": "VND",
+          "confidence": null
+        },
+        {
+          "name": "1/4 con",
+          "price": 105000,
+          "priceMin": null,
+          "priceMax": null,
+          "currency": "VND",
+          "confidence": null
+        }
+      ]
+    },
+    {
+      "dishName": "GÁ LÊN MĂM",
+      "normalizedName": "ga len mam",
+      "category": "MÓN GÀ",
+      "description": null,
+      "confidence": null,
+      "variants": [
+        {
+          "name": "Nguyên con",
+          "price": 400000,
+          "priceMin": null,
+          "priceMax": null,
+          "currency": "VND",
+          "confidence": null
+        },
+        {
+          "name": "Nửa con",
+          "price": 200000,
+          "priceMin": null,
+          "priceMax": null,
+          "currency": "VND",
+          "confidence": null
+        }
+      ]
+    },
+    {
+      "dishName": "GÁ RANG LÁ CHANH MUỐI ỚT",
+      "normalizedName": "ga rang la chanh muoi ot",
+      "category": "MÓN GÀ",
+      "description": null,
+      "confidence": null,
+      "variants": [
+        {
+          "name": "Nguyên con",
+          "price": 335000,
+          "priceMin": null,
+          "priceMax": null,
+          "currency": "VND",
+          "confidence": null
+        },
+        {
+          "name": "1/2 con",
+          "price": 175000,
+          "priceMin": null,
+          "priceMax": null,
+          "currency": "VND",
+          "confidence": null
+        },
+        {
+          "name": "1/3 con",
+          "price": 140000,
+          "priceMin": null,
+          "priceMax": null,
+          "currency": "VND",
+          "confidence": null
+        },
+        {
+          "name": "1/4 con",
+          "price": 105000,
+          "priceMin": null,
+          "priceMax": null,
+          "currency": "VND",
+          "confidence": null
+        }
+      ]
+    },
+    {
+      "dishName": "Cơm gà luộc chặt",
+      "normalizedName": "com ga luoc chat",
+      "category": "CƠM DĨA",
+      "description": null,
+      "confidence": null,
+      "variants": [
+        {
+          "name": "Mặc định",
+          "price": 45000,
+          "priceMin": null,
+          "priceMax": null,
+          "currency": "VND",
+          "confidence": null
+        }
+      ]
+    },
+    {
+      "dishName": "Miến gà",
+      "normalizedName": "mien ga",
+      "category": "MIẾN NƯỚC - MIẾN TRỘN",
+      "description": null,
+      "confidence": null,
+      "variants": [
+        {
+          "name": "Mặc định",
+          "price": 45000,
+          "priceMin": null,
+          "priceMax": null,
+          "currency": "VND",
+          "confidence": null
+        }
+      ]
+    }
+  ]
+}

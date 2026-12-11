@@ -1,0 +1,14 @@
+{
+  "restaurant_id": "pho-viet-nam-q1",
+  "asset_path": "raw/menu-assets/district-1/pho-viet-nam-q1__2026-12-10__01.jpg",
+  "asset_sha256": "c7637851faa0ed18bd9b9d745387ae64a9b2cf31a10ccaf31dcc53621d19bd4f",
+  "submitted_asset_path": "processed/menu_assets_for_ocr/pho-viet-nam-q1__visual-full.jpg",
+  "submitted_asset_sha256": "d87ed41396165ab208d066966e06ed36c35aed1f9ab753ab52e83d723d52a06c",
+  "preprocessing": "full-image JPEG quality 85; maximum 1600x1600; no crop",
+  "method": "visual-full",
+  "model": "Qwen-27B",
+  "prompt_version": "visual-v1-representative-max10",
+  "run_at": "2026-12-10T13:14:59.606245+00:00",
+  "latency_ms": 68744.41,
+  "status": "success"
+}

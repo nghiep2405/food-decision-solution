@@ -1,0 +1,31 @@
+{
+  "id": "chatcmpl-a264388084fc66dc",
+  "created": 1796909116,
+  "model": "Qwen-27B",
+  "object": "chat.completion",
+  "system_fingerprint": "vllm-0.28.0-tp2-ef742475",
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "{\n  \"items\": [\n    {\n      \"dishName\": \"GÀ RÁN\",\n      \"normalizedName\": \"ga ran\",\n      \"category\": \"Chicken\",\n      \"description\": \"Fried Chicken\",\n      \"confidence\": 0.95,\n      \"variants\": [\n        {\n          \"name\": \"1 miếng\",\n          \"price\": 36000,\n          \"priceMin\": null,\n          \"priceMax\": null,\n          \"currency\": \"VND\",\n          \"confidence\": 0.9\n        },\n        {\n          \"name\": \"2 miếng\",\n          \"price\": 103000,\n          \"priceMin\": null,\n          \"priceMax\": null,\n          \"currency\": \"VND\",\n          \"confidence\": 0.9\n        },\n        {\n          \"name\": \"6 miếng\",\n          \"price\": 209000,\n          \"priceMin\": null,\n          \"priceMax\": null,\n          \"currency\": \"VND\",\n          \"confidence\": 0.9\n        }\n      ]\n    },\n    {\n      \"dishName\": \"GÀ SÓT\",\n      \"normalizedName\": \"ga sot\",\n      \"category\": \"Chicken\",\n      \"description\": \"Sauce Chicken\",\n      \"confidence\": 0.95,\n      \"variants\": [\n        {\n          \"name\": \"1 miếng\",\n          \"price\": 41000,\n          \"priceMin\": null,\n          \"priceMax\": null,\n          \"currency\": \"VND\",\n          \"confidence\": 0.9\n        },\n        {\n          \"name\": \"2 miếng\",\n          \"price\": 117000,\n          \"priceMin\": null,\n          \"priceMax\": null,\n          \"currency\": \"VND\",\n          \"confidence\": 0.9\n        },\n        {\n          \"name\": \"6 miếng\",\n          \"price\": 225000,\n          \"priceMin\": null,\n          \"priceMax\": null,\n          \"currency\": \"VND\",\n          \"confidence\": 0.9\n        }\n      ]\n    },\n    {\n      \"dishName\": \"GÀ RÁN PHẦN\",\n      \"normalizedName\": \"ga ran phan\",\n      \"category\": \"Chicken\",\n      \"description\": null,\n      \"confidence\": 0.9,\n      \"variants\": [\n        {\n          \"name\": \"1 miếng\",\n          \"price\": 87000,\n          \"priceMin\": null,\n          \"priceMax\": null,\n          \"currency\": \"VND\",\n          \"confidence\": 0.9\n        },\n        {\n          \"name\": \"2 miếng\",\n          \"price\": 95000,\n          \"priceMin\": null,\n          \"priceMax\": null,\n          \"currency\": \"VND\",\n          \"confidence\": 0.9\n        }\n      ]\n    },\n    {\n      \"dishName\": \"CHICKEN BURGER\",\n      \"normalizedName\": \"chicken burger\",\n      \"category\": \"Burger\",\n      \"description\": null,\n      \"confidence\": 0.95,\n      \"variants\": [\n        {\n          \"name\": \"Mặc định\",\n          \"price\": 52000,\n          \"priceMin\": null,\n          \"priceMax\": null,\n          \"currency\": \"VND\",\n          \"confidence\": 0.9\n        }\n      ]\n    },\n    {\n      \"dishName\": \"BURGER TÔM\",\n      \"normalizedName\": \"burger tom\",\n      \"category\": \"Burger\",\n      \"description\": null,\n      \"confidence\": 0.95,\n      \"variants\": [\n        {\n          \"name\": \"Mặc định\",\n          \"price\": 49000,\n          \"priceMin\": null,\n          \"priceMax\": null,\n          \"currency\": \"VND\",\n          \"confidence\": 0.9\n        }\n      ]\n    },\n    {\n      \"dishName\": \"BURGER BULGOGI\",\n      \"normalizedName\": \"burger bulgogi\",\n      \"category\": \"Burger\",\n      \"description\": null,\n      \"confidence\": 0.95,\n      \"variants\": [\n        {\n          \"name\": \"Mặc định\",\n          \"price\": 49000,\n          \"priceMin\": null,\n          \"priceMax\": null,\n          \"currency\": \"VND\",\n          \"confidence\": 0.9\n        }\n      ]\n    },\n    {\n      \"dishName\": \"BURGER PHÔ MAI\",\n      \"normalizedName\": \"burger pho mai\",\n      \"category\": \"Burger\",\n      \"description\": null,\n      \"confidence\": 0.9,\n      \"variants\": [\n        {\n          \"name\": \"Mặc định\",\n          \"price\": 47000,\n          \"priceMin\": null,\n          \"priceMax\": null,\n          \"currency\": \"VND\",\n          \"confidence\": 0.9\n        }\n      ]\n    },\n    {\n      \"dishName\": \"BURGER BÒ TRỨNG\",\n      \"normalizedName\": \"burger bo trung\",\n      \"category\": \"Burger\",\n      \"description\": null,\n      \"confidence\": 0.9,\n      \"variants\": [\n        {\n          \"name\": \"Mặc định\",\n          \"price\": 45000,\n          \"priceMin\": null,\n          \"priceMax\": null,\n          \"currency\": \"VND\",\n          \"confidence\": 0.9\n        }\n      ]\n    },\n    {\n      \"dishName\": \"Cơm\",\n      \"normalizedName\": \"com\",\n      \"category\": \"Rice & Spaghetti\",\n      \"description\": null,\n      \"confidence\": 0.95,\n      \"variants\": [\n        {\n          \"name\": \"Mặc định\",\n          \"price\": 46000,\n          \"priceMin\": null,\n          \"priceMax\": null,\n          \"currency\": \"VND\",\n          \"confidence\": 0.9\n        }\n      ]\n    },\n    {\n      \"dishName\": \"Pepsi 1.5L\",\n      \"normalizedName\": \"pepsi 1.5l\",\n      \"category\": \"Drink\",\n      \"description\": null,\n      \"confidence\": 0.9,\n      \"variants\": [\n        {\n          \"name\": \"Mặc định\",\n          \"price\": 22000,\n          \"priceMin\": null,\n          \"priceMax\": null,\n          \"currency\": \"VND\",\n          \"confidence\": 0.9\n        }\n      ]\n    }\n  ]\n}",
+        "role": "assistant",
+        "provider_specific_fields": {
+          "reasoning": null,
+          "refusal": null
+        }
+      },
+      "provider_specific_fields": {
+        "token_ids": null,
+        "routed_experts": null,
+        "stop_reason": null
+      }
+    }
+  ],
+  "usage": {
+    "completion_tokens": 1605,
+    "prompt_tokens": 1301,
+    "total_tokens": 2906
+  }
+}

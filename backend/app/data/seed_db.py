@@ -270,6 +270,10 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Seed Food Decision sample data.")
     parser.add_argument("--database", help="Optional target SQLite path.")
     parser.add_argument(
+        "--fixture-root",
+        help="Optional fixture root containing raw/ and processed/ dataset folders.",
+    )
+    parser.add_argument(
         "--reset",
         action="store_true",
         help="Recreate only the selected database before seeding fixtures.",
@@ -278,7 +282,7 @@ def main() -> None:
 
     path = initialize_database(args.database, reset=args.reset)
     with connect_database(path) as connection:
-        counts = seed_database(connection)
+        counts = seed_database(connection, args.fixture_root)
     print(f"Seeded database: {path}")
     print(", ".join(f"{name}={count}" for name, count in counts.items()))
 

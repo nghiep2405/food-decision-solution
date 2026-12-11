@@ -1,0 +1,14 @@
+{
+  "restaurant_id": "buddha-chay-q5",
+  "asset_path": "raw/menu-assets/district-5/buddha-chay-q5__2026-12-10__01.jpg",
+  "asset_sha256": "7c2edfea38b07da7b5a45f68ba3f4c239cd215407ed3a80ae9904c0929aa058c",
+  "submitted_asset_path": "processed/menu_assets_for_ocr/buddha-chay-q5__visual-full.jpg",
+  "submitted_asset_sha256": "22774f30d89cfd23cdd99e3b90f532b95f827e65b7b0035bcbef5784b4c159d5",
+  "preprocessing": "full-image JPEG quality 85; maximum 1600x1600; no crop",
+  "method": "visual-full",
+  "model": "Qwen-27B",
+  "prompt_version": "visual-v1-representative-max10",
+  "run_at": "2026-12-10T13:20:02.595521+00:00",
+  "latency_ms": 61067.43,
+  "status": "success"
+}

@@ -1,0 +1,154 @@
+{
+  "items": [
+    {
+      "dishName": "Gà Sốt Cay",
+      "normalizedName": "ga-sot-cay",
+      "category": "GÀ SỐT CAY & CƠM",
+      "description": "02 Miếng",
+      "confidence": 0.95,
+      "variants": [
+        {
+          "name": "02 Miếng",
+          "price": 90000,
+          "priceMin": null,
+          "priceMax": null,
+          "currency": "VND",
+          "confidence": 0.95
+        },
+        {
+          "name": "01 Miếng",
+          "price": 55000,
+          "priceMin": null,
+          "priceMax": null,
+          "currency": "VND",
+          "confidence": 0.95
+        },
+        {
+          "name": "02 Miếng",
+          "price": 70000,
+          "priceMin": null,
+          "priceMax": null,
+          "currency": "VND",
+          "confidence": 0.95
+        },
+        {
+          "name": "01 Miếng",
+          "price": 35000,
+          "priceMin": null,
+          "priceMax": null,
+          "currency": "VND",
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "dishName": "Cơm Gà Sốt Cay",
+      "normalizedName": "com-ga-sot-cay",
+      "category": "GÀ SỐT CAY & CƠM",
+      "description": "01 Cơm",
+      "confidence": 0.95,
+      "variants": [
+        {
+          "name": "01 Cơm",
+          "price": 60000,
+          "priceMin": null,
+          "priceMax": null,
+          "currency": "VND",
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "dishName": "Gà Giòn Vui Vẻ",
+      "normalizedName": "ga-gion-vui-ve",
+      "category": "GÀ GIÒN VUI VẺ",
+      "description": "02 Miếng",
+      "confidence": 0.95,
+      "variants": [
+        {
+          "name": "02 Miếng",
+          "price": 86000,
+          "priceMin": null,
+          "priceMax": null,
+          "currency": "VND",
+          "confidence": 0.95
+        },
+        {
+          "name": "01 Miếng",
+          "price": 53000,
+          "priceMin": null,
+          "priceMax": null,
+          "currency": "VND",
+          "confidence": 0.95
+        },
+        {
+          "name": "02 Miếng",
+          "price": 66000,
+          "priceMin": null,
+          "priceMax": null,
+          "currency": "VND",
+          "confidence": 0.95
+        },
+        {
+          "name": "01 Miếng",
+          "price": 33000,
+          "priceMin": null,
+          "priceMax": null,
+          "currency": "VND",
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "dishName": "Cơm Gà Giòn",
+      "normalizedName": "com-ga-gion",
+      "category": "GÀ GIÒN VUI VẺ",
+      "description": "01 Cơm",
+      "confidence": 0.95,
+      "variants": [
+        {
+          "name": "01 Cơm",
+          "price": 58000,
+          "priceMin": null,
+          "priceMax": null,
+          "currency": "VND",
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "dishName": "Set Ăn Ngon Thả Ga",
+      "normalizedName": "set-an-ngon-tha-ga",
+      "category": "ĂN NGON THẢ GA",
+      "description": "Gà, mì, khoai, trà",
+      "confidence": 0.9,
+      "variants": [
+        {
+          "name": "Mặc định",
+          "price": 145000,
+          "priceMin": null,
+          "priceMax": null,
+          "currency": "VND",
+          "confidence": 0.9
+        }
+      ]
+    },
+    {
+      "dishName": "Set Ăn Ngon Thả Ga",
+      "normalizedName": "set-an-ngon-tha-ga",
+      "category": "ĂN NGON THẢ GA",
+      "description": "Gà, mì, khoai, trà",
+      "confidence": 0.9,
+      "variants": [
+        {
+          "name": "Mặc định",
+          "price": 185000,
+          "priceMin": null,
+          "priceMax": null,
+          "currency": "VND",
+          "confidence": 0.9
+        }
+      ]
+    }
+  ]
+}

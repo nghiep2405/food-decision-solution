@@ -1,0 +1,174 @@
+{
+  "items": [
+    {
+      "dishName": "Cơm chiên nấm chả bông",
+      "normalizedName": "com chien nam cha bong",
+      "category": "Cơm chiên",
+      "description": "Vegan floss, shiitake mushroom",
+      "confidence": 0.95,
+      "variants": [
+        {
+          "name": "Mặc định",
+          "price": 80000,
+          "priceMin": 80000,
+          "priceMax": 80000,
+          "currency": "VND",
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "dishName": "Cơm chiên hạt sen",
+      "normalizedName": "com chien hat sen",
+      "category": "Cơm chiên",
+      "description": "Lotus seeds, red bell chilli",
+      "confidence": 0.95,
+      "variants": [
+        {
+          "name": "Mặc định",
+          "price": 80000,
+          "priceMin": 80000,
+          "priceMax": 80000,
+          "currency": "VND",
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "dishName": "Cơm chiên ngũ sắc",
+      "normalizedName": "com chien ngu sac",
+      "category": "Cơm chiên",
+      "description": "Red bell chilli, peas",
+      "confidence": 0.95,
+      "variants": [
+        {
+          "name": "Mặc định",
+          "price": 80000,
+          "priceMin": 80000,
+          "priceMax": 80000,
+          "currency": "VND",
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "dishName": "Cơm chiên sốt cà ri",
+      "normalizedName": "com chien sot ca ri",
+      "category": "Cơm chiên",
+      "description": "Vegan rolls, wood ear mushroom, curry sauce",
+      "confidence": 0.95,
+      "variants": [
+        {
+          "name": "Mặc định",
+          "price": 80000,
+          "priceMin": 80000,
+          "priceMax": 80000,
+          "currency": "VND",
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "dishName": "Cơm chiên kiểu Thái",
+      "normalizedName": "com chien kieu thai",
+      "category": "Cơm chiên",
+      "description": "Red bell chilli, chilli",
+      "confidence": 0.95,
+      "variants": [
+        {
+          "name": "Mặc định",
+          "price": 80000,
+          "priceMin": 80000,
+          "priceMax": 80000,
+          "currency": "VND",
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "dishName": "Cơm chiên thơm",
+      "normalizedName": "com chien thom",
+      "category": "Cơm chiên",
+      "description": "Sliced pineapple, red bell chilli",
+      "confidence": 0.95,
+      "variants": [
+        {
+          "name": "Mặc định",
+          "price": 80000,
+          "priceMin": 80000,
+          "priceMax": 80000,
+          "currency": "VND",
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "dishName": "Cơm chiên lá cẩm",
+      "normalizedName": "com chien la cam",
+      "category": "Cơm chiên",
+      "description": "Indian basmati long grain rice, green beans, corn kernels, marigold color",
+      "confidence": 0.95,
+      "variants": [
+        {
+          "name": "Mặc định",
+          "price": 95000,
+          "priceMin": 95000,
+          "priceMax": 95000,
+          "currency": "VND",
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "dishName": "Cơm cháy sốt nấm",
+      "normalizedName": "com chay sot nam",
+      "category": "Cơm chiên",
+      "description": "Sorghed rice, mushroom",
+      "confidence": 0.95,
+      "variants": [
+        {
+          "name": "Mặc định",
+          "price": 95000,
+          "priceMin": 95000,
+          "priceMax": 95000,
+          "currency": "VND",
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "dishName": "Cơm cuốn sushi",
+      "normalizedName": "com cuon sushi",
+      "category": "Cơm chiên",
+      "description": "Carrot, vegan rolls, majonise sauce",
+      "confidence": 0.95,
+      "variants": [
+        {
+          "name": "Mặc định",
+          "price": 95000,
+          "priceMin": 95000,
+          "priceMax": 95000,
+          "currency": "VND",
+          "confidence": 0.95
+        }
+      ]
+    },
+    {
+      "dishName": "Cơm trắng (thố)",
+      "normalizedName": "com trang tho",
+      "category": "Cơm trắng",
+      "description": null,
+      "confidence": 0.95,
+      "variants": [
+        {
+          "name": "Mặc định",
+          "price": 25000,
+          "priceMin": 25000,
+          "priceMax": 25000,
+          "currency": "VND",
+          "confidence": 0.95
+        }
+      ]
+    }
+  ]
+}

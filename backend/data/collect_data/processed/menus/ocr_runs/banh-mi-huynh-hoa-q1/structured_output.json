@@ -1,0 +1,123 @@
+{
+  "items": [
+    {
+      "dishName": "BÁNH MÌ HUỲNH HOA (ĐẶC BIỆT)",
+      "normalizedName": "Banh Mi Huynh Hoa (Đặc Biệt)",
+      "category": null,
+      "description": "10 loại topping, kèm set rau",
+      "confidence": null,
+      "variants": [
+        {
+          "name": "Mặc định",
+          "price": 76000,
+          "priceMin": null,
+          "priceMax": null,
+          "currency": "VND",
+          "confidence": null
+        }
+      ]
+    },
+    {
+      "dishName": "BÁNH MÌ BÒ",
+      "normalizedName": "Banh Mi Bo",
+      "category": null,
+      "description": null,
+      "confidence": null,
+      "variants": [
+        {
+          "name": "Mặc định",
+          "price": 38000,
+          "priceMin": null,
+          "priceMax": null,
+          "currency": "VND",
+          "confidence": null
+        }
+      ]
+    },
+    {
+      "dishName": "BÁNH MÌ PATE",
+      "normalizedName": "Banh Mi Pate",
+      "category": null,
+      "description": null,
+      "confidence": null,
+      "variants": [
+        {
+          "name": "Mặc định",
+          "price": 48000,
+          "priceMin": null,
+          "priceMax": null,
+          "currency": "VND",
+          "confidence": null
+        }
+      ]
+    },
+    {
+      "dishName": "BÁNH MÌ 2 VỊ TẾ BÒ",
+      "normalizedName": "Banh Mi 2 Vi Te Bo",
+      "category": null,
+      "description": null,
+      "confidence": null,
+      "variants": [
+        {
+          "name": "Mặc định",
+          "price": 58000,
+          "priceMin": null,
+          "priceMax": null,
+          "currency": "VND",
+          "confidence": null
+        }
+      ]
+    },
+    {
+      "dishName": "BÁNH MÌ 3 VỊ TẾ BÒ BÔNG",
+      "normalizedName": "Banh Mi 3 Vi Te Bo Bong",
+      "category": null,
+      "description": null,
+      "confidence": null,
+      "variants": [
+        {
+          "name": "Mặc định",
+          "price": 78000,
+          "priceMin": null,
+          "priceMax": null,
+          "currency": "VND",
+          "confidence": null
+        }
+      ]
+    },
+    {
+      "dishName": "BÁNH MÌ 3 VỊ TẾ BÒ XÁ XÍU",
+      "normalizedName": "Banh Mi 3 Vi Te Bo Xa Xiu",
+      "category": null,
+      "description": null,
+      "confidence": null,
+      "variants": [
+        {
+          "name": "Mặc định",
+          "price": 78000,
+          "priceMin": null,
+          "priceMax": null,
+          "currency": "VND",
+          "confidence": null
+        }
+      ]
+    },
+    {
+      "dishName": "BÁNH BAO TRUYỀN THỐNG",
+      "normalizedName": "Banh Bao Truyen Thong",
+      "category": null,
+      "description": null,
+      "confidence": null,
+      "variants": [
+        {
+          "name": "Mặc định",
+          "price": 35000,
+          "priceMin": null,
+          "priceMax": null,
+          "currency": "VND",
+          "confidence": null
+        }
+      ]
+    }
+  ]
+}

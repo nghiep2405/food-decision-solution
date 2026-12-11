@@ -1,0 +1,199 @@
+{
+  "restaurantId": "lau-mam-ba-du-q1",
+  "menuVersionId": "menu-lau-mam-ba-du-q1-2026-12-10-v1",
+  "sourceType": "ocr_visual",
+  "updatedAt": null,
+  "confidence": null,
+  "verificationStatus": "unverified",
+  "items": [
+    {
+      "id": "d23c0bbf-4031-4352-829d-9a2329c7f7bd",
+      "category": "PHẦN DÙNG THÊM",
+      "name": "NHÂN LẨU CỐT XƯƠNG KHÔ CUA",
+      "normalizedName": "Nhân lẩu cốt xương khô cua",
+      "description": "MIXED IN-POT IN HOTPOT (WITH/OUT CRAB)",
+      "availability": "unknown",
+      "confidence": 1.0,
+      "verificationStatus": "unverified",
+      "variants": [
+        {
+          "id": "dc7895da-f85e-447b-ac11-e5c4da412a65",
+          "name": "Mặc định",
+          "price": 187000,
+          "priceRange": null,
+          "currency": "VND",
+          "confidence": 1.0,
+          "verificationStatus": "unverified"
+        }
+      ]
+    },
+    {
+      "id": "29ae0dba-74d1-4626-8d01-bb9b101277f4",
+      "category": "PHẦN DÙNG THÊM",
+      "name": "CUA NGUYÊN CON",
+      "normalizedName": "Cua nguyên con",
+      "description": "WHOLE CRAB",
+      "availability": "unknown",
+      "confidence": 1.0,
+      "verificationStatus": "unverified",
+      "variants": [
+        {
+          "id": "99bf6d6b-aac3-436e-8938-6c8ec94b9eee",
+          "name": "Mặc định",
+          "price": 94000,
+          "priceRange": null,
+          "currency": "VND",
+          "confidence": 1.0,
+          "verificationStatus": "unverified"
+        }
+      ]
+    },
+    {
+      "id": "392044f4-b237-4d77-b282-df7df4bac5dc",
+      "category": "PHẦN DÙNG THÊM",
+      "name": "RIÊU CUA",
+      "normalizedName": "Riêu cua",
+      "description": "CRAB TOMALLEY STOCK",
+      "availability": "unknown",
+      "confidence": 1.0,
+      "verificationStatus": "unverified",
+      "variants": [
+        {
+          "id": "3c88d93b-b783-4063-8679-66f234e03f7b",
+          "name": "Mặc định",
+          "price": 35000,
+          "priceRange": null,
+          "currency": "VND",
+          "confidence": 1.0,
+          "verificationStatus": "unverified"
+        }
+      ]
+    },
+    {
+      "id": "d56eb883-2a80-4df5-8e58-0f743dccffe1",
+      "category": "PHẦN DÙNG THÊM",
+      "name": "CHẢ CUA",
+      "normalizedName": "Chả cua",
+      "description": "VIETNAMESE CRAB CAKE",
+      "availability": "unknown",
+      "confidence": 1.0,
+      "verificationStatus": "unverified",
+      "variants": [
+        {
+          "id": "d25dd992-7258-41e9-a128-dd879fb989e8",
+          "name": "Mặc định",
+          "price": 55000,
+          "priceRange": null,
+          "currency": "VND",
+          "confidence": 1.0,
+          "verificationStatus": "unverified"
+        }
+      ]
+    },
+    {
+      "id": "cfac4f6d-fe82-47c5-a7cf-4cac2133a365",
+      "category": "PHẦN DÙNG THÊM",
+      "name": "RAU THẬP CẨM LỚN",
+      "normalizedName": "Rau thập cẩm lớn",
+      "description": "MIXED VEGETABLES (L)",
+      "availability": "unknown",
+      "confidence": 1.0,
+      "verificationStatus": "unverified",
+      "variants": [
+        {
+          "id": "613b849a-52af-4bec-9322-7534520c7a17",
+          "name": "Mặc định",
+          "price": 73000,
+          "priceRange": null,
+          "currency": "VND",
+          "confidence": 1.0,
+          "verificationStatus": "unverified"
+        }
+      ]
+    },
+    {
+      "id": "32bc824c-26f6-461f-8270-f9e27085452f",
+      "category": "PHẦN DÙNG THÊM",
+      "name": "CHẢ ỐC",
+      "normalizedName": "Chả ốc",
+      "description": "VIETNAMESE ESCARGOT CAKE",
+      "availability": "unknown",
+      "confidence": 1.0,
+      "verificationStatus": "unverified",
+      "variants": [
+        {
+          "id": "dab78d0b-5b27-40b9-b14d-764c031bb0fd",
+          "name": "Mặc định",
+          "price": 55000,
+          "priceRange": null,
+          "currency": "VND",
+          "confidence": 1.0,
+          "verificationStatus": "unverified"
+        }
+      ]
+    },
+    {
+      "id": "222d05da-49da-49ed-bfa1-516435341f96",
+      "category": "PHẦN DÙNG THÊM",
+      "name": "MỖNG TƠI",
+      "normalizedName": "Mỏng tỏi",
+      "description": "RED VINE SPINACH (MALAYAN SPINACH)",
+      "availability": "unknown",
+      "confidence": 1.0,
+      "verificationStatus": "unverified",
+      "variants": [
+        {
+          "id": "4b6e96b7-c0b5-40d5-979b-57535d6ecaa7",
+          "name": "Mặc định",
+          "price": 31000,
+          "priceRange": null,
+          "currency": "VND",
+          "confidence": 1.0,
+          "verificationStatus": "unverified"
+        }
+      ]
+    },
+    {
+      "id": "8bd3e802-0423-4f84-a79e-68ecee5c5030",
+      "category": "PHẦN DÙNG THÊM",
+      "name": "BÁNH BÀ",
+      "normalizedName": "Bánh bà",
+      "description": "THICK RICE NOODLES",
+      "availability": "unknown",
+      "confidence": 1.0,
+      "verificationStatus": "unverified",
+      "variants": [
+        {
+          "id": "29ad3e54-41d0-4024-9114-153e2790dc05",
+          "name": "Mặc định",
+          "price": 21000,
+          "priceRange": null,
+          "currency": "VND",
+          "confidence": 1.0,
+          "verificationStatus": "unverified"
+        }
+      ]
+    },
+    {
+      "id": "3c2f5a1f-7167-40f8-ab58-92fd8da10f78",
+      "category": "PHẦN DÙNG THÊM",
+      "name": "NƯỚC LẨU 1/2 LIT",
+      "normalizedName": "Nước lẩu 1/2 lít",
+      "description": "BROTH 1/2 LITRE",
+      "availability": "unknown",
+      "confidence": 1.0,
+      "verificationStatus": "unverified",
+      "variants": [
+        {
+          "id": "abf25c4e-8f03-4d41-adaf-a743b4088e59",
+          "name": "Mặc định",
+          "price": 40000,
+          "priceRange": null,
+          "currency": "VND",
+          "confidence": 1.0,
+          "verificationStatus": "unverified"
+        }
+      ]
+    }
+  ]
+}

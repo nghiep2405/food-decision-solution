@@ -1,0 +1,174 @@
+{
+  "items": [
+    {
+      "dishName": "PHỞ THỐ ĐÁ C1",
+      "normalizedName": "Phở thố đá C1",
+      "category": "Phở",
+      "description": "BẮP HÒA / Special pho in hot stone bowl C1 / Beef shank",
+      "confidence": 1.0,
+      "variants": [
+        {
+          "name": "Mặc định",
+          "price": 105000,
+          "priceMin": null,
+          "priceMax": null,
+          "currency": "VND",
+          "confidence": 1.0
+        }
+      ]
+    },
+    {
+      "dishName": "PHỞ THỐ ĐÁ C2",
+      "normalizedName": "Phở thố đá C2",
+      "category": "Phở",
+      "description": "BẮP HÒA, NAM / Special pho in hot stone bowl C2 / Mix of beef shank and well done flank",
+      "confidence": 1.0,
+      "variants": [
+        {
+          "name": "Mặc định",
+          "price": 105000,
+          "priceMin": null,
+          "priceMax": null,
+          "currency": "VND",
+          "confidence": 1.0
+        }
+      ]
+    },
+    {
+      "dishName": "PHỞ THỐ ĐÁ C3",
+      "normalizedName": "Phở thố đá C3",
+      "category": "Phở",
+      "description": "BẮP HÒA, NAM, BÒ VIÊN / Special pho in hot stone bowl C3 / Mix of beef shank, well done flank, and beef balls",
+      "confidence": 1.0,
+      "variants": [
+        {
+          "name": "Mặc định",
+          "price": 105000,
+          "priceMin": null,
+          "priceMax": null,
+          "currency": "VND",
+          "confidence": 1.0
+        }
+      ]
+    },
+    {
+      "dishName": "PHỞ THỐ ĐÁ C4",
+      "normalizedName": "Phở thố đá C4",
+      "category": "Phở",
+      "description": "BẮP HÒA, NAM, SƯỜN BÒ / Special pho in hot stone bowl C4 / Mix of beef shank, well done flank, and beef ribs",
+      "confidence": 1.0,
+      "variants": [
+        {
+          "name": "Mặc định",
+          "price": 105000,
+          "priceMin": null,
+          "priceMax": null,
+          "currency": "VND",
+          "confidence": 1.0
+        }
+      ]
+    },
+    {
+      "dishName": "PHỞ THỐ ĐÁ C5",
+      "normalizedName": "Phở thố đá C5",
+      "category": "Phở",
+      "description": "BẮP HÒA, NAM, ĐUÔI, SƯỜN BÒ / Special pho in hot stone bowl C5 / Mix of beef shank, well done flank, oxtail and beef ribs",
+      "confidence": 1.0,
+      "variants": [
+        {
+          "name": "Mặc định",
+          "price": 105000,
+          "priceMin": null,
+          "priceMax": null,
+          "currency": "VND",
+          "confidence": 1.0
+        }
+      ]
+    },
+    {
+      "dishName": "PHỞ BẮP HÒA",
+      "normalizedName": "Phở bắp hoa",
+      "category": "Phở",
+      "description": "Beef shank pho",
+      "confidence": 1.0,
+      "variants": [
+        {
+          "name": "Mặc định",
+          "price": 85000,
+          "priceMin": null,
+          "priceMax": null,
+          "currency": "VND",
+          "confidence": 1.0
+        }
+      ]
+    },
+    {
+      "dishName": "PHỞ ĐUÔI BÒ",
+      "normalizedName": "Phở đuôi bò",
+      "category": "Phở",
+      "description": "Oxtail Pho",
+      "confidence": 1.0,
+      "variants": [
+        {
+          "name": "Mặc định",
+          "price": 85000,
+          "priceMin": null,
+          "priceMax": null,
+          "currency": "VND",
+          "confidence": 1.0
+        }
+      ]
+    },
+    {
+      "dishName": "PHỞ SƯỜN BÒ",
+      "normalizedName": "Phở sườn bò",
+      "category": "Phở",
+      "description": "Beef ribs pho",
+      "confidence": 1.0,
+      "variants": [
+        {
+          "name": "Mặc định",
+          "price": 85000,
+          "priceMin": null,
+          "priceMax": null,
+          "currency": "VND",
+          "confidence": 1.0
+        }
+      ]
+    },
+    {
+      "dishName": "TÒ ĐẶC BIỆT",
+      "normalizedName": "Tò đặc biệt",
+      "category": "Phở",
+      "description": "(Bắp hoa, nam, đuôi, sườn bò) / Full bowl pho / Mix of beef shank, well done flank, oxtail and beef ribs",
+      "confidence": 1.0,
+      "variants": [
+        {
+          "name": "Mặc định",
+          "price": 85000,
+          "priceMin": null,
+          "priceMax": null,
+          "currency": "VND",
+          "confidence": 1.0
+        }
+      ]
+    },
+    {
+      "dishName": "PHỞ THỐ ĐÁ C6 BÒ WAGYU",
+      "normalizedName": "Phở thố đá C6 bò Wagyu",
+      "category": "Phở Wagyu",
+      "description": "Wagyu Beef Pho in hot stone bowl",
+      "confidence": 1.0,
+      "variants": [
+        {
+          "name": "Mặc định",
+          "price": 145000,
+          "priceMin": null,
+          "priceMax": null,
+          "currency": "VND",
+          "confidence": 1.0
+        }
+      ]
+    }
+  ]
+}

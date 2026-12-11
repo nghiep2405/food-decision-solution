@@ -1,0 +1,14 @@
+{
+  "restaurant_id": "pizza-hut-nguyen-trai-q5",
+  "asset_path": "raw/menu-assets/district-5/pizza-hut-nguyen-trai-q5__2026-12-10__01.webp",
+  "asset_sha256": "7bcc4be1a3f0aa943218f1cc84664db4ec8d6252deda5cb1bea055d29d55f6d3",
+  "submitted_asset_path": "processed/menu_assets_for_ocr/pizza-hut-nguyen-trai-q5__visual-full.jpg",
+  "submitted_asset_sha256": "e1ce9d4f97042dd096c3728196a0036d627f800099839c938ae4e9e5bd7b426c",
+  "preprocessing": "full-image JPEG quality 85; maximum 1600x1600; no crop",
+  "method": "visual-full",
+  "model": "Qwen-27B",
+  "prompt_version": "visual-v1-representative-max10",
+  "run_at": "2026-12-10T13:24:17.897893+00:00",
+  "latency_ms": 64622.51,
+  "status": "success"
+}

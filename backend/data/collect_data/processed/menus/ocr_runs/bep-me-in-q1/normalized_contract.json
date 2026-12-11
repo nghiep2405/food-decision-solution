@@ -1,0 +1,220 @@
+{
+  "restaurantId": "bep-me-in-q1",
+  "menuVersionId": "menu-bep-me-in-q1-2026-12-10-v1",
+  "sourceType": "ocr_visual",
+  "updatedAt": null,
+  "confidence": null,
+  "verificationStatus": "unverified",
+  "items": [
+    {
+      "id": "2fa0df9a-1f6d-49fe-8dad-52c749d31975",
+      "category": "Đồ Chiên",
+      "name": "Cá viên",
+      "normalizedName": "ca-vien",
+      "description": null,
+      "availability": "unknown",
+      "confidence": 1.0,
+      "verificationStatus": "unverified",
+      "variants": [
+        {
+          "id": "ded2bda9-d202-4640-bc24-a2fcfda0fc42",
+          "name": "Mặc định",
+          "price": 15000,
+          "priceRange": null,
+          "currency": "VND",
+          "confidence": 1.0,
+          "verificationStatus": "unverified"
+        }
+      ]
+    },
+    {
+      "id": "12107170-c3fc-45f2-ab9a-3d5a03aa4693",
+      "category": "Đồ Chiên",
+      "name": "Xúc xích đức",
+      "normalizedName": "xuc-xich-duc",
+      "description": null,
+      "availability": "unknown",
+      "confidence": 1.0,
+      "verificationStatus": "unverified",
+      "variants": [
+        {
+          "id": "4546efcb-9389-47a1-a4b9-d7fafb48a7f5",
+          "name": "Mặc định",
+          "price": 10000,
+          "priceRange": null,
+          "currency": "VND",
+          "confidence": 1.0,
+          "verificationStatus": "unverified"
+        }
+      ]
+    },
+    {
+      "id": "6e3512e9-9952-4d46-912e-b91390c4ea5e",
+      "category": "Đồ Chiên",
+      "name": "Khoai tây lắc",
+      "normalizedName": "khoai-tay-lac",
+      "description": null,
+      "availability": "unknown",
+      "confidence": 1.0,
+      "verificationStatus": "unverified",
+      "variants": [
+        {
+          "id": "93a49f09-0072-41e0-92ff-61351b68cf7d",
+          "name": "Mặc định",
+          "price": 20000,
+          "priceRange": null,
+          "currency": "VND",
+          "confidence": 1.0,
+          "verificationStatus": "unverified"
+        }
+      ]
+    },
+    {
+      "id": "1f6c85a8-ea4a-437a-98de-d5a0ab8e8b9c",
+      "category": "Đồ Chiên",
+      "name": "Mật ong nhỏ",
+      "normalizedName": "mat-ong-nho",
+      "description": null,
+      "availability": "unknown",
+      "confidence": 1.0,
+      "verificationStatus": "unverified",
+      "variants": [
+        {
+          "id": "f99c0236-6fc2-4f64-aef7-51b5f9e53437",
+          "name": "Mặc định",
+          "price": 79000,
+          "priceRange": null,
+          "currency": "VND",
+          "confidence": 1.0,
+          "verificationStatus": "unverified"
+        }
+      ]
+    },
+    {
+      "id": "4c139298-fd5a-4999-a778-36ce554834a9",
+      "category": "Đồ Chiên",
+      "name": "Dùi gà rán",
+      "normalizedName": "dui-ga-ran",
+      "description": null,
+      "availability": "unknown",
+      "confidence": 1.0,
+      "verificationStatus": "unverified",
+      "variants": [
+        {
+          "id": "c1d19ceb-5111-4471-b83e-f706042c27ef",
+          "name": "Mặc định",
+          "price": 25000,
+          "priceRange": null,
+          "currency": "VND",
+          "confidence": 1.0,
+          "verificationStatus": "unverified"
+        }
+      ]
+    },
+    {
+      "id": "31c871fa-6e58-48b5-834d-d03216838144",
+      "category": "Đồ Ăn",
+      "name": "Mi cay hải sản",
+      "normalizedName": "mi-cay-hai-san",
+      "description": null,
+      "availability": "unknown",
+      "confidence": 1.0,
+      "verificationStatus": "unverified",
+      "variants": [
+        {
+          "id": "34ab5ef5-081d-4a68-9d19-a9763583e820",
+          "name": "Mặc định",
+          "price": 35000,
+          "priceRange": null,
+          "currency": "VND",
+          "confidence": 1.0,
+          "verificationStatus": "unverified"
+        }
+      ]
+    },
+    {
+      "id": "085e34f4-0e79-4c07-8c89-c649e7b8299f",
+      "category": "Đồ Ăn",
+      "name": "Mi cay đặc biệt",
+      "normalizedName": "mi-cay-dac-biet",
+      "description": null,
+      "availability": "unknown",
+      "confidence": 1.0,
+      "verificationStatus": "unverified",
+      "variants": [
+        {
+          "id": "6a40c853-f24f-4032-a893-74b024eb4a27",
+          "name": "Mặc định",
+          "price": 50000,
+          "priceRange": null,
+          "currency": "VND",
+          "confidence": 1.0,
+          "verificationStatus": "unverified"
+        }
+      ]
+    },
+    {
+      "id": "c027bbbc-3a2e-4f60-ac53-a8b572bfc813",
+      "category": "Đồ Ăn",
+      "name": "Chả ram tôm",
+      "normalizedName": "cha-ram-tom",
+      "description": null,
+      "availability": "unknown",
+      "confidence": 1.0,
+      "verificationStatus": "unverified",
+      "variants": [
+        {
+          "id": "a80a84c1-296b-407d-8569-99f7a1eb8630",
+          "name": "Mặc định",
+          "price": 59000,
+          "priceRange": null,
+          "currency": "VND",
+          "confidence": 1.0,
+          "verificationStatus": "unverified"
+        }
+      ]
+    },
+    {
+      "id": "efe24c45-de55-47ad-b924-53b1c463181c",
+      "category": "Đồ Ăn",
+      "name": "Bò nướng sa tế",
+      "normalizedName": "bo-nuong-sa-te",
+      "description": null,
+      "availability": "unknown",
+      "confidence": 1.0,
+      "verificationStatus": "unverified",
+      "variants": [
+        {
+          "id": "440ea1a0-9d5f-4484-97d2-47694ff241d2",
+          "name": "Mặc định",
+          "price": 99000,
+          "priceRange": null,
+          "currency": "VND",
+          "confidence": 1.0,
+          "verificationStatus": "unverified"
+        }
+      ]
+    },
+    {
+      "id": "67fa80d7-aa84-4b6d-b9d0-dbbc5b0ace7a",
+      "category": "COMBO",
+      "name": "Combo Lẩu",
+      "normalizedName": "combo-lau",
+      "description": "1 Lẩu tự chọn, 1 combo nướng, 2 ly nước tự chọn",
+      "availability": "unknown",
+      "confidence": 1.0,
+      "verificationStatus": "unverified",
+      "variants": [
+        {
+          "id": "390d765c-6fab-4664-accf-6d589ac2869c",
+          "name": "Mặc định",
+          "price": 259000,
+          "priceRange": null,
+          "currency": "VND",
+          "confidence": 1.0,
+          "verificationStatus": "unverified"
+        }
+      ]
+    }
+  ]
+}

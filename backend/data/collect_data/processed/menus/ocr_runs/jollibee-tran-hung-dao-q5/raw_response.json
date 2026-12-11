@@ -1,0 +1,31 @@
+{
+  "id": "chatcmpl-b54407ac66d13ae0",
+  "created": 1796909058,
+  "model": "Qwen-27B",
+  "object": "chat.completion",
+  "system_fingerprint": "vllm-0.28.0-tp2-ef742475",
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "{\n  \"items\": [\n    {\n      \"dishName\": \"Gà Sốt Cay\",\n      \"normalizedName\": \"ga-sot-cay\",\n      \"category\": \"GÀ SỐT CAY & CƠM\",\n      \"description\": \"02 Miếng\",\n      \"confidence\": 0.95,\n      \"variants\": [\n        {\n          \"name\": \"02 Miếng\",\n          \"price\": 90000,\n          \"priceMin\": null,\n          \"priceMax\": null,\n          \"currency\": \"VND\",\n          \"confidence\": 0.95\n        },\n        {\n          \"name\": \"01 Miếng\",\n          \"price\": 55000,\n          \"priceMin\": null,\n          \"priceMax\": null,\n          \"currency\": \"VND\",\n          \"confidence\": 0.95\n        },\n        {\n          \"name\": \"02 Miếng\",\n          \"price\": 70000,\n          \"priceMin\": null,\n          \"priceMax\": null,\n          \"currency\": \"VND\",\n          \"confidence\": 0.95\n        },\n        {\n          \"name\": \"01 Miếng\",\n          \"price\": 35000,\n          \"priceMin\": null,\n          \"priceMax\": null,\n          \"currency\": \"VND\",\n          \"confidence\": 0.95\n        }\n      ]\n    },\n    {\n      \"dishName\": \"Cơm Gà Sốt Cay\",\n      \"normalizedName\": \"com-ga-sot-cay\",\n      \"category\": \"GÀ SỐT CAY & CƠM\",\n      \"description\": \"01 Cơm\",\n      \"confidence\": 0.95,\n      \"variants\": [\n        {\n          \"name\": \"01 Cơm\",\n          \"price\": 60000,\n          \"priceMin\": null,\n          \"priceMax\": null,\n          \"currency\": \"VND\",\n          \"confidence\": 0.95\n        }\n      ]\n    },\n    {\n      \"dishName\": \"Gà Giòn Vui Vẻ\",\n      \"normalizedName\": \"ga-gion-vui-ve\",\n      \"category\": \"GÀ GIÒN VUI VẺ\",\n      \"description\": \"02 Miếng\",\n      \"confidence\": 0.95,\n      \"variants\": [\n        {\n          \"name\": \"02 Miếng\",\n          \"price\": 86000,\n          \"priceMin\": null,\n          \"priceMax\": null,\n          \"currency\": \"VND\",\n          \"confidence\": 0.95\n        },\n        {\n          \"name\": \"01 Miếng\",\n          \"price\": 53000,\n          \"priceMin\": null,\n          \"priceMax\": null,\n          \"currency\": \"VND\",\n          \"confidence\": 0.95\n        },\n        {\n          \"name\": \"02 Miếng\",\n          \"price\": 66000,\n          \"priceMin\": null,\n          \"priceMax\": null,\n          \"currency\": \"VND\",\n          \"confidence\": 0.95\n        },\n        {\n          \"name\": \"01 Miếng\",\n          \"price\": 33000,\n          \"priceMin\": null,\n          \"priceMax\": null,\n          \"currency\": \"VND\",\n          \"confidence\": 0.95\n        }\n      ]\n    },\n    {\n      \"dishName\": \"Cơm Gà Giòn\",\n      \"normalizedName\": \"com-ga-gion\",\n      \"category\": \"GÀ GIÒN VUI VẺ\",\n      \"description\": \"01 Cơm\",\n      \"confidence\": 0.95,\n      \"variants\": [\n        {\n          \"name\": \"01 Cơm\",\n          \"price\": 58000,\n          \"priceMin\": null,\n          \"priceMax\": null,\n          \"currency\": \"VND\",\n          \"confidence\": 0.95\n        }\n      ]\n    },\n    {\n      \"dishName\": \"Set Ăn Ngon Thả Ga\",\n      \"normalizedName\": \"set-an-ngon-tha-ga\",\n      \"category\": \"ĂN NGON THẢ GA\",\n      \"description\": \"Gà, mì, khoai, trà\",\n      \"confidence\": 0.9,\n      \"variants\": [\n        {\n          \"name\": \"Mặc định\",\n          \"price\": 145000,\n          \"priceMin\": null,\n          \"priceMax\": null,\n          \"currency\": \"VND\",\n          \"confidence\": 0.9\n        }\n      ]\n    },\n    {\n      \"dishName\": \"Set Ăn Ngon Thả Ga\",\n      \"normalizedName\": \"set-an-ngon-tha-ga\",\n      \"category\": \"ĂN NGON THẢ GA\",\n      \"description\": \"Gà, mì, khoai, trà\",\n      \"confidence\": 0.9,\n      \"variants\": [\n        {\n          \"name\": \"Mặc định\",\n          \"price\": 185000,\n          \"priceMin\": null,\n          \"priceMax\": null,\n          \"currency\": \"VND\",\n          \"confidence\": 0.9\n        }\n      ]\n    }\n  ]\n}",
+        "role": "assistant",
+        "provider_specific_fields": {
+          "reasoning": null,
+          "refusal": null
+        }
+      },
+      "provider_specific_fields": {
+        "token_ids": null,
+        "routed_experts": null,
+        "stop_reason": null
+      }
+    }
+  ],
+  "usage": {
+    "completion_tokens": 1274,
+    "prompt_tokens": 1301,
+    "total_tokens": 2575
+  }
+}

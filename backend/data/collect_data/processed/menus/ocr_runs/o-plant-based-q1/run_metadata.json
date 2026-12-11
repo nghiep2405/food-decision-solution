@@ -1,0 +1,14 @@
+{
+  "restaurant_id": "o-plant-based-q1",
+  "asset_path": "raw/menu-assets/district-1/o-plant-based-q1__2026-12-10__01.png",
+  "asset_sha256": "3305d1483dd53654d476e9d50d2f4bb5a8070ef3828e9c8ccbe969db7d5605aa",
+  "submitted_asset_path": "processed/menu_assets_for_ocr/o-plant-based-q1__visual-full.jpg",
+  "submitted_asset_sha256": "d0403e35ceb10b0ff5261c065bd8cc83420058fe4f202e93842078a5e36ae611",
+  "preprocessing": "full-image JPEG quality 85; maximum 1600x1600; no crop",
+  "method": "visual-full",
+  "model": "Qwen-27B",
+  "prompt_version": "visual-v1-representative-max10",
+  "run_at": "2026-12-10T13:13:50.851542+00:00",
+  "latency_ms": 58650.36,
+  "status": "success"
+}

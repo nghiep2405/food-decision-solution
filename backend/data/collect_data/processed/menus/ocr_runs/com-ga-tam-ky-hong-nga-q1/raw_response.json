@@ -1,0 +1,31 @@
+{
+  "id": "chatcmpl-bf522a921c4aeb41",
+  "created": 1796909288,
+  "model": "Qwen-27B",
+  "object": "chat.completion",
+  "system_fingerprint": "vllm-0.28.0-tp2-ef742475",
+  "choices": [
+    {
+      "finish_reason": "stop",
+      "index": 0,
+      "message": {
+        "content": "{\n  \"items\": [\n    {\n      \"dishName\": \"GÀ CHẶT\",\n      \"normalizedName\": \"ga chat\",\n      \"category\": \"MÓN GÀ\",\n      \"description\": null,\n      \"confidence\": null,\n      \"variants\": [\n        {\n          \"name\": \"Nguyên con\",\n          \"price\": 320000,\n          \"priceMin\": null,\n          \"priceMax\": null,\n          \"currency\": \"VND\",\n          \"confidence\": null\n        },\n        {\n          \"name\": \"1/2 con\",\n          \"price\": 165000,\n          \"priceMin\": null,\n          \"priceMax\": null,\n          \"currency\": \"VND\",\n          \"confidence\": null\n        },\n        {\n          \"name\": \"1/3 con\",\n          \"price\": 130000,\n          \"priceMin\": null,\n          \"priceMax\": null,\n          \"currency\": \"VND\",\n          \"confidence\": null\n        },\n        {\n          \"name\": \"1/4 con\",\n          \"price\": 100000,\n          \"priceMin\": null,\n          \"priceMax\": null,\n          \"currency\": \"VND\",\n          \"confidence\": null\n        }\n      ]\n    },\n    {\n      \"dishName\": \"GÁ XÉ RAU RĂM\",\n      \"normalizedName\": \"ga xe rau ram\",\n      \"category\": \"MÓN GÀ\",\n      \"description\": null,\n      \"confidence\": null,\n      \"variants\": [\n        {\n          \"name\": \"Nguyên con\",\n          \"price\": 335000,\n          \"priceMin\": null,\n          \"priceMax\": null,\n          \"currency\": \"VND\",\n          \"confidence\": null\n        },\n        {\n          \"name\": \"1/2 con\",\n          \"price\": 175000,\n          \"priceMin\": null,\n          \"priceMax\": null,\n          \"currency\": \"VND\",\n          \"confidence\": null\n        },\n        {\n          \"name\": \"1/3 con\",\n          \"price\": 140000,\n          \"priceMin\": null,\n          \"priceMax\": null,\n          \"currency\": \"VND\",\n          \"confidence\": null\n        },\n        {\n          \"name\": \"1/4 con\",\n          \"price\": 105000,\n          \"priceMin\": null,\n          \"priceMax\": null,\n          \"currency\": \"VND\",\n          \"confidence\": null\n        }\n      ]\n    },\n    {\n      \"dishName\": \"GÁ LÊN MĂM\",\n      \"normalizedName\": \"ga len mam\",\n      \"category\": \"MÓN GÀ\",\n      \"description\": null,\n      \"confidence\": null,\n      \"variants\": [\n        {\n          \"name\": \"Nguyên con\",\n          \"price\": 400000,\n          \"priceMin\": null,\n          \"priceMax\": null,\n          \"currency\": \"VND\",\n          \"confidence\": null\n        },\n        {\n          \"name\": \"Nửa con\",\n          \"price\": 200000,\n          \"priceMin\": null,\n          \"priceMax\": null,\n          \"currency\": \"VND\",\n          \"confidence\": null\n        }\n      ]\n    },\n    {\n      \"dishName\": \"GÁ RANG LÁ CHANH MUỐI ỚT\",\n      \"normalizedName\": \"ga rang la chanh muoi ot\",\n      \"category\": \"MÓN GÀ\",\n      \"description\": null,\n      \"confidence\": null,\n      \"variants\": [\n        {\n          \"name\": \"Nguyên con\",\n          \"price\": 335000,\n          \"priceMin\": null,\n          \"priceMax\": null,\n          \"currency\": \"VND\",\n          \"confidence\": null\n        },\n        {\n          \"name\": \"1/2 con\",\n          \"price\": 175000,\n          \"priceMin\": null,\n          \"priceMax\": null,\n          \"currency\": \"VND\",\n          \"confidence\": null\n        },\n        {\n          \"name\": \"1/3 con\",\n          \"price\": 140000,\n          \"priceMin\": null,\n          \"priceMax\": null,\n          \"currency\": \"VND\",\n          \"confidence\": null\n        },\n        {\n          \"name\": \"1/4 con\",\n          \"price\": 105000,\n          \"priceMin\": null,\n          \"priceMax\": null,\n          \"currency\": \"VND\",\n          \"confidence\": null\n        }\n      ]\n    },\n    {\n      \"dishName\": \"Cơm gà luộc chặt\",\n      \"normalizedName\": \"com ga luoc chat\",\n      \"category\": \"CƠM DĨA\",\n      \"description\": null,\n      \"confidence\": null,\n      \"variants\": [\n        {\n          \"name\": \"Mặc định\",\n          \"price\": 45000,\n          \"priceMin\": null,\n          \"priceMax\": null,\n          \"currency\": \"VND\",\n          \"confidence\": null\n        }\n      ]\n    },\n    {\n      \"dishName\": \"Miến gà\",\n      \"normalizedName\": \"mien ga\",\n      \"category\": \"MIẾN NƯỚC - MIẾN TRỘN\",\n      \"description\": null,\n      \"confidence\": null,\n      \"variants\": [\n        {\n          \"name\": \"Mặc định\",\n          \"price\": 45000,\n          \"priceMin\": null,\n          \"priceMax\": null,\n          \"currency\": \"VND\",\n          \"confidence\": null\n        }\n      ]\n    }\n  ]\n}",
+        "role": "assistant",
+        "provider_specific_fields": {
+          "reasoning": null,
+          "refusal": null
+        }
+      },
+      "provider_specific_fields": {
+        "token_ids": null,
+        "routed_experts": null,
+        "stop_reason": null
+      }
+    }
+  ],
+  "usage": {
+    "completion_tokens": 1385,
+    "prompt_tokens": 1272,
+    "total_tokens": 2657
+  }
+}
