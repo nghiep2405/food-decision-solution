@@ -180,3 +180,35 @@ class ReviewReliabilityService:
             ),
         }
         self.data_provider.save_run(payload)
+
+    def generate_live_explanation(
+        self,
+        restaurant_id: str,
+        status: str,
+        signals: list[dict[str, Any]],
+        analyzed_count: int = 0,
+        prompt_version: str | None = None,
+    ) -> dict[str, Any]:
+        """Sinh lời giải thích live từ danh sách signals đã phát hiện."""
+        if prompt_version and hasattr(self.agent_provider, "prompt_version"):
+            self.agent_provider.prompt_version = prompt_version
+
+        if status == "insufficient_evidence" or not signals:
+            return {
+                "reasons": [],
+                "rawResponse": {"reasons": []},
+                "usedFallback": False,
+            }
+
+        reasons = self.agent_provider.summarize_signals(signals)
+        normalized_reasons = [str(r) for r in reasons] if isinstance(reasons, list) else []
+        used_fallback = bool(
+            getattr(self.agent_provider, "last_used_fallback", False)
+            or getattr(self.agent_provider, "used_fallback", False)
+        )
+
+        return {
+            "reasons": normalized_reasons,
+            "rawResponse": {"reasons": normalized_reasons},
+            "usedFallback": used_fallback,
+        }

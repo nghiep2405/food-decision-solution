@@ -1,0 +1,21 @@
+{
+  "task": "FINAL-04 / Review Reliability Live Explanation",
+  "executed_at": "2026-12-12T14:45:09.515661+00:00",
+  "model_version": "faculty-ai-default",
+  "prompt_version": "review-explanation-v1.0",
+  "prompt_template": "Dựa duy nhất trên danh sách signals và trạng thái đã cung cấp, hãy viết các reasons ngắn bằng tiếng Việt giải thích kết quả đánh giá độ tin cậy review. Không thêm thông tin ngoài signals; không suy đoán nguyên nhân; không dùng các từ khẳng định động cơ như 'giả', 'fake', 'seeding', 'được thuê', 'phá quán', 'phá hoại'. Chỉ trả về đúng JSON theo định dạng: {\"reasons\": [\"...\"]}.",
+  "is_smoke_test": false,
+  "total_cases": 24,
+  "metrics": {
+    "valid_json_count": 24,
+    "valid_json_schema_rate": 1.0,
+    "fallback_or_error_count": 16,
+    "fallback_or_error_rate": 0.6667,
+    "motive_violation_count": 0,
+    "motive_assertion_violation_rate": 0.0,
+    "unsupported_claim_count": 4,
+    "unsupported_claim_rate": 0.1667,
+    "mean_latency_ms": 417.61,
+    "p95_latency_ms": 1.33
+  }
+}

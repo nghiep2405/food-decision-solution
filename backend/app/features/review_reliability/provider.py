@@ -4,6 +4,7 @@ import re
 from typing import Any
 
 import httpx
+from pathlib import Path
 from pydantic import BaseModel, ValidationError
 
 from app.data.database import connect_database
@@ -16,6 +17,34 @@ METHOD_TO_SNAKE = {
     "combined": "combined",
 }
 
+def _load_env_file_if_present() -> None:
+    """Nạp file .env nếu có mà không ghi đè biến môi trường đã thiết lập sẵn."""
+    provider_path = Path(__file__).resolve()
+    backend_dir = provider_path.parents[3] if len(provider_path.parents) > 3 else provider_path.parent
+    repo_dir = backend_dir.parent
+
+    candidate_paths = [
+        backend_dir / ".env",
+        Path.cwd() / ".env",
+        repo_dir / ".env",
+        Path.cwd().parent / ".env",
+    ]
+    seen: set[Path] = set()
+    for env_path in candidate_paths:
+        resolved = env_path.resolve()
+        if resolved in seen or not resolved.is_file():
+            continue
+        seen.add(resolved)
+        for raw_line in resolved.read_text(encoding="utf-8-sig").splitlines():
+            line = raw_line.strip()
+            if not line or line.startswith("#") or "=" not in line:
+                continue
+            key, value = line.split("=", 1)
+            key = key.strip()
+            value = value.strip().strip('"').strip("'")
+            if key and key not in os.environ:
+                os.environ[key] = value
+        break
 
 class AgentExplanationSchema(BaseModel):
     reasons: list[str]
@@ -23,20 +52,20 @@ class AgentExplanationSchema(BaseModel):
 
 class ReviewAgentProvider:
     def __init__(self):
+        _load_env_file_if_present()
         self.api_key = os.getenv("LLM_API_KEY")
         self.colab_url = os.getenv("COLAB_API_URL")
         self.model_version = os.getenv("REVIEW_LLM_MODEL_VERSION", "colab-custom-llm")
         self.prompt_version = "v1.1.0"
+        self.last_used_fallback = False
 
     def summarize_signals(self, signals: list[dict[str, Any]]) -> list[str]:
+        self.last_used_fallback = False
         if not signals:
             return []
 
-        if (
-            not self.api_key
-            or not self.colab_url
-            or os.getenv("USE_FAKE_AGENT", "").lower() == "true"
-        ):
+        use_fake = os.getenv("USE_FAKE_AGENT", "").lower() == "true"
+        if not self.api_key or not self.colab_url or use_fake:
             return self._fake_agent_call(signals)
 
         prompt = self._build_prompt(signals)
@@ -90,11 +119,15 @@ class ReviewAgentProvider:
         )
 
     def _fake_agent_call(self, signals: list[dict[str, Any]]) -> list[str]:
-        reasons = [
-            f"Ghi nhận tín hiệu đáng chú ý: {s.get('detail')}"
-            for s in signals
-            if s.get("detail")
-        ]
+        self.last_used_fallback = True
+        reasons: list[str] = []
+        for s in signals:
+            detail = s.get("detail") or s.get("evidence")
+            if detail:
+                reasons.append(f"Ghi nhận tín hiệu đáng chú ý: {detail}")
+            elif s.get("flags"):
+                flags_text = ", ".join(str(flag) for flag in s["flags"])
+                reasons.append(f"Ghi nhận các cờ tín hiệu: {flags_text}.")
         return reasons or ["Phát hiện một số tín hiệu khác biệt cần lưu ý trong nhóm đánh giá."]
 
 class ReviewDataProvider:
