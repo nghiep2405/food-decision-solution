@@ -88,3 +88,11 @@ Từ thư mục `food-decision-solution/backend`:
 ./.venv/bin/pytest -v tests/test_recommendation.py
 ./.venv/bin/pip check
 ```
+
+## Vòng cải thiện v3 (12/12): AI chỉ sắp lại top-8, trả kết quả thuật toán trước
+- `POST /api/v1/recommendations/progressive`: trả ngay kết quả deterministic `mode_adaptive_v1` (vài ms) kèm `refinementId`.
+- `GET /api/v1/recommendations/refinements/{refinementId}`: trả `pending` / `done` / `failed` / `skipped`. Khi `done`, response có danh sách đã được AI sắp lại.
+- `rerank.py`: chỉ gửi top-8 với trường rút gọn; AI trả thứ tự top-5 + 1 lý do ngắn/quán (`final05-rerank-v3`, `max_tokens=320`, timeout 20 s). Điểm hiển thị vẫn là điểm thuật toán. ID ngoài top-8 bị loại; lý do có số liệu sai (`explanation_guard.py`) bị thay bằng giải thích của thuật toán.
+- Store refinement nằm trong bộ nhớ của tiến trình (MVP): restart thì mất các refinement đang chờ, nhưng kết quả thuật toán vẫn giữ nguyên.
+- Endpoint cũ (`POST /recommendations`, `/detailed`) giữ nguyên hành vi.
+- Báo cáo: `docs/evaluation/final-05-recommendation-weights/live-faculty-ai-v3/REPORT.md`.

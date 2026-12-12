@@ -853,3 +853,137 @@ def sanitize_and_validate_agent_output(
         parse_status=parse_status,
         warnings=warnings,
     )
+
+
+# --------------------------------------------------------------------------------------
+# FINAL-01 v2: rule-first merge + clarify guardrails (used with prompt final01-parse-v2)
+# --------------------------------------------------------------------------------------
+
+RULE_CONFIDENT_THRESHOLD = 0.80  # rule branches >= 0.80 are the "clear" rows of the decision table
+
+
+@dataclass(slots=True)
+class RuleIntentSignals:
+    has_recommendation_marker: bool
+    is_cold_start: bool
+    structural_ambiguity: bool  # "A hay B" / "A hoặc gợi ý món khác"
+
+
+def rule_intent_signals(text: str) -> RuleIntentSignals:
+    norm_full = normalize_vi_text(text)
+    _neg, positive_text = _extract_negated_clauses(norm_full)
+    dishes = _extract_positive_dishes(positive_text)
+    competing = len(dishes) >= 2 and bool(re.search(r"\b(?:hay|hoac)\b", positive_text))
+    return RuleIntentSignals(
+        has_recommendation_marker=any(_contains_phrase(norm_full, p) for p in RECOMMENDATION_MARKERS),
+        is_cold_start=any(_contains_phrase(norm_full, p) for p in COLD_START_PATTERNS),
+        structural_ambiguity=competing or any(_contains_phrase(norm_full, p) for p in AMBIGUOUS_MIXED_MARKERS),
+    )
+
+
+GENERIC_CLARIFY_QUESTION = "Bạn muốn tìm một món cụ thể, hay để hệ thống gợi ý theo khẩu vị/dịp ăn?"
+
+
+def merge_agent_with_rule_v2(
+    raw_dict: dict[str, Any],
+    original_text: str,
+    *,
+    entry_mode_hint: SearchMode | None = None,
+) -> SanitizedParseOutcome:
+    """Combine LLM output with the rule parser (v2 policy).
+
+    - Numeric/structured fields (budget, diners, radius, rating, openNow, area, time, cuisines,
+      flavors, occasion) come from the rule parser when it found them; the LLM only fills gaps.
+    - ``query``: LLM wins when it is a longer, more specific version of the rule query (e.g.
+      "hủ tiếu Nam Vang" vs "hủ tiếu") or when the rule found none; never a negated term.
+    - ``negatedTerms``: union of both.
+    - Mode from the LLM, then clarify guardrails:
+      G1 recommendation needs evidence (cuisines/flavors/occasion, a "gợi ý/ăn gì" marker or an
+         explicit no-preference phrase); otherwise mode = null.
+      G2 structural ambiguity detected by rules ("A hay B", "A hoặc gợi ý món khác") → mode = null.
+      G3 direct without query → mode = null.
+      Whenever the result is null and no question exists, a generic clarification question is added.
+    """
+
+    agent = sanitize_and_validate_agent_output(raw_dict, original_text, entry_mode_hint=entry_mode_hint)
+    rule = parse_vietnamese_request_deterministically(original_text, entry_mode_hint=entry_mode_hint)
+    sig = rule_intent_signals(original_text)
+    a, r = agent.draft, rule.draft
+    warnings = list(agent.warnings)
+
+    def pick(rule_val: Any, agent_val: Any) -> Any:
+        return rule_val if rule_val not in (None, [], "") else agent_val
+
+    negated = list(dict.fromkeys([*r.negated_terms, *a.negated_terms]))
+    neg_norm = {normalize_vi_text(n) for n in negated}
+
+    query = r.query
+    if a.query:
+        aq, rq = normalize_vi_text(a.query), normalize_vi_text(r.query) if r.query else ""
+        if aq not in neg_norm and (not rq or (rq in aq and len(aq) > len(rq))):
+            query = a.query
+    if query and normalize_vi_text(query) in neg_norm:
+        query = None
+
+    cuisines = r.cuisines or a.cuisines
+    flavors = r.flavors or a.flavors
+    occasion = pick(r.occasion, a.occasion)
+
+    mode = a.mode
+    if mode == SearchMode.RECOMMENDATION and not (
+        cuisines or flavors or occasion or sig.has_recommendation_marker or sig.is_cold_start
+    ):
+        mode = None
+        warnings.append("G1: Agent chọn recommendation nhưng câu không có sở thích/lời hỏi gợi ý; chuyển sang hỏi lại.")
+    if mode is not None and sig.structural_ambiguity:
+        mode = None
+        warnings.append("G2: Câu phân vân giữa nhiều lựa chọn; chuyển sang hỏi lại.")
+    if mode == SearchMode.DIRECT and not query:
+        mode = None
+        warnings.append("G3: direct nhưng không có món; chuyển sang hỏi lại.")
+    if mode == SearchMode.RECOMMENDATION:
+        query = None
+
+    budget_amount, budget_mode = (r.budget_amount, r.budget_mode) if r.budget_amount is not None else (a.budget_amount, a.budget_mode)
+    diner_count = pick(r.diner_count, a.diner_count)
+    per_person = total = None
+    if budget_amount is not None:
+        eff = diner_count or 1
+        if budget_mode == BudgetMode.TOTAL:
+            total, per_person = budget_amount, max(1, round(budget_amount / eff))
+        else:
+            budget_mode = BudgetMode.PER_PERSON
+            per_person, total = budget_amount, budget_amount * eff
+
+    draft = SearchContextDraft(
+        mode=mode,
+        query=query,
+        cuisines=list(cuisines),
+        flavors=list(flavors),
+        occasion=occasion,
+        time=pick(r.time, a.time),
+        area_preference=pick(r.area_preference, a.area_preference),
+        radius_km=pick(r.radius_km, a.radius_km),
+        budget_amount=budget_amount,
+        budget_mode=budget_mode,
+        per_person_budget=per_person,
+        total_budget=total,
+        diner_count=diner_count,
+        min_rating=pick(r.min_rating, a.min_rating),
+        open_now=pick(r.open_now, a.open_now),
+        is_cold_start_candidate=bool(a.is_cold_start_candidate and sig.is_cold_start) or (rule.draft.is_cold_start_candidate and mode == SearchMode.RECOMMENDATION),
+        negated_terms=negated,
+    )
+    questions = list(agent.clarification_questions) if mode is None else []
+    if mode is None and not questions:
+        questions = list(rule.clarification_questions) or [GENERIC_CLARIFY_QUESTION]
+    extracted, missing, questions = _compute_extracted_and_missing(draft, questions)
+    return SanitizedParseOutcome(
+        draft=draft,
+        extracted_fields=extracted,
+        missing_fields=missing,
+        clarification_questions=questions,
+        confidence=agent.confidence,
+        parse_status="needs_clarification" if (draft.mode is None or questions) else "ready",
+        warnings=warnings,
+    )

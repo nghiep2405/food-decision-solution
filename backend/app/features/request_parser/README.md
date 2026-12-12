@@ -24,3 +24,10 @@ Chuyển đổi câu yêu cầu tiếng Việt tự nhiên thành bản nháp [`
 ./.venv/bin/pytest -v tests/test_request_parser.py
 ./.venv/bin/python -m app.features.request_parser.evaluation.evaluate_parser
 ```
+
+## 5. Vòng cải thiện v2 (12/12, đo bằng Faculty AI thật)
+- **Prompt mặc định:** `final01-parse-v2`: output chỉ gồm trường có giá trị, `max_tokens=220`, `temperature=0`, ghi rõ quy ước nhãn và 4 ví dụ few-shot. Có thể quay lại v1 bằng `AI_PARSER_PROMPT_VERSION=final01-parse-v1`.
+- **Chính sách gọi AI:** `AI_PARSER_POLICY=gated` (mặc định). Chỉ gọi AI khi rule parser có confidence < 0.80; `always` thì gọi AI cho mọi câu.
+- **Merge v2** (`merge_agent_with_rule_v2`): các trường số, khu vực, giờ lấy từ rule parser trước; `query` lấy bản AI khi cụ thể hơn; `negatedTerms` lấy hợp của cả hai. Guardrail G1–G3 ép hỏi lại khi recommendation không có bằng chứng, khi câu phân vân giữa nhiều lựa chọn, hoặc khi direct không có món.
+- Lỗi schema từ AI giờ cũng fallback về rule parser (trước đây có thể gây HTTP 500).
+- Báo cáo: `docs/evaluation/final-01-conversational-parser/live-faculty-ai-v2/REPORT.md`. Bộ câu mới: `evaluation/dataset_vi_fresh_24.json`.

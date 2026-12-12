@@ -156,6 +156,7 @@ def test_sanitizer_strips_forbidden_hallucinated_fields_from_agent(parser_db_pat
     service = RequestParserService(
         database_path=str(parser_db_path),
         agent=agent,
+        ai_policy="always",  # exercise the agent path even for a sentence the rule parser is sure about
     )
 
     result = parse_natural_request(
@@ -178,6 +179,7 @@ def test_agent_failure_falls_back_to_rule_parser_and_persists_run(parser_db_path
     service = RequestParserService(
         database_path=str(parser_db_path),
         agent=failing_agent,
+        ai_policy="always",
     )
 
     result = service.parse_request(

@@ -118,3 +118,28 @@ __all__ = [
     "SourceStrategyMetrics",
     "StrategyComparisonReport",
 ]
+
+
+class RefinementResult(ApiModel):
+    """Result of the asynchronous AI re-rank refinement (FINAL-05 v3)."""
+
+    refinement_id: str
+    status: Literal["pending", "done", "failed", "skipped", "expired"]
+    items: list[RankedRestaurant] = Field(default_factory=list)
+    model_version: str | None = None
+    prompt_version: str | None = None
+    scoring_mode: str | None = None
+    fallback_reason: str | None = None
+    latency_ms: int | None = None
+    rejected_hallucinated_ids: list[str] = Field(default_factory=list)
+    explanations_from_agent: int = 0
+    explanations_rejected: int = 0
+    warnings: list[str] = Field(default_factory=list)
+
+
+class ProgressiveRecommendation(ApiModel):
+    """Deterministic result returned immediately + handle for the AI refinement."""
+
+    result: RecommendationEnvelope
+    refinement_id: str | None = None
+    refinement_status: Literal["pending", "skipped"]
