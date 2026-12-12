@@ -353,12 +353,14 @@ function renderSearchRoute() {
       onOpenDetail: openDetail,
 
       onRequestRoute: async (restaurant) => {
-        const origin = currentSearchContext?.routeOrigin;
+        const origin = searchArea.getRouteOrigin?.()
+          ?? currentSearchContext?.routeOrigin
+          ?? currentSearchContext?.searchCenter;
         const requestVersion = ++routeRequestVersion;
 
         if (!isValidPoint(origin)) {
           shell.showToast(
-            'Vui lòng bật GPS để xác định điểm xuất phát.',
+            'Vui lòng bật GPS hoặc chọn điểm xuất phát trên bản đồ.',
             'warning',
           );
           return;
@@ -372,13 +374,12 @@ function renderSearchRoute() {
 
         const showFallback = () => {
           const km = distanceKm(origin, restaurant.location);
+          const fallbackMessage = km == null
+            ? 'Không xác định được khoảng cách đến quán.'
+            : `Chưa có tuyến đường thực tế. Khoảng cách đường chim bay ước tính: ${km.toFixed(2)} km.`;
 
-          shell.showToast(
-            km == null
-              ? 'Không xác định được khoảng cách đến quán.'
-              : `Chưa có tuyến đường thực tế. Khoảng cách đường chim bay: ${km.toFixed(2)} km.`,
-            'warning',
-          );
+          searchArea.showRouteFallbackText?.(fallbackMessage);
+          shell.showToast(fallbackMessage, 'warning');
         };
 
         try {
@@ -394,8 +395,9 @@ function renderSearchRoute() {
             return;
           }
 
-          const distanceMeters = result.distance_meters;
-          const durationSeconds = result.duration_seconds;
+          const distanceMeters = result.distance_meters ?? result.distanceMeters;
+          const durationSeconds = result.duration_seconds ?? result.durationSeconds;
+          const geometry = result.geometry;
 
           if (
             typeof distanceMeters !== 'number'
@@ -404,18 +406,24 @@ function renderSearchRoute() {
             || typeof durationSeconds !== 'number'
             || !Number.isFinite(durationSeconds)
             || durationSeconds < 0
+            || !Array.isArray(geometry)
+            || geometry.length < 2
           ) {
             showFallback();
             return;
           }
 
           const distance = (distanceMeters / 1000).toFixed(2);
-          const minutes = Math.ceil(durationSeconds / 60);
+          const minutes = Math.max(1, Math.ceil(durationSeconds / 60));
+          const summaryText = `Lộ trình tới ${restaurant.name}: ${distance} km · Khoảng ${minutes} phút.`;
 
-          shell.showToast(
-            `Quãng đường: ${distance} km · Khoảng ${minutes} phút.`,
-            'success',
-          );
+          const drawn = searchArea.drawRoute?.(geometry, summaryText);
+          if (!drawn) {
+            showFallback();
+            return;
+          }
+
+          shell.showToast(summaryText, 'success');
         } catch {
           if (!isCurrentRequest()) return;
           showFallback();
