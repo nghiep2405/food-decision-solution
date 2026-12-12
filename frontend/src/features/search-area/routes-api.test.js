@@ -1,4 +1,3 @@
-
 import test from 'node:test';
 import assert from 'node:assert/strict';
 
@@ -38,13 +37,20 @@ async function withMockResponse(payload, callback, status = 200) {
   }
 }
 
-test('Google Routes sends valid coordinates using POST', async () => {
+test('OSRM Routes sends valid coordinates using POST and returns decoded geometry', async () => {
+  const mockGeometry = [
+    [10.7626, 106.6823],
+    [10.7685, 106.6901],
+    [10.7731, 106.6980],
+  ];
+
   await withMockResponse(
     {
       status: 'available',
       distance_meters: 2450,
       duration_seconds: 420,
-      encoded_polyline: 'mock_polyline',
+      geometry: mockGeometry,
+      travel_mode: 'DRIVE',
     },
     async (requests) => {
       const result = await computeRestaurantRoute(
@@ -65,15 +71,19 @@ test('Google Routes sends valid coordinates using POST', async () => {
       assert.equal(result.status, 'available');
       assert.equal(result.distance_meters, 2450);
       assert.equal(result.duration_seconds, 420);
+      assert.deepEqual(result.geometry, mockGeometry);
     },
   );
 });
 
-test('Google Routes handles unavailable status', async () => {
+test('OSRM Routes handles unavailable status', async () => {
   await withMockResponse(
     {
       status: 'unavailable',
-      warning: 'Google Routes is disabled or not configured.',
+      distance_meters: null,
+      duration_seconds: null,
+      geometry: null,
+      travel_mode: 'DRIVE',
     },
     async () => {
       const result = await computeRestaurantRoute(
@@ -82,15 +92,19 @@ test('Google Routes handles unavailable status', async () => {
       );
 
       assert.equal(result.status, 'unavailable');
+      assert.equal(result.geometry, null);
     },
   );
 });
 
-test('Google Routes handles error status', async () => {
+test('OSRM Routes handles error status', async () => {
   await withMockResponse(
     {
       status: 'error',
-      warning: 'Provider failed.',
+      distance_meters: null,
+      duration_seconds: null,
+      geometry: null,
+      travel_mode: 'DRIVE',
     },
     async () => {
       const result = await computeRestaurantRoute(
@@ -99,11 +113,12 @@ test('Google Routes handles error status', async () => {
       );
 
       assert.equal(result.status, 'error');
+      assert.equal(result.geometry, null);
     },
   );
 });
 
-test('Google Routes rejects invalid coordinates', async () => {
+test('OSRM Routes rejects invalid coordinates', async () => {
   await assert.rejects(
     computeRestaurantRoute(
       { lat: 999, lng: 106.6823 },
@@ -113,7 +128,7 @@ test('Google Routes rejects invalid coordinates', async () => {
   );
 });
 
-test('Google Routes rejects invalid response status', async () => {
+test('OSRM Routes rejects invalid response status', async () => {
   await withMockResponse(
     { status: 'unknown' },
     async () => {
