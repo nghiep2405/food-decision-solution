@@ -13,8 +13,12 @@ from app.features.request_parser.algorithm import parse_vietnamese_request_deter
 from app.features.request_parser.prompts import (
     DEFAULT_PARSER_MODEL_VERSION,
     PARSE_PROMPT_VERSION,
+    PARSE_PROMPT_VERSION_V2,
+    PARSER_MAX_TOKENS_V2,
     SYSTEM_PROMPT,
+    SYSTEM_PROMPT_V2,
     build_parser_user_prompt,
+    build_parser_user_prompt_v2,
 )
 
 
@@ -49,10 +53,13 @@ class FacultyRequestParserAgent:
         api_base_url: str | None = None,
         api_key: str | None = None,
         model_name: str | None = None,
-        prompt_version: str = PARSE_PROMPT_VERSION,
+        prompt_version: str | None = None,
         timeout_seconds: float = 8.0,
         http_client: httpx.Client | None = None,
     ) -> None:
+        prompt_version = prompt_version or os.getenv("AI_PARSER_PROMPT_VERSION") or PARSE_PROMPT_VERSION_V2
+        if prompt_version not in (PARSE_PROMPT_VERSION, PARSE_PROMPT_VERSION_V2):
+            raise ValueError(f"Unknown parser prompt version: {prompt_version}")
         self._api_base_url = (
             api_base_url
             or os.getenv("AI_API_BASE_URL")
@@ -102,21 +109,33 @@ class FacultyRequestParserAgent:
             if self._api_base_url.endswith("/chat/completions")
             else f"{self._api_base_url}/chat/completions"
         )
-        request_body = {
-            "model": self._model_version,
-            "temperature": 0.0,
-            "response_format": {"type": "json_object"},
-            "messages": [
-                {"role": "system", "content": SYSTEM_PROMPT},
-                {
-                    "role": "user",
-                    "content": build_parser_user_prompt(
-                        text,
-                        entry_mode_hint=entry_mode_hint,
-                    ),
-                },
-            ],
-        }
+        if self._prompt_version == PARSE_PROMPT_VERSION_V2:
+            request_body: dict[str, Any] = {
+                "model": self._model_version,
+                "temperature": 0.0,
+                "max_tokens": PARSER_MAX_TOKENS_V2,
+                "response_format": {"type": "json_object"},
+                "messages": [
+                    {"role": "system", "content": SYSTEM_PROMPT_V2},
+                    {"role": "user", "content": build_parser_user_prompt_v2(text, entry_mode_hint=entry_mode_hint)},
+                ],
+            }
+        else:
+            request_body = {
+                "model": self._model_version,
+                "temperature": 0.0,
+                "response_format": {"type": "json_object"},
+                "messages": [
+                    {"role": "system", "content": SYSTEM_PROMPT},
+                    {
+                        "role": "user",
+                        "content": build_parser_user_prompt(
+                            text,
+                            entry_mode_hint=entry_mode_hint,
+                        ),
+                    },
+                ],
+            }
         headers = {
             "Authorization": f"Bearer {self._api_key}",
             "Content-Type": "application/json",
