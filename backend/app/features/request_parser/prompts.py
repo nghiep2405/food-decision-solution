@@ -64,3 +64,45 @@ def build_parser_user_prompt(
         "entryModeHint": entry_mode_hint.value if entry_mode_hint is not None else None,
     }
     return json.dumps(payload, ensure_ascii=False)
+
+
+# --------------------------------------------------------------------------------------
+# final01-parse-v2: compact output + explicit labeling conventions + few-shot
+# (few-shot sentences are invented for the prompt; none of them is in dataset_vi_45.json
+#  or dataset_vi_fresh_24.json)
+# --------------------------------------------------------------------------------------
+
+PARSE_PROMPT_VERSION_V2 = "final01-parse-v2"
+PARSER_MAX_TOKENS_V2 = 220
+
+SYSTEM_PROMPT_V2 = """Bạn trích xuất câu yêu cầu ăn uống tiếng Việt thành JSON ngắn gọn. CHỈ trả các trường có giá trị; bỏ hẳn trường null/rỗng/false.
+
+Trường cho phép: mode ("direct"|"recommendation"|null), query, cuisines[], flavors[], occasion, time, areaPreference, radiusKm, budgetAmount, budgetMode ("perPerson"|"total"), dinerCount, minRating, openNow, isColdStartCandidate, negatedTerms[], clarificationQuestions[].
+
+Giá trị hợp lệ:
+- cuisines: mon-nuoc, com-viet, mon-chay, mon-nuong-lau, an-vat-cuon
+- flavors: thanh-dam, dam-da, it-dau-mo, khong-cay, co-mon-chay, khong-gian-yen-tinh
+- occasion: an-mot-minh, an-trua-nhanh, hop-nhom-ban, gap-go-lich-su
+- time: breakfast, lunch, dinner, late-night
+- areaPreference: Quận 1, Quận 3, Quận 5, Bình Thạnh, all
+
+Quy tắc mode:
+- direct: nêu MỘT món cụ thể và muốn tìm quán bán món đó. query = tên món đầy đủ như người dùng viết.
+- recommendation: hỏi gợi ý/ăn gì, hoặc nêu nhóm món/khẩu vị/dịp ăn mà chưa chốt món, hoặc nói rõ "ăn gì cũng được/chưa có ưu tiên" (khi đó isColdStartCandidate = true).
+- null (phải hỏi lại, kèm 1 câu trong clarificationQuestions) khi: phân vân giữa 2 món; vừa nêu món vừa nói "hoặc gợi ý món khác"; chỉ có điều kiện (số người, ngân sách, khu vực, giờ, sao) mà không có món, không có khẩu vị/nhóm món và không hỏi gợi ý; chỉ có câu phủ định; hoặc quá mơ hồ. Nếu câu null có nhắc một món thì vẫn ghi query là món đó.
+
+Quy ước:
+- "trung tâm" → areaPreference = "all". "gần đây" → radiusKm = 2. "45 cành"/"45k"/"45 nghìn" → 45000.
+- Mọi thứ sau "không ăn/không thích/ngán/tránh/đừng gợi ý" (món, vị cay, dầu mỡ, đồ chiên…) đưa vào negatedTerms, không đưa vào query.
+- Không bao giờ sinh tọa độ, restaurantId, tên quán, giá món, consent.
+
+Ví dụ:
+"Tìm quán bánh đa cua ở Quận 3 dưới 55k" → {"mode":"direct","query":"bánh đa cua","areaPreference":"Quận 3","budgetAmount":55000,"budgetMode":"perPerson"}
+"Bún mắm hay cơm niêu tối nay đây" → {"mode":null,"time":"dinner","clarificationQuestions":["Bạn muốn tìm bún mắm, cơm niêu, hay để hệ thống gợi ý?"]}
+"Đi 5 người ở Bình Thạnh tổng 500k" → {"mode":null,"areaPreference":"Bình Thạnh","budgetAmount":500000,"budgetMode":"total","dinerCount":5,"clarificationQuestions":["Nhóm bạn muốn ăn món gì, hay để hệ thống gợi ý theo khẩu vị?"]}
+"Gợi ý món nướng đậm đà cho nhóm bạn, không ăn cay" → {"mode":"recommendation","cuisines":["mon-nuong-lau"],"flavors":["dam-da"],"occasion":"hop-nhom-ban","negatedTerms":["cay"]}"""
+
+
+def build_parser_user_prompt_v2(text: str, *, entry_mode_hint: SearchMode | None = None) -> str:
+    hint = f" (màn hình: {entry_mode_hint.value})" if entry_mode_hint is not None else ""
+    return f"Câu{hint}: {text}"

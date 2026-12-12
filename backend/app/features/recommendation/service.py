@@ -57,9 +57,19 @@ from app.features.recommendation.provider import (
 from app.features.recommendation.google_places_provider import (
     GooglePlacesCandidateProvider,
 )
-
+from app.features.recommendation.refinement_store import DEFAULT_REFINEMENT_STORE, RefinementStore
+from app.features.recommendation.rerank import (
+    RERANK_PROMPT_VERSION,
+    RERANK_TOP_K,
+    FacultyRerankAgent,
+    RerankAgentProtocol,
+    apply_rerank,
+    should_rerank,
+)
 from app.features.recommendation.schemas import (
+    ProgressiveRecommendation,
     RecommendationEnvelope,
+    RefinementResult,
     RecommendationMetadata,
     SourceStrategyMetrics,
     StrategyComparisonReport,
@@ -361,7 +371,11 @@ class RecommendationService:
         parent_decision_run_id: str | None = None,
         iteration: int = 1,
         applied_feedback: list[str] | None = None,
+        scoring_mode_override: ScoringMode | None = None,
     ) -> RecommendationEnvelope:
+        """Run full recommendation pipeline and return RankedResult + diagnostic metadata."""
+
+        scoring_mode: ScoringMode = scoring_mode_override or self._scoring_mode
         start_ns = time.perf_counter_ns()
         decision_run_id = f"decision-{uuid.uuid4().hex[:12]}"
 
@@ -419,7 +433,7 @@ class RecommendationService:
             pipeline_warnings.append(
                 "Không tìm thấy quán ăn thỏa mãn các bộ lọc cứng hiện tại."
             )
-        elif self._scoring_mode == "deterministic":
+        elif scoring_mode == "deterministic":
             ranked_items = rank_candidates_deterministically(
                 filtered_candidates,
                 search_context,
@@ -446,7 +460,7 @@ class RecommendationService:
                     tags_by_restaurant_id=bundle.tags_by_restaurant_id,
                     unverified_flags=unverified_flags,
                     weight_profile=active_profile,
-                    scoring_mode=self._scoring_mode,
+                    scoring_mode=scoring_mode,
                 )
 
                 ranked_items = validation.ranked_items
@@ -519,7 +533,7 @@ class RecommendationService:
             mode=search_context.mode,
             requested_source=search_context.candidate_source,
             effective_source=effective_source,
-            scoring_mode=self._scoring_mode,
+            scoring_mode=scoring_mode,
             used_agent=used_agent,
             fallback_reason=fallback_reason,
             model_version=model_version,
@@ -538,10 +552,92 @@ class RecommendationService:
             metadata=metadata,
         )
 
-    def recommend(
+    # ------------------------------------------------------------------
+    # FINAL-05 v3: deterministic first, AI re-rank of top-K as refinement
+    # ------------------------------------------------------------------
+
+    def refine_with_rerank(
         self,
         search_context: SearchContext,
-    ) -> RankedResult:
+        det_envelope: RecommendationEnvelope,
+        *,
+        rerank_agent: RerankAgentProtocol | None = None,
+        scoring_mode: ScoringMode | None = None,
+        tags_by_restaurant_id: dict[str, list[str]] | None = None,
+    ) -> RefinementResult:
+        """Run the AI re-rank on the deterministic top-K and return the validated refinement."""
+
+        agent = rerank_agent or FacultyRerankAgent()
+        mode: ScoringMode = scoring_mode or ("agent_only" if self._scoring_mode == "agent_only" else "hybrid")
+        profile = self._custom_weight_profile or resolve_weight_profile(self._weight_version, search_context.mode)
+        det_items = list(det_envelope.items)
+        start_ns = time.perf_counter_ns()
+        if not should_rerank(search_context, det_items):
+            return RefinementResult(
+                refinement_id=det_envelope.decision_run_id,
+                status="skipped",
+                items=det_items,
+                prompt_version=RERANK_PROMPT_VERSION,
+                warnings=["Không cần AI: ít hơn 2 ứng viên hoặc người dùng đã chọn cách sắp xếp khác."],
+            )
+        if tags_by_restaurant_id is None:
+            tags_by_restaurant_id = self._fetch_candidate_bundle(search_context)[0].tags_by_restaurant_id
+        try:
+            response = agent.rerank(
+                search_context,
+                det_items[:RERANK_TOP_K],
+                tags_by_restaurant_id=tags_by_restaurant_id,
+            )
+        except RecommendationAgentError as exc:
+            return RefinementResult(
+                refinement_id=det_envelope.decision_run_id,
+                status="failed",
+                items=det_items,
+                model_version=agent.model_version,
+                prompt_version=RERANK_PROMPT_VERSION,
+                fallback_reason=str(exc)[:300],
+                latency_ms=int((time.perf_counter_ns() - start_ns) / 1_000_000),
+                warnings=["AI không phản hồi kịp; giữ nguyên kết quả của thuật toán."],
+            )
+        outcome = apply_rerank(det_items, response, search_context, scoring_mode=mode, alpha=profile.agent_blend_alpha)
+        return RefinementResult(
+            refinement_id=det_envelope.decision_run_id,
+            status="done",
+            items=outcome.items,
+            model_version=agent.model_version,
+            prompt_version=RERANK_PROMPT_VERSION,
+            scoring_mode=mode,
+            latency_ms=int((time.perf_counter_ns() - start_ns) / 1_000_000),
+            rejected_hallucinated_ids=outcome.rejected_ids,
+            explanations_from_agent=outcome.explanations_used,
+            explanations_rejected=len(outcome.explanations_rejected),
+            warnings=outcome.warnings,
+        )
+
+    def recommend_progressive(
+        self,
+        search_context: SearchContext,
+        *,
+        rerank_agent: RerankAgentProtocol | None = None,
+        store: "RefinementStore | None" = None,
+    ) -> ProgressiveRecommendation:
+        """Return the deterministic ranking immediately; schedule the AI refinement in the background."""
+
+        det = self.recommend_with_metadata(search_context, scoring_mode_override="deterministic")
+        target = store or DEFAULT_REFINEMENT_STORE
+        if not should_rerank(search_context, list(det.items)):
+            return ProgressiveRecommendation(result=det, refinement_id=None, refinement_status="skipped")
+        # Read tags here: SQLite connections must not cross into the worker thread.
+        tags = self._fetch_candidate_bundle(search_context)[0].tags_by_restaurant_id
+        target.submit(
+            det.decision_run_id,
+            lambda: self.refine_with_rerank(search_context, det, rerank_agent=rerank_agent, tags_by_restaurant_id=tags),
+        )
+        return ProgressiveRecommendation(result=det, refinement_id=det.decision_run_id, refinement_status="pending")
+
+    def recommend(self, search_context: SearchContext) -> RankedResult:
+        """Execute recommendation pipeline and return the canonical RankedResult contract."""
+
         envelope = self.recommend_with_metadata(search_context)
 
         return RankedResult(
