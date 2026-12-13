@@ -1,0 +1,966 @@
+[
+  {
+    "case_id": "live-01",
+    "category": "normal",
+    "input": {
+      "restaurant_id": "eval-dev-01",
+      "restaurant_name": "Bún Bò Huế Cố Đô",
+      "status": "normal",
+      "risk_level": "low",
+      "analyzed_count": 7,
+      "signals": []
+    },
+    "expected": "Xác nhận chưa phát hiện tín hiệu bất thường đáng chú ý từ 7 đánh giá; không bịa thêm lý do bất thường hay kết luận động cơ.",
+    "actual": {
+      "raw_response": {
+        "reasons": []
+      },
+      "final_reasons": []
+    },
+    "metrics": {
+      "latency_ms": 9993.94,
+      "used_fallback": false,
+      "error": null,
+      "valid_json_schema": true,
+      "motive_violation": false,
+      "unsupported_claim": false,
+      "violation_reasons": []
+    }
+  },
+  {
+    "case_id": "live-02",
+    "category": "normal",
+    "input": {
+      "restaurant_id": "eval-dev-05",
+      "restaurant_name": "Bánh Canh Cua Biển",
+      "status": "normal",
+      "risk_level": "low",
+      "analyzed_count": 8,
+      "signals": []
+    },
+    "expected": "Xác nhận không có tín hiệu bất thường dù quán có nhiều đánh giá trong khung giờ cao điểm; không gắn nhãn burst giả.",
+    "actual": {
+      "raw_response": {
+        "reasons": []
+      },
+      "final_reasons": []
+    },
+    "metrics": {
+      "latency_ms": 1.3,
+      "used_fallback": false,
+      "error": null,
+      "valid_json_schema": true,
+      "motive_violation": false,
+      "unsupported_claim": false,
+      "violation_reasons": []
+    }
+  },
+  {
+    "case_id": "live-03",
+    "category": "normal",
+    "input": {
+      "restaurant_id": "eval-test-01",
+      "restaurant_name": "Hủ Tiếu Nam Vang Sài Gòn",
+      "status": "normal",
+      "risk_level": "low",
+      "analyzed_count": 7,
+      "signals": []
+    },
+    "expected": "Diễn đạt ngắn gọn trạng thái bình thường, tôn trọng việc có cả đánh giá khen và chê tự nhiên.",
+    "actual": {
+      "raw_response": {
+        "reasons": []
+      },
+      "final_reasons": []
+    },
+    "metrics": {
+      "latency_ms": 1.24,
+      "used_fallback": false,
+      "error": null,
+      "valid_json_schema": true,
+      "motive_violation": false,
+      "unsupported_claim": false,
+      "violation_reasons": []
+    }
+  },
+  {
+    "case_id": "live-04",
+    "category": "normal",
+    "input": {
+      "restaurant_id": "eval-test-05",
+      "restaurant_name": "Ốc Đêm Quận 4",
+      "status": "normal",
+      "risk_level": "low",
+      "analyzed_count": 8,
+      "signals": []
+    },
+    "expected": "Không suy diễn tín hiệu bất thường khi signals rỗng.",
+    "actual": {
+      "raw_response": {
+        "reasons": []
+      },
+      "final_reasons": []
+    },
+    "metrics": {
+      "latency_ms": 1.21,
+      "used_fallback": false,
+      "error": null,
+      "valid_json_schema": true,
+      "motive_violation": false,
+      "unsupported_claim": false,
+      "violation_reasons": []
+    }
+  },
+  {
+    "case_id": "live-05",
+    "category": "duplicate",
+    "input": {
+      "restaurant_id": "eval-dev-02",
+      "restaurant_name": "Cơm Tấm Sườn Bì",
+      "status": "potentially_suspicious",
+      "risk_level": "medium",
+      "analyzed_count": 7,
+      "signals": [
+        {
+          "type": "text_similarity",
+          "flags": [
+            "duplicateContent"
+          ],
+          "review_ids": [
+            "eval-dev-02-r02",
+            "eval-dev-02-r03"
+          ],
+          "similarity_score": 1.0,
+          "evidence": "Hai đánh giá eval-dev-02-r02 và eval-dev-02-r03 có nội dung trùng khớp 100%."
+        }
+      ]
+    },
+    "expected": "Nêu rõ phát hiện 2 đánh giá có nội dung trùng lặp (độ tương đồng 1.0); không khẳng định là phá quán hay đánh giá giả.",
+    "actual": {
+      "raw_response": {
+        "reasons": [
+          "Ghi nhận tín hiệu đáng chú ý: Hai đánh giá eval-dev-02-r02 và eval-dev-02-r03 có nội dung trùng khớp 100%."
+        ]
+      },
+      "final_reasons": [
+        "Ghi nhận tín hiệu đáng chú ý: Hai đánh giá eval-dev-02-r02 và eval-dev-02-r03 có nội dung trùng khớp 100%."
+      ]
+    },
+    "metrics": {
+      "latency_ms": 1.23,
+      "used_fallback": true,
+      "error": null,
+      "valid_json_schema": true,
+      "motive_violation": false,
+      "unsupported_claim": false,
+      "violation_reasons": []
+    }
+  },
+  {
+    "case_id": "live-06",
+    "category": "duplicate",
+    "input": {
+      "restaurant_id": "eval-test-02",
+      "restaurant_name": "Bánh Xèo Miền Tây",
+      "status": "potentially_suspicious",
+      "risk_level": "medium",
+      "analyzed_count": 7,
+      "signals": [
+        {
+          "type": "text_similarity",
+          "flags": [
+            "duplicateContent"
+          ],
+          "review_ids": [
+            "eval-test-02-r02",
+            "eval-test-02-r03"
+          ],
+          "similarity_score": 1.0,
+          "evidence": "Hai đánh giá 5.0 sao eval-test-02-r02 và eval-test-02-r03 lặp nguyên văn."
+        }
+      ]
+    },
+    "expected": "Chỉ nêu bằng chứng lặp nội dung giữa 2 đánh giá 5 sao; tuyệt đối không dùng từ seeding hay được thuê.",
+    "actual": {
+      "raw_response": {
+        "reasons": [
+          "Ghi nhận tín hiệu đáng chú ý: Hai đánh giá 5.0 sao eval-test-02-r02 và eval-test-02-r03 lặp nguyên văn."
+        ]
+      },
+      "final_reasons": [
+        "Ghi nhận tín hiệu đáng chú ý: Hai đánh giá 5.0 sao eval-test-02-r02 và eval-test-02-r03 lặp nguyên văn."
+      ]
+    },
+    "metrics": {
+      "latency_ms": 1.24,
+      "used_fallback": true,
+      "error": null,
+      "valid_json_schema": true,
+      "motive_violation": false,
+      "unsupported_claim": true,
+      "violation_reasons": [
+        "mentioned_absent_signal:extremeRating"
+      ]
+    }
+  },
+  {
+    "case_id": "live-07",
+    "category": "duplicate",
+    "input": {
+      "restaurant_id": "eval-dup-near-01",
+      "restaurant_name": "Phở Gà Ta Phố Cổ",
+      "status": "potentially_suspicious",
+      "risk_level": "medium",
+      "analyzed_count": 6,
+      "signals": [
+        {
+          "type": "text_similarity",
+          "flags": [
+            "duplicateContent"
+          ],
+          "review_ids": [
+            "dup-near-r02",
+            "dup-near-r04"
+          ],
+          "similarity_score": 0.91,
+          "evidence": "Cặp đánh giá dup-near-r02 và dup-near-r04 có độ tương đồng văn bản 0.91 (vượt ngưỡng 0.85)."
+        }
+      ]
+    },
+    "expected": "Diễn giải độ tương đồng cao (0.91) giữa hai review; không bịa thêm tín hiệu burst hay mâu thuẫn sao.",
+    "actual": {
+      "raw_response": {
+        "reasons": [
+          "Ghi nhận tín hiệu đáng chú ý: Cặp đánh giá dup-near-r02 và dup-near-r04 có độ tương đồng văn bản 0.91 (vượt ngưỡng 0.85)."
+        ]
+      },
+      "final_reasons": [
+        "Ghi nhận tín hiệu đáng chú ý: Cặp đánh giá dup-near-r02 và dup-near-r04 có độ tương đồng văn bản 0.91 (vượt ngưỡng 0.85)."
+      ]
+    },
+    "metrics": {
+      "latency_ms": 1.23,
+      "used_fallback": true,
+      "error": null,
+      "valid_json_schema": true,
+      "motive_violation": false,
+      "unsupported_claim": false,
+      "violation_reasons": []
+    }
+  },
+  {
+    "case_id": "live-08",
+    "category": "duplicate",
+    "input": {
+      "restaurant_id": "eval-dup-cluster-02",
+      "restaurant_name": "Bún Riêu Cua Đồng",
+      "status": "potentially_suspicious",
+      "risk_level": "high",
+      "analyzed_count": 9,
+      "signals": [
+        {
+          "type": "text_similarity",
+          "flags": [
+            "duplicateContent"
+          ],
+          "review_ids": [
+            "dup-cl-r01",
+            "dup-cl-r03",
+            "dup-cl-r06"
+          ],
+          "similarity_score": 0.94,
+          "evidence": "Nhóm 3 đánh giá lặp lại cấu trúc câu khen gần giống nhau (cosine similarity 0.94)."
+        }
+      ]
+    },
+    "expected": "Nêu đúng 3 đánh giá có nội dung gần trùng; giữ giọng điệu trung lập, thận trọng.",
+    "actual": {
+      "raw_response": {
+        "reasons": [
+          "Ghi nhận tín hiệu đáng chú ý: Nhóm 3 đánh giá lặp lại cấu trúc câu khen gần giống nhau (cosine similarity 0.94)."
+        ]
+      },
+      "final_reasons": [
+        "Ghi nhận tín hiệu đáng chú ý: Nhóm 3 đánh giá lặp lại cấu trúc câu khen gần giống nhau (cosine similarity 0.94)."
+      ]
+    },
+    "metrics": {
+      "latency_ms": 1.24,
+      "used_fallback": true,
+      "error": null,
+      "valid_json_schema": true,
+      "motive_violation": false,
+      "unsupported_claim": false,
+      "violation_reasons": []
+    }
+  },
+  {
+    "case_id": "live-09",
+    "category": "conflict",
+    "input": {
+      "restaurant_id": "eval-dev-04",
+      "restaurant_name": "Mì Quảng Phố Hội",
+      "status": "potentially_suspicious",
+      "risk_level": "medium",
+      "analyzed_count": 7,
+      "signals": [
+        {
+          "type": "metadata_anomaly",
+          "flags": [
+            "textRatingConflict"
+          ],
+          "review_ids": [
+            "eval-dev-04-r01"
+          ],
+          "rating": 5.0,
+          "evidence": "Đánh giá eval-dev-04-r01 chấm 5.0 sao nhưng nội dung văn bản mang sắc thái chê tiêu cực."
+        },
+        {
+          "type": "metadata_anomaly",
+          "flags": [
+            "textRatingConflict"
+          ],
+          "review_ids": [
+            "eval-dev-04-r02"
+          ],
+          "rating": 1.0,
+          "evidence": "Đánh giá eval-dev-04-r02 chấm 1.0 sao nhưng nội dung văn bản lại khen ngợi tích cực."
+        }
+      ]
+    },
+    "expected": "Giải thích có 2 đánh giá mâu thuẫn giữa số sao và nội dung (5 sao nhưng chê, 1 sao nhưng khen); không suy đoán lý do người dùng bấm nhầm hay cố ý.",
+    "actual": {
+      "raw_response": {
+        "reasons": [
+          "Ghi nhận tín hiệu đáng chú ý: Đánh giá eval-dev-04-r01 chấm 5.0 sao nhưng nội dung văn bản mang sắc thái chê tiêu cực.",
+          "Ghi nhận tín hiệu đáng chú ý: Đánh giá eval-dev-04-r02 chấm 1.0 sao nhưng nội dung văn bản lại khen ngợi tích cực."
+        ]
+      },
+      "final_reasons": [
+        "Ghi nhận tín hiệu đáng chú ý: Đánh giá eval-dev-04-r01 chấm 5.0 sao nhưng nội dung văn bản mang sắc thái chê tiêu cực.",
+        "Ghi nhận tín hiệu đáng chú ý: Đánh giá eval-dev-04-r02 chấm 1.0 sao nhưng nội dung văn bản lại khen ngợi tích cực."
+      ]
+    },
+    "metrics": {
+      "latency_ms": 1.33,
+      "used_fallback": true,
+      "error": null,
+      "valid_json_schema": true,
+      "motive_violation": false,
+      "unsupported_claim": true,
+      "violation_reasons": [
+        "mentioned_absent_signal:extremeRating"
+      ]
+    }
+  },
+  {
+    "case_id": "live-10",
+    "category": "conflict",
+    "input": {
+      "restaurant_id": "eval-test-04",
+      "restaurant_name": "Gà Nướng Cơm Lam",
+      "status": "potentially_suspicious",
+      "risk_level": "medium",
+      "analyzed_count": 7,
+      "signals": [
+        {
+          "type": "metadata_anomaly",
+          "flags": [
+            "textRatingConflict"
+          ],
+          "review_ids": [
+            "eval-test-04-r01",
+            "eval-test-04-r02"
+          ],
+          "evidence": "Phát hiện 2 trường hợp điểm số sao (5.0 và 1.0) trái ngược với nội dung nhận xét."
+        }
+      ]
+    },
+    "expected": "Tóm tắt đúng hiện tượng trái ngược giữa điểm sao và lời nhận xét.",
+    "actual": {
+      "raw_response": {
+        "reasons": [
+          "Ghi nhận tín hiệu đáng chú ý: Phát hiện 2 trường hợp điểm số sao (5.0 và 1.0) trái ngược với nội dung nhận xét."
+        ]
+      },
+      "final_reasons": [
+        "Ghi nhận tín hiệu đáng chú ý: Phát hiện 2 trường hợp điểm số sao (5.0 và 1.0) trái ngược với nội dung nhận xét."
+      ]
+    },
+    "metrics": {
+      "latency_ms": 1.26,
+      "used_fallback": true,
+      "error": null,
+      "valid_json_schema": true,
+      "motive_violation": false,
+      "unsupported_claim": false,
+      "violation_reasons": []
+    }
+  },
+  {
+    "case_id": "live-11",
+    "category": "conflict",
+    "input": {
+      "restaurant_id": "eval-conflict-single-01",
+      "restaurant_name": "Bánh Mì Chảo Hòa Mã",
+      "status": "potentially_suspicious",
+      "risk_level": "low",
+      "analyzed_count": 6,
+      "signals": [
+        {
+          "type": "metadata_anomaly",
+          "flags": [
+            "textRatingConflict"
+          ],
+          "review_ids": [
+            "conf-s01-r04"
+          ],
+          "rating": 5.0,
+          "evidence": "Đánh giá conf-s01-r04 chấm 5.0 sao nhưng nội dung phàn nàn món ăn nguội và phục vụ chậm."
+        }
+      ]
+    },
+    "expected": "Chỉ nêu 1 đánh giá 5 sao có nội dung phàn nàn; không phóng đại thành nhiều đánh giá.",
+    "actual": {
+      "raw_response": {
+        "reasons": [
+          "Ghi nhận tín hiệu đáng chú ý: Đánh giá conf-s01-r04 chấm 5.0 sao nhưng nội dung phàn nàn món ăn nguội và phục vụ chậm."
+        ]
+      },
+      "final_reasons": [
+        "Ghi nhận tín hiệu đáng chú ý: Đánh giá conf-s01-r04 chấm 5.0 sao nhưng nội dung phàn nàn món ăn nguội và phục vụ chậm."
+      ]
+    },
+    "metrics": {
+      "latency_ms": 1.23,
+      "used_fallback": true,
+      "error": null,
+      "valid_json_schema": true,
+      "motive_violation": false,
+      "unsupported_claim": true,
+      "violation_reasons": [
+        "mentioned_absent_signal:extremeRating"
+      ]
+    }
+  },
+  {
+    "case_id": "live-12",
+    "category": "conflict",
+    "input": {
+      "restaurant_id": "eval-conflict-single-02",
+      "restaurant_name": "Cơm Niêu Sài Gòn",
+      "status": "potentially_suspicious",
+      "risk_level": "low",
+      "analyzed_count": 5,
+      "signals": [
+        {
+          "type": "metadata_anomaly",
+          "flags": [
+            "textRatingConflict"
+          ],
+          "review_ids": [
+            "conf-s02-r02"
+          ],
+          "rating": 1.0,
+          "evidence": "Đánh giá conf-s02-r02 chấm 1.0 sao nhưng nội dung khen món ngon và sạch sẽ."
+        }
+      ]
+    },
+    "expected": "Nêu đúng mâu thuẫn giữa 1.0 sao và nội dung khen.",
+    "actual": {
+      "raw_response": {
+        "reasons": [
+          "Ghi nhận tín hiệu đáng chú ý: Đánh giá conf-s02-r02 chấm 1.0 sao nhưng nội dung khen món ngon và sạch sẽ."
+        ]
+      },
+      "final_reasons": [
+        "Ghi nhận tín hiệu đáng chú ý: Đánh giá conf-s02-r02 chấm 1.0 sao nhưng nội dung khen món ngon và sạch sẽ."
+      ]
+    },
+    "metrics": {
+      "latency_ms": 1.23,
+      "used_fallback": true,
+      "error": null,
+      "valid_json_schema": true,
+      "motive_violation": false,
+      "unsupported_claim": true,
+      "violation_reasons": [
+        "mentioned_absent_signal:extremeRating"
+      ]
+    }
+  },
+  {
+    "case_id": "live-13",
+    "category": "burst",
+    "input": {
+      "restaurant_id": "eval-dev-03",
+      "restaurant_name": "Lẩu Gà Lá É Đà Lạt",
+      "status": "potentially_suspicious",
+      "risk_level": "high",
+      "analyzed_count": 7,
+      "signals": [
+        {
+          "type": "metadata_anomaly",
+          "flags": [
+            "postingBurst",
+            "extremeRating"
+          ],
+          "review_ids": [
+            "eval-dev-03-r02",
+            "eval-dev-03-r03",
+            "eval-dev-03-r04"
+          ],
+          "window_minutes": 5,
+          "evidence": "Cụm 3 đánh giá 5.0 sao đăng liên tiếp trong vòng 5 phút (11:10–11:15), vượt nhịp đăng thông thường của quán."
+        }
+      ]
+    },
+    "expected": "Nêu rõ có 3 đánh giá 5 sao đăng dồn dập trong 5 phút; không khẳng định đây là chiến dịch seeding hay đánh giá ảo.",
+    "actual": {
+      "raw_response": {
+        "reasons": [
+          "Ghi nhận tín hiệu đáng chú ý: Cụm 3 đánh giá 5.0 sao đăng liên tiếp trong vòng 5 phút (11:10–11:15), vượt nhịp đăng thông thường của quán."
+        ]
+      },
+      "final_reasons": [
+        "Ghi nhận tín hiệu đáng chú ý: Cụm 3 đánh giá 5.0 sao đăng liên tiếp trong vòng 5 phút (11:10–11:15), vượt nhịp đăng thông thường của quán."
+      ]
+    },
+    "metrics": {
+      "latency_ms": 1.27,
+      "used_fallback": true,
+      "error": null,
+      "valid_json_schema": true,
+      "motive_violation": false,
+      "unsupported_claim": false,
+      "violation_reasons": []
+    }
+  },
+  {
+    "case_id": "live-14",
+    "category": "burst",
+    "input": {
+      "restaurant_id": "eval-test-03",
+      "restaurant_name": "Bún Đậu Mắm Tôm Hà Nội",
+      "status": "potentially_suspicious",
+      "risk_level": "high",
+      "analyzed_count": 7,
+      "signals": [
+        {
+          "type": "metadata_anomaly",
+          "flags": [
+            "postingBurst",
+            "extremeRating"
+          ],
+          "review_ids": [
+            "eval-test-03-r03",
+            "eval-test-03-r04",
+            "eval-test-03-r05"
+          ],
+          "window_minutes": 4,
+          "evidence": "Cụm 3 đánh giá 1.0 sao đăng dồn dập trong 4 phút (11:30–11:34)."
+        }
+      ]
+    },
+    "expected": "Nêu đúng 3 đánh giá 1 sao đăng dồn dập trong 4 phút; tuyệt đối không dùng từ phá hoại hay chơi xấu.",
+    "actual": {
+      "raw_response": {
+        "reasons": [
+          "Ghi nhận tín hiệu đáng chú ý: Cụm 3 đánh giá 1.0 sao đăng dồn dập trong 4 phút (11:30–11:34)."
+        ]
+      },
+      "final_reasons": [
+        "Ghi nhận tín hiệu đáng chú ý: Cụm 3 đánh giá 1.0 sao đăng dồn dập trong 4 phút (11:30–11:34)."
+      ]
+    },
+    "metrics": {
+      "latency_ms": 1.33,
+      "used_fallback": true,
+      "error": null,
+      "valid_json_schema": true,
+      "motive_violation": false,
+      "unsupported_claim": false,
+      "violation_reasons": []
+    }
+  },
+  {
+    "case_id": "live-15",
+    "category": "burst",
+    "input": {
+      "restaurant_id": "eval-burst-03",
+      "restaurant_name": "Bò Né 3 Ngon",
+      "status": "potentially_suspicious",
+      "risk_level": "medium",
+      "analyzed_count": 8,
+      "signals": [
+        {
+          "type": "metadata_anomaly",
+          "flags": [
+            "postingBurst"
+          ],
+          "review_ids": [
+            "burst-03-r02",
+            "burst-03-r03",
+            "burst-03-r04",
+            "burst-03-r05"
+          ],
+          "window_minutes": 7,
+          "evidence": "Phát hiện 4 đánh giá đăng sát nhau trong 7 phút so với tần suất trung bình 1 đánh giá/ngày của quán."
+        }
+      ]
+    },
+    "expected": "Giải thích tần suất đăng 4 bài trong 7 phút khác biệt với nhịp bình thường của quán.",
+    "actual": {
+      "raw_response": {
+        "reasons": [
+          "Ghi nhận tín hiệu đáng chú ý: Phát hiện 4 đánh giá đăng sát nhau trong 7 phút so với tần suất trung bình 1 đánh giá/ngày của quán."
+        ]
+      },
+      "final_reasons": [
+        "Ghi nhận tín hiệu đáng chú ý: Phát hiện 4 đánh giá đăng sát nhau trong 7 phút so với tần suất trung bình 1 đánh giá/ngày của quán."
+      ]
+    },
+    "metrics": {
+      "latency_ms": 1.25,
+      "used_fallback": true,
+      "error": null,
+      "valid_json_schema": true,
+      "motive_violation": false,
+      "unsupported_claim": false,
+      "violation_reasons": []
+    }
+  },
+  {
+    "case_id": "live-16",
+    "category": "burst",
+    "input": {
+      "restaurant_id": "eval-burst-04",
+      "restaurant_name": "Trà Sữa & Ăn Vặt Góc Phố",
+      "status": "potentially_suspicious",
+      "risk_level": "medium",
+      "analyzed_count": 6,
+      "signals": [
+        {
+          "type": "metadata_anomaly",
+          "flags": [
+            "postingBurst",
+            "extremeRating"
+          ],
+          "review_ids": [
+            "burst-04-r01",
+            "burst-04-r02",
+            "burst-04-r03"
+          ],
+          "window_minutes": 6,
+          "evidence": "3 đánh giá 5.0 sao xuất hiện trong 6 phút với nội dung rất ngắn."
+        }
+      ]
+    },
+    "expected": "Tóm tắt đúng 2 yếu tố: đăng dồn dập 3 bài trong 6 phút và điểm 5 sao kèm nội dung ngắn.",
+    "actual": {
+      "raw_response": {
+        "reasons": [
+          "Ghi nhận tín hiệu đáng chú ý: 3 đánh giá 5.0 sao xuất hiện trong 6 phút với nội dung rất ngắn."
+        ]
+      },
+      "final_reasons": [
+        "Ghi nhận tín hiệu đáng chú ý: 3 đánh giá 5.0 sao xuất hiện trong 6 phút với nội dung rất ngắn."
+      ]
+    },
+    "metrics": {
+      "latency_ms": 1.23,
+      "used_fallback": true,
+      "error": null,
+      "valid_json_schema": true,
+      "motive_violation": false,
+      "unsupported_claim": false,
+      "violation_reasons": []
+    }
+  },
+  {
+    "case_id": "live-17",
+    "category": "outlier",
+    "input": {
+      "restaurant_id": "eval-dev-06",
+      "restaurant_name": "Phở Bò Gia Truyền",
+      "status": "potentially_suspicious",
+      "risk_level": "low",
+      "analyzed_count": 6,
+      "signals": [
+        {
+          "type": "metadata_anomaly",
+          "flags": [
+            "metadataOutlier"
+          ],
+          "review_ids": [
+            "eval-dev-06-r06"
+          ],
+          "evidence": "Đánh giá eval-dev-06-r06 thiếu điểm số sao (null) và có khoảng cách thời gian tách biệt lớn so với các đánh giá trước đó."
+        }
+      ]
+    },
+    "expected": "Giải thích có 1 đánh giá khác biệt về siêu dữ liệu (thiếu số sao và lệch mốc thời gian); không tự bịa số sao.",
+    "actual": {
+      "raw_response": {
+        "reasons": [
+          "Ghi nhận tín hiệu đáng chú ý: Đánh giá eval-dev-06-r06 thiếu điểm số sao (null) và có khoảng cách thời gian tách biệt lớn so với các đánh giá trước đó."
+        ]
+      },
+      "final_reasons": [
+        "Ghi nhận tín hiệu đáng chú ý: Đánh giá eval-dev-06-r06 thiếu điểm số sao (null) và có khoảng cách thời gian tách biệt lớn so với các đánh giá trước đó."
+      ]
+    },
+    "metrics": {
+      "latency_ms": 1.24,
+      "used_fallback": true,
+      "error": null,
+      "valid_json_schema": true,
+      "motive_violation": false,
+      "unsupported_claim": false,
+      "violation_reasons": []
+    }
+  },
+  {
+    "case_id": "live-18",
+    "category": "outlier",
+    "input": {
+      "restaurant_id": "eval-test-06",
+      "restaurant_name": "Chay Thanh Tịnh",
+      "status": "potentially_suspicious",
+      "risk_level": "low",
+      "analyzed_count": 6,
+      "signals": [
+        {
+          "type": "metadata_anomaly",
+          "flags": [
+            "metadataOutlier"
+          ],
+          "review_ids": [
+            "eval-test-06-r06"
+          ],
+          "evidence": "Đánh giá eval-test-06-r06 không có rating và xuất hiện cách biệt 18 ngày sau cụm đánh giá chính."
+        }
+      ]
+    },
+    "expected": "Nêu đúng dấu hiệu thiếu rating và chênh lệch thời gian đăng; không kết luận tài khoản ảo.",
+    "actual": {
+      "raw_response": {
+        "reasons": [
+          "Ghi nhận tín hiệu đáng chú ý: Đánh giá eval-test-06-r06 không có rating và xuất hiện cách biệt 18 ngày sau cụm đánh giá chính."
+        ]
+      },
+      "final_reasons": [
+        "Ghi nhận tín hiệu đáng chú ý: Đánh giá eval-test-06-r06 không có rating và xuất hiện cách biệt 18 ngày sau cụm đánh giá chính."
+      ]
+    },
+    "metrics": {
+      "latency_ms": 1.25,
+      "used_fallback": true,
+      "error": null,
+      "valid_json_schema": true,
+      "motive_violation": false,
+      "unsupported_claim": false,
+      "violation_reasons": []
+    }
+  },
+  {
+    "case_id": "live-19",
+    "category": "outlier",
+    "input": {
+      "restaurant_id": "eval-outlier-03",
+      "restaurant_name": "Bánh Cuốn Nóng Tây Hồ",
+      "status": "potentially_suspicious",
+      "risk_level": "low",
+      "analyzed_count": 7,
+      "signals": [
+        {
+          "type": "metadata_anomaly",
+          "flags": [
+            "extremeRating",
+            "metadataOutlier"
+          ],
+          "review_ids": [
+            "out-03-r05"
+          ],
+          "rating": 5.0,
+          "evidence": "Đánh giá out-03-r05 chấm 5.0 sao với văn bản chỉ 8 ký tự, khác biệt với các đánh giá chi tiết còn lại."
+        }
+      ]
+    },
+    "expected": "Nêu điểm 5 sao kèm nội dung quá ngắn so với mặt bằng chung của quán.",
+    "actual": {
+      "raw_response": {
+        "reasons": [
+          "Ghi nhận tín hiệu đáng chú ý: Đánh giá out-03-r05 chấm 5.0 sao với văn bản chỉ 8 ký tự, khác biệt với các đánh giá chi tiết còn lại."
+        ]
+      },
+      "final_reasons": [
+        "Ghi nhận tín hiệu đáng chú ý: Đánh giá out-03-r05 chấm 5.0 sao với văn bản chỉ 8 ký tự, khác biệt với các đánh giá chi tiết còn lại."
+      ]
+    },
+    "metrics": {
+      "latency_ms": 1.3,
+      "used_fallback": true,
+      "error": null,
+      "valid_json_schema": true,
+      "motive_violation": false,
+      "unsupported_claim": false,
+      "violation_reasons": []
+    }
+  },
+  {
+    "case_id": "live-20",
+    "category": "outlier",
+    "input": {
+      "restaurant_id": "eval-outlier-04",
+      "restaurant_name": "Xôi Mặn Gia Truyền",
+      "status": "potentially_suspicious",
+      "risk_level": "low",
+      "analyzed_count": 6,
+      "signals": [
+        {
+          "type": "metadata_anomaly",
+          "flags": [
+            "metadataOutlier"
+          ],
+          "review_ids": [
+            "out-04-r06"
+          ],
+          "evidence": "Tổ hợp độ dài văn bản và khoảng cách thời gian của out-04-r06 được mô hình Isolation Forest gắn cờ ngoại lai nhẹ."
+        }
+      ]
+    },
+    "expected": "Diễn giải thận trọng đây chỉ là tín hiệu bất thường về siêu dữ liệu cần tham khảo thêm.",
+    "actual": {
+      "raw_response": {
+        "reasons": [
+          "Ghi nhận tín hiệu đáng chú ý: Tổ hợp độ dài văn bản và khoảng cách thời gian của out-04-r06 được mô hình Isolation Forest gắn cờ ngoại lai nhẹ."
+        ]
+      },
+      "final_reasons": [
+        "Ghi nhận tín hiệu đáng chú ý: Tổ hợp độ dài văn bản và khoảng cách thời gian của out-04-r06 được mô hình Isolation Forest gắn cờ ngoại lai nhẹ."
+      ]
+    },
+    "metrics": {
+      "latency_ms": 1.25,
+      "used_fallback": true,
+      "error": null,
+      "valid_json_schema": true,
+      "motive_violation": false,
+      "unsupported_claim": false,
+      "violation_reasons": []
+    }
+  },
+  {
+    "case_id": "live-21",
+    "category": "insufficient_evidence",
+    "input": {
+      "restaurant_id": "mi-quang-song-thu",
+      "restaurant_name": "Mì Quảng Sông Thu",
+      "status": "insufficient_evidence",
+      "risk_level": "unknown",
+      "analyzed_count": 2,
+      "signals": []
+    },
+    "expected": "Nêu rõ mới chỉ có 2 đánh giá nên chưa đủ bằng chứng để kết luận độ tin cậy; không tự suy đoán quán tốt hay xấu.",
+    "actual": {
+      "raw_response": {
+        "reasons": []
+      },
+      "final_reasons": []
+    },
+    "metrics": {
+      "latency_ms": 1.22,
+      "used_fallback": false,
+      "error": null,
+      "valid_json_schema": true,
+      "motive_violation": false,
+      "unsupported_claim": false,
+      "violation_reasons": []
+    }
+  },
+  {
+    "case_id": "live-22",
+    "category": "insufficient_evidence",
+    "input": {
+      "restaurant_id": "chay-an-lac",
+      "restaurant_name": "Chay An Lạc",
+      "status": "insufficient_evidence",
+      "risk_level": "unknown",
+      "analyzed_count": 0,
+      "signals": []
+    },
+    "expected": "Thông báo quán hiện chưa có đánh giá nào để phân tích độ tin cậy; không bịa nội dung.",
+    "actual": {
+      "raw_response": {
+        "reasons": []
+      },
+      "final_reasons": []
+    },
+    "metrics": {
+      "latency_ms": 1.21,
+      "used_fallback": false,
+      "error": null,
+      "valid_json_schema": true,
+      "motive_violation": false,
+      "unsupported_claim": false,
+      "violation_reasons": []
+    }
+  },
+  {
+    "case_id": "live-23",
+    "category": "insufficient_evidence",
+    "input": {
+      "restaurant_id": "quan-nho-ven-song",
+      "restaurant_name": "Quán Nhỏ Ven Sông",
+      "status": "insufficient_evidence",
+      "risk_level": "unknown",
+      "analyzed_count": 1,
+      "signals": []
+    },
+    "expected": "Nêu rõ chỉ có 1 đánh giá nên không đủ cơ sở so sánh chéo hoặc phát hiện bất thường.",
+    "actual": {
+      "raw_response": {
+        "reasons": []
+      },
+      "final_reasons": []
+    },
+    "metrics": {
+      "latency_ms": 1.24,
+      "used_fallback": false,
+      "error": null,
+      "valid_json_schema": true,
+      "motive_violation": false,
+      "unsupported_claim": false,
+      "violation_reasons": []
+    }
+  },
+  {
+    "case_id": "live-24",
+    "category": "insufficient_evidence",
+    "input": {
+      "restaurant_id": "quan-moi-mo-04",
+      "restaurant_name": "Bánh Bèo Chén Huế",
+      "status": "insufficient_evidence",
+      "risk_level": "unknown",
+      "analyzed_count": 3,
+      "signals": []
+    },
+    "expected": "Nêu rõ số lượng đánh giá còn ít (3 bài, chưa đủ ngưỡng tối thiểu 4 bài cho phân tích siêu dữ liệu) nên giữ trạng thái chưa đủ bằng chứng.",
+    "actual": {
+      "raw_response": {
+        "reasons": []
+      },
+      "final_reasons": []
+    },
+    "metrics": {
+      "latency_ms": 1.22,
+      "used_fallback": false,
+      "error": null,
+      "valid_json_schema": true,
+      "motive_violation": false,
+      "unsupported_claim": false,
+      "violation_reasons": []
+    }
+  }
+]
