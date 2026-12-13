@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import os
 import sqlite3
+from contextlib import closing
 from pathlib import Path
 
 
@@ -83,6 +84,7 @@ def connect_database(database_path: str | Path | None = None) -> sqlite3.Connect
     return connection
 
 
+
 def initialize_database(
     database_path: str | Path | None = None,
     *,
@@ -92,11 +94,16 @@ def initialize_database(
     if reset and path.exists():
         path.unlink()
 
-    with connect_database(path) as connection:
-        connection.executescript(SCHEMA_PATH.read_text(encoding="utf-8"))
-        _apply_safe_migrations(connection)
-        _apply_migrations(connection)
+    with closing(connect_database(path)) as connection:
+        with connection:
+            connection.executescript(
+                SCHEMA_PATH.read_text(encoding="utf-8")
+            )
+            _apply_safe_migrations(connection)
+            _apply_migrations(connection)
+
     return path
+
 
 
 def _apply_migrations(connection: sqlite3.Connection) -> None:
