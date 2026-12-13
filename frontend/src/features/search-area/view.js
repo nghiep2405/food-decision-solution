@@ -15,7 +15,7 @@ const AREA_CENTERS = {
 };
 
 function formTemplate(hasParser, hasSwitchMode) {
-  return `<div class="search-area-heading"><div><p class="search-area-kicker">01 / Tìm theo món (Direct)</p><h2>Bạn muốn ăn món gì?</h2></div><button type="button" class="search-area-text" data-action="reset">Đặt lại</button></div>
+  return `<div class="search-area-heading"><div><p class="search-area-kicker">01 /Tìm theo món</p><h2>Bạn muốn ăn món gì?</h2></div><button type="button" class="search-area-text" data-action="reset">Đặt lại</button></div>
     ${
       hasParser
         ? `<div class="search-area-nl-box">
@@ -36,10 +36,10 @@ function formTemplate(hasParser, hasSwitchMode) {
       <label class="search-area-field search-area-wide"><span>Cách chọn vùng</span><select name="mode"><option value="circle">Bán kính quanh tâm đã chọn</option><option value="bbox">Khung bản đồ đang hiển thị</option></select></label>
       <label class="search-area-field search-area-wide" data-role="radius-field"><span>Bán kính <output data-role="radius-output">5 km</output></span><input name="radiusKm" type="range" min="0.2" max="20" step="0.2" value="5"><span class="search-area-scale"><small>0,2 km</small><small>20 km</small></span></label>
       <label class="search-area-field"><span>Khu vực</span><select name="area"><option value="all">Tất cả khu vực</option><option value="Quận 1">Quận 1</option><option value="Quận 3">Quận 3</option><option value="Quận 5">Quận 5</option><option value="Bình Thạnh">Bình Thạnh</option></select></label>
-      <label class="search-area-field"><span>Ngân sách tối đa/người (đ) <small>(tùy chọn)</small></span><input name="budgetPerPerson" type="number" min="20000" max="10000000" step="5000" value="" placeholder="Để trống nếu không giới hạn"></label>
-      <label class="search-area-field"><span>Rating tối thiểu</span><select name="minRating"><option value="0">Không giới hạn</option><option value="3">3 sao</option><option value="4">4 sao</option><option value="4.5">4,5 sao</option></select></label>
-      <label class="search-area-field"><span>Sắp xếp</span><select name="sortBy"><option value="recommended">Đề xuất phù hợp</option><option value="distance">Gần tâm nhất</option><option value="rating">Rating cao nhất</option><option value="price">Giá thấp trước</option></select></label>
-      <label class="search-area-check search-area-wide"><input type="checkbox" name="openNow"><span>Chỉ quán đang mở cửa <small>(khi backend có dữ liệu giờ mở cửa)</small></span></label>
+      <label class="search-area-field"><span>Ngân sách/người <small>Tối đa (đ) · Tùy chọn</small></span><input name="budgetPerPerson" type="number" min="20000" max="10000000" step="5000" value="" placeholder="Không giới hạn"></label>
+      <label class="search-area-field"><span>Điểm đánh giá tối thiểu</span><select name="minRating"><option value="0">Không giới hạn</option><option value="3">3 sao</option><option value="4">4 sao</option><option value="4.5">4,5 sao</option></select></label>
+      <label class="search-area-field"><span>Sắp xếp</span><select name="sortBy"><option value="recommended">Đề xuất phù hợp</option><option value="distance">Gần tâm nhất</option><option value="rating">Đánh cao nhất</option><option value="price">Giá thấp trước</option></select></label>
+      <label class="search-area-check search-area-wide"><input type="checkbox" name="openNow"><span>Chỉ quán đang mở cửa <small>(khi có thông tin giờ mở cửa)</small></span></label>
       <p id="search-area-error" class="search-area-notice search-area-notice--error search-area-wide" role="alert" hidden></p>
       <button type="submit" class="search-area-primary search-area-wide" data-role="submit">Tìm quán có món này <span aria-hidden="true">→</span></button>
       ${
@@ -48,7 +48,7 @@ function formTemplate(hasParser, hasSwitchMode) {
           : ''
       }
     </form>
-    <div class="search-area-data-note"><strong>Bản đồ OpenStreetMap · Cùng pipeline xếp hạng</strong><p>Chế độ Tìm theo món lọc cứng theo món bạn nhập. Quán thiếu giá hoặc chưa xác minh menu vẫn được đánh dấu rõ ràng thay vì bị quy về 0.</p></div>`;
+    <div class="search-area-data-note"><strong>Thông tin dữ liệu tìm kiếm</strong><p>Hệ thống tìm những quán có món bạn yêu cầu. Quán thiếu giá hoặc chưa xác minh menu vẫn được đánh dấu rõ ràng thay vì bị quy về 0.</p></div>`;
 }
 
 export function mountSearchArea(formContainer, mapContainer, options = {}) {
@@ -213,12 +213,14 @@ export function mountSearchArea(formContainer, mapContainer, options = {}) {
     }
 
     moveMap(() => {
-      map.fitBounds(polyline.getBounds(), {
-        padding: [40, 40],
-        maxZoom: 16,
-        animate: false,
-      });
+    map.closePopup();
+
+    map.fitBounds(polyline.getBounds(), {
+      padding: [40, 40],
+      maxZoom: 16,
+      animate: false,
     });
+});
 
     return true;
   }
@@ -501,7 +503,11 @@ export function mountSearchArea(formContainer, mapContainer, options = {}) {
     const facts = document.createElement('p');
     facts.textContent = `${restaurant.rating == null ? 'Chưa có rating' : `★ ${restaurant.rating}`} · ${formatVnd(restaurant.pricePerPerson)} · ${OPENING_LABELS[restaurant.openingStatus] || OPENING_LABELS.unknown}`;
     const note = document.createElement('p');
-    note.textContent = restaurant.pendingReasons.length ? `Cần xác minh: ${restaurant.pendingReasons.join(' ')}` : (restaurant.explanation || 'Dữ liệu quán do backend cung cấp.');
+    note.textContent = restaurant.pendingReasons.length
+      ? `Cần xác minh: ${restaurant.pendingReasons.join(' ')}`
+      : (restaurant.explanation || 'Thông tin hiện có của quán.');
+
+    note.textContent += ' Lưu ý: Đồ án có sử dụng đánh giá mô phỏng để kiểm thử; tín hiệu đánh giá không phải kết luận về uy tín của quán.';
     const button = document.createElement('button');
     button.className = 'search-area-outline';
     button.type = 'button';

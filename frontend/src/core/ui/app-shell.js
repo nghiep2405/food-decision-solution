@@ -114,6 +114,17 @@ export function createAppShell(root, handlers = {}) {
     elements.main.setAttribute('aria-busy', String(Boolean(isLoading)));
   }
 
+  function setSelectionAnchor(anchor = null) {
+    if (anchor) {
+      anchor.before(elements.selectionBar);
+    } else {
+      root.insertBefore(
+        elements.selectionBar,
+        elements.loadingOverlay
+      );
+    }
+  }
+
   function setSelection(selection) {
     elements.selectionBar.hidden = !selection;
     elements.selectionLabel.textContent = selection?.label ?? 'Đã chọn';
@@ -150,6 +161,7 @@ export function createAppShell(root, handlers = {}) {
     clearToast,
     setLoading,
     setSelection,
+    setSelectionAnchor,
     focusMain,
   };
 }

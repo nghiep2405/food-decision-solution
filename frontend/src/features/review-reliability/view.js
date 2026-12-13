@@ -4,9 +4,9 @@ import { escapeHtml } from '../../core/dom.js';
 import { normalizeReviewOverview } from './algorithm.js';
 
 const REVIEW_STATUS_CONFIG = Object.freeze({
-  normal: { label: 'Tín hiệu đánh giá ổn định', className: 'review-badge--low' },
-  potentially_suspicious: { label: 'Có dấu hiệu đáng ngờ', className: 'review-badge--medium' },
-  high_risk: { label: 'Rủi ro đánh giá cao', className: 'review-badge--high' },
+  normal: { label: 'Mức tín hiệu bất thường thấp', className: 'review-badge--low' },
+  potentially_suspicious: { label: 'Mức tín hiệu bất thường trung bình', className: 'review-badge--medium' },
+  high_risk: { label: 'Mức tín hiệu bất thường cao', className: 'review-badge--high' },
   insufficient_evidence: { label: 'Chưa đủ bằng chứng', className: 'review-badge--insufficient' },
 });
 
@@ -18,9 +18,9 @@ const SIGNAL_METHOD_CONFIG = Object.freeze({
     className: 'review-method--text',
   },
   metadataAnomaly: {
-    label: 'Metadata bất thường',
+    label: 'Thông tin đánh giá bất thường',
     shortLabel: 'Metadata Anomaly',
-    description: 'Kiểm tra rating, thời điểm đăng và mâu thuẫn nội dung–số sao.',
+    description: 'Kiểm tra số sao, thời điểm đăng và sự mâu thuẫn giữa nội dung và số sao.',
     className: 'review-method--metadata',
   },
 });
@@ -55,14 +55,14 @@ function formatDate(isoString) {
       minute: '2-digit',
     });
   } catch {
-    return 'Gần đây';
+    return 'Chưa rõ';
   }
 }
 
 function renderMethodBar(summary, method, maxCount) {
   const config = SIGNAL_METHOD_CONFIG[method];
   const count = signalCount(summary, method);
-  const width = count === 0 ? 0 : Math.max(8, Math.round((count / maxCount) * 100));
+  const width = Math.min(100, Math.max(0, (count / maxCount) * 100));
 
   return `
     <div class="review-method-row ${config.className}">
@@ -86,7 +86,7 @@ function renderTextSimilarityDetails(summary) {
         <span class="review-analysis-card__index">01</span>
         <div>
           <p>TEXT SIMILARITY</p>
-          <h3>Nội dung giống hoặc lặp bất thường</h3>
+          <h3>Các nội dung có độ tương đồng cao</h3>
         </div>
       </header>
       ${signals.length ? `<div class="review-duplicate-list">
@@ -119,7 +119,7 @@ function renderMetadataDetails(summary) {
         <span class="review-analysis-card__index">02</span>
         <div>
           <p>METADATA ANOMALY</p>
-          <h3>Điểm số và hành vi đăng bất thường</h3>
+          <h3>Điểm số và thời điểm đăng cần xem xét</h3>
         </div>
       </header>
       ${signals.length ? `<div class="review-anomaly-list">
@@ -132,7 +132,7 @@ function renderMetadataDetails(summary) {
             <div class="review-anomaly-item">
               <div class="review-anomaly-item__heading">
                 <code>${escapeHtml(signal.reviewId ?? signal.reviewIds?.[0] ?? 'Không rõ ID')}</code>
-                <strong>${rating == null ? 'Chưa có rating' : `${rating}/5 sao`}</strong>
+                <strong>${rating == null ? 'Chưa có điểm đánh giá' : `${rating}/5 sao`}</strong>
               </div>
               ${rating != null ? `
                 <div class="review-rating-scale" role="img" aria-label="Điểm đánh giá ${rating} trên 5">
@@ -156,10 +156,10 @@ function renderEvidenceDetails(summary) {
     <section class="review-evidence" aria-labelledby="review-evidence-title">
       <div class="review-evidence__heading">
         <div>
-          <p>03 · EXPLAINABLE SIGNALS</p>
-          <h3 id="review-evidence-title">Bằng chứng và cách hệ thống giải thích</h3>
+          <p>03 · GIẢI THÍCH TÍN HIỆU</p>
+          <h3 id="review-evidence-title">Tín hiệu và cách hệ thống giải thích</h3>
         </div>
-        <span>${signals.length} bằng chứng</span>
+        <span>${signals.length} tín hiệu</span>
       </div>
       ${signals.length ? `<ol class="review-evidence-list">
         ${signals.map((signal) => {
@@ -178,7 +178,7 @@ function renderEvidenceDetails(summary) {
 }
 
 function renderReviewCard(item) {
-  const ratingText = Number.isFinite(item.rating) ? `${item.rating}/5 sao` : 'Chưa có rating';
+  const ratingText = Number.isFinite(item.rating) ? `${item.rating}/5 sao` : 'Chưa có điểm đánh giá';
 
   return `
     <li class="review-group-item">
@@ -191,7 +191,7 @@ function renderReviewCard(item) {
 }
 
 function renderSuspiciousCard(item) {
-  const ratingText = Number.isFinite(item.rating) ? `${item.rating}/5 sao` : 'Chưa có rating';
+  const ratingText = Number.isFinite(item.rating) ? `${item.rating}/5 sao` : 'Chưa có điểm đánh giá';
   const scorePercent = Number.isFinite(item.score) ? `${Math.round(item.score * 100)}%` : 'N/A';
   const flagsHtml = (item.flags ?? [])
     .map((flag) => `<span>${escapeHtml(FLAG_LABELS[flag] ?? flag)}</span>`)
@@ -311,6 +311,11 @@ export function renderReviewVisualization(summary) {
           <strong>${textCount + metadataCount}<small>tổng tín hiệu</small></strong>
         </div>
         <div class="review-method-chart">
+  <p class="review-chart-note">
+    Thanh biểu diễn theo số tín hiệu lớn nhất
+    trong hai phương pháp, không phải tỷ lệ
+    đánh giá giả.
+  </p>
           ${renderMethodBar(summary, 'textSimilarity', maxCount)}
           ${renderMethodBar(summary, 'metadataAnomaly', maxCount)}
         </div>
@@ -338,7 +343,7 @@ export function renderReviewBadge(summary) {
   const config = REVIEW_STATUS_CONFIG[configKey];
 
   const hasConfidence = Number.isFinite(summary.confidence);
-  const confidenceText = hasConfidence ? `Độ tự tin: ${Math.round(summary.confidence * 100)}%` : '';
+  const confidenceText = hasConfidence ? `Mức tự tin của mô hình: ${Math.round(summary.confidence * 100)}%` : '';
 
   return `
     <div class="review-badge ${config.className}" role="status" aria-label="${escapeHtml(config.label)}${confidenceText ? `, ${escapeHtml(confidenceText)}` : ''}">
@@ -354,7 +359,7 @@ export function createReviewReliabilityView({
 } = {}) {
   let root = null;
   let currentOverview = normalizeReviewOverview(overviewData, summaryData);
-  
+
   function isEmptyData(overview) {
     if (!overview) return true;
     if (overview.hasOverviewPanels) {
@@ -388,7 +393,7 @@ export function createReviewReliabilityView({
     if (viewState === 'error') {
       return `
         <div class="review-system-state" role="alert">
-          <p class="review-hero__kicker">Lỗi dịch vụ (Provider Error)</p>
+          <p class="review-hero__kicker">Lỗi kết nối dịch vụ</p>
           <h2>Không thể phân tích độ tin cậy lúc này</h2>
           <p>Dịch vụ phân tích đang phản hồi chậm hoặc gián đoạn. Vui lòng thử lại sau.</p>
           <button type="button" class="ui-button ui-button--outline" data-action="retry-analysis">
@@ -411,14 +416,30 @@ export function createReviewReliabilityView({
       <section class="review-section" aria-labelledby="review-page-title">
         <header class="review-hero">
           <div>
-            <p class="review-hero__kicker">AI Review Reliability</p>
-            <h2 class="review-hero__title" id="review-page-title">Tổng quan & Độ tin cậy Đánh giá</h2>
+            <p class="review-hero__kicker">PHÂN TÍCH ĐÁNH GIÁ</p>
+            <h2 class="review-hero__title" id="review-page-title">Tổng quan và độ tin cậy của đánh giá</h2>
             ${restaurant ? `<p class="review-context">Quán đang xem: <strong>${escapeHtml(restaurant.name)}</strong></p>` : ''}
           </div>
           ${summary ? renderReviewBadge(summary) : ''}
         </header>
 
-        ${renderSystemStateBlock()}
+        <div class="review-notice review-notice--info review-source-notice">
+          <strong>Lưu ý về nguồn đánh giá</strong>
+
+          <p>
+            Bản đồ án có sử dụng dữ liệu đánh giá mô phỏng
+            để kiểm thử. Nguồn của từng đánh giá chưa được
+            xác nhận trên giao diện.
+          </p>
+
+          <p>
+            Các tín hiệu và trích đoạn không phải bằng chứng
+            xác nhận trải nghiệm thực tế hay hành vi gian lận
+            của quán.
+          </p>
+        </div>
+
+${renderSystemStateBlock()}
 
         ${overview && viewState === 'default' ? `
           <div class="review-content" data-role="review-content" aria-live="polite">

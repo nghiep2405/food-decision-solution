@@ -40,19 +40,19 @@ function renderMenuResult(result) {
   return `
     <section class="admin-ocr-result" aria-labelledby="admin-ocr-result-title">
       <div class="admin-ocr-result__header">
-        <div><p class="admin-ocr-kicker">OCR COMPLETED</p><h2 id="admin-ocr-result-title">${menu.verificationStatus === 'verified' ? 'Menu đã xác minh — đang hoạt động' : 'Menu nháp — chưa xác minh'}</h2></div>
-        <span class="admin-ocr-status admin-ocr-status--success">${menu.verificationStatus === 'verified' ? 'Đã xác minh' : 'Chưa xác minh'}</span>
+        <div><p class="admin-ocr-kicker">KẾT QUẢ OCR</p><h2 id="admin-ocr-result-title">${menu.verificationStatus === 'verified' ? 'Thực đơn đã xác minh — đang hoạt động' : 'Thực đơn nháp — chưa xác minh'}</h2></div>
+        <span class="admin-ocr-status ${menu.verificationStatus === 'verified' ? 'admin-ocr-status--success' : 'admin-ocr-status--draft'}">${menu.verificationStatus === 'verified' ? 'Đã xác minh' : 'Chưa xác minh'}</span>
       </div>
       <dl class="admin-ocr-run-meta">
         <div><dt>Phương pháp</dt><dd>${escapeHtml(methodLabel(result.method))}</dd></div>
         <div><dt>Số món</dt><dd>${menu.items?.length ?? 0}</dd></div>
-        <div><dt>Độ tin cậy</dt><dd>${Number.isFinite(menu.confidence) ? `${Math.round(menu.confidence * 100)}%` : 'Chưa rõ'}</dd></div>
-        <div><dt>Nguồn menu</dt><dd>${escapeHtml(menu.sourceType ?? 'OCR')}</dd></div>
+        <div><dt>Mức tin cậy OCR</dt><dd>${Number.isFinite(menu.confidence) ? `${Math.round(menu.confidence * 100)}%` : 'Chưa rõ'}</dd></div>
+        <div><dt>Nguồn thực đơn</dt><dd>${escapeHtml(menu.sourceType ?? 'OCR')}</dd></div>
       </dl>
       <div class="admin-ocr-ids">
-        <p><span>OCR run</span><code>${escapeHtml(runId ?? 'Chưa rõ')}</code></p>
-        <p><span>Menu version</span><code>${escapeHtml(menuVersionId ?? 'Chưa rõ')}</code></p>
-        <p><span>Image asset</span><code>${escapeHtml(assetId ?? 'Chưa rõ')}</code></p>
+        <p><span>Mã lần OCR</span><code>${escapeHtml(runId ?? 'Chưa rõ')}</code></p>
+        <p><span>Mã phiên bản</span><code>${escapeHtml(menuVersionId ?? 'Chưa rõ')}</code></p>
+        <p><span>Mã ảnh</span><code>${escapeHtml(assetId ?? 'Chưa rõ')}</code></p>
       </div>
       ${Object.keys(groups).length ? Object.entries(groups).map(([category, items]) => `
         <section class="admin-ocr-menu-group">
@@ -109,7 +109,7 @@ export function createAdminOcrView(options = {}) {
 
   function filePanel() {
     if (!selectedFile) {
-      return `<div class="admin-ocr-dropzone__empty"><span aria-hidden="true">＋</span><strong>Chọn hoặc thả ảnh menu vào đây</strong><small>JPEG, PNG hoặc WebP · tối đa 10 MB</small></div>`;
+      return `<div class="admin-ocr-dropzone__empty"><span aria-hidden="true">＋</span><strong>Chọn hoặc kéo thả ảnh thực đơn</strong><small>JPEG, PNG hoặc WebP · tối đa 10 MB</small></div>`;
     }
     return `<div class="admin-ocr-preview">
       <img src="${escapeHtml(previewUrl)}" alt="Ảnh menu chuẩn bị chạy OCR" />
@@ -122,22 +122,22 @@ export function createAdminOcrView(options = {}) {
     root.innerHTML = `
       <section class="admin-ocr-page" aria-labelledby="admin-ocr-title">
         <header class="admin-ocr-hero">
-          <div><p class="admin-ocr-kicker">ADMIN DEMO · MENU OCR</p><h1 id="admin-ocr-title">Biến ảnh menu thành dữ liệu có cấu trúc</h1><p>Chọn quán từ cơ sở dữ liệu, tải ảnh menu và chạy một trong hai pipeline OCR. Kết quả được lưu thành bản nháp, không thay menu đang active.</p></div>
+          <div><p class="admin-ocr-kicker">QUẢN TRỊ · OCR THỰC ĐƠN</p><h1 id="admin-ocr-title">Số hóa thực đơn từ ảnh</h1><p>Chọn quán, tải ảnh thực đơn và chọn phương pháp nhận dạng. Kết quả được lưu thành bản nháp, chỉ kích hoạt sau khi xác minh.</p></div>
           <div class="admin-ocr-hero__mark" aria-hidden="true"><span>OCR</span><small>image → menu.json</small></div>
         </header>
         ${configPanel()}
         <div class="admin-ocr-workspace">
-          <form class="admin-ocr-form" data-role="ocr-form" novalidate>
-            <div class="admin-ocr-panel-heading"><div><p class="admin-ocr-kicker">INPUT</p><h2>Thiết lập lần chạy</h2></div><span>Không công khai cho người dùng cuối</span></div>
-            <label class="admin-ocr-field"><span>Quán nhận menu <small>Bắt buộc</small></span>
+          <form class="admin-ocr-form" data-role="ocr-form" aria-busy="${submitting || verifying}" novalidate>
+            <div class="admin-ocr-panel-heading"><div><p class="admin-ocr-kicker">THÔNG TIN ĐẦU VÀO</p><h2>Thiết lập nhận dạng</h2></div><span>Không công khai cho người dùng cuối</span></div>
+            <label class="admin-ocr-field"><span>Quán cần cập nhật thực đơn <small>Bắt buộc</small></span>
               <select name="restaurantId" required ${loading || bootstrapError ? 'disabled' : ''}>
                 <option value="">Chọn quán trong database</option>
                 ${restaurants.map((restaurant) => `<option value="${escapeHtml(restaurant.id)}" ${restaurant.id === selectedRestaurantId ? 'selected' : ''}>${escapeHtml(restaurant.name)}${restaurant.hasActiveMenu ? ' · đã có menu' : ' · chưa có menu'}</option>`).join('')}
               </select>
             </label>
             <fieldset class="admin-ocr-methods"><legend>Phương pháp OCR</legend>
-              <label><input type="radio" name="method" value="visual" ${selectedMethod === 'visual' ? 'checked' : ''} /><span><strong>Visual AI</strong><small>Gửi ảnh trực tiếp tới model có khả năng nhìn.</small></span></label>
-              <label><input type="radio" name="method" value="text_pipeline" ${selectedMethod === 'text_pipeline' ? 'checked' : ''} ${config && !config.textPipelineReady ? 'disabled' : ''} /><span><strong>Text Pipeline${config && !config.textPipelineReady ? ' · chưa sẵn sàng' : ''}</strong><small>Tesseract đọc chữ, AI chuẩn hóa thành JSON.</small></span></label>
+              <label><input type="radio" name="method" value="visual" ${selectedMethod === 'visual' ? 'checked' : ''} /><span><strong>Visual AI</strong><small>AI đọc trực tiếp nội dung trong ảnh.</small></span></label>
+              <label><input type="radio" name="method" value="text_pipeline" ${selectedMethod === 'text_pipeline' ? 'checked' : ''} ${config && !config.textPipelineReady ? 'disabled' : ''} /><span><strong>Text Pipeline${config && !config.textPipelineReady ? ' · chưa sẵn sàng' : ''}</strong><small>Tesseract đọc chữ, AI chuẩn hóa dữ liệu.</small></span></label>
             </fieldset>
             <label class="admin-ocr-dropzone ${selectedFile ? 'admin-ocr-dropzone--selected' : ''}" data-role="dropzone">
               <input type="file" name="image" accept="image/jpeg,image/png,image/webp" data-role="file-input" />
@@ -150,13 +150,20 @@ export function createAdminOcrView(options = {}) {
             </button>
           </form>
           <aside class="admin-ocr-guide">
-            <p class="admin-ocr-kicker">PIPELINE</p><h2>Điều gì sẽ xảy ra?</h2>
-            <ol><li><span>01</span><div><strong>Xác thực ảnh</strong><small>Backend kiểm tra quán, loại file và giới hạn 10 MB.</small></div></li><li><span>02</span><div><strong>Trích xuất</strong><small>Visual AI hoặc Tesseract + AI đọc món, biến thể và giá.</small></div></li><li><span>03</span><div><strong>Chuẩn hóa</strong><small>Giá trị không chắc chắn được giữ là null, không tự suy đoán.</small></div></li><li><span>04</span><div><strong>Lưu bản nháp</strong><small>Ảnh, OCR run và menu version được lưu; menu active không đổi.</small></div></li></ol>
-            <div class="admin-ocr-guide__note"><strong>Lưu ý demo</strong><p>Menu nháp chưa được kích hoạt. Kiểm tra và sửa thông tin rồi xác nhận để kích hoạt menu.</p></div>
+            <p class="admin-ocr-kicker">QUY TRÌNH XỬ LÝ</p><h2>Điều gì sẽ xảy ra?</h2>
+            <ol><li><span>01</span><div><strong>Xác thực ảnh</strong><small>Backend kiểm tra quán, loại file và giới hạn 10 MB.</small></div></li><li><span>02</span><div><strong>Trích xuất</strong><small>Visual AI hoặc Tesseract + AI đọc món, biến thể và giá.</small></div></li><li><span>03</span><div><strong>Chuẩn hóa</strong><small>Thông tin chưa chắc chắn được để trống, không tự suy đoán.</small></div></li><li><span>04</span><div><strong>Lưu bản nháp</strong><small>Lưu ảnh và bản nháp; thực đơn đang sử dụng không đổi.</small></div></li></ol>
+            <div class="admin-ocr-guide__note"><strong>Lưu ý demo</strong><p>Thực đơn nháp chưa được kích hoạt. Kiểm tra tên món, kích cỡ và giá trước khi xác nhận.</p></div>
           </aside>
         </div>
         ${result ? `<div class="admin-ocr-result-actions"><p>Quán: <strong>${escapeHtml(restaurants.find(r => r.id === (result.restaurantId ?? result.restaurant_id))?.name ?? result.restaurantId ?? result.restaurant_id)}</strong></p><button class="ui-button ui-button--outline" type="button" data-action="clear-result">Chạy ảnh khác</button></div>${renderMenuResult(result)}` : ''}
       </section>`;
+    if (submitting || verifying) {
+      root.querySelectorAll('[data-role="ocr-form"] input, [data-role="ocr-form"] select, [data-role="ocr-form"] button')
+        .forEach((control) => {
+          control.disabled = true;
+        });
+    }
+
     const cropImage = root.querySelector('[data-role="crop-image"]');
     if (cropImage) {
       cropImage.addEventListener('load', drawCrop, { once: true });
@@ -181,7 +188,7 @@ export function createAdminOcrView(options = {}) {
   }
 
   function handlePointerDown(event) {
-    if (!event.target.matches('[data-role="crop-image"]') || submitting || event.button !== 0 || !event.target.naturalWidth) return;
+    if (!event.target.matches('[data-role="crop-image"]') || submitting || verifying || event.button !== 0 || !event.target.naturalWidth) return;
     event.preventDefault();
     dragStart = { ...imagePoint(event, event.target), pointerId: event.pointerId };
     event.target.setPointerCapture(event.pointerId);
@@ -254,24 +261,42 @@ export function createAdminOcrView(options = {}) {
       const form = event.target;
       const errorBox = form.querySelector('[data-role="verify-error"]');
       const fields = form.querySelector('[data-role="verify-fields"]');
+      const lockedControls = [];
       try {
         const payload = verificationPayload(result.menu, new FormData(form));
         verifying = true;
         fields.disabled = true;
+
+        root.querySelectorAll('[data-role="ocr-form"] input, [data-role="ocr-form"] select, [data-role="ocr-form"] button')
+          .forEach((control) => {
+            if (!control.disabled) {
+              lockedControls.push(control);
+              control.disabled = true;
+            }
+          });
         errorBox.textContent = 'Đang xác nhận…';
         const confirmed = await verifyMenuDraft(result.menu.menuVersionId, payload);
         result = { ...result, ...confirmed, menu_version_id: confirmed.menu.menuVersionId };
+        verifying = false;
         render();
       } catch (error) {
         errorBox.textContent = error.message;
       } finally {
         verifying = false;
         fields.disabled = false;
+
+        lockedControls.forEach((control) => {
+          if (control.isConnected) {
+            control.disabled = false;
+          }
+        });
       }
       return;
     }
-    if (verifying || !event.target.matches('[data-role="ocr-form"]')) return;
+    if (!event.target.matches('[data-role="ocr-form"]')) return;
     event.preventDefault();
+
+    if (submitting || verifying || loading || bootstrapError) return;
     const data = new FormData(event.target);
     selectedRestaurantId = String(data.get('restaurantId') ?? selectedRestaurantId);
     selectedMethod = String(data.get('method') ?? selectedMethod);
@@ -295,6 +320,7 @@ export function createAdminOcrView(options = {}) {
   }
 
   function handleChange(event) {
+    if (submitting || verifying) return;
     if (event.target.matches('[data-role="file-input"]')) setFile(event.target.files?.[0] ?? null);
     if (event.target.matches('[name="restaurantId"]')) selectedRestaurantId = event.target.value;
     if (event.target.matches('[name="method"]')) selectedMethod = event.target.value;

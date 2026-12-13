@@ -5,3 +5,112 @@
 .menu-item > *, .menu-item-controls { min-width: 0; overflow-wrap: anywhere; }
 .menu-quantity { flex-wrap: wrap; }
 @media (max-width: 560px) { .menu-page { padding-inline: 0; } .menu-item { grid-template-columns: minmax(0, 1fr); } .menu-item-controls { max-width: 100%; } }
+
+/* FINAL UI/UX - Restaurant Detail and Menu Layout */
+
+.menu-page {
+  width: 100%;
+  min-width: 0;
+  padding: clamp(1rem, 2vw, 2rem) 0;
+}
+
+.menu-header {
+  margin-bottom: 1.5rem;
+}
+
+.menu-header h1 {
+  font-size: clamp(1.85rem, 3vw, 2.75rem);
+  line-height: 1.2;
+}
+
+.menu-layout {
+  grid-template-columns:
+    minmax(0, 1fr)
+    minmax(260px, 340px);
+  gap: clamp(1rem, 2vw, 1.5rem);
+  align-items: start;
+}
+
+.menu-main {
+  min-width: 0;
+  gap: 1.25rem;
+}
+
+.menu-panel {
+  padding: clamp(1rem, 2vw, 1.5rem);
+}
+
+.menu-item {
+  grid-template-columns:
+    minmax(0, 1fr)
+    minmax(0, 180px);
+  align-items: start;
+  gap: 1rem;
+  padding-block: 1.25rem;
+}
+
+.menu-item h4 {
+  font-size: 1rem;
+  line-height: 1.5;
+  overflow-wrap: break-word;
+}
+
+.menu-item-controls {
+  width: 100%;
+  min-width: 0;
+}
+
+.menu-item-controls select {
+  width: 100%;
+  min-width: 0;
+}
+
+.menu-item p {
+  line-height: 1.55;
+}
+
+.menu-summary {
+  min-width: 0;
+}
+
+@media (max-width: 1100px) {
+  .menu-layout {
+    grid-template-columns:
+      minmax(0, 1fr)
+      minmax(240px, 280px);
+  }
+
+  .menu-item {
+    grid-template-columns:
+      minmax(0, 1fr)
+      minmax(0, 150px);
+  }
+}
+
+@media (max-width: 850px) {
+  .menu-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .menu-summary {
+    position: static;
+  }
+}
+
+@media (max-width: 560px) {
+  .menu-page {
+    padding-inline: 0;
+  }
+
+  .menu-item {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .menu-item-controls {
+    max-width: 100%;
+  }
+
+  .menu-panel {
+    padding: 1rem;
+  }
+}

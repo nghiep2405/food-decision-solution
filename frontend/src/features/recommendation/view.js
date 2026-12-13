@@ -269,7 +269,7 @@ export function createRecommendationView({
       <section class="recommendation-section" aria-labelledby="recommendation-page-title">
         <header class="recommendation-hero">
           <div>
-            <p class="recommendation-hero__kicker">Gợi ý cá nhân hóa · Conversational Request</p>
+            <p class="recommendation-hero__kicker">Gợi ý cá nhân hóa</p>
             <h1 class="recommendation-hero__title" id="recommendation-page-title">Mô tả bữa ăn bạn đang tìm</h1>
             <p class="recommendation-hero__lead">
               Nhập bằng một câu tiếng Việt tự nhiên hoặc chọn gợi ý mẫu. Bạn luôn xem và chỉnh lại các tiêu chí được trích xuất trước khi hệ thống xếp hạng quán.
@@ -282,7 +282,7 @@ export function createRecommendationView({
             <section class="recommendation-block" aria-labelledby="rec-step-nl">
               <div class="recommendation-block__header">
                 <h2 class="recommendation-block__title" id="rec-step-nl">1. Nhập nhanh nhu cầu của bạn</h2>
-                <span class="recommendation-block__indicator recommendation-block__indicator--required">Bước 1 · Trích xuất có kiểm chứng</span>
+                <span class="recommendation-block__indicator recommendation-block__indicator--required">Kiểm tra tiêu chí</span>
               </div>
               <p class="recommendation-block__hint" id="rec-nl-hint">
                 Ví dụ: “Tối nay đi nhóm 4 người quanh Quận 1, thích món Việt đậm đà tầm 120k/người”.
@@ -336,7 +336,7 @@ export function createRecommendationView({
 
             <section class="recommendation-block" aria-labelledby="rec-step-preferences">
               <div class="recommendation-block__header">
-                <h2 class="recommendation-block__title" id="rec-step-preferences">2. Xác nhận sở thích hoặc chế độ Cold-start</h2>
+                <h2 class="recommendation-block__title" id="rec-step-preferences">2. Xác nhận sở thích ăn uống</h2>
                 <span class="recommendation-block__indicator">Chỉnh trực tiếp nếu cần</span>
               </div>
 
@@ -348,15 +348,15 @@ export function createRecommendationView({
                   ${state.confirmedColdStart ? 'checked' : ''}
                 />
                 <span>
-                  <strong>Tôi chưa có ưu tiên cụ thể — Chạy gợi ý người dùng mới (Cold-start)</strong>
-                  <small>Hợp lệ ngay cả khi không chọn nhóm món hay khẩu vị; hệ thống không tự bịa sở thích.</small>
+                  <strong>Tôi chưa có sở thích cụ thể</strong>
+                  <small>Nhận gợi ý mà không cần chọn nhóm món hoặc khẩu vị.</small>
                 </span>
               </label>
 
               <label class="recommendation-field recommendation-field--wide recommendation-soft-query">
                 <span class="recommendation-field__label">
-                  <span>Từ khóa món gợi ý mềm (tùy chọn)</span>
-                  <small>Soft intent — không lọc cứng như Tìm theo món</small>
+                  <span>Món bạn đang nghĩ đến</span>
+                  <small>Tùy chọn, không giới hạn kết quả vào một món</small>
                 </span>
                 <input
                   type="search"
@@ -483,7 +483,7 @@ export function createRecommendationView({
 
                   <label class="recommendation-field recommendation-field--wide">
                     <span class="recommendation-field__label">
-                      <span>Bán kính tối đa (Hard filter)</span>
+                      <span>Bán kính tìm kiếm</span>
                       <output data-role="radius-output">${state.radiusKm} km</output>
                     </span>
                     <input
@@ -519,7 +519,7 @@ export function createRecommendationView({
                       max="10000000"
                       step="10000"
                       value="${state.budgetAmount ?? ''}"
-                      placeholder="Để trống nếu không giới hạn"
+                      placeholder="Không giới hạn"
                       data-role="field-budget"
                       aria-describedby="${fieldErrors.budgetAmount ? 'rec-error-budget' : ''}"
                     />
@@ -565,11 +565,11 @@ export function createRecommendationView({
 
                   <label class="recommendation-field">
                     <span class="recommendation-field__label">
-                      <span>Ngưỡng Rating tối thiểu</span>
+                      <span>Điểm đánh giá tối thiểu</span>
                       <small>Khi có dữ liệu</small>
                     </span>
                     <select name="ratingFilter" data-role="field-rating">
-                      <option value="none" ${state.ratingFilter === null ? 'selected' : ''}>Không lọc cứng rating</option>
+                      <option value="none" ${state.ratingFilter === null ? 'selected' : ''}>Không giới hạn</option>
                       <option value="4.0" ${state.ratingFilter === 4.0 ? 'selected' : ''}>Từ 4.0 ★ trở lên</option>
                       <option value="4.5" ${state.ratingFilter === 4.5 ? 'selected' : ''}>Từ 4.5 ★ trở lên</option>
                     </select>
@@ -592,7 +592,7 @@ export function createRecommendationView({
 
             <section class="recommendation-block" aria-labelledby="rec-step-consent">
               <div class="recommendation-block__header">
-                <h2 class="recommendation-block__title" id="rec-step-consent">3. Quyền dữ liệu riêng tư (BR-01)</h2>
+                <h2 class="recommendation-block__title" id="rec-step-consent">3. Quyền riêng tư</h2>
                 <span class="recommendation-block__indicator">Xác nhận thủ công</span>
               </div>
 
@@ -620,7 +620,7 @@ export function createRecommendationView({
                   />
                   <span>
                     <strong>Cho phép kết hợp lịch sử món từng ăn (Tùy chọn)</strong>
-                    <small>Chỉ gửi historyItems khi bạn bật tùy chọn này.</small>
+                    <small>Lịch sử chỉ được sử dụng khi bạn cho phép.</small>
                   </span>
                 </label>
               </div>
@@ -652,7 +652,7 @@ export function createRecommendationView({
                 data-role="submit-btn"
                 ${isSubmitting ? 'disabled' : ''}
               >
-                <span>${isSubmitting ? 'Đang tổng hợp tín hiệu gợi ý...' : 'Xác nhận & Nhận danh sách quán xếp hạng →'}</span>
+                <span>${isSubmitting ? 'Đang tổng hợp tín hiệu gợi ý...' : 'Xác nhận và tìm quán phù hợp →'}</span>
               </button>
               <button
                 type="button"
@@ -665,10 +665,10 @@ export function createRecommendationView({
           </form>
 
           <aside class="recommendation-summary-panel" aria-labelledby="rec-summary-heading">
-            <p class="recommendation-hero__kicker">Xác nhận SearchContext</p>
+            <p class="recommendation-hero__kicker">Nhu cầu của bạn</p>
             <h2 class="recommendation-block__title" id="rec-summary-heading">Bản tóm tắt trước khi gửi</h2>
             <p class="recommendation-block__hint">
-              Cả ô hội thoại và bộ chọn đều sinh ra cùng một cấu trúc <code>SearchContext</code> gửi tới pipeline xếp hạng chung.
+              Kiểm tra lại nhu cầu của bạn trước khi tìm các quán ăn phù hợp.
             </p>
 
             <ul class="recommendation-summary-list" aria-live="polite">
@@ -681,7 +681,7 @@ export function createRecommendationView({
                 <strong>${state.confirmedColdStart ? 'Cold-start (Đã xác nhận)' : `${state.cuisines.length} nhóm món · ${state.flavors.length} khẩu vị`}</strong>
               </li>
               <li>
-                <span>Từ khóa mềm</span>
+                <span>Món ưu tiên</span>
                 <strong>${state.query ? escapeHtml(state.query) : 'Không có'}</strong>
               </li>
               <li>
@@ -697,7 +697,7 @@ export function createRecommendationView({
                 <strong>${escapeHtml(budgetText)}</strong>
               </li>
               <li>
-                <span>Lọc cứng Rating</span>
+                <span>Điểm đánh giá tối thiểu</span>
                 <strong>${state.ratingFilter ? `≥ ${state.ratingFilter} ★` : 'Không áp dụng'}</strong>
               </li>
             </ul>

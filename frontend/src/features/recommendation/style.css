@@ -747,3 +747,163 @@
 .recommendation-summary-list strong { overflow-wrap: anywhere; }
 .recommendation-field__label { flex-wrap: wrap; }
 @media (max-width: 560px) { .recommendation-section { width: 100%; } .recommendation-hero { padding: var(--space-4); } .recommendation-workspace, .recommendation-cuisine-grid { grid-template-columns: minmax(0, 1fr); } }
+
+
+/* FINAL UI/UX - Recommendation Layout */
+
+.recommendation-section {
+  width: 100%;
+  max-width: none;
+  min-width: 0;
+  padding-block: 1.25rem 2rem;
+}
+
+.recommendation-hero {
+  grid-template-columns: minmax(0, 1fr);
+  padding: clamp(1rem, 2vw, 1.5rem);
+}
+
+.recommendation-hero__title {
+  font-size: clamp(1.85rem, 3vw, 2.75rem);
+  line-height: 1.2;
+}
+
+.recommendation-workspace {
+  grid-template-columns:
+    minmax(0, 1fr)
+    minmax(300px, 380px);
+  gap: clamp(1rem, 2vw, 1.5rem);
+}
+
+.recommendation-form-panel,
+.recommendation-summary-panel {
+  min-width: 0;
+  padding: clamp(1rem, 2vw, 1.5rem);
+}
+
+.recommendation-block__title {
+  font-size: 1.2rem;
+  line-height: 1.4;
+}
+
+.recommendation-cuisine-grid {
+  min-width: 0;
+  grid-template-columns:
+    repeat(auto-fill, minmax(min(180px, 100%), 1fr));
+}
+
+.recommendation-cuisine-card {
+  min-width: 0;
+  padding: 0.85rem;
+}
+
+.recommendation-cuisine-card input {
+  flex-shrink: 0;
+}
+
+.recommendation-cuisine-card__body {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.recommendation-cuisine-card__body small {
+  font-size: 0.8rem;
+  line-height: 1.5;
+}
+
+.recommendation-suggestion-chip {
+  min-height: 44px;
+}
+
+.recommendation-fields-grid {
+  gap: 1rem;
+}
+
+.recommendation-field {
+  min-width: 0;
+  align-content: start;
+}
+
+.recommendation-fields-grid
+> .recommendation-field:not(.recommendation-field--wide)
+> .recommendation-field__label {
+  min-height: 2.8em;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 0.15rem;
+}
+
+.recommendation-field input[type="number"],
+.recommendation-field select {
+  box-sizing: border-box;
+  height: 44px;
+  min-height: 44px;
+  min-width: 0;
+}
+
+.recommendation-field input[type="search"],
+.recommendation-field input[name="historyText"] {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 44px;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--color-line-strong);
+  border-radius: var(--radius-control);
+  background: var(--color-canvas);
+  color: var(--color-ink);
+}
+
+.recommendation-summary-list li > * {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.recommendation-consent-row input {
+  flex-shrink: 0;
+}
+
+.recommendation-notice > div {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.recommendation-btn {
+  max-width: 100%;
+  white-space: normal;
+}
+
+@media (max-width: 1100px) {
+  .recommendation-workspace {
+    grid-template-columns:
+      minmax(0, 1fr)
+      minmax(280px, 320px);
+  }
+}
+
+@media (max-width: 850px) {
+  .recommendation-workspace {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .recommendation-summary-panel {
+    position: static;
+  }
+}
+
+@media (max-width: 560px) {
+  .recommendation-fields-grid,
+  .recommendation-cuisine-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .recommendation-form-panel,
+  .recommendation-summary-panel {
+    padding: 1rem;
+  }
+
+  .recommendation-fields-grid
+  > .recommendation-field:not(.recommendation-field--wide)
+  > .recommendation-field__label {
+    min-height: 0;
+  }
+}

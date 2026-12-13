@@ -67,3 +67,62 @@
   .ui-page-hero h1 { font-size: 2.15rem; }
   .ui-selection-bar__actions .ui-button { padding-inline: var(--space-2); }
 }
+
+
+/* FINAL UI/UX - Responsive App Shell */
+
+.ui-site-header__inner,
+.ui-main {
+  width: min(
+    var(--layout-max-width),
+    calc(100% - var(--layout-gutter) - var(--layout-gutter))
+  );
+}
+
+
+.ui-page-hero {
+  grid-template-columns: minmax(0, 1fr) minmax(10rem, 16rem);
+  gap: var(--layout-gap);
+  padding: clamp(1.5rem, 3vw, 3rem) 0;
+}
+
+.ui-page-hero h1 {
+  max-width: 24ch;
+  font-size: var(--font-size-heading);
+  font-weight: 700;
+  line-height: 1.18;
+  letter-spacing: -0.035em;
+  overflow-wrap: break-word;
+  text-wrap: balance;
+}
+
+.ui-page-hero__lead {
+  font-size: 1rem;
+  line-height: 1.7;
+}
+
+.ui-button {
+  font-weight: 650;
+}
+
+.ui-toast {
+  font-size: 0.875rem;
+}
+
+@media (max-width: 700px) {
+  .ui-page-hero {
+    grid-template-columns: minmax(0, 1fr);
+    padding-block: 1.75rem;
+  }
+
+  .ui-page-hero h1 {
+    max-width: 100%;
+    font-size: clamp(1.8rem, 6vw, 2.5rem);
+  }
+}
+
+@media (max-width: 360px) {
+  .ui-page-hero h1 {
+    font-size: 1.8rem;
+  }
+}
