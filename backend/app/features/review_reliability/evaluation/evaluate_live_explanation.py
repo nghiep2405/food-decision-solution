@@ -248,12 +248,14 @@ def sanitize_secrets(payload: Any) -> Any:
     """Ẩn toàn bộ API key / token trước khi ghi ra file artifact."""
     serialized = json.dumps(payload, ensure_ascii=False)
     secret_env_names = (
+        "AI_API_KEY",
         "FACULTY_AI_API_KEY",
         "FACULTY_API_KEY",
         "OPENAI_API_KEY",
         "GEMINI_API_KEY",
         "API_KEY",
         "AUTH_TOKEN",
+        "LLM_API_KEY",
     )
     for key_name in secret_env_names:
         secret_val = os.getenv(key_name)

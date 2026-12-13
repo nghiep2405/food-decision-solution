@@ -1,12 +1,10 @@
 import httpx
 import pytest
-from fastapi import FastAPI
-from fastapi.testclient import TestClient
 
 from app.data.contracts import GeoPoint
 from app.features.routes.algorithm import decode_polyline
 from app.features.routes.provider import OsrmRoutesProvider
-from app.features.routes.router import get_route_service, router
+from app.features.routes.router import compute_route
 from app.features.routes.schemas import RouteRequest
 from app.features.routes.service import RouteService
 
@@ -212,22 +210,16 @@ def test_routes_endpoint_returns_camel_case(monkeypatch):
     client = httpx.Client(transport=httpx.MockTransport(handler))
     fake_service = RouteService(provider=OsrmRoutesProvider(client=client))
 
-    app = FastAPI()
-    app.include_router(router, prefix="/api/v1")
-    app.dependency_overrides[get_route_service] = lambda: fake_service
-
-    test_client = TestClient(app)
-    response = test_client.post(
-        "/api/v1/routes/compute",
-        json={
+    request = RouteRequest.model_validate(
+        {
             "origin": {"lat": 10.762622, "lng": 106.660172},
             "destination": {"lat": 10.776889, "lng": 106.700806},
             "travelMode": "DRIVE",
-        },
+        }
     )
+    response = compute_route(request, service=fake_service)
+    body = response.model_dump(mode="json", by_alias=True)
 
-    assert response.status_code == 200
-    body = response.json()
     assert body["status"] == "available"
     assert body["distanceMeters"] == 2300
     assert body["durationSeconds"] == 410

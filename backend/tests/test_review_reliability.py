@@ -1,3 +1,4 @@
+import json
 import os
 import sqlite3
 from contextlib import contextmanager
@@ -593,6 +594,60 @@ def test_agent_provider_falls_back_when_colab_url_missing():
     mock_client.assert_not_called()
     assert len(reasons) == 1
     assert "r1 và r2" in reasons[0]
+
+
+def test_agent_provider_calls_faculty_chat_completions_contract():
+    """Faculty AI dùng OpenAI-compatible endpoint thay vì payload Colab cũ."""
+    captured: dict = {}
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        captured["url"] = str(request.url)
+        captured["authorization"] = request.headers.get("authorization")
+        captured["body"] = json.loads(request.content.decode("utf-8"))
+        return httpx.Response(
+            200,
+            json={
+                "choices": [
+                    {
+                        "message": {
+                            "content": json.dumps(
+                                {
+                                    "reasons": [
+                                        "Hai nội dung đánh giá có mức tương đồng cao."
+                                    ]
+                                },
+                                ensure_ascii=False,
+                            )
+                        }
+                    }
+                ]
+            },
+        )
+
+    signals = [
+        {
+            "method": "textSimilarity",
+            "detail": "Hai nội dung đánh giá có mức tương đồng cao.",
+        }
+    ]
+    with httpx.Client(transport=httpx.MockTransport(handler)) as client:
+        with patch.dict(os.environ, {"USE_FAKE_AGENT": "false"}, clear=True):
+            provider = ReviewAgentProvider(
+                api_base_url="https\\://api-fit.hcmus.edu.vn/v1",
+                api_key="test-secret",
+                model_name="Qwen-27B",
+                http_client=client,
+            )
+            reasons = provider.summarize_signals(signals)
+
+    assert reasons == ["Hai nội dung đánh giá có mức tương đồng cao."]
+    assert captured["url"] == "https://api-fit.hcmus.edu.vn/v1/chat/completions"
+    assert captured["authorization"] == "Bearer test-secret"
+    assert captured["body"]["model"] == "Qwen-27B"
+    assert captured["body"]["response_format"] == {"type": "json_object"}
+    assert provider.last_provider == "faculty_ai"
+    assert provider.last_used_fallback is False
+    assert provider.last_error is None
 
 
 def test_agent_provider_accepts_dict_output_from_colab():
