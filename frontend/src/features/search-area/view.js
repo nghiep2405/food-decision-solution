@@ -1,4 +1,3 @@
-
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 import { APP_CONFIG } from '../../core/config.js';
@@ -55,12 +54,18 @@ function formTemplate(hasParser, hasSwitchMode) {
 export function mountSearchArea(formContainer, mapContainer, options = {}) {
   formContainer.innerHTML = formTemplate(Boolean(options.onParseRequest), Boolean(options.onSwitchMode));
   mapContainer.innerHTML = `<div class="search-area-map-heading"><div><p class="search-area-kicker">02 / Khám phá quanh bạn</p><h2 id="search-area-map-title">Chọn một điểm trên bản đồ</h2></div><span class="search-area-map-label">OpenStreetMap</span></div>
-    <p class="search-area-hint">Bấm vào bản đồ để đặt tâm. Nhập tên món ở cột bên trái rồi bấm “Tìm quán có món này”.</p>
+    <p class="search-area-hint" data-role="map-hint">Bấm vào bản đồ để đặt tâm. Bạn cũng có thể chọn điểm xuất phát riêng để vẽ đường đi.</p>
     <div class="search-area-map" data-role="map" role="region" aria-labelledby="search-area-map-title"></div>
     <p class="search-area-notice" data-role="tile-status" role="status">Đang tải bản đồ…</p>
+    <p class="search-area-notice" data-role="route-status" role="status" hidden></p>
     <p class="search-area-notice search-area-notice--warning" data-role="draft-status" role="status" hidden></p>
-    <div class="search-area-map-actions"><button class="search-area-primary" type="button" data-action="search-viewport" hidden>Tìm trong vùng này</button><button class="search-area-outline" type="button" data-action="retry-map" hidden>Thử tải bản đồ lại</button></div>
-    <p class="search-area-legend"><span>◎ Vị trí của bạn</span><span>Cam: vùng đang chọn</span><span>Xanh: vùng đã tìm</span><span>Số: quán trong danh sách</span></p>`;
+    <div class="search-area-map-actions">
+      <button class="search-area-primary" type="button" data-action="search-viewport" hidden>Tìm trong vùng này</button>
+      <button class="search-area-outline" type="button" data-action="pick-route-origin">Chọn điểm xuất phát</button>
+      <button class="search-area-outline" type="button" data-action="clear-route" hidden>Xóa đường đi</button>
+      <button class="search-area-outline" type="button" data-action="retry-map" hidden>Thử tải bản đồ lại</button>
+    </div>
+    <p class="search-area-legend"><span>◎ Vị trí / Xuất phát</span><span>Cam: vùng đang chọn</span><span>Xanh: vùng đã tìm</span><span>Số: quán trong danh sách</span></p>`;
 
   const form = formContainer.querySelector('form');
   const field = (name) => form.elements.namedItem(name);
@@ -68,11 +73,16 @@ export function mountSearchArea(formContainer, mapContainer, options = {}) {
   const error = formContainer.querySelector('#search-area-error');
   const gpsButton = formContainer.querySelector('[data-action="locate"]');
   const viewportButton = mapContainer.querySelector('[data-action="search-viewport"]');
+  const pickOriginButton = mapContainer.querySelector('[data-action="pick-route-origin"]');
+  const clearRouteButton = mapContainer.querySelector('[data-action="clear-route"]');
   const retryMapButton = mapContainer.querySelector('[data-action="retry-map"]');
   const colors = getComputedStyle(formContainer);
   const token = (name) => colors.getPropertyValue(`--color-${name}`).trim();
+
   let center = { ...DEFAULT_CENTER };
   let userLocation = null;
+  let customOrigin = null;
+  let pickingOrigin = false;
   let gpsGeneration = 0;
   let programmaticMove = false;
   let userViewportChange = false;
@@ -85,11 +95,29 @@ export function mountSearchArea(formContainer, mapContainer, options = {}) {
   let fallbackAttribution = null;
   let lastParsedResponse = null;
   let markers = new Map();
-  const map = L.map(find('map'), { scrollWheelZoom: false, zoomAnimation: false, fadeAnimation: false, markerZoomAnimation: false, minZoom: 2, maxZoom: 19, maxBounds: [[-85, -Infinity], [85, Infinity]], maxBoundsViscosity: 1 }).setView([center.lat, center.lng], 13);
+
+  const map = L.map(find('map'), {
+    scrollWheelZoom: false,
+    zoomAnimation: false,
+    fadeAnimation: false,
+    markerZoomAnimation: false,
+    minZoom: 2,
+    maxZoom: 19,
+    maxBounds: [[-85, -Infinity], [85, Infinity]],
+    maxBoundsViscosity: 1,
+  }).setView([center.lat, center.lng], 13);
+
   const tiles = L.tileLayer(APP_CONFIG.mapTileUrl, {
-    attribution: APP_CONFIG.mapAttribution, maxZoom: 19, keepBuffer: 0,
+    attribution: APP_CONFIG.mapAttribution,
+    maxZoom: 19,
+    keepBuffer: 0,
   });
-  tiles.on('loading', () => { if (fallbackAttempted) return; tileFailures = 0; find('tile-status').textContent = 'Đang tải bản đồ…'; find('tile-status').hidden = false; });
+  tiles.on('loading', () => {
+    if (fallbackAttempted) return;
+    tileFailures = 0;
+    find('tile-status').textContent = 'Đang tải bản đồ…';
+    find('tile-status').hidden = false;
+  });
   tiles.on('tileerror', () => {
     if (fallbackAttempted) return;
     tileFailures += 1;
@@ -98,14 +126,112 @@ export function mountSearchArea(formContainer, mapContainer, options = {}) {
     retryMapButton.hidden = false;
     if (!fallbackAttempted) enableFallback();
   });
-  tiles.on('load', () => { if (!tileFailures && !fallbackAttempted) { find('tile-status').hidden = true; retryMapButton.hidden = true; } });
+  tiles.on('load', () => {
+    if (!tileFailures && !fallbackAttempted) {
+      find('tile-status').hidden = true;
+      retryMapButton.hidden = true;
+    }
+  });
   tiles.addTo(map);
   L.control.scale({ imperial: false }).addTo(map);
+
   const draftLayer = L.layerGroup().addTo(map);
   const appliedLayer = L.layerGroup().addTo(map);
   const userLayer = L.layerGroup().addTo(map);
   const restaurantLayer = L.layerGroup().addTo(map);
   const routeLayer = L.layerGroup().addTo(map);
+
+  function renderOriginMarker(point, label = 'Điểm xuất phát', accuracyMeters = null) {
+    userLayer.clearLayers();
+    if (!isValidPoint(point)) return;
+    if (Number.isFinite(accuracyMeters) && accuracyMeters > 0) {
+      L.circle([point.lat, point.lng], {
+        radius: accuracyMeters,
+        color: token('info'),
+        fillOpacity: 0.1,
+        interactive: false,
+      }).addTo(userLayer);
+    }
+    L.marker([point.lat, point.lng], {
+      icon: L.divIcon({
+        className: 'search-area-user-pin',
+        html: '◎',
+        iconSize: [30, 30],
+        iconAnchor: [15, 15],
+      }),
+      title: label,
+      alt: label,
+    }).bindTooltip(label).addTo(userLayer);
+  }
+
+  function getActiveRouteOrigin() {
+    if (isValidPoint(customOrigin)) return { lat: customOrigin.lat, lng: customOrigin.lng };
+    if (isValidPoint(userLocation)) return { lat: userLocation.lat, lng: userLocation.lng };
+    return { lat: center.lat, lng: center.lng };
+  }
+
+  function clearRoute() {
+    routeLayer.clearLayers();
+    clearRouteButton.hidden = true;
+    const status = find('route-status');
+    if (status) {
+      status.hidden = true;
+      status.textContent = '';
+    }
+  }
+
+  function drawRoute(geometry, summaryText = '') {
+    routeLayer.clearLayers();
+    const validPoints = Array.isArray(geometry)
+      ? geometry
+          .filter(
+            (pt) => Array.isArray(pt)
+              && pt.length >= 2
+              && isValidPoint({ lat: Number(pt[0]), lng: Number(pt[1]) }),
+          )
+          .map(([lat, lng]) => [Number(lat), Number(lng)])
+      : [];
+
+    if (validPoints.length < 2) {
+      clearRouteButton.hidden = true;
+      return false;
+    }
+
+    const polyline = L.polyline(validPoints, {
+      color: token('info') || '#0f766e',
+      weight: 5,
+      opacity: 0.85,
+    }).addTo(routeLayer);
+
+    clearRouteButton.hidden = false;
+
+    if (summaryText) {
+      const status = find('route-status');
+      status.hidden = false;
+      status.className = 'search-area-notice';
+      status.textContent = summaryText;
+    }
+
+    moveMap(() => {
+      map.fitBounds(polyline.getBounds(), {
+        padding: [40, 40],
+        maxZoom: 16,
+        animate: false,
+      });
+    });
+
+    return true;
+  }
+
+  function showRouteFallbackText(text) {
+    routeLayer.clearLayers();
+    clearRouteButton.hidden = true;
+    const status = find('route-status');
+    if (!status) return;
+    status.hidden = false;
+    status.className = 'search-area-notice search-area-notice--warning';
+    status.textContent = text;
+  }
 
   async function enableFallback() {
     fallbackAttempted = true;
@@ -139,7 +265,9 @@ export function mountSearchArea(formContainer, mapContainer, options = {}) {
     } catch {
       find('tile-status').textContent = 'Không tải được bản đồ dự phòng. Hãy kiểm tra kết nối hoặc tiếp tục bằng tọa độ và danh sách quán.';
       retryMapButton.hidden = false;
-    } finally { retryMapButton.disabled = false; }
+    } finally {
+      retryMapButton.disabled = false;
+    }
   }
 
   function moveMap(callback) {
@@ -184,7 +312,7 @@ export function mountSearchArea(formContainer, mapContainer, options = {}) {
       area: field('area').value,
       searchCenter: { ...center },
       location: userLocation ? { ...userLocation, source: 'gps' } : null,
-      routeOrigin: userLocation ? { lat: userLocation.lat, lng: userLocation.lng } : null,
+      routeOrigin: getActiveRouteOrigin(),
       searchArea: {
         mode: field('mode').value,
         radiusKm: Number(field('radiusKm').value),
@@ -275,6 +403,7 @@ export function mountSearchArea(formContainer, mapContainer, options = {}) {
     error.hidden = !message;
     error.textContent = message || '';
     if (message) return;
+    clearRoute();
     find('draft-status').hidden = true;
     viewportButton.hidden = true;
     drawArea(appliedLayer, context, true);
@@ -341,13 +470,9 @@ export function mountSearchArea(formContainer, mapContainer, options = {}) {
       if (destroyed || generation !== gpsGeneration) return;
       const point = { lat: location.lat, lng: location.lng };
       userLocation = location;
+      customOrigin = null;
       stopPendingGps();
-      userLayer.clearLayers();
-      L.circle([point.lat, point.lng], { radius: location.accuracyMeters, color: token('info'), fillOpacity: 0.1, interactive: false }).addTo(userLayer);
-      L.marker([point.lat, point.lng], {
-        icon: L.divIcon({ className: 'search-area-user-pin', html: '◎', iconSize: [30, 30], iconAnchor: [15, 15] }),
-        title: 'Vị trí của bạn', alt: 'Vị trí của bạn',
-      }).bindTooltip('Vị trí của bạn').addTo(userLayer);
+      renderOriginMarker(point, 'Vị trí của bạn', location.accuracyMeters);
       field('mode').value = 'circle';
       setCenter(point, { cancelGps: false });
       status.textContent = `Đã lấy vị trí (${point.lat.toFixed(5)}, ${point.lng.toFixed(5)}), sai số khoảng ${Math.round(location.accuracyMeters)} m. Bấm tìm để áp dụng.`;
@@ -359,8 +484,13 @@ export function mountSearchArea(formContainer, mapContainer, options = {}) {
   }
 
   function markerIcon(index, selected, pending) {
-    return L.divIcon({ className: `search-area-pin${selected ? ' search-area-pin--selected' : ''}${pending ? ' search-area-pin--pending' : ''}`,
-      html: `<span>${index + 1}</span>`, iconSize: [44, 44], iconAnchor: [22, 44], popupAnchor: [0, -42] });
+    return L.divIcon({
+      className: `search-area-pin${selected ? ' search-area-pin--selected' : ''}${pending ? ' search-area-pin--pending' : ''}`,
+      html: `<span>${index + 1}</span>`,
+      iconSize: [44, 44],
+      iconAnchor: [22, 44],
+      popupAnchor: [0, -42],
+    });
   }
 
   function popupContent(restaurant) {
@@ -402,7 +532,8 @@ export function mountSearchArea(formContainer, mapContainer, options = {}) {
       if (!isValidPoint(restaurant.location)) return;
       const marker = L.marker([restaurant.location.lat, restaurant.location.lng], {
         icon: markerIcon(index, restaurant.id === selectedId, restaurant.pendingReasons.length > 0),
-        title: `${index + 1}. ${restaurant.name}`, alt: restaurant.name,
+        title: `${index + 1}. ${restaurant.name}`,
+        alt: restaurant.name,
       }).bindPopup(popupContent(restaurant), { autoPan: false }).addTo(restaurantLayer);
       marker.on('click', () => options.onSelectRestaurant?.(restaurant));
       marker.on('keypress', ({ originalEvent }) => {
@@ -416,6 +547,9 @@ export function mountSearchArea(formContainer, mapContainer, options = {}) {
   }
 
   function selectRestaurant(id, { pan = true } = {}) {
+    if (selectedId !== id) {
+      clearRoute();
+    }
     selectedId = id;
     for (const [markerId, entry] of markers) {
       entry.marker.setIcon(markerIcon(entry.index, markerId === id, entry.restaurant.pendingReasons.length > 0));
@@ -448,8 +582,12 @@ export function mountSearchArea(formContainer, mapContainer, options = {}) {
   function reset() {
     stopPendingGps();
     userLocation = null;
+    customOrigin = null;
+    pickingOrigin = false;
+    pickOriginButton.textContent = 'Chọn điểm xuất phát';
     selectedId = null;
     lastParsedResponse = null;
+    clearRoute();
     userLayer.clearLayers();
     appliedLayer.clearLayers();
     restaurantLayer.clearLayers();
@@ -503,6 +641,14 @@ export function mountSearchArea(formContainer, mapContainer, options = {}) {
   mapContainer.addEventListener('click', (event) => {
     const action = event.target.closest('[data-action]')?.dataset.action;
     if (action === 'search-viewport') search({ viewport: true });
+    if (action === 'pick-route-origin') {
+      pickingOrigin = !pickingOrigin;
+      pickOriginButton.textContent = pickingOrigin ? 'Đang chọn điểm xuất phát (bấm bản đồ)…' : 'Chọn điểm xuất phát';
+      find('map-hint').textContent = pickingOrigin
+        ? 'Hãy bấm một điểm bất kỳ trên bản đồ để đặt làm điểm xuất phát vẽ đường đi.'
+        : 'Bấm vào bản đồ để đặt tâm. Bạn cũng có thể chọn điểm xuất phát riêng để vẽ đường đi.';
+    }
+    if (action === 'clear-route') clearRoute();
     if (action === 'retry-map') {
       if (fallbackAttempted) enableFallback();
       else tiles.redraw();
@@ -510,8 +656,19 @@ export function mountSearchArea(formContainer, mapContainer, options = {}) {
   });
   map.on('click', (event) => {
     const point = event.latlng.wrap();
+    const clicked = { lat: point.lat, lng: point.lng };
+    if (pickingOrigin) {
+      customOrigin = clicked;
+      pickingOrigin = false;
+      pickOriginButton.textContent = 'Chọn điểm xuất phát';
+      find('map-hint').textContent = 'Bấm vào bản đồ để đặt tâm. Bạn cũng có thể chọn điểm xuất phát riêng để vẽ đường đi.';
+      renderOriginMarker(clicked, 'Điểm xuất phát đã chọn');
+      clearRoute();
+      find('location-status').textContent = `Đã chọn điểm xuất phát (${clicked.lat.toFixed(5)}, ${clicked.lng.toFixed(5)}).`;
+      return;
+    }
     field('mode').value = 'circle';
-    setCenter({ lat: point.lat, lng: point.lng }, { move: false });
+    setCenter(clicked, { move: false });
   });
   map.on('dragstart', () => { userViewportChange = true; });
   map.on('zoomstart', () => { if (!programmaticMove) userViewportChange = true; });
@@ -533,7 +690,16 @@ export function mountSearchArea(formContainer, mapContainer, options = {}) {
   }
 
   return {
-    search, reset, setRestaurants, selectRestaurant, setBusy, applyDraftFields,
+    search,
+    reset,
+    setRestaurants,
+    selectRestaurant,
+    setBusy,
+    applyDraftFields,
+    getRouteOrigin: getActiveRouteOrigin,
+    drawRoute,
+    clearRoute,
+    showRouteFallbackText,
     invalidateSize: () => { moveMap(() => map.invalidateSize({ pan: false })); },
     destroy: () => { destroyed = true; stopPendingGps(); map.remove(); },
   };
