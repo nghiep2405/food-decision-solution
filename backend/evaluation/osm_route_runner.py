@@ -1,4 +1,4 @@
-"""Route evaluation runner v0.3.0. Local API only; no keys or direct provider calls.
+"""Route evaluation runner v0.4.0. Local API only; no keys or direct provider calls.
 Run only after confirming the backend uses a permitted, no-cost provider.
 Synthetic self-tests are not benchmark evidence.
 """
@@ -14,7 +14,7 @@ from urllib.request import Request, build_opener, ProxyHandler, HTTPRedirectHand
 from unittest.mock import patch
 import osm_route_metrics as metrics
 
-VERSION = '0.3.0'
+VERSION = '0.4.0'
 ENDPOINT = 'http://127.0.0.1:8000/api/v1/routes/compute'
 class NoRedirect(HTTPRedirectHandler):
     def redirect_request(self, *args, **kwargs):
@@ -50,6 +50,35 @@ def fetch(body):
         return r.status, json.loads(r.read(2_000_001))
 
 
+def aliased(payload, snake, camel):
+    """Accept both API styles; reject conflicting duplicate fields."""
+    if snake in payload and camel in payload:
+        if type(payload[snake]) is not type(payload[camel]) or payload[snake] != payload[camel]:
+            raise ValueError('Conflicting response aliases')
+    return payload.get(camel, payload.get(snake))
+
+
+def geometry_points(payload, encoded, precision, provider):
+    """Normalize explicit geometry to GeoJSON longitude/latitude order."""
+    g = payload.get('geometry')
+    if isinstance(g, dict):
+        if g.get('type') != 'LineString' or g.get('coordinates') is None:
+            raise ValueError('Invalid GeoJSON geometry')
+        return g['coordinates']
+    if isinstance(g, list):
+        if provider != 'osrm':
+            raise ValueError('Unknown array coordinate order')
+        # Current OSRM backend algorithm.py emits [latitude, longitude].
+        if any(not isinstance(p, list) or len(p) != 2 for p in g):
+            raise ValueError('Invalid OSRM coordinate pair')
+        return [[p[1], p[0]] for p in g]
+    if g is not None:
+        raise ValueError('Invalid geometry representation')
+    if encoded is not None and precision is not None:
+        return metrics.decode_polyline(encoded, precision)
+    return None
+
+
 def observe(case, precision, expected_provider):
     body = {k:case[k] for k in ('origin','destination')}
     body['travel_mode'] = case.get('travel_mode','DRIVE')
@@ -67,21 +96,31 @@ def observe(case, precision, expected_provider):
             if row['http_status'] != 200: row['error_type']='http_error'
             elif provider != expected_provider: row['error_type']='unexpected_provider'
             elif p['status']=='error': row['error_type']='provider_error'
-            for k in ('distance_meters','duration_seconds'):
-                v=p.get(k)
-                if metrics.nonnegative(v): row[k]=v
-                elif v is not None: row['error_type']=row['error_type'] or 'invalid_schema'
-            if p['status']=='available':
-                g=p.get('geometry')
+            for snake, camel in (('distance_meters', 'distanceMeters'),
+                                 ('duration_seconds', 'durationSeconds')):
                 try:
-                    if isinstance(g,dict) and g.get('type')=='LineString': points=g.get('coordinates')
-                    elif p.get('encoded_polyline') is not None and precision is not None: points=metrics.decode_polyline(p['encoded_polyline'],precision)
-                    else: points=None
-                    if points is not None:
-                        row['geometry_valid']=metrics.valid_geometry(points)
-                        if row['geometry_valid']: row['geometry']={'type':'LineString','coordinates':points}
-                    elif g is not None: row['geometry_valid']=False
-                except (ValueError,TypeError,OverflowError): row['geometry_valid']=False
+                    v = aliased(p, snake, camel)
+                    if metrics.nonnegative(v):
+                        row[snake] = v
+                    elif v is not None:
+                        row['error_type'] = row['error_type'] or 'invalid_schema'
+                except (ValueError, OverflowError):
+                    row['error_type'] = row['error_type'] or 'invalid_schema'
+            if p['status'] == 'available':
+                try:
+                    encoded = aliased(p, 'encoded_polyline', 'encodedPolyline')
+                except ValueError:
+                    row['error_type'] = row['error_type'] or 'invalid_schema'
+                    row['geometry_valid'] = False
+                else:
+                    try:
+                        points = geometry_points(p, encoded, precision, provider)
+                        if points is not None:
+                            row['geometry_valid'] = metrics.valid_geometry(points)
+                            if row['geometry_valid']:
+                                row['geometry'] = {'type': 'LineString', 'coordinates': points}
+                    except (ValueError, TypeError, OverflowError):
+                        row['geometry_valid'] = False
     except HTTPError as e:
         row['http_status']=e.code; row['error_type']='http_error'
     except TimeoutError: row['error_type']='timeout'
@@ -126,6 +165,61 @@ class Tests(unittest.TestCase):
         with patch(__name__+'.fetch',return_value=(200,dict(status='available',provider='osrm',encoded_polyline='_'))): self.assertFalse(observe(sample(),5,'osrm')['geometry_valid'])
     def test_unknown_precision(self):
         with patch(__name__+'.fetch',return_value=(200,dict(status='available',provider='osrm',encoded_polyline='abc'))): self.assertIsNone(observe(sample(),None,'osrm')['geometry_valid'])
+
+    def test_camel_case_osrm_array(self):
+        payload = dict(status='available', provider='osrm', distanceMeters=680,
+                       durationSeconds=60, geometry=[[10.77,106.69],[10.76,106.68]])
+        with patch(__name__+'.fetch', return_value=(200,payload)):
+            r = observe(sample(),None,'osrm')
+        self.assertEqual(r['distance_meters'],680)
+        self.assertEqual(r['duration_seconds'],60)
+        self.assertTrue(r['geometry_valid'])
+        self.assertEqual(r['geometry']['coordinates'],[[106.69,10.77],[106.68,10.76]])
+        self.assertIsNone(r['fallback_observed'])
+        summary = metrics.summarize([r])
+        self.assertEqual(summary['route_distance_presence']['percent'],100)
+        self.assertEqual(summary['route_duration_presence']['percent'],100)
+        self.assertEqual(summary['valid_route_geometry_per_attempt']['percent'],100)
+
+    def test_camel_case_polyline(self):
+        payload = dict(status='available',provider='osrm',distanceMeters=100,
+                       durationSeconds=20,encodedPolyline='_p~iF~ps|U_ulLnnqC_mqNvxq`@')
+        with patch(__name__+'.fetch',return_value=(200,payload)):
+            r=observe(sample(),5,'osrm')
+        self.assertTrue(r['geometry_valid'])
+        self.assertEqual(r['geometry']['coordinates'][0],[-120.2,38.5])
+
+    def test_invalid_osrm_array_not_hidden_by_polyline(self):
+        payload = dict(status='available',provider='osrm',geometry=[[106.69,10.77],[106.68,10.76]],
+                       encodedPolyline='_p~iF~ps|U_ulLnnqC_mqNvxq`@')
+        with patch(__name__+'.fetch',return_value=(200,payload)):
+            r=observe(sample(),5,'osrm')
+        self.assertFalse(r['geometry_valid'])
+
+    def test_conflicting_aliases(self):
+        payload = dict(status='available',provider='osrm',distanceMeters=680,distance_meters=640)
+        with patch(__name__+'.fetch',return_value=(200,payload)):
+            r=observe(sample(),None,'osrm')
+        self.assertEqual(r['error_type'],'invalid_schema')
+        self.assertIsNone(r['distance_meters'])
+        self.assertFalse(r['expected_match'])
+
+    def test_null_camel_case_fields_unavailable(self):
+        payload = dict(status='unavailable',provider='osrm',distanceMeters=None,
+                       durationSeconds=None,encodedPolyline=None,geometry=None)
+        case = sample(); case['expected_status']='unavailable'
+        with patch(__name__+'.fetch',return_value=(200,payload)):
+            r=observe(case,None,'osrm')
+        self.assertTrue(r['expected_match'])
+        self.assertIsNone(r['distance_meters'])
+        self.assertIsNone(r['geometry_valid'])
+        self.assertIsNone(r['fallback_observed'])
+
+    def test_array_unknown_provider_order(self):
+        payload = dict(status='available',provider='valhalla',geometry=[[10.77,106.69],[10.76,106.68]])
+        with patch(__name__+'.fetch',return_value=(200,payload)):
+            r=observe(sample(),None,'valhalla')
+        self.assertFalse(r['geometry_valid'])
 
 
 def main():

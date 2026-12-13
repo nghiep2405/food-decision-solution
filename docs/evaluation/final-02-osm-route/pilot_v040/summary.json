@@ -1,0 +1,66 @@
+{
+  "tool_version": "0.2.0",
+  "attempts": 1,
+  "status_counts": {
+    "available": 1
+  },
+  "error_categories": {},
+  "route_success_rate": {
+    "count": 1,
+    "denominator": 1,
+    "percent": 100.0
+  },
+  "route_distance_presence": {
+    "count": 1,
+    "denominator": 1,
+    "percent": 100.0
+  },
+  "route_duration_presence": {
+    "count": 1,
+    "denominator": 1,
+    "percent": 100.0
+  },
+  "geometry_validity_among_assessed_available": {
+    "count": 1,
+    "denominator": 1,
+    "percent": 100.0
+  },
+  "geometry_assessment_coverage_among_available": {
+    "count": 1,
+    "denominator": 1,
+    "percent": 100.0
+  },
+  "valid_route_geometry_per_attempt": {
+    "count": 1,
+    "denominator": 1,
+    "percent": 100.0
+  },
+  "fallback_rate_among_observed": {
+    "count": 0,
+    "denominator": 0,
+    "percent": null
+  },
+  "fallback_observation_coverage": {
+    "count": 0,
+    "denominator": 1,
+    "percent": 0.0
+  },
+  "fallback_rate_all_attempts": null,
+  "latency": {
+    "count": 1,
+    "attempts": 1,
+    "mean_ms": 1400.822,
+    "p95_ms": 1400.822,
+    "p95_method": "nearest_rank"
+  },
+  "limitations": [
+    "Presence metrics count successful route fields, not Haversine estimates.",
+    "Geometry validity requires a separate observed structural check; does not prove road accuracy.",
+    "Fallback must be observed separately; unavailable alone does not prove fallback.",
+    "All planned attempts including errors must appear exactly once."
+  ],
+  "runner_version": "0.4.0",
+  "expected_provider": "osrm",
+  "polyline_precision": 5,
+  "expected_matches": 1
+}

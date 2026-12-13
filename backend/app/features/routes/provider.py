@@ -54,9 +54,15 @@ class OsrmRoutesProvider:
             "geometries": "polyline",
         }
 
+        headers = {
+            "User-Agent": "FoodDecisionSystem/1.0 (HCMUS Group 6)"
+        }
+
         try:
             if self.client is not None:
-                response = self.client.get(url, params=params)
+                response = self.client.get(
+                    url, params=params, headers=headers
+                )
             else:
                 timeout = (
                     self.timeout_seconds
@@ -64,7 +70,9 @@ class OsrmRoutesProvider:
                     else float(os.getenv("ROUTES_TIMEOUT_SECONDS", "6"))
                 )
                 with httpx.Client(timeout=timeout) as client:
-                    response = client.get(url, params=params)
+                    response = client.get(
+                        url, params=params, headers=headers
+                    )
 
             response.raise_for_status()
             payload = response.json()
