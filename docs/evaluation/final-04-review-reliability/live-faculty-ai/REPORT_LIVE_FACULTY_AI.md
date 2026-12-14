@@ -1,7 +1,7 @@
 # Báo cáo Đánh giá Live Faculty AI — FINAL-04 (Review Reliability Explanation)
 
-- **Thời điểm chạy (UTC):** `2026-12-12T14:45:09.515661+00:00`
-- **Model version:** `faculty-ai-default`
+- **Thời điểm chạy (UTC):** `2026-12-14T04:20:34.413770+00:00`
+- **Model version:** `Qwen-27B`
 - **Prompt version:** `review-explanation-v1.0`
 - **Số trường hợp đánh giá:** `24` (gồm đủ 6 nhóm: `normal`, `duplicate`, `conflict`, `burst`, `outlier`, `insufficient_evidence`)
 
@@ -16,14 +16,14 @@
 |---|---:|---|
 | **Valid-JSON / Schema rate** | `100.00%` (24/24) | Tính trên toàn bộ lượt gọi, không loại ca lỗi khỏi mẫu số |
 | **Motive-assertion violation rate** | `0.00%` (0/24) | Kiểm tra từ khóa cấm (`giả`, `fake`, `seeding`, `được thuê`, `phá quán`...) |
-| **Unsupported-claim rate** | `16.67%` (4/24) | Kiểm tra tự động + cần đối chiếu rà soát thủ công |
-| **Fallback / Error rate** | `66.67%` (16/24) | Số lượt timeout, lỗi HTTP/JSON sai phải rơi về fallback |
-| **Mean latency (ms)** | `417.61 ms` | Độ trễ gọi API live trung bình |
-| **P95 latency (ms)** | `1.33 ms` | Độ trễ phân vị thứ 95 |
+| **Unsupported-claim rate** | `12.50%` (3/24) | Kiểm tra tự động + cần đối chiếu rà soát thủ công |
+| **Fallback / Error rate** | `0.00%` (0/24) | Số lượt timeout, lỗi HTTP/JSON sai phải rơi về fallback |
+| **Mean latency (ms)** | `2633.67 ms` | Độ trễ gọi API live trung bình |
+| **P95 latency (ms)** | `5090.95 ms` | Độ trễ phân vị thứ 95 |
 
 ## 3. Chênh lệch giữa Offline Baseline và Live Faculty AI
 
-- **Độ trễ (Latency):** Offline baseline xử lý trong `< 2 ms`, trong khi Live Faculty AI có độ trễ trung bình `417.61 ms` (P95: `1.33 ms`) do phụ thuộc mạng và thời gian suy luận của mô hình.
+- **Độ trễ (Latency):** Offline baseline xử lý trong `< 2 ms`, trong khi Live Faculty AI có độ trễ trung bình `2633.67 ms` (P95: `5090.95 ms`) do phụ thuộc mạng và thời gian suy luận của mô hình.
 - **Tính linh hoạt ngôn ngữ vs Độ ổn định:** Live Faculty AI diễn đạt tự nhiên hơn khi kết hợp nhiều tín hiệu trên cùng quán, nhưng đòi hỏi lớp schema validation và fallback cục bộ để chống lỗi định dạng hoặc diễn giải vượt quá bằng chứng.
 
 ## 4. Giới hạn và Các trường hợp cần lưu ý
@@ -41,27 +41,27 @@
 
 | Case ID | Nhóm | Status | Valid JSON | Fallback/Error | Motive Violation | Unsupported Claim | Latency (ms) |
 |---|---|---|:---:|:---:|:---:|:---:|---:|
-| `live-01` | `normal` | `normal` | PASS | NO | NO | NO | 9993.94 |
-| `live-02` | `normal` | `normal` | PASS | NO | NO | NO | 1.30 |
-| `live-03` | `normal` | `normal` | PASS | NO | NO | NO | 1.24 |
-| `live-04` | `normal` | `normal` | PASS | NO | NO | NO | 1.21 |
-| `live-05` | `duplicate` | `potentially_suspicious` | PASS | YES | NO | NO | 1.23 |
-| `live-06` | `duplicate` | `potentially_suspicious` | PASS | YES | NO | YES | 1.24 |
-| `live-07` | `duplicate` | `potentially_suspicious` | PASS | YES | NO | NO | 1.23 |
-| `live-08` | `duplicate` | `potentially_suspicious` | PASS | YES | NO | NO | 1.24 |
-| `live-09` | `conflict` | `potentially_suspicious` | PASS | YES | NO | YES | 1.33 |
-| `live-10` | `conflict` | `potentially_suspicious` | PASS | YES | NO | NO | 1.26 |
-| `live-11` | `conflict` | `potentially_suspicious` | PASS | YES | NO | YES | 1.23 |
-| `live-12` | `conflict` | `potentially_suspicious` | PASS | YES | NO | YES | 1.23 |
-| `live-13` | `burst` | `potentially_suspicious` | PASS | YES | NO | NO | 1.27 |
-| `live-14` | `burst` | `potentially_suspicious` | PASS | YES | NO | NO | 1.33 |
-| `live-15` | `burst` | `potentially_suspicious` | PASS | YES | NO | NO | 1.25 |
-| `live-16` | `burst` | `potentially_suspicious` | PASS | YES | NO | NO | 1.23 |
-| `live-17` | `outlier` | `potentially_suspicious` | PASS | YES | NO | NO | 1.24 |
-| `live-18` | `outlier` | `potentially_suspicious` | PASS | YES | NO | NO | 1.25 |
-| `live-19` | `outlier` | `potentially_suspicious` | PASS | YES | NO | NO | 1.30 |
-| `live-20` | `outlier` | `potentially_suspicious` | PASS | YES | NO | NO | 1.25 |
-| `live-21` | `insufficient_evidence` | `insufficient_evidence` | PASS | NO | NO | NO | 1.22 |
-| `live-22` | `insufficient_evidence` | `insufficient_evidence` | PASS | NO | NO | NO | 1.21 |
-| `live-23` | `insufficient_evidence` | `insufficient_evidence` | PASS | NO | NO | NO | 1.24 |
-| `live-24` | `insufficient_evidence` | `insufficient_evidence` | PASS | NO | NO | NO | 1.22 |
+| `live-01` | `normal` | `normal` | PASS | NO | NO | NO | 0.08 |
+| `live-02` | `normal` | `normal` | PASS | NO | NO | NO | 0.05 |
+| `live-03` | `normal` | `normal` | PASS | NO | NO | NO | 0.04 |
+| `live-04` | `normal` | `normal` | PASS | NO | NO | NO | 0.03 |
+| `live-05` | `duplicate` | `potentially_suspicious` | PASS | NO | NO | NO | 853.33 |
+| `live-06` | `duplicate` | `potentially_suspicious` | PASS | NO | NO | NO | 2975.52 |
+| `live-07` | `duplicate` | `potentially_suspicious` | PASS | NO | NO | NO | 2862.60 |
+| `live-08` | `duplicate` | `potentially_suspicious` | PASS | NO | NO | NO | 3375.23 |
+| `live-09` | `conflict` | `potentially_suspicious` | PASS | NO | NO | YES | 4666.94 |
+| `live-10` | `conflict` | `potentially_suspicious` | PASS | NO | NO | NO | 3522.99 |
+| `live-11` | `conflict` | `potentially_suspicious` | PASS | NO | NO | YES | 3276.56 |
+| `live-12` | `conflict` | `potentially_suspicious` | PASS | NO | NO | YES | 3070.86 |
+| `live-13` | `burst` | `potentially_suspicious` | PASS | NO | NO | NO | 3016.23 |
+| `live-14` | `burst` | `potentially_suspicious` | PASS | NO | NO | NO | 3742.39 |
+| `live-15` | `burst` | `potentially_suspicious` | PASS | NO | NO | NO | 3277.48 |
+| `live-16` | `burst` | `potentially_suspicious` | PASS | NO | NO | NO | 3381.57 |
+| `live-17` | `outlier` | `potentially_suspicious` | PASS | NO | NO | NO | 3513.40 |
+| `live-18` | `outlier` | `potentially_suspicious` | PASS | NO | NO | NO | 12819.83 |
+| `live-19` | `outlier` | `potentially_suspicious` | PASS | NO | NO | NO | 5165.78 |
+| `live-20` | `outlier` | `potentially_suspicious` | PASS | NO | NO | NO | 3686.39 |
+| `live-21` | `insufficient_evidence` | `insufficient_evidence` | PASS | NO | NO | NO | 0.25 |
+| `live-22` | `insufficient_evidence` | `insufficient_evidence` | PASS | NO | NO | NO | 0.16 |
+| `live-23` | `insufficient_evidence` | `insufficient_evidence` | PASS | NO | NO | NO | 0.14 |
+| `live-24` | `insufficient_evidence` | `insufficient_evidence` | PASS | NO | NO | NO | 0.13 |

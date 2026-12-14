@@ -89,11 +89,13 @@ SYSTEM_PROMPT_V1 = (
 def invoke_live_explanation_adapter(
     case: dict[str, Any],
     prompt_version: str,
+    service_instance: Any | None = None,
 ) -> dict[str, Any]:
     """Gọi lớp sinh explanation của review_reliability (tự động thích ứng với chữ ký service/provider)."""
     from app.features.review_reliability import service as rev_service_mod
 
-    service_instance = rev_service_mod.ReviewReliabilityService()
+    if service_instance is None:
+        service_instance = rev_service_mod.ReviewReliabilityService()
 
     # Tìm method sinh explanation live trên service nếu đã được định nghĩa
     candidate_methods = [
@@ -132,7 +134,11 @@ def invoke_live_explanation_adapter(
                 return {"reasons": result, "rawResponse": {"reasons": result}, "usedFallback": False}
 
     # Nếu service chưa tách method riêng, kiểm tra provider trực tiếp
-    provider = getattr(service_instance, "provider", None) or getattr(service_instance, "_provider", None)
+    provider = (
+        getattr(service_instance, "agent_provider", None)
+        or getattr(service_instance, "provider", None)
+        or getattr(service_instance, "_provider", None)
+    )
     if provider is not None:
         for p_method in ("explain", "generate_explanation", "summarize_signals"):
             p_fn = getattr(provider, p_method, None)
@@ -326,6 +332,43 @@ def render_markdown_report(summary: dict[str, Any], runs: list[dict[str, Any]]) 
     lines.append("")
     return "\n".join(lines)
 
+def _print_diagnostics(service_instance: Any) -> None:
+    provider = getattr(service_instance, "agent_provider", None)
+    backend_env = BACKEND_ROOT / ".env"
+    repo_env = REPO_ROOT / ".env"
+
+    print("=== DIAGNOSTICS ===")
+    print("Current script      :", Path(__file__).resolve())
+    print("BACKEND_ROOT        :", BACKEND_ROOT)
+    print("backend/.env exists :", backend_env.is_file(), backend_env)
+    print("repo/.env exists    :", repo_env.is_file(), repo_env)
+    print("USE_FAKE_AGENT      :", os.getenv("USE_FAKE_AGENT"))
+    print("COLAB_API_URL       :", os.getenv("COLAB_API_URL"))
+    print("HAS LLM_API_KEY     :", bool(os.getenv("LLM_API_KEY")))
+    print("AI_API_BASE_URL     :", os.getenv("AI_API_BASE_URL"))
+    print("HAS AI_API_KEY      :", bool(os.getenv("AI_API_KEY")))
+
+    if provider is not None:
+        print("Provider module     :", type(provider).__module__, getattr(provider, "__file__", None))
+        print(
+            "is_configured()     :",
+            provider.is_configured() if hasattr(provider, "is_configured") else "N/A",
+        )
+        print("api_base_url        :", getattr(provider, "api_base_url", "N/A"))
+        print("colab_url           :", getattr(provider, "colab_url", "N/A"))
+        print("model_version       :", getattr(provider, "model_version", "N/A"))
+        print("prompt_version      :", getattr(provider, "prompt_version", "N/A"))
+
+
+def _print_case_runtime_state(case_id: str, service_instance: Any, used_fallback: bool) -> None:
+    provider = getattr(service_instance, "agent_provider", None)
+    if provider is None:
+        return
+    print(
+        f"[DIAG {case_id}] used_fallback={used_fallback} | "
+        f"last_provider={getattr(provider, 'last_provider', None)} | "
+        f"last_error={getattr(provider, 'last_error', None)}"
+    )
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Live Faculty AI Explanation Benchmark (FINAL-04)")
@@ -359,6 +402,11 @@ def main() -> None:
         default=None,
         help="Giới hạn số case chạy thử (ví dụ --limit 3 để smoke test trước)",
     )
+    parser.add_argument(
+        "--diagnose",
+        action="store_true",
+        help="In thông tin chẩn đoán cấu hình môi trường, provider và lý do fallback",
+    )
     args = parser.parse_args()
 
     cases: list[dict[str, Any]] = json.loads(args.cases.read_text(encoding="utf-8"))
@@ -369,6 +417,12 @@ def main() -> None:
     runs: list[dict[str, Any]] = []
     latencies_ms: list[float] = []
 
+    from app.features.review_reliability.service import ReviewReliabilityService
+
+    shared_service = ReviewReliabilityService()
+    if args.diagnose:
+        _print_diagnostics(shared_service)
+
     for case in cases:
         t0 = time.perf_counter()
         error_msg: str | None = None
@@ -377,7 +431,11 @@ def main() -> None:
         final_reasons: list[str] = []
 
         try:
-            resp = invoke_live_explanation_adapter(case=case, prompt_version=args.prompt_version)
+            resp = invoke_live_explanation_adapter(
+                case=case,
+                prompt_version=args.prompt_version,
+                service_instance=shared_service,
+            )
             raw_response = resp.get("rawResponse")
             used_fallback = bool(resp.get("usedFallback", False))
             final_reasons = list(resp.get("reasons") or [])
@@ -394,6 +452,13 @@ def main() -> None:
             input_signals=case.get("signals", []),
             status=case["status"],
         )
+
+        if args.diagnose:
+            _print_case_runtime_state(
+                case_id=case["case_id"],
+                service_instance=shared_service,
+                used_fallback=used_fallback,
+            )
 
         runs.append(
             {

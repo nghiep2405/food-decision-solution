@@ -86,8 +86,8 @@ class ReviewAgentProvider:
             "LLM_API_KEY",
             "USE_FAKE_AGENT",
         )
-        if not any(name in os.environ for name in configured_names):
-            _load_env_file_if_present()
+        
+        _load_env_file_if_present()
 
         self.api_base_url = _normalize_url(
             api_base_url
