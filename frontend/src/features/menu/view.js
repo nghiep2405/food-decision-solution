@@ -35,10 +35,10 @@ export function createMenuView(options = {}) {
     root.innerHTML = `
       <section class="menu-page">
         <header class="menu-header">
-          <div><p class="menu-eyebrow">FOOD DECISION SYSTEM · WP3</p>
+          <div>
+            <p class="menu-eyebrow">FOOD DECISION SYSTEM</p>
             <h1>Chi tiết quán & thực đơn</h1>
-            <p class="menu-subtitle">Thông tin phục vụ lựa chọn món và chuyển dữ liệu sang WP4.</p></div>
-          <span class="menu-demo-pill">DỮ LIỆU BACKEND</span>
+          </div>
         </header>
         <div class="menu-layout">
           <div class="menu-main">

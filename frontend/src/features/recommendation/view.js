@@ -11,7 +11,6 @@ import {
   CUISINE_OPTIONS,
   FLAVOR_TAGS,
   OCCASION_OPTIONS,
-  SUGGESTION_CHIPS,
   TIME_CONTEXTS,
 } from './options.js';
 
@@ -60,42 +59,6 @@ export function createRecommendationView({
   let isAdvancedOpen = false;
   let gpsStatus = 'idle'; // 'idle' | 'granted' | 'denied'
   let isSubmitting = false;
-
-  function renderColdStartBanner() {
-    if (state.confirmedColdStart) {
-      return `
-        <div class="recommendation-notice recommendation-notice--info" role="status" data-role="cold-start-banner">
-          <span class="recommendation-notice__badge" aria-hidden="true">Cold-start</span>
-          <div>
-            <strong>Đã xác nhận chế độ Chưa có ưu tiên (Confirmed Cold-start)</strong>
-            <div>Hệ thống gợi ý các lựa chọn phổ biến, đáng tin cậy trong bán kính đã chọn mà không giả định hay tự bịa sở thích cá nhân.</div>
-          </div>
-        </div>
-      `;
-    }
-
-    if (state.consentHistory && state.historyItems.length > 0) {
-      return `
-        <div class="recommendation-notice recommendation-notice--success" role="status" data-role="cold-start-banner">
-          <span class="recommendation-notice__badge" aria-hidden="true">Cá nhân hóa</span>
-          <div>
-            <strong>Đang kết hợp lịch sử ăn uống được cấp phép (${state.historyItems.length} món)</strong>
-            <div>Các món bạn từng thích (${escapeHtml(state.historyItems.join(', '))}) sẽ được dùng làm tín hiệu cộng thêm khi xếp hạng.</div>
-          </div>
-        </div>
-      `;
-    }
-
-    return `
-      <div class="recommendation-notice recommendation-notice--info" role="status" data-role="cold-start-banner">
-        <span class="recommendation-notice__badge" aria-hidden="true">Phiên hiện tại</span>
-        <div>
-          <strong>Chỉ dùng sở thích & bối cảnh bạn xác nhận ở trên</strong>
-          <div>Không tự suy đoán lịch sử ăn uống khi chưa được cấp phép (BR-01).</div>
-        </div>
-      </div>
-    `;
-  }
 
   function renderGpsNotice() {
     if (gpsStatus === 'denied') {
@@ -260,6 +223,7 @@ export function createRecommendationView({
     const timeObj = TIME_CONTEXTS.find((t) => t.id === state.time) ?? TIME_CONTEXTS[1];
     const areaObj = AREA_OPTIONS.find((a) => a.id === state.area) ?? AREA_OPTIONS[0];
     const hasExplicitPreferences = !state.confirmedColdStart && (state.cuisines.length > 0 || state.flavors.length > 0);
+    const showAdvanced = isAdvancedOpen || Boolean(fieldErrors.radiusKm || fieldErrors.budgetAmount || fieldErrors.dinerCount);
     const budgetText =
       state.budgetAmount && Number.isFinite(Number(state.budgetAmount))
         ? `${formatVnd(Number(state.budgetAmount))} (${state.budgetMode === 'perPerson' ? 'mỗi người' : 'tổng bàn'})`
@@ -271,9 +235,6 @@ export function createRecommendationView({
           <div>
             <p class="recommendation-hero__kicker">Gợi ý cá nhân hóa</p>
             <h1 class="recommendation-hero__title" id="recommendation-page-title">Mô tả bữa ăn bạn đang tìm</h1>
-            <p class="recommendation-hero__lead">
-              Nhập bằng một câu tiếng Việt tự nhiên hoặc chọn gợi ý mẫu. Bạn luôn xem và chỉnh lại các tiêu chí được trích xuất trước khi hệ thống xếp hạng quán.
-            </p>
           </div>
         </header>
 
@@ -306,23 +267,7 @@ export function createRecommendationView({
                   >
                     ${isParsing ? 'Đang phân tích câu yêu cầu…' : '✦ Phân tích yêu cầu'}
                   </button>
-                  <span class="recommendation-nl-box__hint">Không tự động gửi tìm kiếm cho đến khi bạn bấm xác nhận.</span>
                 </div>
-              </div>
-
-              <div class="recommendation-suggestion-bar" role="group" aria-label="Câu mẫu gợi ý nhanh">
-                ${SUGGESTION_CHIPS.map(
-                  (chip) => `
-                    <button
-                      type="button"
-                      class="recommendation-suggestion-chip"
-                      data-action="use-suggestion"
-                      data-suggestion-text="${escapeHtml(chip.text)}"
-                    >
-                      ${escapeHtml(chip.label)}
-                    </button>
-                  `,
-                ).join('')}
               </div>
 
               ${
@@ -356,7 +301,6 @@ export function createRecommendationView({
               <label class="recommendation-field recommendation-field--wide recommendation-soft-query">
                 <span class="recommendation-field__label">
                   <span>Món bạn đang nghĩ đến</span>
-                  <small>Tùy chọn, không giới hạn kết quả vào một món</small>
                 </span>
                 <input
                   type="search"
@@ -412,15 +356,19 @@ export function createRecommendationView({
                   ? `<p class="recommendation-error-text" id="rec-error-preferences" role="alert">${escapeHtml(fieldErrors.preferences)}</p>`
                   : ''
               }
-            </section>
 
-            <details class="recommendation-advanced" data-role="advanced-details" ${isAdvancedOpen || fieldErrors.radiusKm || fieldErrors.budgetAmount || fieldErrors.dinerCount ? 'open' : ''}>
-              <summary class="recommendation-advanced__summary">
-                <span>Điều chỉnh thêm (Khu vực, bán kính ${state.radiusKm} km, ngân sách, số người, lọc rating)</span>
-                <small>Mở để tùy chỉnh chi tiết</small>
-              </summary>
+              <div class="recommendation-advanced" data-role="advanced-details">
+              <button
+                type="button"
+                class="recommendation-btn recommendation-btn--outline recommendation-advanced__toggle"
+                data-action="toggle-advanced"
+                aria-expanded="${showAdvanced}"
+                aria-controls="rec-advanced-body"
+              >
+                Tùy chỉnh chi tiết
+              </button>
 
-              <div class="recommendation-advanced__body">
+              <div class="recommendation-advanced__body" id="rec-advanced-body" ${showAdvanced ? '' : 'hidden'}>
                 <div class="recommendation-location-bar">
                   <button
                     type="button"
@@ -588,7 +536,8 @@ export function createRecommendationView({
                   </label>
                 </div>
               </div>
-            </details>
+            </div>
+            </section>
 
             <section class="recommendation-block" aria-labelledby="rec-step-consent">
               <div class="recommendation-block__header">
@@ -607,7 +556,6 @@ export function createRecommendationView({
                   />
                   <span>
                     <strong>Đồng ý dùng sở thích vừa chọn cho phiên gợi ý này ${hasExplicitPreferences ? '(Bắt buộc khi có sở thích)' : '(Không bắt buộc ở chế độ Cold-start)'}</strong>
-                    <small>Hệ thống không bao giờ tự tích chọn quyền này thay bạn.</small>
                   </span>
                 </label>
 
@@ -620,7 +568,6 @@ export function createRecommendationView({
                   />
                   <span>
                     <strong>Cho phép kết hợp lịch sử món từng ăn (Tùy chọn)</strong>
-                    <small>Lịch sử chỉ được sử dụng khi bạn cho phép.</small>
                   </span>
                 </label>
               </div>
@@ -641,8 +588,6 @@ export function createRecommendationView({
                   `
                   : ''
               }
-
-              ${renderColdStartBanner()}
             </section>
 
             <div class="recommendation-actions">
@@ -728,9 +673,6 @@ export function createRecommendationView({
     const form = root.querySelector('[data-role="recommendation-form"]');
     if (!form) return;
 
-    const details = form.querySelector('[data-role="advanced-details"]');
-    if (details) isAdvancedOpen = details.open;
-
     const formData = new FormData(form);
     state.naturalText = String(formData.get('naturalText') ?? '');
     state.confirmedColdStart = form.querySelector('[name="confirmedColdStart"]')?.checked ?? false;
@@ -773,7 +715,7 @@ export function createRecommendationView({
 
   async function runParse(textToParse) {
     if (!textToParse || !textToParse.trim()) {
-      parseError = 'Hãy nhập câu mô tả nhu cầu hoặc bấm chọn một gợi ý mẫu ở trên.';
+      parseError = 'Hãy nhập câu mô tả nhu cầu ăn uống trước khi phân tích.';
       rerender();
       return;
     }
@@ -835,9 +777,10 @@ export function createRecommendationView({
       return;
     }
 
-    if (action === 'use-suggestion') {
-      const text = button.dataset.suggestionText || '';
-      await runParse(text);
+    if (action === 'toggle-advanced') {
+      syncFormStateFromDom();
+      isAdvancedOpen = !isAdvancedOpen;
+      rerender();
       return;
     }
 
@@ -912,6 +855,7 @@ export function createRecommendationView({
       fieldErrors = {};
       parseError = null;
       gpsStatus = 'idle';
+      isAdvancedOpen = false;
       rerender();
       return;
     }
