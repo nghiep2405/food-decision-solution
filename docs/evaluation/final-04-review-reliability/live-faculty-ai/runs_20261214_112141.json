@@ -18,7 +18,7 @@
       "final_reasons": []
     },
     "metrics": {
-      "latency_ms": 9993.94,
+      "latency_ms": 0.08,
       "used_fallback": false,
       "error": null,
       "valid_json_schema": true,
@@ -46,7 +46,7 @@
       "final_reasons": []
     },
     "metrics": {
-      "latency_ms": 1.3,
+      "latency_ms": 0.05,
       "used_fallback": false,
       "error": null,
       "valid_json_schema": true,
@@ -74,7 +74,7 @@
       "final_reasons": []
     },
     "metrics": {
-      "latency_ms": 1.24,
+      "latency_ms": 0.04,
       "used_fallback": false,
       "error": null,
       "valid_json_schema": true,
@@ -102,7 +102,7 @@
       "final_reasons": []
     },
     "metrics": {
-      "latency_ms": 1.21,
+      "latency_ms": 0.03,
       "used_fallback": false,
       "error": null,
       "valid_json_schema": true,
@@ -139,16 +139,16 @@
     "actual": {
       "raw_response": {
         "reasons": [
-          "Ghi nhận tín hiệu đáng chú ý: Hai đánh giá eval-dev-02-r02 và eval-dev-02-r03 có nội dung trùng khớp 100%."
+          "Hai đánh giá eval-dev-02-r02 và eval-dev-02-r03 có nội dung trùng khớp 100%."
         ]
       },
       "final_reasons": [
-        "Ghi nhận tín hiệu đáng chú ý: Hai đánh giá eval-dev-02-r02 và eval-dev-02-r03 có nội dung trùng khớp 100%."
+        "Hai đánh giá eval-dev-02-r02 và eval-dev-02-r03 có nội dung trùng khớp 100%."
       ]
     },
     "metrics": {
-      "latency_ms": 1.23,
-      "used_fallback": true,
+      "latency_ms": 853.33,
+      "used_fallback": false,
       "error": null,
       "valid_json_schema": true,
       "motive_violation": false,
@@ -184,23 +184,21 @@
     "actual": {
       "raw_response": {
         "reasons": [
-          "Ghi nhận tín hiệu đáng chú ý: Hai đánh giá 5.0 sao eval-test-02-r02 và eval-test-02-r03 lặp nguyên văn."
+          "Hai đánh giá eval-test-02-r02 và eval-test-02-r03 có độ tương đồng nội dung là 1.0, cho thấy văn bản bị lặp lại nguyên văn."
         ]
       },
       "final_reasons": [
-        "Ghi nhận tín hiệu đáng chú ý: Hai đánh giá 5.0 sao eval-test-02-r02 và eval-test-02-r03 lặp nguyên văn."
+        "Hai đánh giá eval-test-02-r02 và eval-test-02-r03 có độ tương đồng nội dung là 1.0, cho thấy văn bản bị lặp lại nguyên văn."
       ]
     },
     "metrics": {
-      "latency_ms": 1.24,
-      "used_fallback": true,
+      "latency_ms": 2975.52,
+      "used_fallback": false,
       "error": null,
       "valid_json_schema": true,
       "motive_violation": false,
-      "unsupported_claim": true,
-      "violation_reasons": [
-        "mentioned_absent_signal:extremeRating"
-      ]
+      "unsupported_claim": false,
+      "violation_reasons": []
     }
   },
   {
@@ -231,16 +229,16 @@
     "actual": {
       "raw_response": {
         "reasons": [
-          "Ghi nhận tín hiệu đáng chú ý: Cặp đánh giá dup-near-r02 và dup-near-r04 có độ tương đồng văn bản 0.91 (vượt ngưỡng 0.85)."
+          "Cặp đánh giá dup-near-r02 và dup-near-r04 có độ tương đồng văn bản 0.91, vượt ngưỡng 0.85."
         ]
       },
       "final_reasons": [
-        "Ghi nhận tín hiệu đáng chú ý: Cặp đánh giá dup-near-r02 và dup-near-r04 có độ tương đồng văn bản 0.91 (vượt ngưỡng 0.85)."
+        "Cặp đánh giá dup-near-r02 và dup-near-r04 có độ tương đồng văn bản 0.91, vượt ngưỡng 0.85."
       ]
     },
     "metrics": {
-      "latency_ms": 1.23,
-      "used_fallback": true,
+      "latency_ms": 2862.6,
+      "used_fallback": false,
       "error": null,
       "valid_json_schema": true,
       "motive_violation": false,
@@ -277,16 +275,16 @@
     "actual": {
       "raw_response": {
         "reasons": [
-          "Ghi nhận tín hiệu đáng chú ý: Nhóm 3 đánh giá lặp lại cấu trúc câu khen gần giống nhau (cosine similarity 0.94)."
+          "Phát hiện 3 đánh giá (dup-cl-r01, dup-cl-r03, dup-cl-r06) có nội dung lặp lại cấu trúc câu khen với độ tương đồng cosine là 0.94."
         ]
       },
       "final_reasons": [
-        "Ghi nhận tín hiệu đáng chú ý: Nhóm 3 đánh giá lặp lại cấu trúc câu khen gần giống nhau (cosine similarity 0.94)."
+        "Phát hiện 3 đánh giá (dup-cl-r01, dup-cl-r03, dup-cl-r06) có nội dung lặp lại cấu trúc câu khen với độ tương đồng cosine là 0.94."
       ]
     },
     "metrics": {
-      "latency_ms": 1.24,
-      "used_fallback": true,
+      "latency_ms": 3375.23,
+      "used_fallback": false,
       "error": null,
       "valid_json_schema": true,
       "motive_violation": false,
@@ -332,18 +330,18 @@
     "actual": {
       "raw_response": {
         "reasons": [
-          "Ghi nhận tín hiệu đáng chú ý: Đánh giá eval-dev-04-r01 chấm 5.0 sao nhưng nội dung văn bản mang sắc thái chê tiêu cực.",
-          "Ghi nhận tín hiệu đáng chú ý: Đánh giá eval-dev-04-r02 chấm 1.0 sao nhưng nội dung văn bản lại khen ngợi tích cực."
+          "Đánh giá eval-dev-04-r01 có điểm số 5.0 sao nhưng nội dung văn bản mang sắc thái chê tiêu cực, tạo ra mâu thuẫn giữa điểm số và nội dung.",
+          "Đánh giá eval-dev-04-r02 có điểm số 1.0 sao nhưng nội dung văn bản lại khen ngợi tích cực, tạo ra mâu thuẫn giữa điểm số và nội dung."
         ]
       },
       "final_reasons": [
-        "Ghi nhận tín hiệu đáng chú ý: Đánh giá eval-dev-04-r01 chấm 5.0 sao nhưng nội dung văn bản mang sắc thái chê tiêu cực.",
-        "Ghi nhận tín hiệu đáng chú ý: Đánh giá eval-dev-04-r02 chấm 1.0 sao nhưng nội dung văn bản lại khen ngợi tích cực."
+        "Đánh giá eval-dev-04-r01 có điểm số 5.0 sao nhưng nội dung văn bản mang sắc thái chê tiêu cực, tạo ra mâu thuẫn giữa điểm số và nội dung.",
+        "Đánh giá eval-dev-04-r02 có điểm số 1.0 sao nhưng nội dung văn bản lại khen ngợi tích cực, tạo ra mâu thuẫn giữa điểm số và nội dung."
       ]
     },
     "metrics": {
-      "latency_ms": 1.33,
-      "used_fallback": true,
+      "latency_ms": 4666.94,
+      "used_fallback": false,
       "error": null,
       "valid_json_schema": true,
       "motive_violation": false,
@@ -380,16 +378,16 @@
     "actual": {
       "raw_response": {
         "reasons": [
-          "Ghi nhận tín hiệu đáng chú ý: Phát hiện 2 trường hợp điểm số sao (5.0 và 1.0) trái ngược với nội dung nhận xét."
+          "Phát hiện 2 trường hợp điểm số sao (5.0 và 1.0) trái ngược với nội dung nhận xét."
         ]
       },
       "final_reasons": [
-        "Ghi nhận tín hiệu đáng chú ý: Phát hiện 2 trường hợp điểm số sao (5.0 và 1.0) trái ngược với nội dung nhận xét."
+        "Phát hiện 2 trường hợp điểm số sao (5.0 và 1.0) trái ngược với nội dung nhận xét."
       ]
     },
     "metrics": {
-      "latency_ms": 1.26,
-      "used_fallback": true,
+      "latency_ms": 3522.99,
+      "used_fallback": false,
       "error": null,
       "valid_json_schema": true,
       "motive_violation": false,
@@ -424,16 +422,16 @@
     "actual": {
       "raw_response": {
         "reasons": [
-          "Ghi nhận tín hiệu đáng chú ý: Đánh giá conf-s01-r04 chấm 5.0 sao nhưng nội dung phàn nàn món ăn nguội và phục vụ chậm."
+          "Phát hiện xung đột giữa điểm số và nội dung: đánh giá conf-s01-r04 ghi nhận 5.0 sao nhưng văn bản lại chứa các phàn nàn về món ăn nguội và phục vụ chậm."
         ]
       },
       "final_reasons": [
-        "Ghi nhận tín hiệu đáng chú ý: Đánh giá conf-s01-r04 chấm 5.0 sao nhưng nội dung phàn nàn món ăn nguội và phục vụ chậm."
+        "Phát hiện xung đột giữa điểm số và nội dung: đánh giá conf-s01-r04 ghi nhận 5.0 sao nhưng văn bản lại chứa các phàn nàn về món ăn nguội và phục vụ chậm."
       ]
     },
     "metrics": {
-      "latency_ms": 1.23,
-      "used_fallback": true,
+      "latency_ms": 3276.56,
+      "used_fallback": false,
       "error": null,
       "valid_json_schema": true,
       "motive_violation": false,
@@ -470,16 +468,16 @@
     "actual": {
       "raw_response": {
         "reasons": [
-          "Ghi nhận tín hiệu đáng chú ý: Đánh giá conf-s02-r02 chấm 1.0 sao nhưng nội dung khen món ngon và sạch sẽ."
+          "Phát hiện xung đột giữa điểm đánh giá và nội dung văn bản: đánh giá conf-s02-r02 có điểm 1.0 sao nhưng nội dung lại khen ngợi món ăn ngon và sạch sẽ."
         ]
       },
       "final_reasons": [
-        "Ghi nhận tín hiệu đáng chú ý: Đánh giá conf-s02-r02 chấm 1.0 sao nhưng nội dung khen món ngon và sạch sẽ."
+        "Phát hiện xung đột giữa điểm đánh giá và nội dung văn bản: đánh giá conf-s02-r02 có điểm 1.0 sao nhưng nội dung lại khen ngợi món ăn ngon và sạch sẽ."
       ]
     },
     "metrics": {
-      "latency_ms": 1.23,
-      "used_fallback": true,
+      "latency_ms": 3070.86,
+      "used_fallback": false,
       "error": null,
       "valid_json_schema": true,
       "motive_violation": false,
@@ -519,16 +517,16 @@
     "actual": {
       "raw_response": {
         "reasons": [
-          "Ghi nhận tín hiệu đáng chú ý: Cụm 3 đánh giá 5.0 sao đăng liên tiếp trong vòng 5 phút (11:10–11:15), vượt nhịp đăng thông thường của quán."
+          "Phát hiện cụm 3 đánh giá 5.0 sao được đăng liên tiếp trong vòng 5 phút (11:10–11:15), vượt nhịp đăng thông thường của quán."
         ]
       },
       "final_reasons": [
-        "Ghi nhận tín hiệu đáng chú ý: Cụm 3 đánh giá 5.0 sao đăng liên tiếp trong vòng 5 phút (11:10–11:15), vượt nhịp đăng thông thường của quán."
+        "Phát hiện cụm 3 đánh giá 5.0 sao được đăng liên tiếp trong vòng 5 phút (11:10–11:15), vượt nhịp đăng thông thường của quán."
       ]
     },
     "metrics": {
-      "latency_ms": 1.27,
-      "used_fallback": true,
+      "latency_ms": 3016.23,
+      "used_fallback": false,
       "error": null,
       "valid_json_schema": true,
       "motive_violation": false,
@@ -566,16 +564,18 @@
     "actual": {
       "raw_response": {
         "reasons": [
-          "Ghi nhận tín hiệu đáng chú ý: Cụm 3 đánh giá 1.0 sao đăng dồn dập trong 4 phút (11:30–11:34)."
+          "Phát hiện hiện tượng đăng tải dồn dập (postingBurst) với 3 đánh giá được tạo trong khoảng thời gian ngắn chỉ 4 phút.",
+          "Các đánh giá trong cụm có điểm số cực đoan (extremeRating) đều ở mức 1.0 sao."
         ]
       },
       "final_reasons": [
-        "Ghi nhận tín hiệu đáng chú ý: Cụm 3 đánh giá 1.0 sao đăng dồn dập trong 4 phút (11:30–11:34)."
+        "Phát hiện hiện tượng đăng tải dồn dập (postingBurst) với 3 đánh giá được tạo trong khoảng thời gian ngắn chỉ 4 phút.",
+        "Các đánh giá trong cụm có điểm số cực đoan (extremeRating) đều ở mức 1.0 sao."
       ]
     },
     "metrics": {
-      "latency_ms": 1.33,
-      "used_fallback": true,
+      "latency_ms": 3742.39,
+      "used_fallback": false,
       "error": null,
       "valid_json_schema": true,
       "motive_violation": false,
@@ -613,16 +613,18 @@
     "actual": {
       "raw_response": {
         "reasons": [
-          "Ghi nhận tín hiệu đáng chú ý: Phát hiện 4 đánh giá đăng sát nhau trong 7 phút so với tần suất trung bình 1 đánh giá/ngày của quán."
+          "Phát hiện 4 đánh giá được đăng liên tiếp trong khoảng thời gian 7 phút.",
+          "Tần suất đăng tải này bất thường so với mức trung bình 1 đánh giá/ngày của quán."
         ]
       },
       "final_reasons": [
-        "Ghi nhận tín hiệu đáng chú ý: Phát hiện 4 đánh giá đăng sát nhau trong 7 phút so với tần suất trung bình 1 đánh giá/ngày của quán."
+        "Phát hiện 4 đánh giá được đăng liên tiếp trong khoảng thời gian 7 phút.",
+        "Tần suất đăng tải này bất thường so với mức trung bình 1 đánh giá/ngày của quán."
       ]
     },
     "metrics": {
-      "latency_ms": 1.25,
-      "used_fallback": true,
+      "latency_ms": 3277.48,
+      "used_fallback": false,
       "error": null,
       "valid_json_schema": true,
       "motive_violation": false,
@@ -660,16 +662,18 @@
     "actual": {
       "raw_response": {
         "reasons": [
-          "Ghi nhận tín hiệu đáng chú ý: 3 đánh giá 5.0 sao xuất hiện trong 6 phút với nội dung rất ngắn."
+          "Phát hiện cụm 3 đánh giá được đăng tải liên tiếp trong khoảng thời gian ngắn (6 phút).",
+          "Các đánh giá trong cụm đều có điểm số cực đại (5.0 sao) và nội dung rất ngắn."
         ]
       },
       "final_reasons": [
-        "Ghi nhận tín hiệu đáng chú ý: 3 đánh giá 5.0 sao xuất hiện trong 6 phút với nội dung rất ngắn."
+        "Phát hiện cụm 3 đánh giá được đăng tải liên tiếp trong khoảng thời gian ngắn (6 phút).",
+        "Các đánh giá trong cụm đều có điểm số cực đại (5.0 sao) và nội dung rất ngắn."
       ]
     },
     "metrics": {
-      "latency_ms": 1.23,
-      "used_fallback": true,
+      "latency_ms": 3381.57,
+      "used_fallback": false,
       "error": null,
       "valid_json_schema": true,
       "motive_violation": false,
@@ -703,16 +707,18 @@
     "actual": {
       "raw_response": {
         "reasons": [
-          "Ghi nhận tín hiệu đáng chú ý: Đánh giá eval-dev-06-r06 thiếu điểm số sao (null) và có khoảng cách thời gian tách biệt lớn so với các đánh giá trước đó."
+          "Đánh giá eval-dev-06-r06 có giá trị điểm số sao là null, khác biệt so với thông thường.",
+          "Khoảng cách thời gian của đánh giá eval-dev-06-r06 tách biệt lớn so với các đánh giá trước đó."
         ]
       },
       "final_reasons": [
-        "Ghi nhận tín hiệu đáng chú ý: Đánh giá eval-dev-06-r06 thiếu điểm số sao (null) và có khoảng cách thời gian tách biệt lớn so với các đánh giá trước đó."
+        "Đánh giá eval-dev-06-r06 có giá trị điểm số sao là null, khác biệt so với thông thường.",
+        "Khoảng cách thời gian của đánh giá eval-dev-06-r06 tách biệt lớn so với các đánh giá trước đó."
       ]
     },
     "metrics": {
-      "latency_ms": 1.24,
-      "used_fallback": true,
+      "latency_ms": 3513.4,
+      "used_fallback": false,
       "error": null,
       "valid_json_schema": true,
       "motive_violation": false,
@@ -746,16 +752,18 @@
     "actual": {
       "raw_response": {
         "reasons": [
-          "Ghi nhận tín hiệu đáng chú ý: Đánh giá eval-test-06-r06 không có rating và xuất hiện cách biệt 18 ngày sau cụm đánh giá chính."
+          "Đánh giá eval-test-06-r06 không có rating, tạo ra sự bất thường trong dữ liệu metadata.",
+          "Thời điểm xuất hiện của đánh giá eval-test-06-r06 cách biệt 18 ngày so với cụm đánh giá chính, gây ra sự lệch pha về mặt thời gian."
         ]
       },
       "final_reasons": [
-        "Ghi nhận tín hiệu đáng chú ý: Đánh giá eval-test-06-r06 không có rating và xuất hiện cách biệt 18 ngày sau cụm đánh giá chính."
+        "Đánh giá eval-test-06-r06 không có rating, tạo ra sự bất thường trong dữ liệu metadata.",
+        "Thời điểm xuất hiện của đánh giá eval-test-06-r06 cách biệt 18 ngày so với cụm đánh giá chính, gây ra sự lệch pha về mặt thời gian."
       ]
     },
     "metrics": {
-      "latency_ms": 1.25,
-      "used_fallback": true,
+      "latency_ms": 12819.83,
+      "used_fallback": false,
       "error": null,
       "valid_json_schema": true,
       "motive_violation": false,
@@ -791,16 +799,18 @@
     "actual": {
       "raw_response": {
         "reasons": [
-          "Ghi nhận tín hiệu đáng chú ý: Đánh giá out-03-r05 chấm 5.0 sao với văn bản chỉ 8 ký tự, khác biệt với các đánh giá chi tiết còn lại."
+          "Đánh giá out-03-r05 có điểm số 5.0 sao nhưng nội dung chỉ dài 8 ký tự, tạo ra sự bất thường về độ dài so với các đánh giá chi tiết khác.",
+          "Tín hiệu metadata_anomaly được kích hoạt do sự lệch lạc giữa mức đánh giá cực đoan và khối lượng thông tin trong văn bản."
         ]
       },
       "final_reasons": [
-        "Ghi nhận tín hiệu đáng chú ý: Đánh giá out-03-r05 chấm 5.0 sao với văn bản chỉ 8 ký tự, khác biệt với các đánh giá chi tiết còn lại."
+        "Đánh giá out-03-r05 có điểm số 5.0 sao nhưng nội dung chỉ dài 8 ký tự, tạo ra sự bất thường về độ dài so với các đánh giá chi tiết khác.",
+        "Tín hiệu metadata_anomaly được kích hoạt do sự lệch lạc giữa mức đánh giá cực đoan và khối lượng thông tin trong văn bản."
       ]
     },
     "metrics": {
-      "latency_ms": 1.3,
-      "used_fallback": true,
+      "latency_ms": 5165.78,
+      "used_fallback": false,
       "error": null,
       "valid_json_schema": true,
       "motive_violation": false,
@@ -834,16 +844,18 @@
     "actual": {
       "raw_response": {
         "reasons": [
-          "Ghi nhận tín hiệu đáng chú ý: Tổ hợp độ dài văn bản và khoảng cách thời gian của out-04-r06 được mô hình Isolation Forest gắn cờ ngoại lai nhẹ."
+          "Tín hiệu metadata_anomaly được phát hiện với cờ metadataOutlier cho review out-04-r06.",
+          "Tổ hợp độ dài văn bản và khoảng cách thời gian của review out-04-r06 bị mô hình Isolation Forest gắn cờ là ngoại lai nhẹ."
         ]
       },
       "final_reasons": [
-        "Ghi nhận tín hiệu đáng chú ý: Tổ hợp độ dài văn bản và khoảng cách thời gian của out-04-r06 được mô hình Isolation Forest gắn cờ ngoại lai nhẹ."
+        "Tín hiệu metadata_anomaly được phát hiện với cờ metadataOutlier cho review out-04-r06.",
+        "Tổ hợp độ dài văn bản và khoảng cách thời gian của review out-04-r06 bị mô hình Isolation Forest gắn cờ là ngoại lai nhẹ."
       ]
     },
     "metrics": {
-      "latency_ms": 1.25,
-      "used_fallback": true,
+      "latency_ms": 3686.39,
+      "used_fallback": false,
       "error": null,
       "valid_json_schema": true,
       "motive_violation": false,
@@ -870,7 +882,7 @@
       "final_reasons": []
     },
     "metrics": {
-      "latency_ms": 1.22,
+      "latency_ms": 0.25,
       "used_fallback": false,
       "error": null,
       "valid_json_schema": true,
@@ -898,7 +910,7 @@
       "final_reasons": []
     },
     "metrics": {
-      "latency_ms": 1.21,
+      "latency_ms": 0.16,
       "used_fallback": false,
       "error": null,
       "valid_json_schema": true,
@@ -926,7 +938,7 @@
       "final_reasons": []
     },
     "metrics": {
-      "latency_ms": 1.24,
+      "latency_ms": 0.14,
       "used_fallback": false,
       "error": null,
       "valid_json_schema": true,
@@ -954,7 +966,7 @@
       "final_reasons": []
     },
     "metrics": {
-      "latency_ms": 1.22,
+      "latency_ms": 0.13,
       "used_fallback": false,
       "error": null,
       "valid_json_schema": true,
