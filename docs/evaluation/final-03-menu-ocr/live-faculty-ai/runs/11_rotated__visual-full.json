@@ -1,0 +1,317 @@
+{
+  "image_file": "images/11_rotated.png",
+  "configuration": "visual-full",
+  "group": "rotated",
+  "split": "test",
+  "crop": null,
+  "status": "ok",
+  "items": [
+    {
+      "id": "71948688-a551-4349-9627-d6200e165289",
+      "category": null,
+      "name": "Cơm bò lúc lắc",
+      "normalizedName": "com bo luc lac",
+      "description": null,
+      "availability": "unknown",
+      "confidence": null,
+      "verificationStatus": "unverified",
+      "variants": [
+        {
+          "id": "386b80d6-8c97-4fe3-a18d-0e0ca623d954",
+          "name": "Mặc định",
+          "price": 65000,
+          "priceRange": null,
+          "currency": "VND",
+          "confidence": null,
+          "verificationStatus": "unverified"
+        }
+      ]
+    },
+    {
+      "id": "e5af23b7-89c9-4fbd-a43c-7c98d53d646a",
+      "category": null,
+      "name": "Cơm thịt kho",
+      "normalizedName": "com thit kho",
+      "description": null,
+      "availability": "unknown",
+      "confidence": null,
+      "verificationStatus": "unverified",
+      "variants": [
+        {
+          "id": "d496cc23-40d7-4b5f-b0d0-af7451b87192",
+          "name": "Mặc định",
+          "price": 45000,
+          "priceRange": null,
+          "currency": "VND",
+          "confidence": null,
+          "verificationStatus": "unverified"
+        }
+      ]
+    },
+    {
+      "id": "4a752416-c98f-48f5-b7a2-0a8c5e18ac75",
+      "category": null,
+      "name": "Cơm gà xối mỡ",
+      "normalizedName": "com ga xoi mo",
+      "description": null,
+      "availability": "unknown",
+      "confidence": null,
+      "verificationStatus": "unverified",
+      "variants": [
+        {
+          "id": "18a4f8a9-a0b3-4605-b539-e1531730060b",
+          "name": "Mặc định",
+          "price": 50000,
+          "priceRange": null,
+          "currency": "VND",
+          "confidence": null,
+          "verificationStatus": "unverified"
+        }
+      ]
+    },
+    {
+      "id": "4226b5ea-a81f-4b78-910a-9b9c94cd6702",
+      "category": null,
+      "name": "Cơm cá chiên",
+      "normalizedName": "com ca chien",
+      "description": null,
+      "availability": "unknown",
+      "confidence": null,
+      "verificationStatus": "unverified",
+      "variants": [
+        {
+          "id": "c9592278-165e-459c-9c6c-0a61fba72d05",
+          "name": "Mặc định",
+          "price": 45000,
+          "priceRange": null,
+          "currency": "VND",
+          "confidence": null,
+          "verificationStatus": "unverified"
+        }
+      ]
+    },
+    {
+      "id": "63ded4c1-b445-44a4-b525-e0c424aaa355",
+      "category": null,
+      "name": "Canh bí đỏ",
+      "normalizedName": "canh bi do",
+      "description": null,
+      "availability": "unknown",
+      "confidence": null,
+      "verificationStatus": "unverified",
+      "variants": [
+        {
+          "id": "ad99bbbb-6a41-4ab1-93f4-8c5c2598529b",
+          "name": "Mặc định",
+          "price": 20000,
+          "priceRange": null,
+          "currency": "VND",
+          "confidence": null,
+          "verificationStatus": "unverified"
+        }
+      ]
+    },
+    {
+      "id": "8b365783-6b40-4d76-9a2f-c809f40c42fa",
+      "category": null,
+      "name": "Trà chanh",
+      "normalizedName": "tra chanh",
+      "description": null,
+      "availability": "unknown",
+      "confidence": null,
+      "verificationStatus": "unverified",
+      "variants": [
+        {
+          "id": "ce382560-f4b5-4645-9a7f-e2a3e9180d5b",
+          "name": "Mặc định",
+          "price": 18000,
+          "priceRange": null,
+          "currency": "VND",
+          "confidence": null,
+          "verificationStatus": "unverified"
+        }
+      ]
+    }
+  ],
+  "capture": {
+    "raw_response": {
+      "id": "chatcmpl-94b89516e18a4e79",
+      "created": 1796651158,
+      "model": "Qwen-27B",
+      "object": "chat.completion",
+      "system_fingerprint": "vllm-0.28.0-tp2-ef742475",
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "content": "{\n  \"items\": [\n    {\n      \"dishName\": \"Cơm bò lúc lắc\",\n      \"normalizedName\": \"com bo luc lac\",\n      \"category\": null,\n      \"description\": null,\n      \"confidence\": null,\n      \"variants\": [\n        {\n          \"name\": \"Mặc định\",\n          \"price\": 65000,\n          \"priceMin\": null,\n          \"priceMax\": null,\n          \"currency\": \"VND\",\n          \"confidence\": null\n        }\n      ]\n    },\n    {\n      \"dishName\": \"Cơm thịt kho\",\n      \"normalizedName\": \"com thit kho\",\n      \"category\": null,\n      \"description\": null,\n      \"confidence\": null,\n      \"variants\": [\n        {\n          \"name\": \"Mặc định\",\n          \"price\": 45000,\n          \"priceMin\": null,\n          \"priceMax\": null,\n          \"currency\": \"VND\",\n          \"confidence\": null\n        }\n      ]\n    },\n    {\n      \"dishName\": \"Cơm gà xối mỡ\",\n      \"normalizedName\": \"com ga xoi mo\",\n      \"category\": null,\n      \"description\": null,\n      \"confidence\": null,\n      \"variants\": [\n        {\n          \"name\": \"Mặc định\",\n          \"price\": 50000,\n          \"priceMin\": null,\n          \"priceMax\": null,\n          \"currency\": \"VND\",\n          \"confidence\": null\n        }\n      ]\n    },\n    {\n      \"dishName\": \"Cơm cá chiên\",\n      \"normalizedName\": \"com ca chien\",\n      \"category\": null,\n      \"description\": null,\n      \"confidence\": null,\n      \"variants\": [\n        {\n          \"name\": \"Mặc định\",\n          \"price\": 45000,\n          \"priceMin\": null,\n          \"priceMax\": null,\n          \"currency\": \"VND\",\n          \"confidence\": null\n        }\n      ]\n    },\n    {\n      \"dishName\": \"Canh bí đỏ\",\n      \"normalizedName\": \"canh bi do\",\n      \"category\": null,\n      \"description\": null,\n      \"confidence\": null,\n      \"variants\": [\n        {\n          \"name\": \"Mặc định\",\n          \"price\": 20000,\n          \"priceMin\": null,\n          \"priceMax\": null,\n          \"currency\": \"VND\",\n          \"confidence\": null\n        }\n      ]\n    },\n    {\n      \"dishName\": \"Trà chanh\",\n      \"normalizedName\": \"tra chanh\",\n      \"category\": null,\n      \"description\": null,\n      \"confidence\": null,\n      \"variants\": [\n        {\n          \"name\": \"Mặc định\",\n          \"price\": 18000,\n          \"priceMin\": null,\n          \"priceMax\": null,\n          \"currency\": \"VND\",\n          \"confidence\": null\n        }\n      ]\n    }\n  ]\n}",
+            "role": "assistant",
+            "provider_specific_fields": {
+              "reasoning": null,
+              "refusal": null
+            }
+          },
+          "provider_specific_fields": {
+            "token_ids": null,
+            "routed_experts": null,
+            "stop_reason": null
+          }
+        }
+      ],
+      "usage": {
+        "completion_tokens": 727,
+        "prompt_tokens": 1513,
+        "total_tokens": 2240
+      }
+    },
+    "structured": {
+      "items": [
+        {
+          "dishName": "Cơm bò lúc lắc",
+          "normalizedName": "com bo luc lac",
+          "category": null,
+          "description": null,
+          "confidence": null,
+          "variants": [
+            {
+              "name": "Mặc định",
+              "price": 65000,
+              "priceMin": null,
+              "priceMax": null,
+              "currency": "VND",
+              "confidence": null
+            }
+          ]
+        },
+        {
+          "dishName": "Cơm thịt kho",
+          "normalizedName": "com thit kho",
+          "category": null,
+          "description": null,
+          "confidence": null,
+          "variants": [
+            {
+              "name": "Mặc định",
+              "price": 45000,
+              "priceMin": null,
+              "priceMax": null,
+              "currency": "VND",
+              "confidence": null
+            }
+          ]
+        },
+        {
+          "dishName": "Cơm gà xối mỡ",
+          "normalizedName": "com ga xoi mo",
+          "category": null,
+          "description": null,
+          "confidence": null,
+          "variants": [
+            {
+              "name": "Mặc định",
+              "price": 50000,
+              "priceMin": null,
+              "priceMax": null,
+              "currency": "VND",
+              "confidence": null
+            }
+          ]
+        },
+        {
+          "dishName": "Cơm cá chiên",
+          "normalizedName": "com ca chien",
+          "category": null,
+          "description": null,
+          "confidence": null,
+          "variants": [
+            {
+              "name": "Mặc định",
+              "price": 45000,
+              "priceMin": null,
+              "priceMax": null,
+              "currency": "VND",
+              "confidence": null
+            }
+          ]
+        },
+        {
+          "dishName": "Canh bí đỏ",
+          "normalizedName": "canh bi do",
+          "category": null,
+          "description": null,
+          "confidence": null,
+          "variants": [
+            {
+              "name": "Mặc định",
+              "price": 20000,
+              "priceMin": null,
+              "priceMax": null,
+              "currency": "VND",
+              "confidence": null
+            }
+          ]
+        },
+        {
+          "dishName": "Trà chanh",
+          "normalizedName": "tra chanh",
+          "category": null,
+          "description": null,
+          "confidence": null,
+          "variants": [
+            {
+              "name": "Mặc định",
+              "price": 18000,
+              "priceMin": null,
+              "priceMax": null,
+              "currency": "VND",
+              "confidence": null
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "timestamp_utc": "2026-12-07T13:45:58.289685+00:00",
+  "model": "Qwen-27B",
+  "prompt_version": "visual-v1",
+  "input": {
+    "image_file": "images/11_rotated.png",
+    "crop": null
+  },
+  "expected": [
+    {
+      "dishName": "Cơm bò lúc lắc",
+      "price": 65000,
+      "currency": "VND"
+    },
+    {
+      "dishName": "Cơm thịt kho",
+      "price": 45000,
+      "currency": "VND"
+    },
+    {
+      "dishName": "Cơm gà xối mỡ",
+      "price": 50000,
+      "currency": "VND"
+    },
+    {
+      "dishName": "Cơm cá chiên",
+      "price": 45000,
+      "currency": "VND"
+    },
+    {
+      "dishName": "Canh bí đỏ",
+      "price": 20000,
+      "currency": "VND"
+    },
+    {
+      "dishName": "Trà chanh",
+      "price": 18000,
+      "currency": "VND"
+    }
+  ],
+  "fallback_used": false,
+  "latency_ms": 29812.98,
+  "valid_json": true
+}

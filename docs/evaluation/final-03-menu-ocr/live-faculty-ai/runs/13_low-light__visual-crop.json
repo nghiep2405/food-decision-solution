@@ -1,0 +1,329 @@
+{
+  "image_file": "images/13_low-light.png",
+  "configuration": "visual-crop",
+  "group": "low-light",
+  "split": "dev",
+  "crop": {
+    "x": 80,
+    "y": 65,
+    "width": 1040,
+    "height": 730,
+    "imageWidth": 1200,
+    "imageHeight": 860
+  },
+  "status": "ok",
+  "items": [
+    {
+      "id": "9d4ba34b-3253-420c-a190-ee8f24477893",
+      "category": null,
+      "name": "Cháo gà",
+      "normalizedName": "chao ga",
+      "description": null,
+      "availability": "unknown",
+      "confidence": null,
+      "verificationStatus": "unverified",
+      "variants": [
+        {
+          "id": "de9c32c1-f632-423e-8e1e-b24538c71116",
+          "name": "Mặc định",
+          "price": 40000,
+          "priceRange": null,
+          "currency": "VND",
+          "confidence": null,
+          "verificationStatus": "unverified"
+        }
+      ]
+    },
+    {
+      "id": "19649e05-e7e4-4a16-919d-54511c95303f",
+      "category": null,
+      "name": "Cháo sườn",
+      "normalizedName": "chao suon",
+      "description": null,
+      "availability": "unknown",
+      "confidence": null,
+      "verificationStatus": "unverified",
+      "variants": [
+        {
+          "id": "40efee59-8fe8-479a-b945-9e68a7c9b402",
+          "name": "Mặc định",
+          "price": 35000,
+          "priceRange": null,
+          "currency": "VND",
+          "confidence": null,
+          "verificationStatus": "unverified"
+        }
+      ]
+    },
+    {
+      "id": "baa36f19-183c-419f-b500-228b019698a1",
+      "category": null,
+      "name": "Cháo thịt băm",
+      "normalizedName": "chao thit bam",
+      "description": null,
+      "availability": "unknown",
+      "confidence": null,
+      "verificationStatus": "unverified",
+      "variants": [
+        {
+          "id": "084abdf1-71fc-41b6-8a9b-da9dde2cbec8",
+          "name": "Mặc định",
+          "price": 30000,
+          "priceRange": null,
+          "currency": "VND",
+          "confidence": null,
+          "verificationStatus": "unverified"
+        }
+      ]
+    },
+    {
+      "id": "7e5db642-0ce4-4018-bc2a-d1cce267f95d",
+      "category": null,
+      "name": "Miến gà",
+      "normalizedName": "mien ga",
+      "description": null,
+      "availability": "unknown",
+      "confidence": null,
+      "verificationStatus": "unverified",
+      "variants": [
+        {
+          "id": "7996d1c1-ff5f-44de-ad67-5fd6222bd952",
+          "name": "Mặc định",
+          "price": 50000,
+          "priceRange": null,
+          "currency": "VND",
+          "confidence": null,
+          "verificationStatus": "unverified"
+        }
+      ]
+    },
+    {
+      "id": "823b459e-a6ab-4969-8ef3-5dee10c56780",
+      "category": null,
+      "name": "Bánh giò",
+      "normalizedName": "banh gio",
+      "description": null,
+      "availability": "unknown",
+      "confidence": null,
+      "verificationStatus": "unverified",
+      "variants": [
+        {
+          "id": "aa4eceb1-b1e2-46a1-8d35-900565384c2e",
+          "name": "Mặc định",
+          "price": 20000,
+          "priceRange": null,
+          "currency": "VND",
+          "confidence": null,
+          "verificationStatus": "unverified"
+        }
+      ]
+    },
+    {
+      "id": "a124ab68-0103-4c46-add9-e01dea551ebd",
+      "category": null,
+      "name": "Trà nóng",
+      "normalizedName": "tra nong",
+      "description": null,
+      "availability": "unknown",
+      "confidence": null,
+      "verificationStatus": "unverified",
+      "variants": [
+        {
+          "id": "6494f5d5-3feb-49ae-bc3d-1ec6b40fcfef",
+          "name": "Mặc định",
+          "price": 10000,
+          "priceRange": null,
+          "currency": "VND",
+          "confidence": null,
+          "verificationStatus": "unverified"
+        }
+      ]
+    }
+  ],
+  "capture": {
+    "raw_response": {
+      "id": "chatcmpl-86a2868aa9623e11",
+      "created": 1796649639,
+      "model": "Qwen-27B",
+      "object": "chat.completion",
+      "system_fingerprint": "vllm-0.28.0-tp2-ef742475",
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "content": "{\n  \"items\": [\n    {\n      \"dishName\": \"Cháo gà\",\n      \"normalizedName\": \"chao ga\",\n      \"category\": null,\n      \"description\": null,\n      \"confidence\": null,\n      \"variants\": [\n        {\n          \"name\": \"Mặc định\",\n          \"price\": 40000,\n          \"priceMin\": null,\n          \"priceMax\": null,\n          \"currency\": \"VND\",\n          \"confidence\": null\n        }\n      ]\n    },\n    {\n      \"dishName\": \"Cháo sườn\",\n      \"normalizedName\": \"chao suon\",\n      \"category\": null,\n      \"description\": null,\n      \"confidence\": null,\n      \"variants\": [\n        {\n          \"name\": \"Mặc định\",\n          \"price\": 35000,\n          \"priceMin\": null,\n          \"priceMax\": null,\n          \"currency\": \"VND\",\n          \"confidence\": null\n        }\n      ]\n    },\n    {\n      \"dishName\": \"Cháo thịt băm\",\n      \"normalizedName\": \"chao thit bam\",\n      \"category\": null,\n      \"description\": null,\n      \"confidence\": null,\n      \"variants\": [\n        {\n          \"name\": \"Mặc định\",\n          \"price\": 30000,\n          \"priceMin\": null,\n          \"priceMax\": null,\n          \"currency\": \"VND\",\n          \"confidence\": null\n        }\n      ]\n    },\n    {\n      \"dishName\": \"Miến gà\",\n      \"normalizedName\": \"mien ga\",\n      \"category\": null,\n      \"description\": null,\n      \"confidence\": null,\n      \"variants\": [\n        {\n          \"name\": \"Mặc định\",\n          \"price\": 50000,\n          \"priceMin\": null,\n          \"priceMax\": null,\n          \"currency\": \"VND\",\n          \"confidence\": null\n        }\n      ]\n    },\n    {\n      \"dishName\": \"Bánh giò\",\n      \"normalizedName\": \"banh gio\",\n      \"category\": null,\n      \"description\": null,\n      \"confidence\": null,\n      \"variants\": [\n        {\n          \"name\": \"Mặc định\",\n          \"price\": 20000,\n          \"priceMin\": null,\n          \"priceMax\": null,\n          \"currency\": \"VND\",\n          \"confidence\": null\n        }\n      ]\n    },\n    {\n      \"dishName\": \"Trà nóng\",\n      \"normalizedName\": \"tra nong\",\n      \"category\": null,\n      \"description\": null,\n      \"confidence\": null,\n      \"variants\": [\n        {\n          \"name\": \"Mặc định\",\n          \"price\": 10000,\n          \"priceMin\": null,\n          \"priceMax\": null,\n          \"currency\": \"VND\",\n          \"confidence\": null\n        }\n      ]\n    }\n  ]\n}",
+            "role": "assistant",
+            "provider_specific_fields": {
+              "reasoning": null,
+              "refusal": null
+            }
+          },
+          "provider_specific_fields": {
+            "token_ids": null,
+            "routed_experts": null,
+            "stop_reason": null
+          }
+        }
+      ],
+      "usage": {
+        "completion_tokens": 718,
+        "prompt_tokens": 937,
+        "total_tokens": 1655
+      }
+    },
+    "structured": {
+      "items": [
+        {
+          "dishName": "Cháo gà",
+          "normalizedName": "chao ga",
+          "category": null,
+          "description": null,
+          "confidence": null,
+          "variants": [
+            {
+              "name": "Mặc định",
+              "price": 40000,
+              "priceMin": null,
+              "priceMax": null,
+              "currency": "VND",
+              "confidence": null
+            }
+          ]
+        },
+        {
+          "dishName": "Cháo sườn",
+          "normalizedName": "chao suon",
+          "category": null,
+          "description": null,
+          "confidence": null,
+          "variants": [
+            {
+              "name": "Mặc định",
+              "price": 35000,
+              "priceMin": null,
+              "priceMax": null,
+              "currency": "VND",
+              "confidence": null
+            }
+          ]
+        },
+        {
+          "dishName": "Cháo thịt băm",
+          "normalizedName": "chao thit bam",
+          "category": null,
+          "description": null,
+          "confidence": null,
+          "variants": [
+            {
+              "name": "Mặc định",
+              "price": 30000,
+              "priceMin": null,
+              "priceMax": null,
+              "currency": "VND",
+              "confidence": null
+            }
+          ]
+        },
+        {
+          "dishName": "Miến gà",
+          "normalizedName": "mien ga",
+          "category": null,
+          "description": null,
+          "confidence": null,
+          "variants": [
+            {
+              "name": "Mặc định",
+              "price": 50000,
+              "priceMin": null,
+              "priceMax": null,
+              "currency": "VND",
+              "confidence": null
+            }
+          ]
+        },
+        {
+          "dishName": "Bánh giò",
+          "normalizedName": "banh gio",
+          "category": null,
+          "description": null,
+          "confidence": null,
+          "variants": [
+            {
+              "name": "Mặc định",
+              "price": 20000,
+              "priceMin": null,
+              "priceMax": null,
+              "currency": "VND",
+              "confidence": null
+            }
+          ]
+        },
+        {
+          "dishName": "Trà nóng",
+          "normalizedName": "tra nong",
+          "category": null,
+          "description": null,
+          "confidence": null,
+          "variants": [
+            {
+              "name": "Mặc định",
+              "price": 10000,
+              "priceMin": null,
+              "priceMax": null,
+              "currency": "VND",
+              "confidence": null
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "timestamp_utc": "2026-12-07T13:20:39.411409+00:00",
+  "model": "Qwen-27B",
+  "prompt_version": "visual-v1",
+  "input": {
+    "image_file": "images/13_low-light.png",
+    "crop": {
+      "x": 80,
+      "y": 65,
+      "width": 1040,
+      "height": 730
+    }
+  },
+  "expected": [
+    {
+      "dishName": "Cháo gà",
+      "price": 40000,
+      "currency": "VND"
+    },
+    {
+      "dishName": "Cháo sườn",
+      "price": 35000,
+      "currency": "VND"
+    },
+    {
+      "dishName": "Cháo thịt bằm",
+      "price": 30000,
+      "currency": "VND"
+    },
+    {
+      "dishName": "Miến gà",
+      "price": 50000,
+      "currency": "VND"
+    },
+    {
+      "dishName": "Bánh giò",
+      "price": 20000,
+      "currency": "VND"
+    },
+    {
+      "dishName": "Trà nóng",
+      "price": 10000,
+      "currency": "VND"
+    }
+  ],
+  "fallback_used": false,
+  "latency_ms": 29250.33,
+  "valid_json": true
+}

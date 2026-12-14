@@ -1,6 +1,8 @@
 """FINAL-03 benchmark. Run from backend with python -m app.features.menu.evaluation.benchmark."""
 import argparse
 import csv
+from datetime import datetime, timezone
+import math
 from functools import partial
 import hashlib
 import json
@@ -50,11 +52,42 @@ def score(expected, predicted):
     return dict(tp=tp, actual=sum(actual.values()), predicted=sum(guesses.values()), exact=exact)
 
 
+def p95(values):
+    """Nearest-rank 95th percentile, including failed attempts."""
+    ordered = sorted(values)
+    return ordered[math.ceil(0.95 * len(ordered)) - 1] if ordered else None
+
+
+def sanitize(value):
+    """Redact configured credentials before saving captured provider output."""
+    secrets = [os.getenv(k) for k in (
+        'FACULTY_AI_API_KEY', 'AI_API_KEY', 'LLM_API_KEY', 'FACULTY_API_KEY'
+    ) if os.getenv(k)]
+    if isinstance(value, dict):
+        return {k: ('[REDACTED]' if k.casefold() in
+                    {'authorization', 'api_key', 'apikey', 'access_token', 'token'}
+                    else sanitize(v)) for k, v in value.items()}
+    if isinstance(value, list):
+        return [sanitize(v) for v in value]
+    if isinstance(value, str):
+        for secret in secrets:
+            value = value.replace(secret, '[REDACTED]')
+    return value
+
+
 def run_one(sample, config):
     capture = {}
     row = {'image_file': sample['image_file'], 'configuration': config,
            'group': sample['group'], 'split': sample['split'], 'crop': None,
-           'status': 'error', 'items': [], 'capture': capture}
+            'status': 'error', 'items': [], 'capture': capture,
+           'timestamp_utc': datetime.now(timezone.utc).isoformat(),
+           'model': os.getenv('FACULTY_AI_MODEL'),
+           'prompt_version': (ocr_service.VISUAL_PROMPT_VERSION if config.startswith('visual')
+                              else ai_client.TEXT_PROMPT_VERSION),
+           'input': {'image_file': sample['image_file'],
+                     'crop': sample['crop'] if config.endswith('-crop') else None},
+           'expected': sample['items_crop'] if config.endswith('-crop') else sample['items_full'],
+           'fallback_used': False}
     start = time.perf_counter()
     try:
         data = (ROOT / sample['image_file']).read_bytes()
@@ -73,6 +106,8 @@ def run_one(sample, config):
             row['http_status'] = exc.response.status_code
     row['latency_ms'] = round((time.perf_counter() - start) * 1000, 2)
     row['valid_json'] = isinstance(capture.get('structured'), dict) and isinstance(capture['structured'].get('items'), list)
+    row['capture'] = sanitize(capture)
+    row['items'] = sanitize(row['items'])
     return row
 
 
@@ -124,6 +159,16 @@ def summarize(samples, rows, reviews, split='all', group='all'):
                               valid_json_rate=statistics.mean(r['valid_json'] for r in subset) if subset else None,
                               success_rate=statistics.mean(r['status']=='ok' for r in subset) if subset else None,
                               mean_latency_ms=statistics.mean(r['latency_ms'] for r in subset) if subset else None,
+                              p95_latency_ms=p95([r['latency_ms'] for r in subset]),
+                              normalization_success_rate=statistics.mean(r['status']=='ok' for r in subset) if subset else None,
+                              failed_runs=sum(r['status']!='ok' for r in subset),
+                              missing_runs=len(selected)-len(subset),
+                              invalid_json_runs=sum(not r['valid_json'] for r in subset),
+                              fallback_runs=sum(r.get('fallback_used', False) for r in subset),
+                              error_counts=dict(Counter(
+                                  r.get('error_type', 'unknown') + (
+                                      f" (HTTP {r['http_status']})" if 'http_status' in r else '')
+                                  for r in subset if r['status']!='ok')),
                               reviewed_runs=len(manual), mean_correction_count=statistics.mean(x[0] for x in manual) if manual else None,
                               mean_correction_seconds=statistics.mean(x[1] for x in manual) if manual else None)
     return result
@@ -134,6 +179,8 @@ def main():
     p.add_argument('action', choices=['run', 'summary'])
     p.add_argument('--output', type=Path, required=True)
     p.add_argument('--limit', type=int, help='Smoke run only: first N images; omit for full benchmark')
+    p.add_argument('--split', choices=['all', 'dev', 'test'], default='all',
+                   help='Optionally run only dev or holdout; existing runs are skipped')
     args = p.parse_args()
     dataset_file = ROOT / 'ground_truth_final.json'
     samples = read_json(dataset_file)['samples']
@@ -142,7 +189,8 @@ def main():
     run_dir = out / 'runs'
     run_dir.mkdir(exist_ok=True)
     if args.action == 'run':
-        if args.limit is not None and not 1 <= args.limit <= len(samples):
+        selected_samples = [s for s in samples if args.split == 'all' or s['split'] == args.split]
+        if args.limit is not None and not 1 <= args.limit <= len(selected_samples):
             p.error('--limit must be between 1 and dataset size')
         if not all(os.getenv(k) for k in ('FACULTY_AI_API_URL', 'FACULTY_AI_API_KEY', 'FACULTY_AI_MODEL')):
             p.error('Set FACULTY_AI_API_URL, FACULTY_AI_API_KEY and FACULTY_AI_MODEL first')
@@ -153,12 +201,13 @@ def main():
                     'prompt_versions': {'visual': ocr_service.VISUAL_PROMPT_VERSION, 'text_pipeline': ai_client.TEXT_PROMPT_VERSION},
                     'language': os.getenv('TESSERACT_LANG','vie+eng'),
                     'source_sha256': {m.__name__: hashlib.sha256(Path(m.__file__).read_bytes()).hexdigest() for m in (ai_client, crop, ocr_service)},
+                    'benchmark_sha256': hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
                     'tesseract_version': str(ocr_service.pytesseract.get_tesseract_version())}
         manifest_path = out / 'manifest.json'
         if manifest_path.exists() and read_json(manifest_path) != manifest:
             p.error('Configuration changed: use a new output directory')
         write_json(manifest_path, manifest)
-        for sample in samples[:args.limit]:
+        for sample in selected_samples[:args.limit]:
             for config in CONFIGS:
                 path = run_dir / (Path(sample['image_file']).stem + '__' + config + '.json')
                 if path.exists():

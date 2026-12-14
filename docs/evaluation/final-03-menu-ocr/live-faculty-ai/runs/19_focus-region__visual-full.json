@@ -1,0 +1,317 @@
+{
+  "image_file": "images/19_focus-region.png",
+  "configuration": "visual-full",
+  "group": "focus-region",
+  "split": "test",
+  "crop": null,
+  "status": "ok",
+  "items": [
+    {
+      "id": "6ee9a744-801f-45c8-bdee-f0af87e242c2",
+      "category": "VÙNG A",
+      "name": "Gỏi cuốn tôm",
+      "normalizedName": "Gỏi cuốn tôm",
+      "description": null,
+      "availability": "unknown",
+      "confidence": null,
+      "verificationStatus": "unverified",
+      "variants": [
+        {
+          "id": "b82a1c3c-fc11-4176-94bb-7f7e293d229f",
+          "name": "Mặc định",
+          "price": 35000,
+          "priceRange": null,
+          "currency": "VND",
+          "confidence": null,
+          "verificationStatus": "unverified"
+        }
+      ]
+    },
+    {
+      "id": "818d4914-af59-4cef-977a-549743f13a8d",
+      "category": "VÙNG A",
+      "name": "Bò cuốn lá lốt",
+      "normalizedName": "Bò cuốn lá lốt",
+      "description": null,
+      "availability": "unknown",
+      "confidence": null,
+      "verificationStatus": "unverified",
+      "variants": [
+        {
+          "id": "793b40be-f457-4a57-8280-440e3e99c19f",
+          "name": "Mặc định",
+          "price": 55000,
+          "priceRange": null,
+          "currency": "VND",
+          "confidence": null,
+          "verificationStatus": "unverified"
+        }
+      ]
+    },
+    {
+      "id": "51f09f3f-c21e-47c4-8f05-1cb9045a4cf8",
+      "category": "VÙNG A",
+      "name": "Nem cuốn",
+      "normalizedName": "Nem cuốn",
+      "description": null,
+      "availability": "unknown",
+      "confidence": null,
+      "verificationStatus": "unverified",
+      "variants": [
+        {
+          "id": "b6748f14-9e91-4777-ba00-0b55c6c00b6d",
+          "name": "Mặc định",
+          "price": 45000,
+          "priceRange": null,
+          "currency": "VND",
+          "confidence": null,
+          "verificationStatus": "unverified"
+        }
+      ]
+    },
+    {
+      "id": "aba35d5c-3bfc-4e58-9381-50c3dea7397c",
+      "category": "VÙNG B",
+      "name": "Chè hạt sen",
+      "normalizedName": "Chè hạt sen",
+      "description": null,
+      "availability": "unknown",
+      "confidence": null,
+      "verificationStatus": "unverified",
+      "variants": [
+        {
+          "id": "184b6307-a2d8-48ee-8692-e057105cb9d4",
+          "name": "Mặc định",
+          "price": 25000,
+          "priceRange": null,
+          "currency": "VND",
+          "confidence": null,
+          "verificationStatus": "unverified"
+        }
+      ]
+    },
+    {
+      "id": "7cf5d035-493c-4531-9878-f2c3bce240dd",
+      "category": "VÙNG B",
+      "name": "Chè khoai",
+      "normalizedName": "Chè khoai",
+      "description": null,
+      "availability": "unknown",
+      "confidence": null,
+      "verificationStatus": "unverified",
+      "variants": [
+        {
+          "id": "3cf02544-77e6-4bc2-b329-96c6c423c994",
+          "name": "Mặc định",
+          "price": 20000,
+          "priceRange": null,
+          "currency": "VND",
+          "confidence": null,
+          "verificationStatus": "unverified"
+        }
+      ]
+    },
+    {
+      "id": "7b87821f-0901-4cac-96da-5759e142c966",
+      "category": "VÙNG B",
+      "name": "Chè đậu đỏ",
+      "normalizedName": "Chè đậu đỏ",
+      "description": null,
+      "availability": "unknown",
+      "confidence": null,
+      "verificationStatus": "unverified",
+      "variants": [
+        {
+          "id": "b4be47ae-bdb9-4e1f-ac0c-4c46fa225094",
+          "name": "Mặc định",
+          "price": 22000,
+          "priceRange": null,
+          "currency": "VND",
+          "confidence": null,
+          "verificationStatus": "unverified"
+        }
+      ]
+    }
+  ],
+  "capture": {
+    "raw_response": {
+      "id": "chatcmpl-9ebdf9232f49e983",
+      "created": 1796651723,
+      "model": "Qwen-27B",
+      "object": "chat.completion",
+      "system_fingerprint": "vllm-0.28.0-tp2-ef742475",
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "content": "{\n  \"items\": [\n    {\n      \"dishName\": \"Gỏi cuốn tôm\",\n      \"normalizedName\": \"Gỏi cuốn tôm\",\n      \"category\": \"VÙNG A\",\n      \"description\": null,\n      \"confidence\": null,\n      \"variants\": [\n        {\n          \"name\": \"Mặc định\",\n          \"price\": 35000,\n          \"priceMin\": null,\n          \"priceMax\": null,\n          \"currency\": \"VND\",\n          \"confidence\": null\n        }\n      ]\n    },\n    {\n      \"dishName\": \"Bò cuốn lá lốt\",\n      \"normalizedName\": \"Bò cuốn lá lốt\",\n      \"category\": \"VÙNG A\",\n      \"description\": null,\n      \"confidence\": null,\n      \"variants\": [\n        {\n          \"name\": \"Mặc định\",\n          \"price\": 55000,\n          \"priceMin\": null,\n          \"priceMax\": null,\n          \"currency\": \"VND\",\n          \"confidence\": null\n        }\n      ]\n    },\n    {\n      \"dishName\": \"Nem cuốn\",\n      \"normalizedName\": \"Nem cuốn\",\n      \"category\": \"VÙNG A\",\n      \"description\": null,\n      \"confidence\": null,\n      \"variants\": [\n        {\n          \"name\": \"Mặc định\",\n          \"price\": 45000,\n          \"priceMin\": null,\n          \"priceMax\": null,\n          \"currency\": \"VND\",\n          \"confidence\": null\n        }\n      ]\n    },\n    {\n      \"dishName\": \"Chè hạt sen\",\n      \"normalizedName\": \"Chè hạt sen\",\n      \"category\": \"VÙNG B\",\n      \"description\": null,\n      \"confidence\": null,\n      \"variants\": [\n        {\n          \"name\": \"Mặc định\",\n          \"price\": 25000,\n          \"priceMin\": null,\n          \"priceMax\": null,\n          \"currency\": \"VND\",\n          \"confidence\": null\n        }\n      ]\n    },\n    {\n      \"dishName\": \"Chè khoai\",\n      \"normalizedName\": \"Chè khoai\",\n      \"category\": \"VÙNG B\",\n      \"description\": null,\n      \"confidence\": null,\n      \"variants\": [\n        {\n          \"name\": \"Mặc định\",\n          \"price\": 20000,\n          \"priceMin\": null,\n          \"priceMax\": null,\n          \"currency\": \"VND\",\n          \"confidence\": null\n        }\n      ]\n    },\n    {\n      \"dishName\": \"Chè đậu đỏ\",\n      \"normalizedName\": \"Chè đậu đỏ\",\n      \"category\": \"VÙNG B\",\n      \"description\": null,\n      \"confidence\": null,\n      \"variants\": [\n        {\n          \"name\": \"Mặc định\",\n          \"price\": 22000,\n          \"priceMin\": null,\n          \"priceMax\": null,\n          \"currency\": \"VND\",\n          \"confidence\": null\n        }\n      ]\n    }\n  ]\n}",
+            "role": "assistant",
+            "provider_specific_fields": {
+              "reasoning": null,
+              "refusal": null
+            }
+          },
+          "provider_specific_fields": {
+            "token_ids": null,
+            "routed_experts": null,
+            "stop_reason": null
+          }
+        }
+      ],
+      "usage": {
+        "completion_tokens": 745,
+        "prompt_tokens": 1227,
+        "total_tokens": 1972
+      }
+    },
+    "structured": {
+      "items": [
+        {
+          "dishName": "Gỏi cuốn tôm",
+          "normalizedName": "Gỏi cuốn tôm",
+          "category": "VÙNG A",
+          "description": null,
+          "confidence": null,
+          "variants": [
+            {
+              "name": "Mặc định",
+              "price": 35000,
+              "priceMin": null,
+              "priceMax": null,
+              "currency": "VND",
+              "confidence": null
+            }
+          ]
+        },
+        {
+          "dishName": "Bò cuốn lá lốt",
+          "normalizedName": "Bò cuốn lá lốt",
+          "category": "VÙNG A",
+          "description": null,
+          "confidence": null,
+          "variants": [
+            {
+              "name": "Mặc định",
+              "price": 55000,
+              "priceMin": null,
+              "priceMax": null,
+              "currency": "VND",
+              "confidence": null
+            }
+          ]
+        },
+        {
+          "dishName": "Nem cuốn",
+          "normalizedName": "Nem cuốn",
+          "category": "VÙNG A",
+          "description": null,
+          "confidence": null,
+          "variants": [
+            {
+              "name": "Mặc định",
+              "price": 45000,
+              "priceMin": null,
+              "priceMax": null,
+              "currency": "VND",
+              "confidence": null
+            }
+          ]
+        },
+        {
+          "dishName": "Chè hạt sen",
+          "normalizedName": "Chè hạt sen",
+          "category": "VÙNG B",
+          "description": null,
+          "confidence": null,
+          "variants": [
+            {
+              "name": "Mặc định",
+              "price": 25000,
+              "priceMin": null,
+              "priceMax": null,
+              "currency": "VND",
+              "confidence": null
+            }
+          ]
+        },
+        {
+          "dishName": "Chè khoai",
+          "normalizedName": "Chè khoai",
+          "category": "VÙNG B",
+          "description": null,
+          "confidence": null,
+          "variants": [
+            {
+              "name": "Mặc định",
+              "price": 20000,
+              "priceMin": null,
+              "priceMax": null,
+              "currency": "VND",
+              "confidence": null
+            }
+          ]
+        },
+        {
+          "dishName": "Chè đậu đỏ",
+          "normalizedName": "Chè đậu đỏ",
+          "category": "VÙNG B",
+          "description": null,
+          "confidence": null,
+          "variants": [
+            {
+              "name": "Mặc định",
+              "price": 22000,
+              "priceMin": null,
+              "priceMax": null,
+              "currency": "VND",
+              "confidence": null
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "timestamp_utc": "2026-12-07T13:55:23.396726+00:00",
+  "model": "Qwen-27B",
+  "prompt_version": "visual-v1",
+  "input": {
+    "image_file": "images/19_focus-region.png",
+    "crop": null
+  },
+  "expected": [
+    {
+      "dishName": "Gỏi cuốn tôm",
+      "price": 35000,
+      "currency": "VND"
+    },
+    {
+      "dishName": "Bò cuốn lá lốt",
+      "price": 55000,
+      "currency": "VND"
+    },
+    {
+      "dishName": "Nem cuốn",
+      "price": 45000,
+      "currency": "VND"
+    },
+    {
+      "dishName": "Chè hạt sen",
+      "price": 25000,
+      "currency": "VND"
+    },
+    {
+      "dishName": "Chè khoai",
+      "price": 20000,
+      "currency": "VND"
+    },
+    {
+      "dishName": "Chè đậu đỏ",
+      "price": 22000,
+      "currency": "VND"
+    }
+  ],
+  "fallback_used": false,
+  "latency_ms": 30322.49,
+  "valid_json": true
+}

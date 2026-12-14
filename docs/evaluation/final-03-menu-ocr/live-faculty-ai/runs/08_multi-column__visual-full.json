@@ -1,0 +1,317 @@
+{
+  "image_file": "images/08_multi-column.png",
+  "configuration": "visual-full",
+  "group": "multi-column",
+  "split": "test",
+  "crop": null,
+  "status": "ok",
+  "items": [
+    {
+      "id": "6289dcd8-2cb9-40c8-b571-da527719a273",
+      "category": null,
+      "name": "Bánh tráng cuốn",
+      "normalizedName": "banh trang cuon",
+      "description": null,
+      "availability": "unknown",
+      "confidence": null,
+      "verificationStatus": "unverified",
+      "variants": [
+        {
+          "id": "b7982f56-1f51-4705-a095-c8e9af34b24b",
+          "name": "Mặc định",
+          "price": 25000,
+          "priceRange": null,
+          "currency": "VND",
+          "confidence": null,
+          "verificationStatus": "unverified"
+        }
+      ]
+    },
+    {
+      "id": "febf7a38-4ba3-4d02-af4b-cc725b73d4c9",
+      "category": null,
+      "name": "Bánh tráng nướng",
+      "normalizedName": "banh trang nuong",
+      "description": null,
+      "availability": "unknown",
+      "confidence": null,
+      "verificationStatus": "unverified",
+      "variants": [
+        {
+          "id": "0ace165e-8e24-4649-8f30-bdab0ce32628",
+          "name": "Mặc định",
+          "price": 30000,
+          "priceRange": null,
+          "currency": "VND",
+          "confidence": null,
+          "verificationStatus": "unverified"
+        }
+      ]
+    },
+    {
+      "id": "c7694871-46ef-4636-a44a-b6dd66b28c1c",
+      "category": null,
+      "name": "Khoai chiên",
+      "normalizedName": "khoai chien",
+      "description": null,
+      "availability": "unknown",
+      "confidence": null,
+      "verificationStatus": "unverified",
+      "variants": [
+        {
+          "id": "fb4bf0e4-92bc-43b9-9d40-e8c675afe765",
+          "name": "Mặc định",
+          "price": 35000,
+          "priceRange": null,
+          "currency": "VND",
+          "confidence": null,
+          "verificationStatus": "unverified"
+        }
+      ]
+    },
+    {
+      "id": "23707e1f-6573-418d-a8e4-589f1abd42d1",
+      "category": null,
+      "name": "Bắp xào",
+      "normalizedName": "bap xao",
+      "description": null,
+      "availability": "unknown",
+      "confidence": null,
+      "verificationStatus": "unverified",
+      "variants": [
+        {
+          "id": "dc5d586d-f85b-4103-b5e4-052bce02dd14",
+          "name": "Mặc định",
+          "price": 25000,
+          "priceRange": null,
+          "currency": "VND",
+          "confidence": null,
+          "verificationStatus": "unverified"
+        }
+      ]
+    },
+    {
+      "id": "89c2fe1e-4d24-42c8-9932-3e4fba7b6f50",
+      "category": null,
+      "name": "Cá viên",
+      "normalizedName": "ca vien",
+      "description": null,
+      "availability": "unknown",
+      "confidence": null,
+      "verificationStatus": "unverified",
+      "variants": [
+        {
+          "id": "27c6b3e5-505b-4e83-b4ff-f1cddff42c09",
+          "name": "Mặc định",
+          "price": 20000,
+          "priceRange": null,
+          "currency": "VND",
+          "confidence": null,
+          "verificationStatus": "unverified"
+        }
+      ]
+    },
+    {
+      "id": "e942699c-aea8-4918-a2ba-606106f35ef9",
+      "category": null,
+      "name": "Trà tắc",
+      "normalizedName": "tra tac",
+      "description": null,
+      "availability": "unknown",
+      "confidence": null,
+      "verificationStatus": "unverified",
+      "variants": [
+        {
+          "id": "7e02c1ba-8d42-40a6-882b-209b4f87bf20",
+          "name": "Mặc định",
+          "price": 15000,
+          "priceRange": null,
+          "currency": "VND",
+          "confidence": null,
+          "verificationStatus": "unverified"
+        }
+      ]
+    }
+  ],
+  "capture": {
+    "raw_response": {
+      "id": "chatcmpl-8c358e9c1724c125",
+      "created": 1796650953,
+      "model": "Qwen-27B",
+      "object": "chat.completion",
+      "system_fingerprint": "vllm-0.28.0-tp2-ef742475",
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "content": "{\n  \"items\": [\n    {\n      \"dishName\": \"Bánh tráng cuốn\",\n      \"normalizedName\": \"banh trang cuon\",\n      \"category\": null,\n      \"description\": null,\n      \"confidence\": null,\n      \"variants\": [\n        {\n          \"name\": \"Mặc định\",\n          \"price\": 25000,\n          \"priceMin\": null,\n          \"priceMax\": null,\n          \"currency\": \"VND\",\n          \"confidence\": null\n        }\n      ]\n    },\n    {\n      \"dishName\": \"Bánh tráng nướng\",\n      \"normalizedName\": \"banh trang nuong\",\n      \"category\": null,\n      \"description\": null,\n      \"confidence\": null,\n      \"variants\": [\n        {\n          \"name\": \"Mặc định\",\n          \"price\": 30000,\n          \"priceMin\": null,\n          \"priceMax\": null,\n          \"currency\": \"VND\",\n          \"confidence\": null\n        }\n      ]\n    },\n    {\n      \"dishName\": \"Khoai chiên\",\n      \"normalizedName\": \"khoai chien\",\n      \"category\": null,\n      \"description\": null,\n      \"confidence\": null,\n      \"variants\": [\n        {\n          \"name\": \"Mặc định\",\n          \"price\": 35000,\n          \"priceMin\": null,\n          \"priceMax\": null,\n          \"currency\": \"VND\",\n          \"confidence\": null\n        }\n      ]\n    },\n    {\n      \"dishName\": \"Bắp xào\",\n      \"normalizedName\": \"bap xao\",\n      \"category\": null,\n      \"description\": null,\n      \"confidence\": null,\n      \"variants\": [\n        {\n          \"name\": \"Mặc định\",\n          \"price\": 25000,\n          \"priceMin\": null,\n          \"priceMax\": null,\n          \"currency\": \"VND\",\n          \"confidence\": null\n        }\n      ]\n    },\n    {\n      \"dishName\": \"Cá viên\",\n      \"normalizedName\": \"ca vien\",\n      \"category\": null,\n      \"description\": null,\n      \"confidence\": null,\n      \"variants\": [\n        {\n          \"name\": \"Mặc định\",\n          \"price\": 20000,\n          \"priceMin\": null,\n          \"priceMax\": null,\n          \"currency\": \"VND\",\n          \"confidence\": null\n        }\n      ]\n    },\n    {\n      \"dishName\": \"Trà tắc\",\n      \"normalizedName\": \"tra tac\",\n      \"category\": null,\n      \"description\": null,\n      \"confidence\": null,\n      \"variants\": [\n        {\n          \"name\": \"Mặc định\",\n          \"price\": 15000,\n          \"priceMin\": null,\n          \"priceMax\": null,\n          \"currency\": \"VND\",\n          \"confidence\": null\n        }\n      ]\n    }\n  ]\n}",
+            "role": "assistant",
+            "provider_specific_fields": {
+              "reasoning": null,
+              "refusal": null
+            }
+          },
+          "provider_specific_fields": {
+            "token_ids": null,
+            "routed_experts": null,
+            "stop_reason": null
+          }
+        }
+      ],
+      "usage": {
+        "completion_tokens": 719,
+        "prompt_tokens": 1227,
+        "total_tokens": 1946
+      }
+    },
+    "structured": {
+      "items": [
+        {
+          "dishName": "Bánh tráng cuốn",
+          "normalizedName": "banh trang cuon",
+          "category": null,
+          "description": null,
+          "confidence": null,
+          "variants": [
+            {
+              "name": "Mặc định",
+              "price": 25000,
+              "priceMin": null,
+              "priceMax": null,
+              "currency": "VND",
+              "confidence": null
+            }
+          ]
+        },
+        {
+          "dishName": "Bánh tráng nướng",
+          "normalizedName": "banh trang nuong",
+          "category": null,
+          "description": null,
+          "confidence": null,
+          "variants": [
+            {
+              "name": "Mặc định",
+              "price": 30000,
+              "priceMin": null,
+              "priceMax": null,
+              "currency": "VND",
+              "confidence": null
+            }
+          ]
+        },
+        {
+          "dishName": "Khoai chiên",
+          "normalizedName": "khoai chien",
+          "category": null,
+          "description": null,
+          "confidence": null,
+          "variants": [
+            {
+              "name": "Mặc định",
+              "price": 35000,
+              "priceMin": null,
+              "priceMax": null,
+              "currency": "VND",
+              "confidence": null
+            }
+          ]
+        },
+        {
+          "dishName": "Bắp xào",
+          "normalizedName": "bap xao",
+          "category": null,
+          "description": null,
+          "confidence": null,
+          "variants": [
+            {
+              "name": "Mặc định",
+              "price": 25000,
+              "priceMin": null,
+              "priceMax": null,
+              "currency": "VND",
+              "confidence": null
+            }
+          ]
+        },
+        {
+          "dishName": "Cá viên",
+          "normalizedName": "ca vien",
+          "category": null,
+          "description": null,
+          "confidence": null,
+          "variants": [
+            {
+              "name": "Mặc định",
+              "price": 20000,
+              "priceMin": null,
+              "priceMax": null,
+              "currency": "VND",
+              "confidence": null
+            }
+          ]
+        },
+        {
+          "dishName": "Trà tắc",
+          "normalizedName": "tra tac",
+          "category": null,
+          "description": null,
+          "confidence": null,
+          "variants": [
+            {
+              "name": "Mặc định",
+              "price": 15000,
+              "priceMin": null,
+              "priceMax": null,
+              "currency": "VND",
+              "confidence": null
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "timestamp_utc": "2026-12-07T13:42:32.834272+00:00",
+  "model": "Qwen-27B",
+  "prompt_version": "visual-v1",
+  "input": {
+    "image_file": "images/08_multi-column.png",
+    "crop": null
+  },
+  "expected": [
+    {
+      "dishName": "Bánh tráng cuốn",
+      "price": 25000,
+      "currency": "VND"
+    },
+    {
+      "dishName": "Bánh tráng nướng",
+      "price": 30000,
+      "currency": "VND"
+    },
+    {
+      "dishName": "Khoai chiên",
+      "price": 35000,
+      "currency": "VND"
+    },
+    {
+      "dishName": "Bắp xào",
+      "price": 25000,
+      "currency": "VND"
+    },
+    {
+      "dishName": "Cá viên",
+      "price": 20000,
+      "currency": "VND"
+    },
+    {
+      "dishName": "Trà tắc",
+      "price": 15000,
+      "currency": "VND"
+    }
+  ],
+  "fallback_used": false,
+  "latency_ms": 29171.77,
+  "valid_json": true
+}

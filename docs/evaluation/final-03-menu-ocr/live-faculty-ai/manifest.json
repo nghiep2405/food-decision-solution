@@ -1,0 +1,38 @@
+{
+  "dataset_sha256": "f4e59e8df05b191f14181822a8c01f7f5675ca1250c2e28a1b34d6de1cda6672",
+  "images_sha256": {
+    "images/01_clear.png": "58353cc6f8784faf727d66a5fc20b5f7174795f756b46891669dff0cc8e984d5",
+    "images/02_clear.png": "5b8b2c49776f2f60f060bd496bbfceb0e1e877c6675bc2f0be1945166d76ac37",
+    "images/03_clear.png": "e6a09c938c818b3c71e2b78428122fd227ba67b76379f23fcf79dc243863c33d",
+    "images/04_clear.png": "507ee5efb8958cb93cf0c566c5248925a6df8bd62d0de47b84c8ecfab1b38c72",
+    "images/05_multi-column.png": "61984d07d7952d9b2368e6c4edc9958bfa391f9c222f81bc0d5f9b3a5e5f8f79",
+    "images/06_multi-column.png": "88e46feb3cf56f6881b925d918f8c3fafec4f790c91e10acf1fe1ac458584998",
+    "images/07_multi-column.png": "798c0cbd43a92debc8c281784f0e5d81cb0213622b1273ade38fc4120808b6aa",
+    "images/08_multi-column.png": "17f9a719cedfcf0872f3d4e33ee70c709f6381f07cd827cddbfdd19654953929",
+    "images/09_rotated.png": "34e9962cc4d4c7313ad3b81753b278de2652de6916266f90a8665ee137b2ccc6",
+    "images/10_rotated.png": "b1ea1e6cf60cc9d42d073a5dd67b50d5896521fe95ce25da985da36389a99263",
+    "images/11_rotated.png": "083f842c045b497e46b40d68fd0d2dd4d71ec7f8e5a86d09d3366f1d561563ff",
+    "images/12_rotated.png": "09a19da1aaf3d44524fdf8287625700be035abc020bcdc114221af3a9c11cd45",
+    "images/13_low-light.png": "4747cb718e3970d96452e9faffe018c8b9cc6d285e953cc09241272786de2d6d",
+    "images/14_low-light.png": "e44f8b957a27bafa653e609ccc90292ff0561e3c68d4db47466a3d14bba16157",
+    "images/15_low-light.png": "96491babda5099455b1231bb018094dfc0bb4899b901929d6bbade81963a0434",
+    "images/16_low-light.png": "c4748e39b8e7e22667294028c4e316f457fa6d81fa97581fcc863ab9e24d18f0",
+    "images/17_focus-region.png": "8fe27673120cd0accb5fc5092b10be73ffe4b43f8ed0c14bc8ed645c83d4fe4e",
+    "images/18_focus-region.png": "546827a672220ece8e7dd9404ca836eb0f0b034083e9aa9c99402427ef4756a5",
+    "images/19_focus-region.png": "d477e41f1cbab066e4292f63e32dd6c850794c4bfdc50c5c44b168770c2aa32e",
+    "images/20_focus-region.png": "58f8ae0943aff8a1ad6e7b4c24297a22e1a933f024b5b0fb60ae51bfdab756dc"
+  },
+  "model": "Qwen-27B",
+  "prompt_versions": {
+    "visual": "visual-v1",
+    "text_pipeline": "text-v1"
+  },
+  "language": "vie+eng",
+  "source_sha256": {
+    "app.features.menu.ai_client": "f33d7b6bde8a4fbf77172911632796a8ae9ead8145cd0433e31d993ee31c594f",
+    "app.features.menu.crop": "9b2ba6e0f5cb7890036563792a5094fd548d035592479ca9ed7702781fe8ce87",
+    "app.features.menu.ocr_service": "5099d15920a055e88cd42307d88dd483eef269948b10dc63a798f25901b4f101"
+  },
+  "benchmark_sha256": "dc286b633f851b80a1f0b66be2dc81bc3020e60d3ebfade427c77d847dc70f00",
+  "tesseract_version": "5.4.0.20240606"
+}

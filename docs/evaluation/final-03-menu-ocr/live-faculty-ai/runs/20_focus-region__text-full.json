@@ -1,0 +1,318 @@
+{
+  "image_file": "images/20_focus-region.png",
+  "configuration": "text-full",
+  "group": "focus-region",
+  "split": "test",
+  "crop": null,
+  "status": "ok",
+  "items": [
+    {
+      "id": "7701efb6-d060-40ca-acc3-ad38d485de95",
+      "category": "VÙNG A",
+      "name": "Cà phê đen",
+      "normalizedName": "ca phe den",
+      "description": null,
+      "availability": "unknown",
+      "confidence": null,
+      "verificationStatus": "unverified",
+      "variants": [
+        {
+          "id": "71eb80b7-7a8f-486c-b45b-a57f000426c4",
+          "name": "Mặc định",
+          "price": 25000,
+          "priceRange": null,
+          "currency": "VND",
+          "confidence": null,
+          "verificationStatus": "unverified"
+        }
+      ]
+    },
+    {
+      "id": "3fe7f4dd-33f0-40b6-b35a-78ecd0ccafbb",
+      "category": "VÙNG A",
+      "name": "Bạc xỉu",
+      "normalizedName": "bac xiu",
+      "description": null,
+      "availability": "unknown",
+      "confidence": null,
+      "verificationStatus": "unverified",
+      "variants": [
+        {
+          "id": "545f0a88-dcf7-41fd-ad26-e0ebb290c618",
+          "name": "Mặc định",
+          "price": 35000,
+          "priceRange": null,
+          "currency": "VND",
+          "confidence": null,
+          "verificationStatus": "unverified"
+        }
+      ]
+    },
+    {
+      "id": "8b1159ac-7437-4fe5-a6a3-9a9be64b0411",
+      "category": "VÙNG A",
+      "name": "Cacao nóng",
+      "normalizedName": "cacao nong",
+      "description": null,
+      "availability": "unknown",
+      "confidence": null,
+      "verificationStatus": "unverified",
+      "variants": [
+        {
+          "id": "2deb38dc-d179-48c1-9d8c-4049be89f4a2",
+          "name": "Mặc định",
+          "price": 40000,
+          "priceRange": null,
+          "currency": "VND",
+          "confidence": null,
+          "verificationStatus": "unverified"
+        }
+      ]
+    },
+    {
+      "id": "eeb0c519-c2a7-49fe-81bb-727a6753ef33",
+      "category": "VÙNG B",
+      "name": "Bánh quy",
+      "normalizedName": "banh quy",
+      "description": null,
+      "availability": "unknown",
+      "confidence": null,
+      "verificationStatus": "unverified",
+      "variants": [
+        {
+          "id": "bc985f8f-4409-412d-80ba-0ca8f6592ce8",
+          "name": "Mặc định",
+          "price": 20000,
+          "priceRange": null,
+          "currency": "VND",
+          "confidence": null,
+          "verificationStatus": "unverified"
+        }
+      ]
+    },
+    {
+      "id": "2f238825-914f-47da-8d83-0806a6ec97bb",
+      "category": "VÙNG B",
+      "name": "Bánh chuối",
+      "normalizedName": "banh chua",
+      "description": null,
+      "availability": "unknown",
+      "confidence": null,
+      "verificationStatus": "unverified",
+      "variants": [
+        {
+          "id": "a775fad3-ac4e-458f-b3b2-d734e7e1b219",
+          "name": "Mặc định",
+          "price": 30000,
+          "priceRange": null,
+          "currency": "VND",
+          "confidence": null,
+          "verificationStatus": "unverified"
+        }
+      ]
+    },
+    {
+      "id": "f5e11703-b025-44f2-9406-b9ee0beefe18",
+      "category": "VÙNG B",
+      "name": "Bánh táo",
+      "normalizedName": "banh tao",
+      "description": null,
+      "availability": "unknown",
+      "confidence": null,
+      "verificationStatus": "unverified",
+      "variants": [
+        {
+          "id": "5c4d3623-f351-45c7-b363-6db1ec33ff27",
+          "name": "Mặc định",
+          "price": 45000,
+          "priceRange": null,
+          "currency": "VND",
+          "confidence": null,
+          "verificationStatus": "unverified"
+        }
+      ]
+    }
+  ],
+  "capture": {
+    "raw_text": "Góc cà phê\n\nTHỰC DON + GIÁ VND\n\nVÙNG A VÙNG B\n\nCà phê đen Bánh quy\n25.000 đ 20.000 đ\n\nBạc xỉu Bánh chuối\n35.000 đ 30.000 đ\n\nCacao nóng Bánh táo\n40.000 đ 45.000 đ",
+    "raw_response": {
+      "id": "chatcmpl-8e84ff49c31a767e",
+      "created": 1796651861,
+      "model": "Qwen-27B",
+      "object": "chat.completion",
+      "system_fingerprint": "vllm-0.28.0-tp2-ef742475",
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "content": "{\n  \"items\": [\n    {\n      \"dishName\": \"Cà phê đen\",\n      \"normalizedName\": \"ca phe den\",\n      \"category\": \"VÙNG A\",\n      \"description\": null,\n      \"confidence\": null,\n      \"variants\": [\n        {\n          \"name\": \"Mặc định\",\n          \"price\": 25000,\n          \"priceMin\": null,\n          \"priceMax\": null,\n          \"currency\": \"VND\",\n          \"confidence\": null\n        }\n      ]\n    },\n    {\n      \"dishName\": \"Bạc xỉu\",\n      \"normalizedName\": \"bac xiu\",\n      \"category\": \"VÙNG A\",\n      \"description\": null,\n      \"confidence\": null,\n      \"variants\": [\n        {\n          \"name\": \"Mặc định\",\n          \"price\": 35000,\n          \"priceMin\": null,\n          \"priceMax\": null,\n          \"currency\": \"VND\",\n          \"confidence\": null\n        }\n      ]\n    },\n    {\n      \"dishName\": \"Cacao nóng\",\n      \"normalizedName\": \"cacao nong\",\n      \"category\": \"VÙNG A\",\n      \"description\": null,\n      \"confidence\": null,\n      \"variants\": [\n        {\n          \"name\": \"Mặc định\",\n          \"price\": 40000,\n          \"priceMin\": null,\n          \"priceMax\": null,\n          \"currency\": \"VND\",\n          \"confidence\": null\n        }\n      ]\n    },\n    {\n      \"dishName\": \"Bánh quy\",\n      \"normalizedName\": \"banh quy\",\n      \"category\": \"VÙNG B\",\n      \"description\": null,\n      \"confidence\": null,\n      \"variants\": [\n        {\n          \"name\": \"Mặc định\",\n          \"price\": 20000,\n          \"priceMin\": null,\n          \"priceMax\": null,\n          \"currency\": \"VND\",\n          \"confidence\": null\n        }\n      ]\n    },\n    {\n      \"dishName\": \"Bánh chuối\",\n      \"normalizedName\": \"banh chua\",\n      \"category\": \"VÙNG B\",\n      \"description\": null,\n      \"confidence\": null,\n      \"variants\": [\n        {\n          \"name\": \"Mặc định\",\n          \"price\": 30000,\n          \"priceMin\": null,\n          \"priceMax\": null,\n          \"currency\": \"VND\",\n          \"confidence\": null\n        }\n      ]\n    },\n    {\n      \"dishName\": \"Bánh táo\",\n      \"normalizedName\": \"banh tao\",\n      \"category\": \"VÙNG B\",\n      \"description\": null,\n      \"confidence\": null,\n      \"variants\": [\n        {\n          \"name\": \"Mặc định\",\n          \"price\": 45000,\n          \"priceMin\": null,\n          \"priceMax\": null,\n          \"currency\": \"VND\",\n          \"confidence\": null\n        }\n      ]\n    }\n  ]\n}",
+            "role": "assistant",
+            "provider_specific_fields": {
+              "reasoning": null,
+              "refusal": null
+            }
+          },
+          "provider_specific_fields": {
+            "token_ids": null,
+            "routed_experts": null,
+            "stop_reason": null
+          }
+        }
+      ],
+      "usage": {
+        "completion_tokens": 735,
+        "prompt_tokens": 292,
+        "total_tokens": 1027
+      }
+    },
+    "structured": {
+      "items": [
+        {
+          "dishName": "Cà phê đen",
+          "normalizedName": "ca phe den",
+          "category": "VÙNG A",
+          "description": null,
+          "confidence": null,
+          "variants": [
+            {
+              "name": "Mặc định",
+              "price": 25000,
+              "priceMin": null,
+              "priceMax": null,
+              "currency": "VND",
+              "confidence": null
+            }
+          ]
+        },
+        {
+          "dishName": "Bạc xỉu",
+          "normalizedName": "bac xiu",
+          "category": "VÙNG A",
+          "description": null,
+          "confidence": null,
+          "variants": [
+            {
+              "name": "Mặc định",
+              "price": 35000,
+              "priceMin": null,
+              "priceMax": null,
+              "currency": "VND",
+              "confidence": null
+            }
+          ]
+        },
+        {
+          "dishName": "Cacao nóng",
+          "normalizedName": "cacao nong",
+          "category": "VÙNG A",
+          "description": null,
+          "confidence": null,
+          "variants": [
+            {
+              "name": "Mặc định",
+              "price": 40000,
+              "priceMin": null,
+              "priceMax": null,
+              "currency": "VND",
+              "confidence": null
+            }
+          ]
+        },
+        {
+          "dishName": "Bánh quy",
+          "normalizedName": "banh quy",
+          "category": "VÙNG B",
+          "description": null,
+          "confidence": null,
+          "variants": [
+            {
+              "name": "Mặc định",
+              "price": 20000,
+              "priceMin": null,
+              "priceMax": null,
+              "currency": "VND",
+              "confidence": null
+            }
+          ]
+        },
+        {
+          "dishName": "Bánh chuối",
+          "normalizedName": "banh chua",
+          "category": "VÙNG B",
+          "description": null,
+          "confidence": null,
+          "variants": [
+            {
+              "name": "Mặc định",
+              "price": 30000,
+              "priceMin": null,
+              "priceMax": null,
+              "currency": "VND",
+              "confidence": null
+            }
+          ]
+        },
+        {
+          "dishName": "Bánh táo",
+          "normalizedName": "banh tao",
+          "category": "VÙNG B",
+          "description": null,
+          "confidence": null,
+          "variants": [
+            {
+              "name": "Mặc định",
+              "price": 45000,
+              "priceMin": null,
+              "priceMax": null,
+              "currency": "VND",
+              "confidence": null
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "timestamp_utc": "2026-12-07T13:57:40.668211+00:00",
+  "model": "Qwen-27B",
+  "prompt_version": "text-v1",
+  "input": {
+    "image_file": "images/20_focus-region.png",
+    "crop": null
+  },
+  "expected": [
+    {
+      "dishName": "Cà phê đen",
+      "price": 25000,
+      "currency": "VND"
+    },
+    {
+      "dishName": "Bạc xỉu",
+      "price": 35000,
+      "currency": "VND"
+    },
+    {
+      "dishName": "Cacao nóng",
+      "price": 40000,
+      "currency": "VND"
+    },
+    {
+      "dishName": "Bánh quy",
+      "price": 20000,
+      "currency": "VND"
+    },
+    {
+      "dishName": "Bánh chuối",
+      "price": 30000,
+      "currency": "VND"
+    },
+    {
+      "dishName": "Bánh táo",
+      "price": 45000,
+      "currency": "VND"
+    }
+  ],
+  "fallback_used": false,
+  "latency_ms": 29500.38,
+  "valid_json": true
+}

@@ -1,0 +1,329 @@
+{
+  "image_file": "images/12_rotated.png",
+  "configuration": "visual-crop",
+  "group": "rotated",
+  "split": "test",
+  "crop": {
+    "x": 35,
+    "y": 35,
+    "width": 1262,
+    "height": 986,
+    "imageWidth": 1332,
+    "imageHeight": 1056
+  },
+  "status": "ok",
+  "items": [
+    {
+      "id": "8282e969-db85-4cef-aad0-6957bfb4e774",
+      "category": null,
+      "name": "Mực xào",
+      "normalizedName": "Mực xào",
+      "description": null,
+      "availability": "unknown",
+      "confidence": null,
+      "verificationStatus": "unverified",
+      "variants": [
+        {
+          "id": "729e18b5-9038-42ea-ab29-8bdcd12f9931",
+          "name": "Mặc định",
+          "price": 85000,
+          "priceRange": null,
+          "currency": "VND",
+          "confidence": null,
+          "verificationStatus": "unverified"
+        }
+      ]
+    },
+    {
+      "id": "42357797-1670-4b02-8c15-751c769c9688",
+      "category": null,
+      "name": "Tôm rang",
+      "normalizedName": "Tôm rang",
+      "description": null,
+      "availability": "unknown",
+      "confidence": null,
+      "verificationStatus": "unverified",
+      "variants": [
+        {
+          "id": "2fa0762c-6973-4ff3-aa8b-7c286005a15c",
+          "name": "Mặc định",
+          "price": 90000,
+          "priceRange": null,
+          "currency": "VND",
+          "confidence": null,
+          "verificationStatus": "unverified"
+        }
+      ]
+    },
+    {
+      "id": "8c7c236f-2f7b-45ba-b3a8-17ef0c76c4b4",
+      "category": null,
+      "name": "Cá hấp",
+      "normalizedName": "Cá hấp",
+      "description": null,
+      "availability": "unknown",
+      "confidence": null,
+      "verificationStatus": "unverified",
+      "variants": [
+        {
+          "id": "d5a18093-a268-4593-bed2-fbc279a9198b",
+          "name": "Mặc định",
+          "price": 75000,
+          "priceRange": null,
+          "currency": "VND",
+          "confidence": null,
+          "verificationStatus": "unverified"
+        }
+      ]
+    },
+    {
+      "id": "e23181b0-6f89-4c07-ab58-684844dc391d",
+      "category": null,
+      "name": "Nghêu sả",
+      "normalizedName": "Nghêu sả",
+      "description": null,
+      "availability": "unknown",
+      "confidence": null,
+      "verificationStatus": "unverified",
+      "variants": [
+        {
+          "id": "d2c38d90-d1b4-4b86-b6f3-247647520e4d",
+          "name": "Mặc định",
+          "price": 55000,
+          "priceRange": null,
+          "currency": "VND",
+          "confidence": null,
+          "verificationStatus": "unverified"
+        }
+      ]
+    },
+    {
+      "id": "45ef0dde-3a3f-4d50-9cc2-09f8944ba81d",
+      "category": null,
+      "name": "Cháo hào",
+      "normalizedName": "Cháo hào",
+      "description": null,
+      "availability": "unknown",
+      "confidence": null,
+      "verificationStatus": "unverified",
+      "variants": [
+        {
+          "id": "24513f21-e78c-4d39-ac31-81392c4f7081",
+          "name": "Mặc định",
+          "price": 50000,
+          "priceRange": null,
+          "currency": "VND",
+          "confidence": null,
+          "verificationStatus": "unverified"
+        }
+      ]
+    },
+    {
+      "id": "4eef2694-9fdd-49ce-a3ea-84e0503e59f8",
+      "category": null,
+      "name": "Nước cam",
+      "normalizedName": "Nước cam",
+      "description": null,
+      "availability": "unknown",
+      "confidence": null,
+      "verificationStatus": "unverified",
+      "variants": [
+        {
+          "id": "69ecdb3d-9c24-4022-9fb4-ac6883fee86e",
+          "name": "Mặc định",
+          "price": 30000,
+          "priceRange": null,
+          "currency": "VND",
+          "confidence": null,
+          "verificationStatus": "unverified"
+        }
+      ]
+    }
+  ],
+  "capture": {
+    "raw_response": {
+      "id": "chatcmpl-ab7a591f51355fc4",
+      "created": 1796651248,
+      "model": "Qwen-27B",
+      "object": "chat.completion",
+      "system_fingerprint": "vllm-0.28.0-tp2-ef742475",
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "content": "{\n  \"items\": [\n    {\n      \"dishName\": \"Mực xào\",\n      \"normalizedName\": \"Mực xào\",\n      \"category\": null,\n      \"description\": null,\n      \"confidence\": null,\n      \"variants\": [\n        {\n          \"name\": \"Mặc định\",\n          \"price\": 85000,\n          \"priceMin\": null,\n          \"priceMax\": null,\n          \"currency\": \"VND\",\n          \"confidence\": null\n        }\n      ]\n    },\n    {\n      \"dishName\": \"Tôm rang\",\n      \"normalizedName\": \"Tôm rang\",\n      \"category\": null,\n      \"description\": null,\n      \"confidence\": null,\n      \"variants\": [\n        {\n          \"name\": \"Mặc định\",\n          \"price\": 90000,\n          \"priceMin\": null,\n          \"priceMax\": null,\n          \"currency\": \"VND\",\n          \"confidence\": null\n        }\n      ]\n    },\n    {\n      \"dishName\": \"Cá hấp\",\n      \"normalizedName\": \"Cá hấp\",\n      \"category\": null,\n      \"description\": null,\n      \"confidence\": null,\n      \"variants\": [\n        {\n          \"name\": \"Mặc định\",\n          \"price\": 75000,\n          \"priceMin\": null,\n          \"priceMax\": null,\n          \"currency\": \"VND\",\n          \"confidence\": null\n        }\n      ]\n    },\n    {\n      \"dishName\": \"Nghêu sả\",\n      \"normalizedName\": \"Nghêu sả\",\n      \"category\": null,\n      \"description\": null,\n      \"confidence\": null,\n      \"variants\": [\n        {\n          \"name\": \"Mặc định\",\n          \"price\": 55000,\n          \"priceMin\": null,\n          \"priceMax\": null,\n          \"currency\": \"VND\",\n          \"confidence\": null\n        }\n      ]\n    },\n    {\n      \"dishName\": \"Cháo hào\",\n      \"normalizedName\": \"Cháo hào\",\n      \"category\": null,\n      \"description\": null,\n      \"confidence\": null,\n      \"variants\": [\n        {\n          \"name\": \"Mặc định\",\n          \"price\": 50000,\n          \"priceMin\": null,\n          \"priceMax\": null,\n          \"currency\": \"VND\",\n          \"confidence\": null\n        }\n      ]\n    },\n    {\n      \"dishName\": \"Nước cam\",\n      \"normalizedName\": \"Nước cam\",\n      \"category\": null,\n      \"description\": null,\n      \"confidence\": null,\n      \"variants\": [\n        {\n          \"name\": \"Mặc định\",\n          \"price\": 30000,\n          \"priceMin\": null,\n          \"priceMax\": null,\n          \"currency\": \"VND\",\n          \"confidence\": null\n        }\n      ]\n    }\n  ]\n}",
+            "role": "assistant",
+            "provider_specific_fields": {
+              "reasoning": null,
+              "refusal": null
+            }
+          },
+          "provider_specific_fields": {
+            "token_ids": null,
+            "routed_experts": null,
+            "stop_reason": null
+          }
+        }
+      ],
+      "usage": {
+        "completion_tokens": 717,
+        "prompt_tokens": 1410,
+        "total_tokens": 2127
+      }
+    },
+    "structured": {
+      "items": [
+        {
+          "dishName": "Mực xào",
+          "normalizedName": "Mực xào",
+          "category": null,
+          "description": null,
+          "confidence": null,
+          "variants": [
+            {
+              "name": "Mặc định",
+              "price": 85000,
+              "priceMin": null,
+              "priceMax": null,
+              "currency": "VND",
+              "confidence": null
+            }
+          ]
+        },
+        {
+          "dishName": "Tôm rang",
+          "normalizedName": "Tôm rang",
+          "category": null,
+          "description": null,
+          "confidence": null,
+          "variants": [
+            {
+              "name": "Mặc định",
+              "price": 90000,
+              "priceMin": null,
+              "priceMax": null,
+              "currency": "VND",
+              "confidence": null
+            }
+          ]
+        },
+        {
+          "dishName": "Cá hấp",
+          "normalizedName": "Cá hấp",
+          "category": null,
+          "description": null,
+          "confidence": null,
+          "variants": [
+            {
+              "name": "Mặc định",
+              "price": 75000,
+              "priceMin": null,
+              "priceMax": null,
+              "currency": "VND",
+              "confidence": null
+            }
+          ]
+        },
+        {
+          "dishName": "Nghêu sả",
+          "normalizedName": "Nghêu sả",
+          "category": null,
+          "description": null,
+          "confidence": null,
+          "variants": [
+            {
+              "name": "Mặc định",
+              "price": 55000,
+              "priceMin": null,
+              "priceMax": null,
+              "currency": "VND",
+              "confidence": null
+            }
+          ]
+        },
+        {
+          "dishName": "Cháo hào",
+          "normalizedName": "Cháo hào",
+          "category": null,
+          "description": null,
+          "confidence": null,
+          "variants": [
+            {
+              "name": "Mặc định",
+              "price": 50000,
+              "priceMin": null,
+              "priceMax": null,
+              "currency": "VND",
+              "confidence": null
+            }
+          ]
+        },
+        {
+          "dishName": "Nước cam",
+          "normalizedName": "Nước cam",
+          "category": null,
+          "description": null,
+          "confidence": null,
+          "variants": [
+            {
+              "name": "Mặc định",
+              "price": 30000,
+              "priceMin": null,
+              "priceMax": null,
+              "currency": "VND",
+              "confidence": null
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "timestamp_utc": "2026-12-07T13:47:28.087392+00:00",
+  "model": "Qwen-27B",
+  "prompt_version": "visual-v1",
+  "input": {
+    "image_file": "images/12_rotated.png",
+    "crop": {
+      "x": 35,
+      "y": 35,
+      "width": 1262,
+      "height": 986
+    }
+  },
+  "expected": [
+    {
+      "dishName": "Mực xào",
+      "price": 85000,
+      "currency": "VND"
+    },
+    {
+      "dishName": "Tôm rang",
+      "price": 90000,
+      "currency": "VND"
+    },
+    {
+      "dishName": "Cá hấp",
+      "price": 75000,
+      "currency": "VND"
+    },
+    {
+      "dishName": "Nghêu sả",
+      "price": 55000,
+      "currency": "VND"
+    },
+    {
+      "dishName": "Cháo hàu",
+      "price": 50000,
+      "currency": "VND"
+    },
+    {
+      "dishName": "Nước cam",
+      "price": 30000,
+      "currency": "VND"
+    }
+  ],
+  "fallback_used": false,
+  "latency_ms": 29412.61,
+  "valid_json": true
+}

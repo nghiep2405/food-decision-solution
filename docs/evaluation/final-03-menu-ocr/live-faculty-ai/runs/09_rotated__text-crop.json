@@ -1,0 +1,330 @@
+{
+  "image_file": "images/09_rotated.png",
+  "configuration": "text-crop",
+  "group": "rotated",
+  "split": "dev",
+  "crop": {
+    "x": 35,
+    "y": 35,
+    "width": 1202,
+    "height": 892,
+    "imageWidth": 1272,
+    "imageHeight": 962
+  },
+  "status": "ok",
+  "items": [
+    {
+      "id": "36c0f710-bdf3-470a-aa6d-54e3ca63b725",
+      "category": null,
+      "name": "Phở tái",
+      "normalizedName": "Phở tái",
+      "description": null,
+      "availability": "unknown",
+      "confidence": null,
+      "verificationStatus": "unverified",
+      "variants": [
+        {
+          "id": "bb1912be-5417-4815-91c5-a99c55a3423d",
+          "name": "Mặc định",
+          "price": 55000,
+          "priceRange": null,
+          "currency": "VND",
+          "confidence": null,
+          "verificationStatus": "unverified"
+        }
+      ]
+    },
+    {
+      "id": "07d55642-ec86-4768-8436-cfb5559e90df",
+      "category": null,
+      "name": "Phở nấm",
+      "normalizedName": "Phở nấm",
+      "description": null,
+      "availability": "unknown",
+      "confidence": null,
+      "verificationStatus": "unverified",
+      "variants": [
+        {
+          "id": "de00f6cd-719b-46b5-bac4-224cbc42bb29",
+          "name": "Mặc định",
+          "price": 60000,
+          "priceRange": null,
+          "currency": "VND",
+          "confidence": null,
+          "verificationStatus": "unverified"
+        }
+      ]
+    },
+    {
+      "id": "43efcda0-118d-4c71-9f6b-a7f9fb34e603",
+      "category": null,
+      "name": "Phở gà",
+      "normalizedName": "Phở gà",
+      "description": null,
+      "availability": "unknown",
+      "confidence": null,
+      "verificationStatus": "unverified",
+      "variants": [
+        {
+          "id": "0f935f39-4618-43bd-b252-2d9bde080516",
+          "name": "Mặc định",
+          "price": 50000,
+          "priceRange": null,
+          "currency": "VND",
+          "confidence": null,
+          "verificationStatus": "unverified"
+        }
+      ]
+    },
+    {
+      "id": "ca4fefd1-af59-4282-a1f0-b2994d331fed",
+      "category": null,
+      "name": "Phở bò viên",
+      "normalizedName": "Phở bò viên",
+      "description": null,
+      "availability": "unknown",
+      "confidence": null,
+      "verificationStatus": "unverified",
+      "variants": [
+        {
+          "id": "5f5c19bc-bec6-4ae1-8a18-5bea734903e3",
+          "name": "Mặc định",
+          "price": 55000,
+          "priceRange": null,
+          "currency": "VND",
+          "confidence": null,
+          "verificationStatus": "unverified"
+        }
+      ]
+    },
+    {
+      "id": "11925906-9105-4e18-87ee-5ff7718b7ff0",
+      "category": null,
+      "name": "Quẩy",
+      "normalizedName": "Quẩy",
+      "description": null,
+      "availability": "unknown",
+      "confidence": null,
+      "verificationStatus": "unverified",
+      "variants": [
+        {
+          "id": "91e71d86-f4c4-4aa5-bcc3-8ed29e71484c",
+          "name": "Mặc định",
+          "price": 40000,
+          "priceRange": null,
+          "currency": "VND",
+          "confidence": null,
+          "verificationStatus": "unverified"
+        }
+      ]
+    },
+    {
+      "id": "55bae1e9-23de-472b-8fa0-53f6e6bc04b4",
+      "category": null,
+      "name": "Chanh muối",
+      "normalizedName": "Chanh muối",
+      "description": null,
+      "availability": "unknown",
+      "confidence": null,
+      "verificationStatus": "unverified",
+      "variants": [
+        {
+          "id": "387e45ed-1ac2-4926-9144-6fc522dd6954",
+          "name": "Mặc định",
+          "price": 20000,
+          "priceRange": null,
+          "currency": "VND",
+          "confidence": null,
+          "verificationStatus": "unverified"
+        }
+      ]
+    }
+  ],
+  "capture": {
+    "raw_text": "Phở sáng\nHỰC DON ° GIÁ VND\n\n55.000 ổ\n\nPhở tái\n\nPhd nam 60.000 d\n\nPho ga 50.000 d\n\nphở bò viên 55.000 đ\n\nQuẩy 40.000 d\n\nChanh muối 20.000 đ",
+    "raw_response": {
+      "id": "chatcmpl-a3e3e2f8b705bacc",
+      "created": 1796649581,
+      "model": "Qwen-27B",
+      "object": "chat.completion",
+      "system_fingerprint": "vllm-0.28.0-tp2-ef742475",
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "content": "{\n  \"items\": [\n    {\n      \"dishName\": \"Phở tái\",\n      \"normalizedName\": \"Phở tái\",\n      \"category\": null,\n      \"description\": null,\n      \"confidence\": null,\n      \"variants\": [\n        {\n          \"name\": \"Mặc định\",\n          \"price\": 55000,\n          \"priceMin\": null,\n          \"priceMax\": null,\n          \"currency\": \"VND\",\n          \"confidence\": null\n        }\n      ]\n    },\n    {\n      \"dishName\": \"Phở nấm\",\n      \"normalizedName\": \"Phở nấm\",\n      \"category\": null,\n      \"description\": null,\n      \"confidence\": null,\n      \"variants\": [\n        {\n          \"name\": \"Mặc định\",\n          \"price\": 60000,\n          \"priceMin\": null,\n          \"priceMax\": null,\n          \"currency\": \"VND\",\n          \"confidence\": null\n        }\n      ]\n    },\n    {\n      \"dishName\": \"Phở gà\",\n      \"normalizedName\": \"Phở gà\",\n      \"category\": null,\n      \"description\": null,\n      \"confidence\": null,\n      \"variants\": [\n        {\n          \"name\": \"Mặc định\",\n          \"price\": 50000,\n          \"priceMin\": null,\n          \"priceMax\": null,\n          \"currency\": \"VND\",\n          \"confidence\": null\n        }\n      ]\n    },\n    {\n      \"dishName\": \"Phở bò viên\",\n      \"normalizedName\": \"Phở bò viên\",\n      \"category\": null,\n      \"description\": null,\n      \"confidence\": null,\n      \"variants\": [\n        {\n          \"name\": \"Mặc định\",\n          \"price\": 55000,\n          \"priceMin\": null,\n          \"priceMax\": null,\n          \"currency\": \"VND\",\n          \"confidence\": null\n        }\n      ]\n    },\n    {\n      \"dishName\": \"Quẩy\",\n      \"normalizedName\": \"Quẩy\",\n      \"category\": null,\n      \"description\": null,\n      \"confidence\": null,\n      \"variants\": [\n        {\n          \"name\": \"Mặc định\",\n          \"price\": 40000,\n          \"priceMin\": null,\n          \"priceMax\": null,\n          \"currency\": \"VND\",\n          \"confidence\": null\n        }\n      ]\n    },\n    {\n      \"dishName\": \"Chanh muối\",\n      \"normalizedName\": \"Chanh muối\",\n      \"category\": null,\n      \"description\": null,\n      \"confidence\": null,\n      \"variants\": [\n        {\n          \"name\": \"Mặc định\",\n          \"price\": 20000,\n          \"priceMin\": null,\n          \"priceMax\": null,\n          \"currency\": \"VND\",\n          \"confidence\": null\n        }\n      ]\n    }\n  ]\n}",
+            "role": "assistant",
+            "provider_specific_fields": {
+              "reasoning": null,
+              "refusal": null
+            }
+          },
+          "provider_specific_fields": {
+            "token_ids": null,
+            "routed_experts": null,
+            "stop_reason": null
+          }
+        }
+      ],
+      "usage": {
+        "completion_tokens": 715,
+        "prompt_tokens": 289,
+        "total_tokens": 1004
+      }
+    },
+    "structured": {
+      "items": [
+        {
+          "dishName": "Phở tái",
+          "normalizedName": "Phở tái",
+          "category": null,
+          "description": null,
+          "confidence": null,
+          "variants": [
+            {
+              "name": "Mặc định",
+              "price": 55000,
+              "priceMin": null,
+              "priceMax": null,
+              "currency": "VND",
+              "confidence": null
+            }
+          ]
+        },
+        {
+          "dishName": "Phở nấm",
+          "normalizedName": "Phở nấm",
+          "category": null,
+          "description": null,
+          "confidence": null,
+          "variants": [
+            {
+              "name": "Mặc định",
+              "price": 60000,
+              "priceMin": null,
+              "priceMax": null,
+              "currency": "VND",
+              "confidence": null
+            }
+          ]
+        },
+        {
+          "dishName": "Phở gà",
+          "normalizedName": "Phở gà",
+          "category": null,
+          "description": null,
+          "confidence": null,
+          "variants": [
+            {
+              "name": "Mặc định",
+              "price": 50000,
+              "priceMin": null,
+              "priceMax": null,
+              "currency": "VND",
+              "confidence": null
+            }
+          ]
+        },
+        {
+          "dishName": "Phở bò viên",
+          "normalizedName": "Phở bò viên",
+          "category": null,
+          "description": null,
+          "confidence": null,
+          "variants": [
+            {
+              "name": "Mặc định",
+              "price": 55000,
+              "priceMin": null,
+              "priceMax": null,
+              "currency": "VND",
+              "confidence": null
+            }
+          ]
+        },
+        {
+          "dishName": "Quẩy",
+          "normalizedName": "Quẩy",
+          "category": null,
+          "description": null,
+          "confidence": null,
+          "variants": [
+            {
+              "name": "Mặc định",
+              "price": 40000,
+              "priceMin": null,
+              "priceMax": null,
+              "currency": "VND",
+              "confidence": null
+            }
+          ]
+        },
+        {
+          "dishName": "Chanh muối",
+          "normalizedName": "Chanh muối",
+          "category": null,
+          "description": null,
+          "confidence": null,
+          "variants": [
+            {
+              "name": "Mặc định",
+              "price": 20000,
+              "priceMin": null,
+              "priceMax": null,
+              "currency": "VND",
+              "confidence": null
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "timestamp_utc": "2026-12-07T13:19:41.332809+00:00",
+  "model": "Qwen-27B",
+  "prompt_version": "text-v1",
+  "input": {
+    "image_file": "images/09_rotated.png",
+    "crop": {
+      "x": 35,
+      "y": 35,
+      "width": 1202,
+      "height": 892
+    }
+  },
+  "expected": [
+    {
+      "dishName": "Phở tái",
+      "price": 55000,
+      "currency": "VND"
+    },
+    {
+      "dishName": "Phở nạm",
+      "price": 60000,
+      "currency": "VND"
+    },
+    {
+      "dishName": "Phở gà",
+      "price": 50000,
+      "currency": "VND"
+    },
+    {
+      "dishName": "Phở bò viên",
+      "price": 55000,
+      "currency": "VND"
+    },
+    {
+      "dishName": "Quẩy",
+      "price": 10000,
+      "currency": "VND"
+    },
+    {
+      "dishName": "Chanh muối",
+      "price": 20000,
+      "currency": "VND"
+    }
+  ],
+  "fallback_used": false,
+  "latency_ms": 28830.9,
+  "valid_json": true
+}

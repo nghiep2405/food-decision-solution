@@ -1,0 +1,330 @@
+{
+  "image_file": "images/15_low-light.png",
+  "configuration": "text-crop",
+  "group": "low-light",
+  "split": "test",
+  "crop": {
+    "x": 80,
+    "y": 65,
+    "width": 1040,
+    "height": 730,
+    "imageWidth": 1200,
+    "imageHeight": 860
+  },
+  "status": "ok",
+  "items": [
+    {
+      "id": "4597973f-a410-4b1c-b7b1-728fcaadb2de",
+      "category": null,
+      "name": "Nui xào bò",
+      "normalizedName": "nui xao bo",
+      "description": null,
+      "availability": "unknown",
+      "confidence": null,
+      "verificationStatus": "unverified",
+      "variants": [
+        {
+          "id": "88110b25-3cf7-40e6-b910-8e473c8170cc",
+          "name": "Mặc định",
+          "price": 50000,
+          "priceRange": null,
+          "currency": "VND",
+          "confidence": null,
+          "verificationStatus": "unverified"
+        }
+      ]
+    },
+    {
+      "id": "86049318-0300-448a-b6ea-1b0fdb40a046",
+      "category": null,
+      "name": "Mì Ý sốt cà",
+      "normalizedName": "mi y sot ca",
+      "description": null,
+      "availability": "unknown",
+      "confidence": null,
+      "verificationStatus": "unverified",
+      "variants": [
+        {
+          "id": "2ac1c2e8-a228-4cbd-9c37-00f12991f2da",
+          "name": "Mặc định",
+          "price": 45000,
+          "priceRange": null,
+          "currency": "VND",
+          "confidence": null,
+          "verificationStatus": "unverified"
+        }
+      ]
+    },
+    {
+      "id": "3e6c1ef0-18d0-4b29-a519-f15228ea3ee8",
+      "category": null,
+      "name": "Mì Ý hải sản",
+      "normalizedName": "mi y hai san",
+      "description": null,
+      "availability": "unknown",
+      "confidence": null,
+      "verificationStatus": "unverified",
+      "variants": [
+        {
+          "id": "622c7452-3c67-48ab-970d-8bf75918ed23",
+          "name": "Mặc định",
+          "price": 75000,
+          "priceRange": null,
+          "currency": "VND",
+          "confidence": null,
+          "verificationStatus": "unverified"
+        }
+      ]
+    },
+    {
+      "id": "b8257341-96d3-4ef8-9edf-d6748872ff35",
+      "category": null,
+      "name": "Salad trứng",
+      "normalizedName": "salad trung",
+      "description": null,
+      "availability": "unknown",
+      "confidence": null,
+      "verificationStatus": "unverified",
+      "variants": [
+        {
+          "id": "d03bcafa-7384-4b6c-ac2d-37b8f5800f75",
+          "name": "Mặc định",
+          "price": 35000,
+          "priceRange": null,
+          "currency": "VND",
+          "confidence": null,
+          "verificationStatus": "unverified"
+        }
+      ]
+    },
+    {
+      "id": "e1bc92dc-ad8a-4fd8-b9f5-2dbe3686dc31",
+      "category": null,
+      "name": "Súp bí",
+      "normalizedName": "sup bi",
+      "description": null,
+      "availability": "unknown",
+      "confidence": null,
+      "verificationStatus": "unverified",
+      "variants": [
+        {
+          "id": "a1e351e5-ed4a-42f2-bc82-2209e3acc9e0",
+          "name": "Mặc định",
+          "price": 30000,
+          "priceRange": null,
+          "currency": "VND",
+          "confidence": null,
+          "verificationStatus": "unverified"
+        }
+      ]
+    },
+    {
+      "id": "9f405d4a-ecc5-4ed0-bc08-16635002e7c0",
+      "category": null,
+      "name": "Nước táo",
+      "normalizedName": "nuoc tao",
+      "description": null,
+      "availability": "unknown",
+      "confidence": null,
+      "verificationStatus": "unverified",
+      "variants": [
+        {
+          "id": "ca21547c-e66c-4014-a4e8-5e7ed90e8d8e",
+          "name": "Mặc định",
+          "price": 25000,
+          "priceRange": null,
+          "currency": "VND",
+          "confidence": null,
+          "verificationStatus": "unverified"
+        }
+      ]
+    }
+  ],
+  "capture": {
+    "raw_text": "Nui xào bò\nMì Ý sốt cà\nMì Ý hải sản\nSalad trứng\nSúp bí\n\nNước táo\n\nBếp nhỏ\n\nTHỰC DON + GIÁ VND\n\n50.000 đ\n45.000 đ\n75.000 đ\n35.000 đ\n30.000 đ\n\n25.000 đ",
+    "raw_response": {
+      "id": "chatcmpl-bd74dcbc1971f0e9",
+      "created": 1796651487,
+      "model": "Qwen-27B",
+      "object": "chat.completion",
+      "system_fingerprint": "vllm-0.28.0-tp2-ef742475",
+      "choices": [
+        {
+          "finish_reason": "stop",
+          "index": 0,
+          "message": {
+            "content": "{\n  \"items\": [\n    {\n      \"dishName\": \"Nui xào bò\",\n      \"normalizedName\": \"nui xao bo\",\n      \"category\": null,\n      \"description\": null,\n      \"confidence\": null,\n      \"variants\": [\n        {\n          \"name\": \"Mặc định\",\n          \"price\": 50000,\n          \"priceMin\": null,\n          \"priceMax\": null,\n          \"currency\": \"VND\",\n          \"confidence\": null\n        }\n      ]\n    },\n    {\n      \"dishName\": \"Mì Ý sốt cà\",\n      \"normalizedName\": \"mi y sot ca\",\n      \"category\": null,\n      \"description\": null,\n      \"confidence\": null,\n      \"variants\": [\n        {\n          \"name\": \"Mặc định\",\n          \"price\": 45000,\n          \"priceMin\": null,\n          \"priceMax\": null,\n          \"currency\": \"VND\",\n          \"confidence\": null\n        }\n      ]\n    },\n    {\n      \"dishName\": \"Mì Ý hải sản\",\n      \"normalizedName\": \"mi y hai san\",\n      \"category\": null,\n      \"description\": null,\n      \"confidence\": null,\n      \"variants\": [\n        {\n          \"name\": \"Mặc định\",\n          \"price\": 75000,\n          \"priceMin\": null,\n          \"priceMax\": null,\n          \"currency\": \"VND\",\n          \"confidence\": null\n        }\n      ]\n    },\n    {\n      \"dishName\": \"Salad trứng\",\n      \"normalizedName\": \"salad trung\",\n      \"category\": null,\n      \"description\": null,\n      \"confidence\": null,\n      \"variants\": [\n        {\n          \"name\": \"Mặc định\",\n          \"price\": 35000,\n          \"priceMin\": null,\n          \"priceMax\": null,\n          \"currency\": \"VND\",\n          \"confidence\": null\n        }\n      ]\n    },\n    {\n      \"dishName\": \"Súp bí\",\n      \"normalizedName\": \"sup bi\",\n      \"category\": null,\n      \"description\": null,\n      \"confidence\": null,\n      \"variants\": [\n        {\n          \"name\": \"Mặc định\",\n          \"price\": 30000,\n          \"priceMin\": null,\n          \"priceMax\": null,\n          \"currency\": \"VND\",\n          \"confidence\": null\n        }\n      ]\n    },\n    {\n      \"dishName\": \"Nước táo\",\n      \"normalizedName\": \"nuoc tao\",\n      \"category\": null,\n      \"description\": null,\n      \"confidence\": null,\n      \"variants\": [\n        {\n          \"name\": \"Mặc định\",\n          \"price\": 25000,\n          \"priceMin\": null,\n          \"priceMax\": null,\n          \"currency\": \"VND\",\n          \"confidence\": null\n        }\n      ]\n    }\n  ]\n}",
+            "role": "assistant",
+            "provider_specific_fields": {
+              "reasoning": null,
+              "refusal": null
+            }
+          },
+          "provider_specific_fields": {
+            "token_ids": null,
+            "routed_experts": null,
+            "stop_reason": null
+          }
+        }
+      ],
+      "usage": {
+        "completion_tokens": 722,
+        "prompt_tokens": 294,
+        "total_tokens": 1016
+      }
+    },
+    "structured": {
+      "items": [
+        {
+          "dishName": "Nui xào bò",
+          "normalizedName": "nui xao bo",
+          "category": null,
+          "description": null,
+          "confidence": null,
+          "variants": [
+            {
+              "name": "Mặc định",
+              "price": 50000,
+              "priceMin": null,
+              "priceMax": null,
+              "currency": "VND",
+              "confidence": null
+            }
+          ]
+        },
+        {
+          "dishName": "Mì Ý sốt cà",
+          "normalizedName": "mi y sot ca",
+          "category": null,
+          "description": null,
+          "confidence": null,
+          "variants": [
+            {
+              "name": "Mặc định",
+              "price": 45000,
+              "priceMin": null,
+              "priceMax": null,
+              "currency": "VND",
+              "confidence": null
+            }
+          ]
+        },
+        {
+          "dishName": "Mì Ý hải sản",
+          "normalizedName": "mi y hai san",
+          "category": null,
+          "description": null,
+          "confidence": null,
+          "variants": [
+            {
+              "name": "Mặc định",
+              "price": 75000,
+              "priceMin": null,
+              "priceMax": null,
+              "currency": "VND",
+              "confidence": null
+            }
+          ]
+        },
+        {
+          "dishName": "Salad trứng",
+          "normalizedName": "salad trung",
+          "category": null,
+          "description": null,
+          "confidence": null,
+          "variants": [
+            {
+              "name": "Mặc định",
+              "price": 35000,
+              "priceMin": null,
+              "priceMax": null,
+              "currency": "VND",
+              "confidence": null
+            }
+          ]
+        },
+        {
+          "dishName": "Súp bí",
+          "normalizedName": "sup bi",
+          "category": null,
+          "description": null,
+          "confidence": null,
+          "variants": [
+            {
+              "name": "Mặc định",
+              "price": 30000,
+              "priceMin": null,
+              "priceMax": null,
+              "currency": "VND",
+              "confidence": null
+            }
+          ]
+        },
+        {
+          "dishName": "Nước táo",
+          "normalizedName": "nuoc tao",
+          "category": null,
+          "description": null,
+          "confidence": null,
+          "variants": [
+            {
+              "name": "Mặc định",
+              "price": 25000,
+              "priceMin": null,
+              "priceMax": null,
+              "currency": "VND",
+              "confidence": null
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "timestamp_utc": "2026-12-07T13:51:26.520001+00:00",
+  "model": "Qwen-27B",
+  "prompt_version": "text-v1",
+  "input": {
+    "image_file": "images/15_low-light.png",
+    "crop": {
+      "x": 80,
+      "y": 65,
+      "width": 1040,
+      "height": 730
+    }
+  },
+  "expected": [
+    {
+      "dishName": "Nui xào bò",
+      "price": 50000,
+      "currency": "VND"
+    },
+    {
+      "dishName": "Mì Ý sốt cà",
+      "price": 45000,
+      "currency": "VND"
+    },
+    {
+      "dishName": "Mì Ý hải sản",
+      "price": 75000,
+      "currency": "VND"
+    },
+    {
+      "dishName": "Salad trứng",
+      "price": 35000,
+      "currency": "VND"
+    },
+    {
+      "dishName": "Súp bí",
+      "price": 30000,
+      "currency": "VND"
+    },
+    {
+      "dishName": "Nước táo",
+      "price": 25000,
+      "currency": "VND"
+    }
+  ],
+  "fallback_used": false,
+  "latency_ms": 28967.23,
+  "valid_json": true
+}
