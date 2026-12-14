@@ -84,10 +84,19 @@ class ReviewAgentProvider:
             "FACULTY_AI_API_KEY",
             "COLAB_API_URL",
             "LLM_API_KEY",
-            "USE_FAKE_AGENT",
         )
-        
-        _load_env_file_if_present()
+
+        # Respect explicit constructor/process configuration. In particular,
+        # tests use a cleared environment with mock credentials and must not
+        # accidentally inherit a real endpoint/key from backend/.env.
+        has_explicit_config = bool(api_base_url or api_key) or any(
+            (os.getenv(name) or "").strip() for name in configured_names
+        )
+        fake_agent_requested = (
+            os.getenv("USE_FAKE_AGENT", "").strip().lower() == "true"
+        )
+        if not has_explicit_config and not fake_agent_requested:
+            _load_env_file_if_present()
 
         self.api_base_url = _normalize_url(
             api_base_url

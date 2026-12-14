@@ -32,7 +32,7 @@ test('review visualization renders both algorithm groups and explainable evidenc
   assert.match(html, /review-01/);
   assert.match(html, /92% giống nhau/);
   assert.match(html, /Nội dung–số sao mâu thuẫn/);
-  assert.match(html, /Review 03 có mâu thuẫn nội dung và điểm số/);
+  assert.match(html, /Điểm số cực đoan/);
 });
 
 test('review visualization explains a run with no suspicious signals', () => {
@@ -43,5 +43,5 @@ test('review visualization explains a run with no suspicious signals', () => {
 
   assert.match(html, /0<small>tổng tín hiệu/);
   assert.match(html, /Không phát hiện cặp đánh giá/);
-  assert.match(html, /Không có tín hiệu bất thường/);
+  assert.match(html, /Không phát hiện review nào có metadata khác biệt đáng kể/);
 });
