@@ -1,7 +1,11 @@
 // src/features/review-reliability/view.js
 
 import { escapeHtml } from '../../core/dom.js';
-import { normalizeReviewOverview } from './algorithm.js';
+import {
+  buildCommentCatalog,
+  filterComments,
+  normalizeReviewOverview,
+} from './algorithm.js';
 
 const REVIEW_STATUS_CONFIG = Object.freeze({
   normal: { label: 'Mức tín hiệu bất thường thấp', className: 'review-badge--low' },
@@ -26,12 +30,21 @@ const SIGNAL_METHOD_CONFIG = Object.freeze({
 });
 
 const FLAG_LABELS = Object.freeze({
-  duplicateContent: 'Nội dung gần trùng',
+  duplicateContent: 'Độ tương đồng cao / nội dung gần trùng',
   textRatingConflict: 'Nội dung–số sao mâu thuẫn',
   postingBurst: 'Đăng quá sát nhau',
   extremeRating: 'Điểm số cực đoan',
   metadataOutlier: 'Khác biệt với số đông',
 });
+
+const ANOMALY_FILTER_OPTIONS = Object.freeze([
+  { id: 'all_suspicious', label: 'Tất cả review bất thường' },
+  { id: 'duplicateContent', label: 'Độ tương đồng cao' },
+  { id: 'textRatingConflict', label: 'Mâu thuẫn nội dung–số sao' },
+  { id: 'postingBurst', label: 'Đăng quá sát nhau' },
+  { id: 'extremeRating', label: 'Điểm số cực đoan' },
+  { id: 'metadataOutlier', label: 'Khác biệt với số đông' },
+]);
 
 function signalsFor(summary, method) {
   return (summary?.signals ?? []).filter((signal) => signal.method === method);
@@ -147,34 +160,6 @@ function renderMetadataDetails(summary) {
         }).join('')}
       </div>` : '<p class="review-analysis-empty">Không phát hiện review nào có metadata khác biệt đáng kể.</p>'}
     </article>`;
-}
-
-function renderEvidenceDetails(summary) {
-  const signals = summary?.signals ?? [];
-
-  return `
-    <section class="review-evidence" aria-labelledby="review-evidence-title">
-      <div class="review-evidence__heading">
-        <div>
-          <p>03 · GIẢI THÍCH TÍN HIỆU</p>
-          <h3 id="review-evidence-title">Tín hiệu và cách hệ thống giải thích</h3>
-        </div>
-        <span>${signals.length} tín hiệu</span>
-      </div>
-      ${signals.length ? `<ol class="review-evidence-list">
-        ${signals.map((signal) => {
-          const config = SIGNAL_METHOD_CONFIG[signal.method] ?? SIGNAL_METHOD_CONFIG.metadataAnomaly;
-          return `
-            <li>
-              <span class="review-evidence-list__marker" aria-hidden="true"></span>
-              <div>
-                <span class="review-method-tag ${config.className}">${escapeHtml(config.shortLabel)}</span>
-                <p>${escapeHtml(signal.detail)}</p>
-              </div>
-            </li>`;
-        }).join('')}
-      </ol>` : '<p class="review-analysis-empty">Không có tín hiệu bất thường cần giải thích trong lần phân tích này.</p>'}
-    </section>`;
 }
 
 function renderReviewCard(item) {
@@ -294,6 +279,118 @@ function renderAgentSummaryReasons(summary) {
     </section>`;
 }
 
+function renderAgentColumn(item) {
+  if (!item.isSuspicious) {
+    return '<span class="review-comment-status review-comment-status--normal">Bình thường</span>';
+  }
+
+  const flagsHtml = item.flags.length
+    ? `<div class="review-flag-list">${item.flags.map((f) => `<span>${escapeHtml(FLAG_LABELS[f] ?? f)}</span>`).join('')}</div>`
+    : '';
+
+  if (!item.agentConnected || !item.agentExplanation) {
+    return `
+      <div class="review-comment-agent review-comment-agent--disconnected">
+        <span class="review-comment-status review-comment-status--disconnected">Không liên kết (chưa có phản hồi từ agent)</span>
+        ${flagsHtml}
+        ${item.rawSignalText ? `<p class="review-comment-raw">${escapeHtml(item.rawSignalText)}</p>` : ''}
+      </div>`;
+  }
+
+  return `
+    <div class="review-comment-agent">
+      <span class="review-comment-status review-comment-status--suspicious">Giải thích từ Agent</span>
+      <p class="review-comment-explanation">${escapeHtml(item.agentExplanation)}</p>
+      ${flagsHtml}
+    </div>`;
+}
+
+function renderCommentDetailsSection(overview, summary, draftFilter, appliedFilter) {
+  const allComments = buildCommentCatalog(overview, summary);
+  const filteredComments = filterComments(allComments, appliedFilter);
+
+  return `
+    <section class="review-comment-section" aria-labelledby="review-comment-table-title">
+      <div class="review-comment-section__header">
+        <div>
+          <h3 id="review-comment-table-title">Chi tiết comment:</h3>
+          <p class="review-comment-section__hint">Chọn tiêu chí bên dưới rồi bấm <strong>Lọc</strong> để xem các bình luận phù hợp.</p>
+        </div>
+        <span class="review-comment-count">Hiển thị ${filteredComments.length}/${allComments.length} comment</span>
+      </div>
+
+      <div class="review-comment-filters" role="group" aria-label="Bộ lọc chi tiết comment">
+        <div class="review-filter-group">
+          <span class="review-filter-group__label">Theo số sao:</span>
+          <div class="review-filter-options">
+            ${[1, 2, 3, 4, 5].map((star) => {
+              const checked = draftFilter.stars.includes(star);
+              return `
+                <label class="review-filter-chip ${checked ? 'review-filter-chip--checked' : ''}">
+                  <input type="checkbox" data-filter-type="star" value="${star}" ${checked ? 'checked' : ''} />
+                  <span>${star} sao</span>
+                </label>`;
+            }).join('')}
+          </div>
+        </div>
+
+        <div class="review-filter-group">
+          <span class="review-filter-group__label">Theo review bất thường:</span>
+          <div class="review-filter-options">
+            ${ANOMALY_FILTER_OPTIONS.map((opt) => {
+              const checked = draftFilter.anomalies.includes(opt.id);
+              return `
+                <label class="review-filter-chip ${checked ? 'review-filter-chip--checked' : ''}">
+                  <input type="checkbox" data-filter-type="anomaly" value="${escapeHtml(opt.id)}" ${checked ? 'checked' : ''} />
+                  <span>${escapeHtml(opt.label)}</span>
+                </label>`;
+            }).join('')}
+          </div>
+        </div>
+
+        <div class="review-filter-actions">
+          <button type="button" class="review-filter-btn review-filter-btn--primary" data-action="apply-comment-filter">
+            Lọc
+          </button>
+          <button type="button" class="review-filter-btn review-filter-btn--outline" data-action="reset-comment-filter">
+            Đặt lại
+          </button>
+        </div>
+      </div>
+
+      ${filteredComments.length ? `
+        <div class="review-comment-table-wrap">
+          <table class="review-comment-table">
+            <thead>
+              <tr>
+                <th>Số sao</th>
+                <th>Nội dung comment</th>
+                <th>Tín hiệu & Giải thích</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${filteredComments.map((item) => `
+                <tr class="${item.isSuspicious ? 'review-comment-row--suspicious' : ''}">
+                  <td data-label="Số sao">
+                    <strong>${item.star != null ? `${item.rating}/5 ★` : 'Chưa rõ'}</strong>
+                    <small class="review-comment-date">${escapeHtml(formatDate(item.createdAt))}</small>
+                  </td>
+                  <td data-label="Nội dung comment">
+                    <p class="review-comment-text">${escapeHtml(item.text)}</p>
+                    <code class="review-comment-id">${escapeHtml(item.reviewId)}</code>
+                  </td>
+                  <td data-label="Tín hiệu & Giải thích">
+                    ${renderAgentColumn(item)}
+                  </td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+      ` : '<p class="review-analysis-empty">Không có comment nào khớp với bộ lọc đã chọn.</p>'}
+    </section>`;
+}
+
 export function renderReviewVisualization(summary) {
   if (!summary) return '';
   const textCount = signalCount(summary, 'textSimilarity');
@@ -311,11 +408,11 @@ export function renderReviewVisualization(summary) {
           <strong>${textCount + metadataCount}<small>tổng tín hiệu</small></strong>
         </div>
         <div class="review-method-chart">
-  <p class="review-chart-note">
-    Thanh biểu diễn theo số tín hiệu lớn nhất
-    trong hai phương pháp, không phải tỷ lệ
-    đánh giá giả.
-  </p>
+          <p class="review-chart-note">
+            Thanh biểu diễn theo số tín hiệu lớn nhất
+            trong hai phương pháp, không phải tỷ lệ
+            đánh giá giả.
+          </p>
           ${renderMethodBar(summary, 'textSimilarity', maxCount)}
           ${renderMethodBar(summary, 'metadataAnomaly', maxCount)}
         </div>
@@ -324,7 +421,6 @@ export function renderReviewVisualization(summary) {
         ${renderTextSimilarityDetails(summary)}
         ${renderMetadataDetails(summary)}
       </div>
-      ${renderEvidenceDetails(summary)}
     </div>`;
 }
 
@@ -359,6 +455,8 @@ export function createReviewReliabilityView({
 } = {}) {
   let root = null;
   let currentOverview = normalizeReviewOverview(overviewData, summaryData);
+  let draftFilter = { stars: [], anomalies: [] };
+  let appliedFilter = { stars: [], anomalies: [] };
 
   function isEmptyData(overview) {
     if (!overview) return true;
@@ -439,7 +537,7 @@ export function createReviewReliabilityView({
           </p>
         </div>
 
-${renderSystemStateBlock()}
+        ${renderSystemStateBlock()}
 
         ${overview && viewState === 'default' ? `
           <div class="review-content" data-role="review-content" aria-live="polite">
@@ -457,6 +555,7 @@ ${renderSystemStateBlock()}
             ${renderOverviewPanels(overview, isInsufficient)}
             ${!isInsufficient ? renderAgentSummaryReasons(summary) : ''}
             ${!isInsufficient && summary ? renderReviewVisualization(summary) : ''}
+            ${renderCommentDetailsSection(overview, summary, draftFilter, appliedFilter)}
           </div>
         ` : ''}
       </section>`;
@@ -467,14 +566,59 @@ ${renderSystemStateBlock()}
     root.innerHTML = renderTemplate();
   }
 
+  function handleChange(event) {
+    const input = event.target;
+    if (!input || !input.dataset.filterType) return;
+
+    if (input.dataset.filterType === 'star') {
+      const star = Number(input.value);
+      draftFilter = {
+        ...draftFilter,
+        stars: input.checked
+          ? [...new Set([...draftFilter.stars, star])]
+          : draftFilter.stars.filter((s) => s !== star),
+      };
+      rerender();
+      return;
+    }
+
+    if (input.dataset.filterType === 'anomaly') {
+      const flag = input.value;
+      draftFilter = {
+        ...draftFilter,
+        anomalies: input.checked
+          ? [...new Set([...draftFilter.anomalies, flag])]
+          : draftFilter.anomalies.filter((a) => a !== flag),
+      };
+      rerender();
+    }
+  }
+
   function handleClick(event) {
     const button = event.target.closest('button[data-action]');
     if (!button) return;
 
-    if (button.dataset.action === 'retry-analysis') {
+    const action = button.dataset.action;
+    if (action === 'retry-analysis') {
       viewState = 'loading';
       rerender();
       root.dispatchEvent(new CustomEvent('review:retry-analysis', { bubbles: true }));
+      return;
+    }
+
+    if (action === 'apply-comment-filter') {
+      appliedFilter = {
+        stars: [...draftFilter.stars],
+        anomalies: [...draftFilter.anomalies],
+      };
+      rerender();
+      return;
+    }
+
+    if (action === 'reset-comment-filter') {
+      draftFilter = { stars: [], anomalies: [] };
+      appliedFilter = { stars: [], anomalies: [] };
+      rerender();
     }
   }
 
@@ -485,21 +629,27 @@ ${renderSystemStateBlock()}
       }
       root = container;
       rerender();
+      root.addEventListener('change', handleChange);
       root.addEventListener('click', handleClick);
     },
     unmount() {
       if (!root) return;
+      root.removeEventListener('change', handleChange);
       root.removeEventListener('click', handleClick);
       root.replaceChildren();
       root = null;
     },
     setOverviewData(nextOverview) {
       currentOverview = normalizeReviewOverview(nextOverview, null);
+      draftFilter = { stars: [], anomalies: [] };
+      appliedFilter = { stars: [], anomalies: [] };
       viewState = isEmptyData(currentOverview) ? 'empty' : 'default';
       rerender();
     },
     setSummaryData(nextSummary) {
       currentOverview = normalizeReviewOverview(null, nextSummary);
+      draftFilter = { stars: [], anomalies: [] };
+      appliedFilter = { stars: [], anomalies: [] };
       viewState = isEmptyData(currentOverview) ? 'empty' : 'default';
       rerender();
     },

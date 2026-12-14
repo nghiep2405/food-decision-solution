@@ -27,18 +27,30 @@ function formTemplate(hasParser, hasSwitchMode) {
           </div>`
         : ''
     }
-    <form class="search-area-form" data-role="search-form" novalidate>
+    <form class="search-area-form search-area-form--single-col" data-role="search-form" novalidate>
       <label class="search-area-field search-area-wide"><span>Món hoặc loại món <small class="search-area-required">(bắt buộc)</small></span><input name="query" type="search" maxlength="100" required placeholder="Bún bò, cơm tấm, phở, mì Quảng…" aria-describedby="search-area-error"></label>
-      <div class="search-area-wide search-area-location-actions"><button type="button" class="search-area-outline" data-action="locate">◎ Dùng vị trí của tôi</button><button type="button" class="search-area-text" data-action="default-center">Về trung tâm TP.HCM</button></div>
-      <p class="search-area-hint search-area-wide" data-role="location-status" role="status">Chưa lấy vị trí. Bạn có thể chọn điểm trên bản đồ hoặc nhập tọa độ.</p>
-      <label class="search-area-field"><span>Vĩ độ tâm tìm <small>(bắt buộc)</small></span><input name="latitude" type="number" step="any" min="-85" max="85" required value="${DEFAULT_CENTER.lat}" aria-describedby="search-area-error"></label>
-      <label class="search-area-field"><span>Kinh độ tâm tìm <small>(bắt buộc)</small></span><input name="longitude" type="number" step="any" min="-180" max="180" required value="${DEFAULT_CENTER.lng}" aria-describedby="search-area-error"></label>
-      <label class="search-area-field search-area-wide"><span>Cách chọn vùng</span><select name="mode"><option value="circle">Bán kính quanh tâm đã chọn</option><option value="bbox">Khung bản đồ đang hiển thị</option></select></label>
-      <label class="search-area-field search-area-wide" data-role="radius-field"><span>Bán kính <output data-role="radius-output">5 km</output></span><input name="radiusKm" type="range" min="0.2" max="20" step="0.2" value="5"><span class="search-area-scale"><small>0,2 km</small><small>20 km</small></span></label>
-      <label class="search-area-field"><span>Khu vực</span><select name="area"><option value="all">Tất cả khu vực</option><option value="Quận 1">Quận 1</option><option value="Quận 3">Quận 3</option><option value="Quận 5">Quận 5</option><option value="Bình Thạnh">Bình Thạnh</option></select></label>
-      <label class="search-area-field"><span>Ngân sách/người <small>Tối đa (đ) · Tùy chọn</small></span><input name="budgetPerPerson" type="number" min="20000" max="10000000" step="5000" value="" placeholder="Không giới hạn"></label>
-      <label class="search-area-field"><span>Điểm đánh giá tối thiểu</span><select name="minRating"><option value="0">Không giới hạn</option><option value="3">3 sao</option><option value="4">4 sao</option><option value="4.5">4,5 sao</option></select></label>
-      <label class="search-area-field"><span>Sắp xếp</span><select name="sortBy"><option value="recommended">Đề xuất phù hợp</option><option value="distance">Gần tâm nhất</option><option value="rating">Đánh cao nhất</option><option value="price">Giá thấp trước</option></select></label>
+      <label class="search-area-field search-area-wide">
+        <span>Ngân sách/người</span>
+        <input name="budgetPerPerson" type="number" min="20000" max="10000000" step="5000" value="" placeholder="Không giới hạn">
+      </label>
+      <label class="search-area-field search-area-wide search-area-field--inline">
+        <span class="sr-only">Điểm đánh giá tối thiểu</span>
+        <select name="minRating" aria-label="Điểm đánh giá tối thiểu">
+          <option value="0">Điểm đánh giá tối thiểu</option>
+          <option value="3">3 sao</option>
+          <option value="4">4 sao</option>
+          <option value="4.5">4,5 sao</option>
+        </select>
+      </label>
+      <label class="search-area-field search-area-wide search-area-field--inline">
+        <span class="sr-only">Sắp xếp</span>
+        <select name="sortBy" aria-label="Sắp xếp">
+          <option value="recommended">Sắp xếp</option>
+          <option value="distance">Gần tâm nhất</option>
+          <option value="rating">Đánh cao nhất</option>
+          <option value="price">Giá thấp trước</option>
+        </select>
+      </label>
       <label class="search-area-check search-area-wide"><input type="checkbox" name="openNow"><span>Chỉ quán đang mở cửa <small>(khi có thông tin giờ mở cửa)</small></span></label>
       <p id="search-area-error" class="search-area-notice search-area-notice--error search-area-wide" role="alert" hidden></p>
       <button type="submit" class="search-area-primary search-area-wide" data-role="submit">Tìm quán có món này <span aria-hidden="true">→</span></button>
@@ -47,14 +59,12 @@ function formTemplate(hasParser, hasSwitchMode) {
           ? `<button type="button" class="search-area-outline search-area-wide" data-action="switch-recommendation">Chưa biết ăn món gì? Chuyển sang Gợi ý món →</button>`
           : ''
       }
-    </form>
-    <div class="search-area-data-note"><strong>Thông tin dữ liệu tìm kiếm</strong><p>Hệ thống tìm những quán có món bạn yêu cầu. Quán thiếu giá hoặc chưa xác minh menu vẫn được đánh dấu rõ ràng thay vì bị quy về 0.</p></div>`;
+    </form>`;
 }
 
 export function mountSearchArea(formContainer, mapContainer, options = {}) {
   formContainer.innerHTML = formTemplate(Boolean(options.onParseRequest), Boolean(options.onSwitchMode));
   mapContainer.innerHTML = `<div class="search-area-map-heading"><div><p class="search-area-kicker">02 / Khám phá quanh bạn</p><h2 id="search-area-map-title">Chọn một điểm trên bản đồ</h2></div><span class="search-area-map-label">OpenStreetMap</span></div>
-    <p class="search-area-hint" data-role="map-hint">Bấm vào bản đồ để đặt tâm. Bạn cũng có thể chọn điểm xuất phát riêng để vẽ đường đi.</p>
     <div class="search-area-map" data-role="map" role="region" aria-labelledby="search-area-map-title"></div>
     <p class="search-area-notice" data-role="tile-status" role="status">Đang tải bản đồ…</p>
     <p class="search-area-notice" data-role="route-status" role="status" hidden></p>
@@ -65,17 +75,59 @@ export function mountSearchArea(formContainer, mapContainer, options = {}) {
       <button class="search-area-outline" type="button" data-action="clear-route" hidden>Xóa đường đi</button>
       <button class="search-area-outline" type="button" data-action="retry-map" hidden>Thử tải bản đồ lại</button>
     </div>
-    <p class="search-area-legend"><span>◎ Vị trí / Xuất phát</span><span>Cam: vùng đang chọn</span><span>Xanh: vùng đã tìm</span><span>Số: quán trong danh sách</span></p>`;
+    <div class="search-area-right-controls">
+      <div class="search-area-gps-row">
+        <div class="search-area-gps-cluster">
+          <span class="search-area-gps-title">◎ Dùng vị trí của tôi</span>
+          <div class="search-area-gps-switch" role="group" aria-label="Dùng vị trí của tôi">
+            <button type="button" class="search-area-outline search-area-gps-btn" data-action="locate-on" data-role="locate-on">Bật</button>
+            <button type="button" class="search-area-outline search-area-gps-btn is-active" data-action="locate-off" data-role="locate-off" aria-pressed="true">Tắt</button>
+          </div>
+        </div>
+        <button type="button" class="search-area-text search-area-center-btn" data-action="default-center">Về trung tâm TP.HCM</button>
+      </div>
+      <p class="search-area-hint" data-role="location-status" role="status">Chưa lấy vị trí. Bạn có thể chọn điểm trên bản đồ hoặc nhập tọa độ.</p>
+      <div class="search-area-location-disclosure">
+        <button
+          type="button"
+          class="search-area-outline search-area-location-toggle"
+          data-action="toggle-location-details"
+          data-role="location-details-toggle"
+          aria-expanded="false"
+          aria-controls="search-area-location-details"
+        >
+          Chi tiết vị trí
+        </button>
+        <div
+          id="search-area-location-details"
+          class="search-area-location-panel"
+          data-role="location-details-panel"
+          hidden
+        >
+          <div class="search-area-coords-grid">
+            <label class="search-area-field"><span>Vĩ độ tâm tìm <small>(bắt buộc)</small></span><input name="latitude" type="number" step="any" min="-85" max="85" required value="${DEFAULT_CENTER.lat}" aria-describedby="search-area-error"></label>
+            <label class="search-area-field"><span>Kinh độ tâm tìm <small>(bắt buộc)</small></span><input name="longitude" type="number" step="any" min="-180" max="180" required value="${DEFAULT_CENTER.lng}" aria-describedby="search-area-error"></label>
+          </div>
+          <label class="search-area-field"><span>Cách chọn vùng</span><select name="mode"><option value="circle">Bán kính quanh tâm đã chọn</option><option value="bbox">Khung bản đồ đang hiển thị</option></select></label>
+        </div>
+      </div>
+      <label class="search-area-field" data-role="radius-field"><span>Bán kính <output data-role="radius-output">5 km</output></span><input name="radiusKm" type="range" min="0.2" max="20" step="0.2" value="5"></label>
+      <label class="search-area-field"><span>Khu vực</span><select name="area"><option value="all">Tất cả khu vực</option><option value="Quận 1">Quận 1</option><option value="Quận 3">Quận 3</option><option value="Quận 5">Quận 5</option><option value="Bình Thạnh">Bình Thạnh</option></select></label>
+    </div>`;
 
   const form = formContainer.querySelector('form');
   const field = (name) => form.elements.namedItem(name);
+  const control = (name) => form.elements.namedItem(name) || mapContainer.querySelector(`[name="${name}"]`);
   const find = (role) => formContainer.querySelector(`[data-role="${role}"]`) || mapContainer.querySelector(`[data-role="${role}"]`);
   const error = formContainer.querySelector('#search-area-error');
-  const gpsButton = formContainer.querySelector('[data-action="locate"]');
+  const locateOnButton = mapContainer.querySelector('[data-role="locate-on"]');
+  const locateOffButton = mapContainer.querySelector('[data-role="locate-off"]');
   const viewportButton = mapContainer.querySelector('[data-action="search-viewport"]');
   const pickOriginButton = mapContainer.querySelector('[data-action="pick-route-origin"]');
   const clearRouteButton = mapContainer.querySelector('[data-action="clear-route"]');
   const retryMapButton = mapContainer.querySelector('[data-action="retry-map"]');
+  const locationToggle = mapContainer.querySelector('[data-role="location-details-toggle"]');
+  const locationPanel = mapContainer.querySelector('[data-role="location-details-panel"]');
   const colors = getComputedStyle(formContainer);
   const token = (name) => colors.getPropertyValue(`--color-${name}`).trim();
 
@@ -83,6 +135,7 @@ export function mountSearchArea(formContainer, mapContainer, options = {}) {
   let userLocation = null;
   let customOrigin = null;
   let pickingOrigin = false;
+  let gpsEnabled = false;
   let gpsGeneration = 0;
   let programmaticMove = false;
   let userViewportChange = false;
@@ -95,6 +148,17 @@ export function mountSearchArea(formContainer, mapContainer, options = {}) {
   let fallbackAttribution = null;
   let lastParsedResponse = null;
   let markers = new Map();
+
+  function syncGpsSwitchUi(activeOn) {
+    if (locateOnButton) {
+      locateOnButton.classList.toggle('is-active', activeOn);
+      locateOnButton.setAttribute('aria-pressed', String(activeOn));
+    }
+    if (locateOffButton) {
+      locateOffButton.classList.toggle('is-active', !activeOn);
+      locateOffButton.setAttribute('aria-pressed', String(!activeOn));
+    }
+  }
 
   const map = L.map(find('map'), {
     scrollWheelZoom: false,
@@ -307,17 +371,19 @@ export function mountSearchArea(formContainer, mapContainer, options = {}) {
     const rawBudget = String(field('budgetPerPerson').value ?? '').trim();
     const parsedBudget = rawBudget === '' ? null : Number(rawBudget);
     const minRatingNum = Number(field('minRating').value);
+    const modeVal = control('mode')?.value || 'circle';
+    const radiusVal = Number(control('radiusKm')?.value ?? 5);
     return {
       mode: 'direct',
       query: field('query').value.trim().replace(/\s+/g, ' '),
-      area: field('area').value,
+      area: control('area')?.value || 'all',
       searchCenter: { ...center },
-      location: userLocation ? { ...userLocation, source: 'gps' } : null,
+      location: gpsEnabled && userLocation ? { ...userLocation, source: 'gps' } : null,
       routeOrigin: getActiveRouteOrigin(),
       searchArea: {
-        mode: field('mode').value,
-        radiusKm: Number(field('radiusKm').value),
-        bounds: field('mode').value === 'bbox' ? boundsValue() : null,
+        mode: modeVal,
+        radiusKm: radiusVal,
+        bounds: modeVal === 'bbox' ? boundsValue() : null,
       },
       budgetPerPerson: Number.isFinite(parsedBudget) && parsedBudget > 0 ? parsedBudget : null,
       minRating: minRatingNum > 0 ? minRatingNum : null,
@@ -329,45 +395,84 @@ export function mountSearchArea(formContainer, mapContainer, options = {}) {
   function refreshDraft() {
     const context = readContext();
     if (!validateSearchArea(context)) drawArea(draftLayer, context);
-    find('radius-field').hidden = field('mode').value === 'bbox';
-    find('radius-output').value = `${field('radiusKm').value} km`;
+    const modeEl = control('mode');
+    const radiusEl = control('radiusKm');
+    if (find('radius-field') && modeEl) {
+      find('radius-field').hidden = modeEl.value === 'bbox';
+    }
+    if (find('radius-output') && radiusEl) {
+      find('radius-output').value = `${radiusEl.value} km`;
+    }
   }
 
   function stopPendingGps() {
     gpsGeneration += 1;
-    gpsButton.disabled = false;
-    gpsButton.textContent = '◎ Dùng vị trí của tôi';
+    if (locateOnButton) locateOnButton.disabled = false;
+  }
+
+  function disableLocation({ resetCenterIfGps = false } = {}) {
+    gpsEnabled = false;
+    userLocation = null;
+    stopPendingGps();
+    syncGpsSwitchUi(false);
+    if (!isValidPoint(customOrigin)) {
+      userLayer.clearLayers();
+    }
+    const status = find('location-status');
+    if (status) {
+      status.textContent = 'Đã tắt vị trí của tôi. Bạn có thể chọn điểm trên bản đồ hoặc nhập tọa độ.';
+    }
+    if (resetCenterIfGps) {
+      setCenter(DEFAULT_CENTER, { cancelGps: false });
+    } else {
+      refreshDraft();
+      markDirty();
+    }
   }
 
   function setCenter(point, { move = true, cancelGps = true } = {}) {
     if (!isValidPoint(point)) return;
     if (cancelGps) stopPendingGps();
     center = { ...point };
-    field('latitude').value = center.lat.toFixed(6);
-    field('longitude').value = center.lng.toFixed(6);
+    const latInput = control('latitude');
+    const lngInput = control('longitude');
+    if (latInput) latInput.value = center.lat.toFixed(6);
+    if (lngInput) lngInput.value = center.lng.toFixed(6);
     if (move) moveMap(() => map.setView([center.lat, center.lng], 13, { animate: false }));
     refreshDraft();
     markDirty();
   }
 
   function applyDraftFields(draftValues = {}) {
-    if (draftValues.query) field('query').value = draftValues.query;
-    if (draftValues.area && AREA_CENTERS[draftValues.area]) {
-      field('area').value = draftValues.area;
+    const queryEl = field('query');
+    if (draftValues.query && queryEl) queryEl.value = draftValues.query;
+
+    const areaEl = control('area');
+    if (draftValues.area && AREA_CENTERS[draftValues.area] && areaEl) {
+      areaEl.value = draftValues.area;
       if (!userLocation) setCenter(AREA_CENTERS[draftValues.area]);
     }
-    if (Number.isFinite(Number(draftValues.radiusKm))) {
-      field('radiusKm').value = String(Math.min(20, Math.max(0.2, Number(draftValues.radiusKm))));
+
+    const radiusEl = control('radiusKm');
+    if (Number.isFinite(Number(draftValues.radiusKm)) && radiusEl) {
+      radiusEl.value = String(Math.min(20, Math.max(0.2, Number(draftValues.radiusKm))));
     }
-    if (Number.isFinite(Number(draftValues.budgetPerPerson)) && Number(draftValues.budgetPerPerson) > 0) {
-      field('budgetPerPerson').value = String(Math.round(Number(draftValues.budgetPerPerson)));
+
+    const budgetEl = field('budgetPerPerson');
+    if (Number.isFinite(Number(draftValues.budgetPerPerson)) && Number(draftValues.budgetPerPerson) > 0 && budgetEl) {
+      budgetEl.value = String(Math.round(Number(draftValues.budgetPerPerson)));
     }
-    if (Number.isFinite(Number(draftValues.minRating)) && Number(draftValues.minRating) > 0) {
-      field('minRating').value = String(draftValues.minRating);
+
+    const ratingEl = field('minRating');
+    if (Number.isFinite(Number(draftValues.minRating)) && Number(draftValues.minRating) > 0 && ratingEl) {
+      ratingEl.value = String(draftValues.minRating);
     }
-    if (typeof draftValues.openNow === 'boolean') {
-      field('openNow').checked = draftValues.openNow;
+
+    const openNowEl = field('openNow');
+    if (typeof draftValues.openNow === 'boolean' && openNowEl) {
+      openNowEl.checked = draftValues.openNow;
     }
+
     refreshDraft();
   }
 
@@ -381,7 +486,8 @@ export function mountSearchArea(formContainer, mapContainer, options = {}) {
   async function search({ viewport = false } = {}) {
     if (busy) return;
     if (viewport) {
-      field('mode').value = 'bbox';
+      const modeEl = control('mode');
+      if (modeEl) modeEl.value = 'bbox';
       const midpoint = map.getCenter().wrap();
       setCenter({ lat: midpoint.lat, lng: midpoint.lng }, { move: false });
     }
@@ -463,24 +569,31 @@ export function mountSearchArea(formContainer, mapContainer, options = {}) {
   async function locate() {
     const status = find('location-status');
     const generation = ++gpsGeneration;
-    gpsButton.disabled = true;
-    gpsButton.textContent = 'Đang lấy vị trí…';
-    status.textContent = 'Hãy cho phép quyền vị trí trong trình duyệt. Bạn vẫn có thể chọn điểm thủ công.';
+    gpsEnabled = true;
+    syncGpsSwitchUi(true);
+    if (locateOnButton) locateOnButton.disabled = true;
+    if (status) status.textContent = 'Đang bật vị trí… Hãy cho phép quyền vị trí trong trình duyệt.';
     try {
       const location = await requestUserLocation(navigator.geolocation, window.isSecureContext);
-      if (destroyed || generation !== gpsGeneration) return;
+      if (destroyed || generation !== gpsGeneration || !gpsEnabled) return;
       const point = { lat: location.lat, lng: location.lng };
       userLocation = location;
       customOrigin = null;
       stopPendingGps();
       renderOriginMarker(point, 'Vị trí của bạn', location.accuracyMeters);
-      field('mode').value = 'circle';
+      const modeEl = control('mode');
+      if (modeEl) modeEl.value = 'circle';
       setCenter(point, { cancelGps: false });
-      status.textContent = `Đã lấy vị trí (${point.lat.toFixed(5)}, ${point.lng.toFixed(5)}), sai số khoảng ${Math.round(location.accuracyMeters)} m. Bấm tìm để áp dụng.`;
+      if (status) {
+        status.textContent = `Đã bật vị trí (${point.lat.toFixed(5)}, ${point.lng.toFixed(5)}), sai số khoảng ${Math.round(location.accuracyMeters)} m. Bấm tìm để áp dụng.`;
+      }
     } catch (failure) {
       if (destroyed || generation !== gpsGeneration) return;
+      gpsEnabled = false;
+      userLocation = null;
       stopPendingGps();
-      status.textContent = failure.message;
+      syncGpsSwitchUi(false);
+      if (status) status.textContent = failure.message;
     }
   }
 
@@ -585,10 +698,12 @@ export function mountSearchArea(formContainer, mapContainer, options = {}) {
   }
 
   function reset() {
-    stopPendingGps();
+    gpsEnabled = false;
     userLocation = null;
     customOrigin = null;
     pickingOrigin = false;
+    stopPendingGps();
+    syncGpsSwitchUi(false);
     pickOriginButton.textContent = 'Chọn điểm xuất phát';
     selectedId = null;
     lastParsedResponse = null;
@@ -598,6 +713,11 @@ export function mountSearchArea(formContainer, mapContainer, options = {}) {
     restaurantLayer.clearLayers();
     markers = new Map();
     form.reset();
+    if (control('mode')) control('mode').value = 'circle';
+    if (control('radiusKm')) control('radiusKm').value = '5';
+    if (control('area')) control('area').value = 'all';
+    if (locationPanel) locationPanel.hidden = true;
+    if (locationToggle) locationToggle.setAttribute('aria-expanded', 'false');
     const nlInput = find('direct-nl-input');
     if (nlInput) nlInput.value = '';
     const feedback = find('parse-feedback');
@@ -606,7 +726,7 @@ export function mountSearchArea(formContainer, mapContainer, options = {}) {
     find('draft-status').hidden = true;
     viewportButton.hidden = true;
     find('location-status').textContent = 'Đã đặt lại tâm mặc định tại TP.HCM. Nhập món cần tìm rồi bấm xác nhận.';
-    setCenter(DEFAULT_CENTER);
+    setCenter(DEFAULT_CENTER, { cancelGps: false });
     find('draft-status').hidden = true;
     setBusy(false);
     options.onClearResults?.();
@@ -614,44 +734,90 @@ export function mountSearchArea(formContainer, mapContainer, options = {}) {
 
   form.addEventListener('submit', (event) => { event.preventDefault(); search(); });
   form.addEventListener('input', (event) => {
-    if (['latitude', 'longitude'].includes(event.target.name)) {
-      stopPendingGps();
-      const lat = field('latitude').valueAsNumber;
-      const lng = field('longitude').valueAsNumber;
-      if (isValidPoint({ lat, lng })) center = { lat, lng };
-    }
     if (event.target.name === 'query' && event.target.value.trim()) {
       error.hidden = true;
     }
     refreshDraft();
     markDirty();
   });
-  form.addEventListener('change', (event) => {
-    if (event.target.name === 'area' && AREA_CENTERS[event.target.value] && !userLocation) {
-      setCenter(AREA_CENTERS[event.target.value]);
-      return;
-    }
+  form.addEventListener('change', () => {
     refreshDraft();
     markDirty();
   });
   formContainer.addEventListener('click', (event) => {
     const action = event.target.closest('[data-action]')?.dataset.action;
-    if (action === 'locate') locate();
     if (action === 'reset') reset();
     if (action === 'parse-direct') parseDirectPrompt();
     if (action === 'switch-recommendation') options.onSwitchMode?.('recommendation');
     if (action === 'switch-recommendation-with-draft') options.onSwitchMode?.('recommendation', lastParsedResponse);
-    if (action === 'default-center') { field('mode').value = 'circle'; setCenter(DEFAULT_CENTER); }
   });
+
+  mapContainer.addEventListener('input', (event) => {
+    if (['latitude', 'longitude'].includes(event.target.name)) {
+      stopPendingGps();
+      const lat = control('latitude')?.valueAsNumber;
+      const lng = control('longitude')?.valueAsNumber;
+      if (isValidPoint({ lat, lng })) center = { lat, lng };
+    }
+    if (['latitude', 'longitude', 'mode', 'radiusKm', 'area'].includes(event.target.name)) {
+      refreshDraft();
+      markDirty();
+    }
+  });
+  mapContainer.addEventListener('change', (event) => {
+    if (event.target.name === 'area' && AREA_CENTERS[event.target.value] && !userLocation) {
+      setCenter(AREA_CENTERS[event.target.value]);
+      return;
+    }
+    if (['latitude', 'longitude', 'mode', 'radiusKm', 'area'].includes(event.target.name)) {
+      refreshDraft();
+      markDirty();
+    }
+  });
+
+  locationToggle?.addEventListener('click', (event) => {
+    event.preventDefault();
+    event.stopPropagation();
+    if (!locationPanel) return;
+    const isHidden = locationPanel.toggleAttribute('hidden');
+    locationToggle.setAttribute('aria-expanded', String(!isHidden));
+  });
+
   mapContainer.addEventListener('click', (event) => {
-    const action = event.target.closest('[data-action]')?.dataset.action;
+    const actionEl = event.target.closest('[data-action]');
+    const action = actionEl?.dataset.action;
+
+    if (action === 'locate-on') {
+      event.preventDefault();
+      locate();
+      return;
+    }
+
+    if (action === 'locate-off') {
+      event.preventDefault();
+      disableLocation({ resetCenterIfGps: Boolean(userLocation) });
+      return;
+    }
+
+    if (action === 'default-center') {
+      event.preventDefault();
+      gpsEnabled = false;
+      userLocation = null;
+      stopPendingGps();
+      syncGpsSwitchUi(false);
+      const modeEl = control('mode');
+      if (modeEl) modeEl.value = 'circle';
+      setCenter(DEFAULT_CENTER, { cancelGps: false });
+      const statusEl = find('location-status');
+      if (statusEl) {
+        statusEl.textContent = 'Đã chuyển về trung tâm TP.HCM.';
+      }
+      return;
+    }
     if (action === 'search-viewport') search({ viewport: true });
     if (action === 'pick-route-origin') {
       pickingOrigin = !pickingOrigin;
       pickOriginButton.textContent = pickingOrigin ? 'Đang chọn điểm xuất phát (bấm bản đồ)…' : 'Chọn điểm xuất phát';
-      find('map-hint').textContent = pickingOrigin
-        ? 'Hãy bấm một điểm bất kỳ trên bản đồ để đặt làm điểm xuất phát vẽ đường đi.'
-        : 'Bấm vào bản đồ để đặt tâm. Bạn cũng có thể chọn điểm xuất phát riêng để vẽ đường đi.';
     }
     if (action === 'clear-route') clearRoute();
     if (action === 'retry-map') {
@@ -666,13 +832,13 @@ export function mountSearchArea(formContainer, mapContainer, options = {}) {
       customOrigin = clicked;
       pickingOrigin = false;
       pickOriginButton.textContent = 'Chọn điểm xuất phát';
-      find('map-hint').textContent = 'Bấm vào bản đồ để đặt tâm. Bạn cũng có thể chọn điểm xuất phát riêng để vẽ đường đi.';
       renderOriginMarker(clicked, 'Điểm xuất phát đã chọn');
       clearRoute();
       find('location-status').textContent = `Đã chọn điểm xuất phát (${clicked.lat.toFixed(5)}, ${clicked.lng.toFixed(5)}).`;
       return;
     }
-    field('mode').value = 'circle';
+    const modeEl = control('mode');
+    if (modeEl) modeEl.value = 'circle';
     setCenter(clicked, { move: false });
   });
   map.on('dragstart', () => { userViewportChange = true; });
