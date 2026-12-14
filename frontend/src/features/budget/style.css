@@ -60,3 +60,211 @@
 .budget-menu-item__info, .budget-menu-item__actions { min-width: 0; overflow-wrap: anywhere; }
 .budget-page h1 { overflow-wrap: anywhere; }
 @media (max-width: 560px) { .budget-page { padding-inline: 0; } .budget-layout, .budget-menu-item, .budget-fields { grid-template-columns: minmax(0, 1fr); } .budget-summary__row strong { overflow-wrap: anywhere; } }
+
+
+/* FINAL UI/UX - Budget Planner Polish */
+
+.budget-page {
+  width: 100%;
+  min-width: 0;
+  min-height: auto;
+  padding: clamp(1rem, 2vw, 2rem) 0;
+}
+
+.budget-page__hero,
+.budget-layout {
+  width: 100%;
+  max-width: none;
+}
+
+.budget-page__hero {
+  margin-bottom: 1.5rem;
+}
+
+.budget-page h1 {
+  font-size: clamp(1.85rem, 3vw, 2.75rem);
+  line-height: 1.2;
+}
+
+.budget-demo-label {
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.budget-layout {
+  grid-template-columns:
+    minmax(0, 1.35fr)
+    minmax(320px, 0.9fr);
+  gap: clamp(1rem, 2vw, 1.5rem);
+}
+
+.budget-panel {
+  padding: clamp(1rem, 2vw, 1.5rem);
+}
+
+.budget-panel__heading h2 {
+  margin: 0;
+}
+
+/* Compact menu layout */
+
+.budget-menu-item {
+  align-items: center;
+  gap: 1rem;
+  padding-block: 1rem;
+}
+
+.budget-menu-item__info {
+  min-width: 0;
+  gap: 0.4rem;
+}
+
+.budget-menu-item__info strong {
+  font-size: 1rem;
+  line-height: 1.5;
+  overflow-wrap: break-word;
+}
+
+.budget-menu-item__info small:empty {
+  display: none;
+}
+
+.budget-menu-item__actions {
+  min-width: 0;
+  gap: 0.5rem;
+}
+
+.budget-menu-item__actions select {
+  width: 100%;
+  max-width: 100%;
+}
+
+.budget-quantity {
+  gap: 0.6rem;
+}
+
+.budget-quantity output {
+  min-width: 24px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Cost summary */
+
+.budget-summary__items li,
+.budget-summary__row {
+  font-size: 0.9rem;
+  line-height: 1.5;
+  align-items: baseline;
+}
+
+.budget-summary__items li > span,
+.budget-summary__row > span {
+  flex: 1;
+  min-width: 0;
+}
+
+.budget-summary__items strong,
+.budget-summary__row strong {
+  font-variant-numeric: tabular-nums;
+}
+
+.budget-summary__row:first-of-type strong {
+  font-size: 1.4rem;
+  font-weight: 800;
+}
+
+/* Budget usage */
+
+.budget-usage {
+  display: grid;
+  gap: 0.6rem;
+  margin-block: 1.25rem;
+}
+
+.budget-usage__heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  font-size: 0.85rem;
+}
+
+.budget-usage__track {
+  height: 9px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--budget-line);
+}
+
+.budget-usage__fill {
+  height: 100%;
+  border-radius: inherit;
+  background: var(--budget-success);
+  transition: width 180ms ease;
+}
+
+.budget-usage__fill--exceeded {
+  background: var(--budget-error);
+}
+
+/* Portion suggestion - UX-13 */
+
+.budget-portion-hint {
+  margin-block: 0.75rem;
+  padding: 0.85rem;
+  border-radius: var(--radius-small, 0.5rem);
+  background: var(--budget-warning-soft);
+  color: var(--budget-warning);
+}
+
+.budget-portion-hint h3 {
+  margin: 0 0 0.4rem;
+  font-size: 0.9rem;
+}
+
+.budget-portion-hint p {
+  margin: 0;
+  font-size: 0.85rem;
+  line-height: 1.6;
+}
+
+/* Responsive layout */
+
+@media (max-width: 1100px) {
+  .budget-layout {
+    grid-template-columns:
+      minmax(0, 1fr)
+      minmax(300px, 0.85fr);
+  }
+}
+
+@media (max-width: 850px) {
+  .budget-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .budget-panel--summary {
+    position: static;
+  }
+}
+
+@media (max-width: 560px) {
+  .budget-menu-item {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .budget-menu-item__actions {
+    flex-direction: row;
+    align-items: center;
+    flex-wrap: wrap;
+    justify-content: space-between;
+  }
+
+  .budget-panel {
+    padding: 1rem;
+  }
+
+  .budget-fields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

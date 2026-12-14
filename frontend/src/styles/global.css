@@ -134,3 +134,24 @@ button[aria-busy="true"] {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* FINAL UI/UX - Foundation */
+
+:root {
+  --layout-max-width: 1440px;
+  --layout-gutter: clamp(1rem, 3vw, 3rem);
+  --layout-gap: clamp(1rem, 2vw, 2rem);
+
+  --font-size-body: 1rem;
+  --font-size-small: 0.875rem;
+  --font-size-heading: clamp(1.8rem, 3.5vw, 3.25rem);
+
+
+  --shadow-soft: 0 8px 32px rgba(24, 57, 43, 0.05);
+  --shadow-raised: 0 12px 32px rgba(24, 57, 43, 0.10);
+}
+
+body {
+  font-size: var(--font-size-body);
+  line-height: 1.6;
+}

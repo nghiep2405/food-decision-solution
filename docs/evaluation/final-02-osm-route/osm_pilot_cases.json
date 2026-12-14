@@ -1,0 +1,14 @@
+[
+    {
+        "case_id": "OSRM-PILOT-001",
+        "origin": {
+            "lat": 10.7731,
+            "lng": 106.698
+        },
+        "destination": {
+            "lat": 10.7714689,
+            "lng": 106.692371
+        },
+        "expected_status": "available"
+    }
+]

@@ -1,0 +1,14 @@
+test_available (__main__.Tests.test_available) ... ok
+test_bad_geometry (__main__.Tests.test_bad_geometry) ... ok
+test_bad_schema (__main__.Tests.test_bad_schema) ... ok
+test_duplicate (__main__.Tests.test_duplicate) ... ok
+test_invalid_coord (__main__.Tests.test_invalid_coord) ... ok
+test_timeout (__main__.Tests.test_timeout) ... ok
+test_unavailable (__main__.Tests.test_unavailable) ... ok
+test_unknown_precision (__main__.Tests.test_unknown_precision) ... ok
+test_wrong_provider (__main__.Tests.test_wrong_provider) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.001s
+
+OK

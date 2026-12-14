@@ -360,3 +360,358 @@
 .admin-ocr-config { flex-wrap: wrap; }
 .admin-ocr-preview button { min-height: 44px; max-width: 100%; }
 @media (max-width: 560px) { .admin-ocr-workspace, .admin-ocr-methods, .admin-ocr-run-meta { grid-template-columns: minmax(0, 1fr); } .admin-ocr-config .ui-button { width: 100%; margin-left: 0; } }
+
+
+/* FINAL UI/UX - Admin OCR Polish */
+
+.admin-ocr-page {
+  width: 100%;
+  min-width: 0;
+  gap: 1.25rem;
+  padding-block: 1.25rem 2rem;
+}
+
+.admin-ocr-hero {
+  grid-template-columns:
+    minmax(0, 1fr)
+    minmax(140px, 200px);
+  gap: clamp(1rem, 2vw, 1.5rem);
+  padding: clamp(1.25rem, 2.5vw, 2rem);
+}
+
+.admin-ocr-hero h1 {
+  max-width: 28ch;
+  font-size: clamp(1.85rem, 3.5vw, 3rem);
+  line-height: 1.2;
+  overflow-wrap: break-word;
+}
+
+.admin-ocr-hero p:not(.admin-ocr-kicker) {
+  font-size: 0.95rem;
+  line-height: 1.65;
+  margin-top: 0.75rem;
+}
+
+.admin-ocr-hero__mark {
+  min-height: 8rem;
+}
+
+.admin-ocr-hero__mark span {
+  font-size: clamp(2rem, 3vw, 2.75rem);
+}
+
+.admin-ocr-config {
+  padding: 1rem;
+  line-height: 1.5;
+}
+
+.admin-ocr-config p {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.admin-ocr-config small {
+  font-size: 0.85rem;
+}
+
+.admin-ocr-workspace {
+  grid-template-columns:
+    minmax(0, 1fr)
+    minmax(280px, 360px);
+  gap: clamp(1rem, 2vw, 1.5rem);
+}
+
+.admin-ocr-form,
+.admin-ocr-guide,
+.admin-ocr-result {
+  min-width: 0;
+  padding: clamp(1rem, 2vw, 1.5rem);
+}
+
+.admin-ocr-form {
+  gap: 1.25rem;
+}
+
+.admin-ocr-panel-heading {
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.admin-ocr-panel-heading h2,
+.admin-ocr-guide h2,
+.admin-ocr-result h2 {
+  font-size: 1.35rem;
+  line-height: 1.4;
+}
+
+.admin-ocr-field > span,
+.admin-ocr-methods legend {
+  font-size: 0.9rem;
+}
+
+.admin-ocr-field select {
+  min-width: 0;
+  min-height: 44px;
+  box-sizing: border-box;
+  font: inherit;
+}
+
+.admin-ocr-methods {
+  min-width: 0;
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+}
+
+.admin-ocr-methods label {
+  min-width: 0;
+}
+
+.admin-ocr-methods label > span {
+  box-sizing: border-box;
+  height: 100%;
+  min-height: 7.25rem;
+  padding: 0.9rem 2rem 0.9rem 0.9rem;
+}
+
+.admin-ocr-methods small {
+  font-size: 0.8rem;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+.admin-ocr-dropzone,
+.admin-ocr-dropzone__empty {
+  min-height: 11rem;
+}
+
+.admin-ocr-preview {
+  min-width: 0;
+  grid-template-columns:
+    minmax(0, 0.85fr)
+    minmax(0, 1fr);
+}
+
+.admin-ocr-preview img {
+  width: 100%;
+  min-width: 0;
+  max-height: 18rem;
+  object-fit: contain;
+}
+
+.admin-ocr-preview div {
+  min-width: 0;
+  padding: 1rem;
+}
+
+.admin-ocr-preview small {
+  overflow-wrap: anywhere;
+}
+
+.admin-ocr-submit {
+  min-height: 48px;
+}
+
+.admin-ocr-form[aria-busy="true"]
+.admin-ocr-submit {
+  cursor: wait;
+}
+
+.admin-ocr-form select:disabled,
+.admin-ocr-form button:disabled {
+  cursor: not-allowed;
+}
+
+.ocr-focus {
+  min-width: 0;
+  gap: 0.75rem;
+}
+
+.ocr-focus p {
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+
+.ocr-focus button {
+  min-height: 44px;
+}
+
+.admin-ocr-guide li small {
+  font-size: 0.85rem;
+  line-height: 1.6;
+}
+
+.admin-ocr-guide__note p {
+  font-size: 0.85rem;
+  line-height: 1.65;
+}
+
+/* Result verification states */
+
+.admin-ocr-status {
+  max-width: 100%;
+  white-space: normal;
+}
+
+.admin-ocr-status--draft {
+  background: var(--color-warning-soft);
+  color: var(--color-warning);
+}
+
+.admin-ocr-result-actions,
+.admin-ocr-result__header {
+  flex-wrap: wrap;
+}
+
+.admin-ocr-run-meta {
+  grid-template-columns:
+    repeat(4, minmax(0, 1fr));
+  gap: 0.85rem;
+}
+
+.admin-ocr-run-meta dt {
+  font-size: 0.8rem;
+}
+
+.admin-ocr-run-meta dd {
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.admin-ocr-menu-grid {
+  gap: 0.85rem;
+  grid-template-columns:
+    repeat(auto-fill, minmax(min(280px, 100%), 1fr));
+}
+
+.admin-ocr-menu-item {
+  min-width: 0;
+  padding: 1rem;
+}
+
+.admin-ocr-menu-item__heading {
+  flex-wrap: wrap;
+}
+
+.admin-ocr-menu-item h4 {
+  font-size: 1rem;
+  line-height: 1.45;
+}
+
+.admin-ocr-menu-item li {
+  font-size: 0.875rem;
+  align-items: baseline;
+  flex-wrap: wrap;
+}
+
+.admin-ocr-menu-item > p {
+  font-size: 0.85rem;
+  line-height: 1.6;
+}
+
+/* Verification form */
+
+.ocr-verify-form,
+.ocr-verify-form fieldset {
+  min-width: 0;
+}
+
+.ocr-verify-table {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.ocr-verify-table th,
+.ocr-verify-table td {
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.ocr-verify-form input:not([type="checkbox"]) {
+  min-width: 0;
+  min-height: 44px;
+  padding: 0.65rem;
+  border: 1px solid var(--color-line-strong);
+  border-radius: var(--radius-control);
+  font: inherit;
+}
+
+.ocr-verify-form button {
+  min-height: 44px;
+}
+
+.ocr-verify-variant {
+  gap: 0.75rem;
+}
+
+.admin-ocr-json pre {
+  max-width: 100%;
+  overflow: auto;
+}
+
+/* Responsive */
+
+@media (max-width: 1100px) {
+  .admin-ocr-workspace {
+    grid-template-columns:
+      minmax(0, 1fr)
+      minmax(260px, 300px);
+  }
+
+  .admin-ocr-run-meta {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 900px) {
+  .admin-ocr-workspace {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .admin-ocr-guide {
+    order: 0;
+  }
+}
+
+@media (max-width: 700px) {
+  .admin-ocr-hero {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .admin-ocr-hero__mark {
+    min-height: 5rem;
+  }
+}
+
+@media (max-width: 560px) {
+  .admin-ocr-form,
+  .admin-ocr-guide,
+  .admin-ocr-result,
+  .admin-ocr-hero {
+    padding: 1rem;
+  }
+
+  .admin-ocr-methods,
+  .admin-ocr-preview,
+  .admin-ocr-menu-grid,
+  .admin-ocr-run-meta,
+  .ocr-verify-variant {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .admin-ocr-methods label > span {
+    min-height: 5rem;
+  }
+
+  .admin-ocr-preview img {
+    height: auto;
+    max-height: 15rem;
+  }
+
+  .admin-ocr-result-actions .ui-button {
+    width: 100%;
+  }
+}

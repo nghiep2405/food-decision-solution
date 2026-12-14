@@ -9,16 +9,25 @@ function renderCard(restaurant, selectedId, number) {
   const pending = restaurant.pendingReasons.length > 0;
   const warnings = [...new Set([restaurant.warning, ...restaurant.pendingReasons,
     restaurant.routeStatus === 'error' ? 'Không tải được lộ trình. Khoảng cách đường chim bay vẫn hiển thị nếu có tọa độ.' : null].filter(Boolean))];
-  const mapLabel = isValidPoint(restaurant.location) ? `ĐIỂM ${number} TRÊN BẢN ĐỒ` : 'CHƯA CÓ TỌA ĐỘ · KHÔNG CÓ MARKER';
+  const mapLabel = isValidPoint(restaurant.location) ? `ĐIỂM ${number} TRÊN BẢN ĐỒ` : 'CHƯA CÓ VỊ TRÍ TRÊN BẢN ĐỒ';
   const scoreBadge = Number.isFinite(restaurant.score)
     ? ` · Điểm ${Math.round(restaurant.score)}/100`
     : '';
   return `<article class="restaurant-card${selectedId === restaurant.id ? ' restaurant-card--selected' : ''}${pending ? ' restaurant-card--partial' : ''}" data-restaurant-id="${escapeHtml(restaurant.id)}" tabindex="-1">
-    <div class="restaurant-card__topline"><span class="restaurant-badge restaurant-badge--${restaurant.menuVerified ? 'verified' : 'warning'}">${restaurant.menuVerified ? 'Menu đã xác minh' : 'Menu chưa xác minh'}</span><span class="restaurant-rating">${restaurant.rating == null ? 'Chưa có rating' : `<span aria-hidden="true">★</span> ${restaurant.rating} <small>(${restaurant.reviewCount ?? '—'})</small>`}${escapeHtml(scoreBadge)}</span></div>
+    <div class="restaurant-card__topline"><span class="restaurant-badge restaurant-badge--${restaurant.menuVerified ? 'verified' : 'warning'}">${restaurant.menuVerified ? 'Thực đơn đã xác minh' : 'Thực đơn chưa xác minh'}</span><span class="restaurant-rating">${restaurant.rating == null ? 'Chưa có điểm đánh giá' : `<span aria-hidden="true">★</span> ${restaurant.rating} <small>(${restaurant.reviewCount ?? '—'})</small>`}${escapeHtml(scoreBadge)}</span></div>
     <div><p class="restaurant-number">${mapLabel}</p><h3>${escapeHtml(restaurant.name)}</h3><p class="restaurant-address">${escapeHtml(restaurant.address)}</p></div>
-    <div class="restaurant-facts"><div><strong>${kmLabel(restaurant.distanceKm)}</strong><span>Từ tâm · chim bay</span></div><div><strong>${restaurant.travelMinutes == null ? 'Chưa có lộ trình' : `${restaurant.travelMinutes} phút`}</strong><span>${restaurant.travelMinutes == null ? 'Chưa có thời gian đi' : 'Thời gian di chuyển'}</span></div><div><strong>${formatVnd(restaurant.pricePerPerson)}</strong><span>Ước tính/người</span></div></div>
+    <div class="restaurant-facts"><div><strong>${kmLabel(restaurant.distanceKm)}</strong><span>Khoảng cách đường chim bay</span></div><div><strong>${restaurant.travelMinutes == null ? 'Chưa có lộ trình' : `${restaurant.travelMinutes} phút`}</strong><span>${restaurant.travelMinutes == null ? 'Chưa có thời gian đi' : 'Thời gian ước tính'}</span></div><div><strong>${formatVnd(restaurant.pricePerPerson)}</strong><span>Ước tính/người</span></div></div>
     <div class="restaurant-dishes">${restaurant.dishes.map((dish) => `<span>${escapeHtml(dish)}</span>`).join('')}</div>
-    ${restaurant.explanation ? `<p class="restaurant-opening"><strong>Giải thích xếp hạng:</strong> ${escapeHtml(restaurant.explanation)}</p>` : ''}
+
+    ${restaurant.explanation || warnings.length ? `
+      <p class="restaurant-opening restaurant-review-source">
+        <strong>Lưu ý:</strong>
+        Đồ án có sử dụng đánh giá mô phỏng để kiểm thử.
+        Các tín hiệu đánh giá không phải kết luận
+        về uy tín thực tế của quán.
+      </p>
+    ` : ''}
+    ${restaurant.explanation ? `<p class="restaurant-opening"><strong>Lý do đề xuất:</strong> ${escapeHtml(restaurant.explanation)}</p>` : ''}
     <p class="restaurant-opening">${openingLabel(restaurant.openingStatus)}${restaurant.originDistanceKm == null ? '' : ` · Cách vị trí bạn ${kmLabel(restaurant.originDistanceKm)} đường chim bay`}</p>
     ${warnings.length ? `<div class="restaurant-warning"><strong>${pending ? 'Cần xác minh thêm' : 'Lưu ý dữ liệu'}</strong><p>${warnings.map(escapeHtml).join(' ')}</p></div>` : ''}
     <div class="restaurant-card__footer"><div class="restaurant-actions"><button class="restaurant-button restaurant-button--outline" type="button" data-action="detail" data-id="${escapeHtml(restaurant.id)}">Xem chi tiết</button><button class="restaurant-button" type="button" data-action="select" data-id="${escapeHtml(restaurant.id)}" aria-pressed="${selectedId === restaurant.id}">${selectedId === restaurant.id ? 'Đã chọn' : 'Chọn quán'}</button></div></div>
@@ -154,7 +163,7 @@ export function createRestaurantDiscoveryView(options = {}) {
     root = container;
     root.innerHTML = `<div class="restaurant-heading"><div><p class="restaurant-kicker">03 / Kết quả xếp hạng theo món</p><h2 id="restaurant-result-title">Chọn nơi cho bữa ăn của bạn</h2></div><div><span class="restaurant-count" data-role="count" role="status">Chờ nhập món</span><button class="restaurant-button restaurant-button--outline" type="button" data-role="feedback" data-action="feedback" hidden>Tinh chỉnh kết quả</button></div></div>
       <p class="restaurant-summary" data-role="summary"></p>
-      <p class="restaurant-meta">Khoảng cách tính từ tâm tìm. Cùng sử dụng pipeline xếp hạng chung và giữ mã phiên quyết định (decisionRunId).</p>
+      <p class="restaurant-meta">Kết quả được xếp hạng theo mức độ phù hợp với nhu cầu của bạn. Khoảng cách được tính từ tâm vùng tìm kiếm.</p>
       <p class="restaurant-warning" data-role="partial-notice" role="status" hidden></p>
       <div class="restaurant-status" data-role="status" role="status"></div>
       <div class="restaurant-list" data-role="list"></div><div class="restaurant-pending" data-role="pending"></div>

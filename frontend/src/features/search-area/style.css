@@ -138,3 +138,228 @@
   color: var(--color-accent-strong);
   font-weight: 700 !important;
 }
+
+
+/* FINAL UI/UX - Search & Map Layout Polish */
+
+.search-workspace {
+  grid-template-columns:
+    minmax(320px, 380px)
+    minmax(0, 1fr);
+  gap: clamp(1rem, 2vw, 1.5rem);
+}
+
+.search-workspace__panel {
+  min-width: 0;
+  padding: clamp(1rem, 1.6vw, 1.5rem);
+}
+
+.search-workspace__content {
+  min-width: 0;
+  gap: 1.25rem;
+}
+
+/* Filter readability */
+
+.search-area-form {
+  gap: 1rem 0.75rem;
+  margin-top: 1.25rem;
+}
+
+.search-area-field {
+  font-size: 0.875rem;
+  line-height: 1.45;
+}
+
+.search-area-field input,
+.search-area-field select {
+  font-size: 0.9rem;
+}
+
+.search-area-hint,
+.search-area-check,
+.search-area-data-note,
+.search-area-notice {
+  font-size: 0.85rem;
+  line-height: 1.6;
+}
+
+.search-area-location-actions {
+  align-items: center;
+}
+
+.search-area-primary,
+.search-area-outline {
+  font-weight: 650;
+}
+
+/* Map sizing */
+
+.search-area-map {
+  width: 100%;
+  min-width: 0;
+  height: clamp(360px, 48vh, 540px);
+}
+
+.search-area-map-actions {
+  margin-top: 0.75rem;
+}
+
+.search-area-legend {
+  margin-top: 0.75rem;
+  line-height: 1.5;
+}
+
+/* Map popup readability */
+
+.search-area-popup {
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.search-area-popup strong {
+  font-size: 1.05rem;
+  overflow-wrap: anywhere;
+}
+
+.search-area-popup button {
+  min-height: 44px;
+}
+
+.search-area-popup button + button {
+  margin-top: 0.4rem;
+}
+
+/* Laptop */
+
+@media (min-width: 851px) and (max-width: 1100px) {
+  .search-workspace {
+    grid-template-columns:
+      minmax(280px, 320px)
+      minmax(0, 1fr);
+  }
+}
+
+/* Tablet */
+
+@media (max-width: 850px) {
+  .search-workspace {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .search-area-map {
+    height: clamp(330px, 45vh, 460px);
+  }
+}
+
+/* Mobile */
+
+@media (max-width: 560px) {
+  .search-workspace__panel {
+    padding: 1rem;
+  }
+
+  .search-area-form {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .search-area-field input,
+  .search-area-field select {
+    font-size: 1rem;
+  }
+
+  .search-area-map {
+    height: 330px;
+  }
+
+  .search-area-location-actions > button {
+    width: 100%;
+  }
+
+  .search-area-map-actions > button {
+    width: 100%;
+  }
+}
+
+/* FINAL UI/UX - Filter Alignment */
+
+.search-area-field:has(input[name="latitude"]),
+.search-area-field:has(input[name="longitude"]) {
+  grid-template-rows: 1fr auto;
+}
+
+.search-area-field:has(input[name="latitude"]) > span:first-child,
+.search-area-field:has(input[name="longitude"]) > span:first-child {
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: 0.25rem;
+}
+
+.search-area-field input[name="latitude"],
+.search-area-field input[name="longitude"] {
+  height: 44px;
+  min-width: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+
+/* FINAL UI/UX - Inline Restaurant Selection */
+
+.search-workspace__content > .ui-selection-bar {
+  position: static;
+  inset: auto;
+  z-index: auto;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  box-sizing: border-box;
+  gap: 1rem;
+}
+
+.search-workspace__content > .ui-selection-bar
+.ui-selection-bar__actions {
+  flex-shrink: 0;
+}
+
+@media (max-width: 560px) {
+  .search-workspace__content > .ui-selection-bar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .search-workspace__content > .ui-selection-bar
+  .ui-selection-bar__actions {
+    width: 100%;
+  }
+}
+
+
+/* FINAL UI/UX - Area and Budget Alignment */
+
+.search-area-field:has(select[name="area"]),
+.search-area-field:has(input[name="budgetPerPerson"]) {
+  grid-template-rows: 1fr auto;
+  min-width: 0;
+}
+
+.search-area-field:has(select[name="area"]) > span:first-child,
+.search-area-field:has(input[name="budgetPerPerson"]) > span:first-child {
+  display: block;
+  line-height: 1.4;
+}
+
+.search-area-field:has(input[name="budgetPerPerson"]) small {
+  display: block;
+  margin-top: 0.25rem;
+  font-size: 0.72rem;
+}
+
+.search-area-field select[name="area"],
+.search-area-field input[name="budgetPerPerson"] {
+  box-sizing: border-box;
+  height: 44px;
+  min-height: 44px;
+  min-width: 0;
+  width: 100%;
+}

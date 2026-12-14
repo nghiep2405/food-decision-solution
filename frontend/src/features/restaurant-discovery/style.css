@@ -91,3 +91,75 @@
   outline: 3px solid var(--color-accent-strong);
   outline-offset: 2px;
 }
+
+
+/* FINAL UI/UX - Restaurant Result Readability */
+
+.restaurant-heading > div:last-child {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.restaurant-card {
+  gap: 1rem;
+  padding: clamp(1rem, 2vw, 1.5rem);
+}
+
+.restaurant-card h3 {
+  font-size: clamp(1.15rem, 1.5vw, 1.4rem);
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.restaurant-address {
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.restaurant-facts strong {
+  font-size: 1rem;
+}
+
+.restaurant-facts span {
+  font-size: 0.78rem;
+  line-height: 1.4;
+}
+
+.restaurant-opening {
+  font-size: 0.875rem;
+  line-height: 1.65;
+}
+
+.restaurant-dishes span {
+  font-size: 0.8rem;
+  line-height: 1.4;
+}
+
+.restaurant-warning {
+  font-size: 0.82rem;
+  line-height: 1.6;
+}
+
+.restaurant-button {
+  font-size: 0.85rem;
+}
+
+@media (max-width: 560px) {
+  .restaurant-heading > div:last-child {
+    width: 100%;
+  }
+
+  .restaurant-card {
+    padding: 1rem;
+  }
+
+  .restaurant-facts strong {
+    font-size: 0.875rem;
+  }
+
+  .restaurant-actions {
+    width: 100%;
+  }
+}

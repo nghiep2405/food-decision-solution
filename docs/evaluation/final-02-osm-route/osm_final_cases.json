@@ -1,0 +1,242 @@
+[
+  {
+    "case_id": "A-01-banh-mi-huynh-hoa-q1",
+    "origin": {
+      "lat": 10.7731,
+      "lng": 106.698
+    },
+    "destination": {
+      "lat": 10.7714689,
+      "lng": 106.692371
+    },
+    "expected_status": "available"
+  },
+  {
+    "case_id": "A-02-bep-me-in-q1",
+    "origin": {
+      "lat": 10.7731,
+      "lng": 106.698
+    },
+    "destination": {
+      "lat": 10.7739049,
+      "lng": 106.6981873
+    },
+    "expected_status": "available"
+  },
+  {
+    "case_id": "A-03-com-ga-tam-ky-hong-nga-q1",
+    "origin": {
+      "lat": 10.7731,
+      "lng": 106.698
+    },
+    "destination": {
+      "lat": 10.7685706,
+      "lng": 106.6871539
+    },
+    "expected_status": "available"
+  },
+  {
+    "case_id": "A-04-lau-mam-ba-du-q1",
+    "origin": {
+      "lat": 10.7731,
+      "lng": 106.698
+    },
+    "destination": {
+      "lat": 10.7927688,
+      "lng": 106.6913594
+    },
+    "expected_status": "available"
+  },
+  {
+    "case_id": "A-05-o-plant-based-q1",
+    "origin": {
+      "lat": 10.7731,
+      "lng": 106.698
+    },
+    "destination": {
+      "lat": 10.7713047,
+      "lng": 106.7029679
+    },
+    "expected_status": "available"
+  },
+  {
+    "case_id": "B-01-baoz-dimsum-q5",
+    "origin": {
+      "lat": 10.7565031,
+      "lng": 106.6760642
+    },
+    "destination": {
+      "lat": 10.7531396,
+      "lng": 106.6697152
+    },
+    "expected_status": "available"
+  },
+  {
+    "case_id": "B-02-buddha-chay-q5",
+    "origin": {
+      "lat": 10.7565031,
+      "lng": 106.6760642
+    },
+    "destination": {
+      "lat": 10.7606123,
+      "lng": 106.6730074
+    },
+    "expected_status": "available"
+  },
+  {
+    "case_id": "B-03-com-ga-dong-nguyen-q5",
+    "origin": {
+      "lat": 10.7565031,
+      "lng": 106.6760642
+    },
+    "destination": {
+      "lat": 10.7528918,
+      "lng": 106.6585692
+    },
+    "expected_status": "available"
+  },
+  {
+    "case_id": "B-04-dim-tu-tac-q5",
+    "origin": {
+      "lat": 10.7565031,
+      "lng": 106.6760642
+    },
+    "destination": {
+      "lat": 10.7527574,
+      "lng": 106.6714076
+    },
+    "expected_status": "available"
+  },
+  {
+    "case_id": "B-05-jollibee-tran-hung-dao-q5",
+    "origin": {
+      "lat": 10.7565031,
+      "lng": 106.6760642
+    },
+    "destination": {
+      "lat": 10.7564895,
+      "lng": 106.6849749
+    },
+    "expected_status": "available"
+  },
+  {
+    "case_id": "C-01-lotteria-nguyen-tri-phuong-q5",
+    "origin": {
+      "lat": 10.7731,
+      "lng": 106.698
+    },
+    "destination": {
+      "lat": 10.7528607,
+      "lng": 106.6695894
+    },
+    "expected_status": "available"
+  },
+  {
+    "case_id": "C-02-nha-hang-ai-hue-q5",
+    "origin": {
+      "lat": 10.7731,
+      "lng": 106.698
+    },
+    "destination": {
+      "lat": 10.7522259,
+      "lng": 106.6596193
+    },
+    "expected_status": "available"
+  },
+  {
+    "case_id": "C-03-nha-hang-ut-ca-mau-q5",
+    "origin": {
+      "lat": 10.7731,
+      "lng": 106.698
+    },
+    "destination": {
+      "lat": 10.7618187,
+      "lng": 106.6808856
+    },
+    "expected_status": "available"
+  },
+  {
+    "case_id": "C-04-pho-le-q5",
+    "origin": {
+      "lat": 10.7731,
+      "lng": 106.698
+    },
+    "destination": {
+      "lat": 10.7552589,
+      "lng": 106.673526
+    },
+    "expected_status": "available"
+  },
+  {
+    "case_id": "C-05-pizza-hut-nguyen-trai-q5",
+    "origin": {
+      "lat": 10.7731,
+      "lng": 106.698
+    },
+    "destination": {
+      "lat": 10.7565031,
+      "lng": 106.6760642
+    },
+    "expected_status": "available"
+  },
+  {
+    "case_id": "D-01-pho-nhat-quan-q1",
+    "origin": {
+      "lat": 10.7565031,
+      "lng": 106.6760642
+    },
+    "destination": {
+      "lat": 10.7653734,
+      "lng": 106.6968847
+    },
+    "expected_status": "available"
+  },
+  {
+    "case_id": "D-02-pho-viet-nam-q1",
+    "origin": {
+      "lat": 10.7565031,
+      "lng": 106.6760642
+    },
+    "destination": {
+      "lat": 10.771252,
+      "lng": 106.6962092
+    },
+    "expected_status": "available"
+  },
+  {
+    "case_id": "D-03-pizza-4p-s-thu-khoa-huan-q1",
+    "origin": {
+      "lat": 10.7565031,
+      "lng": 106.6760642
+    },
+    "destination": {
+      "lat": 10.7733638,
+      "lng": 106.6976762
+    },
+    "expected_status": "available"
+  },
+  {
+    "case_id": "D-04-quan-bui-q1",
+    "origin": {
+      "lat": 10.7565031,
+      "lng": 106.6760642
+    },
+    "destination": {
+      "lat": 10.7725831,
+      "lng": 106.6965385
+    },
+    "expected_status": "available"
+  },
+  {
+    "case_id": "D-05-shanti-veggie-nha-hang-chay-q1",
+    "origin": {
+      "lat": 10.7565031,
+      "lng": 106.6760642
+    },
+    "destination": {
+      "lat": 10.7699832,
+      "lng": 106.6867286
+    },
+    "expected_status": "available"
+  }
+]

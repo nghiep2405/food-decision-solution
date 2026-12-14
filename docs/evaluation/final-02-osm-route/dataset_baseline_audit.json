@@ -1,0 +1,33 @@
+{
+  "kind": "offline_synthetic_baseline",
+  "timestamp_utc": "2026-12-10T02:58:57.382514+00:00",
+  "integrity_check": [
+    [
+      "ok"
+    ]
+  ],
+  "foreign_key_violations": [],
+  "restaurant_count": 10,
+  "district_distribution": [
+    [
+      "B\u00ecnh Th\u1ea1nh",
+      "synthetic_fixture",
+      2
+    ],
+    [
+      "Qu\u1eadn 1",
+      "synthetic_fixture",
+      2
+    ],
+    [
+      "Qu\u1eadn 3",
+      "synthetic_fixture",
+      2
+    ],
+    [
+      "Qu\u1eadn 5",
+      "synthetic_fixture",
+      4
+    ]
+  ]
+}

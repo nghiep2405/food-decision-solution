@@ -84,6 +84,7 @@ def connect_database(database_path: str | Path | None = None) -> sqlite3.Connect
     return connection
 
 
+
 def initialize_database(
     database_path: str | Path | None = None,
     *,
@@ -99,6 +100,7 @@ def initialize_database(
             _apply_safe_migrations(connection)
             _apply_migrations(connection)
     return path
+
 
 
 def _apply_migrations(connection: sqlite3.Connection) -> None:

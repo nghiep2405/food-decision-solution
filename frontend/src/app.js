@@ -230,6 +230,10 @@ function renderSearchRoute() {
     </div>`;
 
   const content = shell.main.querySelector('.search-workspace__content');
+  shell.setSelectionAnchor(
+  content.querySelector('[data-role="discovery"]')
+  );
+
   const viewButtons = [...content.querySelectorAll('[data-view]')];
 
   let mapResizeFrame = null;
@@ -920,6 +924,8 @@ function renderAdminOcrRoute() {
 
 function renderRoute() {
   routeVersion += 1;
+
+  shell.setSelectionAnchor();
 
   window.clearTimeout(navigationTimer);
   navigationTimer = null;
