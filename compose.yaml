@@ -1,0 +1,47 @@
+name: food-decision
+
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    image: food-decision-backend:dev
+    env_file:
+      - ./backend/.env
+    environment:
+      APP_ENV: development
+      APP_CORS_ORIGINS: http://127.0.0.1:5173,http://localhost:5173
+      FOOD_DECISION_DB_PATH: /app/data/food_decision.db
+      TESSERACT_CMD: /usr/bin/tesseract
+      TESSERACT_LANG: vie+eng
+    ports:
+      - "8000:8000"
+    volumes:
+      - type: bind
+        source: ./backend/data
+        target: /app/data
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - >-
+          import urllib.request;
+          urllib.request.urlopen('http://127.0.0.1:8000/api/v1/health', timeout=5)
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    image: food-decision-frontend:dev
+    environment:
+      VITE_API_BASE_URL: http://127.0.0.1:8000
+    ports:
+      - "5173:5173"
+    depends_on:
+      backend:
+        condition: service_healthy
