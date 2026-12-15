@@ -1,0 +1,58 @@
+\section{Computational Thinking}
+\label{sec:computational-thinking}
+
+\subsection{Decomposition}
+
+The main problem is divided by function, required data or method, and dependency order. Each subproblem produces an output that can be consumed by later stages.
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{C{0.8cm} L{4.2cm} Y}
+\toprule
+\textbf{ID} & \textbf{Subproblem} & \textbf{Contribution to the complete system} \\
+\midrule
+A & Capture request and search area & Produces a validated request model shared by Direct Search and Recommendation. \\
+B & Discover restaurant candidates & Finds restaurants in the confirmed geographic area and calculates comparable distance. \\
+C & Normalize menu and prices & Converts stored or OCR-derived menu data into dishes, variants, prices, and uncertainty states. \\
+D & Calculate meal cost & Computes total, per-person cost, and budget difference deterministically. \\
+E & Assess review reliability & Detects repeated content and metadata anomalies, then preserves evidence for explanation. \\
+F & Rank and explain results & Applies constraints, combines available signals, validates agent output, and provides fallback. \\
+G & Present and refine & Displays decision evidence and converts user feedback into controlled request changes. \\
+\bottomrule
+\end{tabularx}
+\caption{Functional decomposition of the Food Decision System.}
+\label{tab:decomposition}
+\end{table}
+
+\reporttodo{For each subproblem, cite the implementation module and the test or evaluation evidence proving that its output contract is satisfied.}
+
+\subsection{Pattern Recognition}
+
+The team identified recurring structures and situations that can be handled consistently:
+
+\begin{itemize}
+  \item Direct Search and Recommendation share location, area, budget, filter, and consent fields.
+  \item Restaurant providers return different raw fields but can be normalized into one candidate contract.
+  \item Menu images contain recurring dish-name, variant, and price patterns despite different layouts.
+  \item Repeated review wording, text-rating conflict, posting bursts, extreme ratings, and metadata outliers form reusable reliability signals.
+  \item Missing prices, ratings, routes, or review evidence require the same rule: preserve unknown values rather than replacing them with zero.
+  \item External AI or routing failures require a controlled local or deterministic fallback.
+\end{itemize}
+
+\reporttodo{Add the final pattern-to-rule table and connect each rule to a business rule, algorithm, and test case.}
+
+\subsection{Abstraction}
+
+The implementation keeps only attributes needed for the decision while hiding provider-specific details behind shared contracts:
+
+\begin{itemize}
+  \item \texttt{SearchContext}: request mode, query or preferences, location, area, budget, filters, and consent.
+  \item \texttt{RestaurantCandidate}: normalized restaurant identity, location, distance, menu match, rating, and warnings.
+  \item \texttt{NormalizedMenu}: menu items, variants, price information, confidence, and verification status.
+  \item \texttt{ReviewReliabilitySummary}: status, risk, methods, signals, evidence state, and cautious reasons.
+  \item \texttt{RankedResult}: ordered candidates, scores, explanations, used signals, and missing signals.
+\end{itemize}
+
+Raw provider payloads, UI-only state, and details unrelated to ranking are omitted from these models. This abstraction lets local data, Faculty AI, Tesseract, and external routing evolve without changing the complete user flow.
+

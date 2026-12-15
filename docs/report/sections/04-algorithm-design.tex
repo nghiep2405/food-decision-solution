@@ -1,0 +1,81 @@
+\section{Algorithm Design}
+\label{sec:algorithm}
+
+The main decision algorithm validates input before any ranking decision, separates mandatory constraints from soft scoring signals, and preserves an operational fallback when an external provider fails.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  node distance=7mm and 8mm,
+  block/.style={rectangle,rounded corners,draw=HCMUSBlue,fill=SoftBlue,minimum width=3.2cm,minimum height=0.9cm,align=center},
+  decision/.style={diamond,draw=DarkBlue,fill=SoftGray,aspect=2.2,align=center,inner sep=1.5pt},
+  line/.style={-{Latex[length=2mm]},thick,color=DarkBlue}
+]
+\node[block] (request) {Receive user request};
+\node[decision,below=of request] (valid) {Valid?};
+\node[block,below left=of valid] (clarify) {Return validation or\\clarification state};
+\node[block,below right=of valid] (candidates) {Generate candidates};
+\node[block,below=of candidates] (enrich) {Enrich menu, budget,\\review, and distance};
+\node[block,below=of enrich] (filter) {Apply hard constraints};
+\node[block,below=of filter] (rank) {Score and rank available signals};
+\node[decision,below=of rank] (provider) {AI output valid?};
+\node[block,below left=of provider] (fallback) {Use deterministic fallback};
+\node[block,below right=of provider] (result) {Return ranked result\\and explanation};
+\draw[line] (request) -- (valid);
+\draw[line] (valid) -- node[above left]{No} (clarify);
+\draw[line] (valid) -- node[above right]{Yes} (candidates);
+\draw[line] (candidates) -- (enrich);
+\draw[line] (enrich) -- (filter);
+\draw[line] (filter) -- (rank);
+\draw[line] (rank) -- (provider);
+\draw[line] (provider) -- node[above left]{No} (fallback);
+\draw[line] (provider) -- node[above right]{Yes} (result);
+\draw[line] (fallback) |- (result);
+\end{tikzpicture}
+\caption{High-level validation, ranking, and fallback algorithm.}
+\label{fig:main-algorithm}
+\end{figure}
+
+\subsection{Core Pseudocode}
+
+\begin{lstlisting}[language=Python,caption={Provider-independent decision pipeline.},label={lst:decision-pipeline}]
+def decide(search_context):
+    validate(search_context)
+    candidates = candidate_provider.fetch(search_context)
+    candidates = keep_candidates_inside_confirmed_area(candidates)
+
+    enriched = enrich_available_menu_review_and_distance(candidates)
+    eligible = apply_hard_constraints(enriched, search_context)
+    deterministic_scores = score_only_available_signals(eligible)
+
+    try:
+        agent_output = ranking_agent.rank(search_context, eligible)
+        validated = validate_allowed_ids_and_claims(agent_output, eligible)
+        return combine_and_explain(deterministic_scores, validated)
+    except ProviderOrValidationError:
+        return deterministic_fallback(deterministic_scores)
+\end{lstlisting}
+
+\subsection{Feature Algorithms}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{L{3.4cm} Y L{3.2cm}}
+\toprule
+\textbf{Feature} & \textbf{Main algorithm} & \textbf{Required evidence} \\
+\midrule
+Geographic search & Circle/bounding-box validation and Haversine distance. & Boundary and invalid-coordinate tests \\
+Menu OCR & Visual AI, or Tesseract \texttt{vie+eng} followed by structured AI normalization. & OCR benchmark and verification examples \\
+Budget & Deterministic item subtotal, total, per-person cost, and budget difference. & Known, ranged, and missing-price cases \\
+Review Reliability & TF-IDF/cosine similarity plus Isolation Forest and interpretable metadata flags. & Labelled evaluation and signal examples \\
+Recommendation & Hard filters, normalized weighted score, constrained agent ranking, and deterministic fallback. & Weight evaluation and fallback cases \\
+Route & On-demand OSRM route with geometry validation and Haversine fallback. & Route evaluation and unavailable-provider case \\
+\bottomrule
+\end{tabularx}
+\caption{Algorithms that require detailed explanation in the final report.}
+\label{tab:feature-algorithms}
+\end{table}
+
+\reporttodo{Expand the algorithms owned by each member with exact inputs, decision rules, output contract, complexity where relevant, and one worked example.}
+

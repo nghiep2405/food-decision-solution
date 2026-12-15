@@ -1,0 +1,39 @@
+\section{Supporting Evidence}
+\label{app:evidence}
+
+\subsection{Repository and Project Management References}
+
+\begin{itemize}
+  \item GitHub repository: \texttt{TBD}
+  \item Jira project or exported task list: \texttt{TBD}
+  \item Team logbook location: \texttt{TBD}
+  \item Demonstration video link: \texttt{TBD}
+  \item Final evaluated commit: \texttt{TBD}
+\end{itemize}
+
+\subsection{Important API Endpoints}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{L{3.2cm} L{5.6cm} Y}
+\toprule
+\textbf{Method} & \textbf{Endpoint} & \textbf{Purpose} \\
+\midrule
+POST & \texttt{/api/v1/requests/parse} & Parse a conversational request into a reviewable draft. \\
+POST & \texttt{/api/v1/recommendations/detailed} & Run the shared Direct Search/Recommendation pipeline with metadata. \\
+GET & \texttt{/api/v1/restaurants/\{id\}/menu} & Retrieve the active normalized restaurant menu. \\
+POST & \texttt{/api/v1/menus/ocr} & Run Visual AI or Text Pipeline menu OCR. \\
+POST & \texttt{/api/v1/reviews/analyze} & Analyze Review Reliability signals. \\
+GET & \texttt{/api/v1/restaurants/\{id\}/reviews/overview} & Retrieve positive, negative, and notable review groups. \\
+POST & \texttt{/api/v1/routes/compute} & Compute an on-demand OSRM route. \\
+\bottomrule
+\end{tabularx}
+\caption{API endpoints referenced by the report and demonstration.}
+\label{tab:api-endpoints}
+\end{table}
+
+\subsection{Additional Results}
+
+\reporttodo{Place detailed benchmark tables, extra screenshots, raw-case identifiers, or long pseudocode here instead of interrupting the main report.}
+

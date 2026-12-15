@@ -1,0 +1,55 @@
+\section{Problem Definition}
+\label{sec:problem}
+
+\subsection{Context and Intended Users}
+
+Food-decision information is fragmented across map services, menu images, prices, ratings, and public reviews. Data may be incomplete, outdated, or uncertain, forcing users to compare multiple sources manually before deciding where and what to eat.
+
+The primary users are people who either know the dish they want to find or need a personalized restaurant recommendation based on location, budget, preferences, and dining context. Administrators use a separate workflow to acquire and verify menu information.
+
+\subsection{Project Goal and Scope}
+
+The Food Decision System aims to provide a location-aware, explainable decision pipeline that supports two entry modes:
+
+\begin{enumerate}
+  \item \textbf{Direct Search:} find restaurants that can serve a requested dish in the confirmed search area.
+  \item \textbf{Personalized Recommendation:} rank suitable restaurants from user preferences, budget, location, and context.
+\end{enumerate}
+
+Both modes share the same backend recommendation pipeline after the request has been validated. The implemented system combines local restaurant data, menu OCR, deterministic budget calculation, Review Reliability analysis, explainable ranking, routing, and controlled feedback/refinement.
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{L{3.8cm} Y L{3.0cm}}
+\toprule
+\textbf{Goal} & \textbf{Observable completion criterion} & \textbf{Evidence} \\
+\midrule
+Restaurant discovery & Returned candidates belong to the confirmed search area and preserve unknown data explicitly. & TBD \\
+Menu understanding & A supported menu image produces a normalized menu or a traceable failure state. & TBD \\
+Budget support & Selected items produce total, per-person cost, and budget difference without invented prices. & TBD \\
+Review Reliability & Repeated content and metadata anomalies are presented with cautious, evidence-based explanations. & TBD \\
+Recommendation & Valid candidates are ranked with reasons, used signals, missing signals, and deterministic fallback. & TBD \\
+Operational prototype & Frontend and backend run reproducibly through Docker Compose. & TBD \\
+\bottomrule
+\end{tabularx}
+\caption{Project goals and observable evaluation criteria.}
+\label{tab:project-goals}
+\end{table}
+
+\subsection{Representative Use Case}
+
+\textbf{User action:} The user selects Direct Search or Personalized Recommendation, confirms a map center and search area, then enters a dish or relevant preferences and budget.
+
+\textbf{Input:} Search mode, location, search area, dish or preferences, budget, diner count, filters, and consent choices.
+
+\textbf{System processing:} Validate the request, retrieve candidates, enrich menu and review information, apply hard constraints, rank the remaining candidates, and produce explanations.
+
+\textbf{Output:} A ranked restaurant list with distance, matching dishes, estimated cost, review evidence, missing-data warnings, and a path to restaurant detail, route, budget, or refinement views.
+
+\reporttodo{Add one final end-to-end example with the exact sample input and observed output used in the demonstration video.}
+
+\subsection{Scope Boundaries}
+
+The final prototype focuses on the available District 1 and District 5 dataset. Payment, delivery, reservation, broad geographic coverage, and definitive claims about reviewer intent remain outside the project scope.
+

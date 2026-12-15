@@ -1,0 +1,199 @@
+\documentclass[11pt,a4paper]{article}
+
+% Typography and page layout
+\usepackage[utf8]{inputenc}
+\usepackage[T5]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[margin=2cm]{geometry}
+\usepackage{setspace}
+\usepackage{fancyhdr}
+
+% Mathematics, tables, figures, diagrams, and source listings
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{graphicx}
+\graphicspath{{figures/}}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{enumitem}
+\usepackage[table]{xcolor}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{listings}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc,positioning,shapes.geometric}
+
+% Report palette
+\definecolor{HCMUSBlue}{RGB}{28,104,166}
+\definecolor{DarkBlue}{RGB}{17,48,82}
+\definecolor{SoftBlue}{RGB}{235,245,252}
+\definecolor{SoftGray}{RGB}{246,248,250}
+\definecolor{CodeGreen}{RGB}{40,125,60}
+\definecolor{CodePurple}{RGB}{122,62,157}
+\definecolor{CodeGray}{RGB}{106,115,125}
+
+% Links and citations (colors must be declared first)
+\usepackage[unicode,colorlinks=true,linkcolor=HCMUSBlue,citecolor=HCMUSBlue,urlcolor=HCMUSBlue]{hyperref}
+\usepackage{cite}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\LTpre}{5pt}
+\setlength{\LTpost}{7pt}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\arraystretch}{1.16}
+\setlist[itemize]{leftmargin=1.5em,itemsep=2pt,topsep=3pt}
+\setlist[enumerate]{leftmargin=1.7em,itemsep=2pt,topsep=3pt}
+\setcounter{tocdepth}{2}
+
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+\lstdefinestyle{codeblock}{
+  backgroundcolor=\color{SoftGray},
+  basicstyle=\ttfamily\footnotesize,
+  commentstyle=\color{CodeGreen},
+  keywordstyle=\color{HCMUSBlue}\bfseries,
+  stringstyle=\color{CodePurple},
+  numbers=left,
+  numberstyle=\tiny\color{CodeGray},
+  numbersep=6pt,
+  breaklines=true,
+  keepspaces=true,
+  showstringspaces=false,
+  frame=single,
+  rulecolor=\color{black!20},
+  columns=fullflexible
+}
+\lstset{style=codeblock}
+
+% Visible drafting helpers. Remove every TODO before submission.
+\newcommand{\reporttodo}[1]{%
+  \par\noindent
+  \fcolorbox{HCMUSBlue!55}{SoftBlue}{%
+    \parbox{0.94\linewidth}{\small\textbf{TODO:} #1}%
+  }\par
+}
+
+\newcommand{\figureplaceholder}[2]{%
+  \begin{figure}[H]
+    \centering
+    \fbox{\parbox[c][4.2cm][c]{0.88\textwidth}{%
+      \centering\textbf{Figure placeholder: #1}\\[2mm]
+      \small Expected file: \texttt{#2}%
+    }}
+    \caption{#1}
+    \label{fig:#2}
+  \end{figure}
+}
+
+\newcommand{\safeincludegraphics}[2][]{%
+  \IfFileExists{#2}{\includegraphics[#1]{#2}}{%
+    \fbox{\parbox[c][4cm][c]{0.86\textwidth}{%
+      \centering Missing figure\\\texttt{\detokenize{#2}}%
+    }}%
+  }%
+}
+
+% Basic project information carried forward from the accepted midterm report.
+\newcommand{\schoolname}{University of Science, VNU-HCM}
+\newcommand{\facultyname}{Faculty of Information Technology}
+\newcommand{\reporttitle}{FOOD DECISION SYSTEM}
+\newcommand{\reportsubtitle}{Final Project Report}
+\newcommand{\coursename}{Computational Thinking}
+\newcommand{\classcode}{25C07}
+\newcommand{\groupname}{Group 06}
+\newcommand{\submissiondate}{December 2026}
+\newcommand{\supervisors}{%
+  Trương Tấn Khoa\\
+  Bùi Tiến Lên\\
+  Võ Nhật Tân%
+}
+\newcommand{\reportmembers}{%
+\begin{tabular}{rl}
+Nguyễn An Nghiệp & 23127234 \\
+Lê Vĩnh Trọng & 25127247 \\
+Lê Đặng Nhựt Anh & 25127264 \\
+Nguyễn Thiên Vũ & 25127557 \\
+Nguyễn Trọng Trực & 25127535
+\end{tabular}%
+}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small Food Decision System}
+\fancyhead[R]{\small \groupname}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\begin{document}
+
+\begin{titlepage}
+\begin{center}
+  {\large \schoolname\\\textbf{\facultyname}\par}
+  \vspace{0.7cm}
+  \IfFileExists{figures/hcmus-logo.png}{%
+    \includegraphics[width=3.8cm]{figures/hcmus-logo.png}%
+  }{\fbox{\parbox[c][3cm][c]{3.8cm}{\centering HCMUS logo}}}\par
+
+  \vspace{0.65cm}
+  {\large\bfseries \groupname\par}
+  \vspace{0.35cm}
+  {\large \reportmembers\par}
+
+  \vspace{1cm}
+  {\LARGE\bfseries \reportsubtitle\par}
+  \vspace{0.35cm}
+  {\Huge\bfseries\color{DarkBlue} \reporttitle\par}
+
+  \vspace{0.9cm}
+  {\large\textbf{\coursename}\\Class: \classcode\par}
+  \vspace{0.75cm}
+  \textbf{SUPERVISORS}\\[0.15cm]
+  \supervisors
+
+  \vfill
+  Ho Chi Minh City, \submissiondate
+\end{center}
+
+\begin{tikzpicture}[remember picture,overlay]
+  \draw[line width=1.6pt,color=DarkBlue]
+    ($(current page.north west)+(1.8cm,-1.8cm)$)
+    rectangle
+    ($(current page.south east)+(-1.5cm,1.8cm)$);
+\end{tikzpicture}
+\end{titlepage}
+
+\pagenumbering{roman}
+\tableofcontents
+\clearpage
+\listoffigures
+\addcontentsline{toc}{section}{List of Figures}
+\clearpage
+\listoftables
+\addcontentsline{toc}{section}{List of Tables}
+\clearpage
+
+\pagenumbering{arabic}
+\input{sections/01-team-contributions}
+\input{sections/02-problem-definition}
+\input{sections/03-computational-thinking}
+\input{sections/04-algorithm-design}
+\input{sections/05-application-development}
+\input{sections/06-testing-improvements}
+
+\clearpage
+\addcontentsline{toc}{section}{References}
+\bibliographystyle{unsrt}
+\bibliography{references/references}
+
+\clearpage
+\appendix
+\input{appendices/appendix-a}
+
+\end{document}

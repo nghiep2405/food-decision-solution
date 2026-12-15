@@ -1,0 +1,61 @@
+\section{Testing and Improvements}
+\label{sec:testing}
+
+\subsection{Evaluation Strategy}
+
+The final report must distinguish deterministic unit tests, API/integration tests, offline algorithm evaluations, live Faculty AI evaluations, route evaluations, and end-to-end UI checks. Live evaluation results must state the model, prompt version, dataset, sample size, timeout, and fallback policy.
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{L{2.7cm} L{3.5cm} L{3.5cm} L{3.5cm} C{1.3cm}}
+\toprule
+\textbf{Test case} & \textbf{Input} & \textbf{Expected output} & \textbf{Observed output} & \textbf{Status} \\
+\midrule
+Direct Search valid request & TBD & Candidates inside area; dish evidence preserved & TBD & TBD \\
+Recommendation with missing data & TBD & Ranking uses available signals; missing values are not zero & TBD & TBD \\
+Invalid location or empty dish & TBD & Validation error without external call & TBD & TBD \\
+Visual OCR & TBD & Normalized items or traceable failure & TBD & TBD \\
+Text Pipeline OCR & TBD & Tesseract text and structured normalized output & TBD & TBD \\
+Repeated review content & TBD & Similarity signal with related review identifiers & TBD & TBD \\
+Metadata anomaly & TBD & Interpretable flags and cautious explanation & TBD & TBD \\
+Faculty AI unavailable & TBD & Deterministic/rule fallback; no broken user flow & TBD & TBD \\
+OSRM unavailable & TBD & Restaurant remains visible with route fallback warning & TBD & TBD \\
+Feedback/refinement & TBD & Controlled context patch and new decision iteration & TBD & TBD \\
+\bottomrule
+\end{tabularx}
+\caption{Required representative and edge-case evidence.}
+\label{tab:test-cases}
+\end{table}
+
+\subsection{Automated Test Evidence}
+
+\reporttodo{Report the final backend pass count, frontend pass count, build result, execution environment, commit hash, and test date. Re-run tests after all report-related code changes are merged.}
+
+\subsection{Feature Evaluation Results}
+
+\reporttodo{Summarize the final evaluations for Conversational Parser, Menu OCR, Review Reliability, recommendation weighting, and OSRM. Each result needs the dataset origin, sample size, metric definition, value, and limitation.}
+
+\subsection{Current Limitations}
+
+The current evidence indicates several limitations that should be discussed rather than hidden:
+
+\begin{itemize}
+  \item Geographic coverage is limited to the collected District 1 and District 5 dataset.
+  \item Live Faculty AI latency and timeout behavior can vary; deterministic or rule-based fallback remains necessary.
+  \item OCR and Review Reliability metrics depend on the size and representativeness of the available evaluation datasets.
+  \item Review Reliability identifies observable abnormal patterns but cannot establish reviewer motive.
+  \item Public OSRM and OpenStreetMap services do not provide a production service-level guarantee.
+  \item Feedback changes the current decision context, while shared-data correction still requires verification.
+\end{itemize}
+
+\subsection{Improvements}
+
+\reporttodo{Prioritize improvements from observed failures. For each item, state the problem, evidence, proposed change, expected benefit, and whether it is future work or already implemented.}
+
+Suggested improvement areas include asynchronous AI jobs, larger labelled evaluation sets, provider-health visibility, route and map caching, bundle code splitting, verified shared-data correction, and broader geographic data collection.
+
+\subsection{Conclusion}
+
+\reporttodo{Conclude whether the observable project criteria in Table~\ref{tab:project-goals} were achieved. Summarize the strongest evidence, the most important limitation, and the next practical step.}
+

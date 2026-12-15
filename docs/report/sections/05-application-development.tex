@@ -1,0 +1,79 @@
+\section{Application Development and Demo}
+\label{sec:development}
+
+\subsection{System Architecture}
+
+The prototype uses a browser frontend, a FastAPI backend~\cite{fastapi}, feature-level services and algorithms, provider adapters, repositories, and SQLite persistence. Menu OCR uses Tesseract~\cite{tesseract}; review analysis includes Isolation Forest~\cite{liu2008isolation}; and map/route functions build on OpenStreetMap and OSRM~\cite{openstreetmap,osrm}. The same REST contracts support both Direct Search and Personalized Recommendation.
+
+\figureplaceholder{System architecture and data flow}{system-architecture.png}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{L{3.2cm} L{4.4cm} Y}
+\toprule
+\textbf{Layer} & \textbf{Technology} & \textbf{Responsibility} \\
+\midrule
+Frontend & Vite, HTML, CSS, JavaScript, Leaflet/MapLibre & Collect input, manage view state, display maps, evidence, routes, menus, and refinement controls. \\
+Backend API & Python, FastAPI, Pydantic, Uvicorn & Validate API input, coordinate use cases, and return stable JSON contracts. \\
+Persistence & SQLite and repository classes & Store restaurants, menus, reviews, analysis runs, decision runs, and feedback. \\
+Menu processing & Tesseract \texttt{vie+eng} and Faculty AI & Extract menu text or visual structure, normalize prices, and support manual verification. \\
+Review analysis & TF-IDF, cosine similarity, Isolation Forest, Faculty AI & Detect explainable abnormal signals and produce cautious reasons. \\
+Recommendation & Deterministic scoring and constrained Faculty AI ranking & Apply business rules, rank candidates, validate model output, and provide fallback. \\
+Maps and routes & OpenStreetMap tiles and OSRM & Display the search area and compute an on-demand route to the selected restaurant. \\
+Runtime & Docker and Docker Compose & Package frontend, backend, Tesseract, configuration, and persistent data workflow. \\
+\bottomrule
+\end{tabularx}
+\caption{Main technologies used by the implemented prototype.}
+\label{tab:technology-stack}
+\end{table}
+
+\subsection{Shared Data Contracts}
+
+\reporttodo{Insert a compact contract diagram or table for SearchContext, RestaurantCandidate, NormalizedMenu, ReviewReliabilitySummary, and RankedResult. Explain null/unknown handling and provider independence.}
+
+\subsection{How to Run the Prototype}
+
+The repository includes Dockerfiles and a Compose configuration so that team members do not need to install Python, Node.js, or Tesseract separately.
+
+\begin{lstlisting}[language=bash,caption={Essential Docker commands for the prototype.}]
+# First build
+docker compose build
+
+# Seed the District 1 and District 5 dataset once
+docker compose run --rm backend python -m app.data.seed_db \
+  --fixture-root data/datasets/q1-q5-2026 --reset
+
+# Start and stop
+docker compose up -d
+docker compose down
+\end{lstlisting}
+
+The frontend is available at \url{http://127.0.0.1:5173/}; Swagger is available at \url{http://127.0.0.1:8000/docs}.
+
+\subsection{Representative Demonstration}
+
+\begin{table}[H]
+\centering
+\begin{tabularx}{\textwidth}{L{3.3cm} Y}
+\toprule
+\textbf{Item} & \textbf{Demonstration content} \\
+\midrule
+Entry mode & TBD: Direct Search or Personalized Recommendation \\
+Input & TBD: exact natural-language or structured request, location, area, budget, and preferences \\
+Observed output & TBD: candidate count, top-ranked restaurant, matching menu evidence, cost, review signals, and route \\
+Refinement & TBD: selected feedback and the resulting controlled change \\
+Evidence & TBD: video timestamp, screenshot, API response, or decision-run identifier \\
+\bottomrule
+\end{tabularx}
+\caption{Representative use case to reproduce in the report and video.}
+\label{tab:demo-case}
+\end{table}
+
+\figureplaceholder{Home and mode selection}{ui-home.png}
+\figureplaceholder{Search or recommendation request}{ui-request.png}
+\figureplaceholder{Ranked results and explanation}{ui-results.png}
+\figureplaceholder{Menu, Review Reliability, route, or refinement evidence}{ui-evidence.png}
+
+\reporttodo{Use readable screenshots with a short caption describing what the figure proves. Do not add decorative screenshots without evidence value.}
+
