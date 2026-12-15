@@ -790,8 +790,7 @@ export function createResultsView({
                   Một số quán thiếu thời gian tuyến đường,
                   giá món ăn hoặc chưa đủ bằng chứng review.
                   Hệ thống chuẩn hóa điểm trên các tín hiệu
-                  có thật và không tự gán giá trị 0
-                  (BR-03, BR-04, BR-07).
+                  có thật và không tự gán giá trị 0.
                 </div>
 
                 ${

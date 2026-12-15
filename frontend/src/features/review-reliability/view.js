@@ -266,19 +266,6 @@ function renderOverviewPanels(overview, isInsufficient = false) {
     </section>`;
 }
 
-function renderAgentSummaryReasons(summary) {
-  const reasons = summary?.reasons ?? [];
-  if (!reasons.length) return '';
-
-  return `
-    <section class="review-reasons" aria-labelledby="review-reasons-title">
-      <h3 id="review-reasons-title">Tóm tắt giải thích tín hiệu</h3>
-      <ul>
-        ${reasons.map((reason) => `<li>${escapeHtml(reason)}</li>`).join('')}
-      </ul>
-    </section>`;
-}
-
 function renderAgentColumn(item) {
   if (!item.isSuspicious) {
     return '<span class="review-comment-status review-comment-status--normal">Bình thường</span>';
@@ -521,22 +508,6 @@ export function createReviewReliabilityView({
           ${summary ? renderReviewBadge(summary) : ''}
         </header>
 
-        <div class="review-notice review-notice--info review-source-notice">
-          <strong>Lưu ý về nguồn đánh giá</strong>
-
-          <p>
-            Bản đồ án có sử dụng dữ liệu đánh giá mô phỏng
-            để kiểm thử. Nguồn của từng đánh giá chưa được
-            xác nhận trên giao diện.
-          </p>
-
-          <p>
-            Các tín hiệu và trích đoạn không phải bằng chứng
-            xác nhận trải nghiệm thực tế hay hành vi gian lận
-            của quán.
-          </p>
-        </div>
-
         ${renderSystemStateBlock()}
 
         ${overview && viewState === 'default' ? `
@@ -553,7 +524,6 @@ export function createReviewReliabilityView({
             ` : ''}
 
             ${renderOverviewPanels(overview, isInsufficient)}
-            ${!isInsufficient ? renderAgentSummaryReasons(summary) : ''}
             ${!isInsufficient && summary ? renderReviewVisualization(summary) : ''}
             ${renderCommentDetailsSection(overview, summary, draftFilter, appliedFilter)}
           </div>

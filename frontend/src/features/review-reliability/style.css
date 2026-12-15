@@ -660,29 +660,6 @@
   color: var(--color-warning, #9b5526);
 }
 
-.review-reasons {
-  margin-bottom: 18px;
-  padding: 16px 18px;
-  border: 1px solid var(--color-line, #e4dfd1);
-  border-radius: var(--radius-card, 1.2rem);
-  background: #fff;
-}
-
-.review-reasons h3 {
-  margin: 0 0 8px;
-  font-size: 0.95rem;
-  color: var(--color-ink, #18392b);
-}
-
-.review-reasons ul {
-  margin: 0;
-  padding-left: 18px;
-  display: grid;
-  gap: 6px;
-  font-size: 0.82rem;
-  color: var(--color-ink-soft, #355346);
-}
-
 @media (max-width: 850px) {
   .review-panels-grid {
     grid-template-columns: 1fr;
@@ -796,15 +773,6 @@
   line-height: 1.5;
 }
 
-.review-source-notice {
-  margin-bottom: 1.25rem;
-  line-height: 1.65;
-}
-
-.review-source-notice p {
-  margin: 0.25rem 0;
-}
-
 .review-panels-section {
   margin-bottom: 1.5rem;
 }
@@ -842,8 +810,7 @@
 .review-group-item,
 .review-analysis-card,
 .review-signal-overview,
-.review-evidence,
-.review-reasons {
+.review-evidence {
   min-width: 0;
   overflow-wrap: anywhere;
 }
@@ -928,8 +895,7 @@
   white-space: normal;
 }
 
-.review-evidence-list p,
-.review-reasons ul {
+.review-evidence-list p {
   font-size: 0.875rem;
   line-height: 1.65;
 }
