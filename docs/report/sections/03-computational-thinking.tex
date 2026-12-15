@@ -1,58 +1,97 @@
 \section{Computational Thinking}
 \label{sec:computational-thinking}
 
+Computational Thinking was applied to transform the restaurant-selection problem into smaller, testable responsibilities. The team used decomposition to separate the end-to-end workflow, pattern recognition to identify rules shared by multiple features, and abstraction to define contracts between modules. These decisions reduce coupling between external providers and the user-facing decision flow.
+
 \subsection{Decomposition}
 
-The main problem is divided by function, required data or method, and dependency order. Each subproblem produces an output that can be consumed by later stages.
+The Food Decision System is decomposed into seven subproblems (A--G). Their dependency order follows the data flow: a validated request defines the search scope; candidate restaurants are discovered; menu and review evidence enrich the candidates; deterministic calculations and ranking produce a decision; finally, the result is presented and can be refined.
+
+\begin{table}[H]
+\centering
+\scriptsize
+\begin{tabularx}{\textwidth}{C{0.7cm} L{3.25cm} Y L{3.0cm}}
+\toprule
+\textbf{ID} & \textbf{Subproblem} & \textbf{Responsibility and output} & \textbf{Implementation evidence} \\
+\midrule
+A & Capture request and search area &
+Validate the selected mode, user constraints, location, search area, preferences, filters, budget, and consent. The output is a structured request context consumed by later modules. &
+\texttt{request\_parser/}, \texttt{search\_area/}; tests: \texttt{test\_request\_parser.py}, \texttt{test\_request\_parser\_v2.py}. \\
+B & Discover restaurant candidates &
+Retrieve candidate restaurants from the selected source and enforce the confirmed geographic scope. The output is a candidate set with normalized identity and location data. &
+\texttt{restaurant\_discovery/}; tests: \texttt{test\_restaurant\_discovery.py}, provider tests. \\
+C & Normalize menu and prices &
+Convert menu records or OCR output into menu items, variants, price values or ranges, confidence, and verification states. Unknown prices remain unknown. &
+\texttt{menu/ocr\_service.py}, \path{menu/verification.py}, \path{data/contracts.py}; tests: \texttt{test\_menu\_ocr.py}, \texttt{test\_menu\_verification.py}. \\
+D & Calculate meal cost &
+Use available menu prices and requested quantities to derive meal-cost evidence for budget comparison. Missing or ranged prices must not be silently treated as exact values. &
+Budget contract and menu-price selection in \path{recommendation/provider.py}; budget rules documented in \path{features/budget/README.md}. \\
+E & Assess review reliability &
+Analyze review text and metadata for repeated content, text-rating conflicts, bursts, and unusual metadata. The output preserves signals and evidence limitations for cautious interpretation. &
+\texttt{review\_reliability/}; tests: \texttt{test\_review\_reliability.py}. \\
+F & Rank and explain results &
+Apply hard constraints before scoring. Rank eligible candidates using available signals, validate AI-assisted output, and retain deterministic fallback behavior. &
+\texttt{recommendation/}; tests: \texttt{test\_recommendation.py}, \texttt{test\_recommendation\_rerank\_v3.py}. \\
+G & Present and refine &
+Present ranked results and their evidence, then convert explicit user feedback into controlled refinement rather than silently changing the original request. &
+\texttt{feedback\_refinement/} and \texttt{results/}; tests: \texttt{test\_feedback\_refinement.py}. \\
+\bottomrule
+\end{tabularx}
+\caption{Functional decomposition, module ownership, and test evidence.}
+\label{tab:decomposition}
+\end{table}
+
+The subproblems are not independent. A depends on the user's input; B consumes A's geographic constraints; C and E enrich restaurant candidates; D uses available menu information; F combines the eligible candidates and evidence; and G returns the decision to the user and may initiate another controlled iteration. The OCR feature in C is one source of menu data, not a separate ranking mechanism.
+
+\subsection{Pattern Recognition}
+
+The team identified recurring data shapes and failure situations across the system. Instead of implementing a different interpretation for every provider or feature, these patterns are handled by reusable contracts and explicit rules.
 
 \begin{table}[H]
 \centering
 \small
-\begin{tabularx}{\textwidth}{C{0.8cm} L{4.2cm} Y}
+\begin{tabularx}{\textwidth}{L{3.2cm} Y L{3.4cm}}
 \toprule
-\textbf{ID} & \textbf{Subproblem} & \textbf{Contribution to the complete system} \\
+\textbf{Recognized pattern} & \textbf{Reusable rule or algorithm} & \textbf{Where it is applied} \\
 \midrule
-A & Capture request and search area & Produces a validated request model shared by Direct Search and Recommendation. \\
-B & Discover restaurant candidates & Finds restaurants in the confirmed geographic area and calculates comparable distance. \\
-C & Normalize menu and prices & Converts stored or OCR-derived menu data into dishes, variants, prices, and uncertainty states. \\
-D & Calculate meal cost & Computes total, per-person cost, and budget difference deterministically. \\
-E & Assess review reliability & Detects repeated content and metadata anomalies, then preserves evidence for explanation. \\
-F & Rank and explain results & Applies constraints, combines available signals, validates agent output, and provides fallback. \\
-G & Present and refine & Displays decision evidence and converts user feedback into controlled request changes. \\
+Different providers describe the same restaurant using different raw fields. &
+Map provider-specific payloads into a common candidate representation before downstream filtering and ranking. &
+Restaurant discovery and recommendation providers. \\
+Menu layouts vary, but contain recurring dish, variant, and price fields. &
+Normalize both OCR paths into the same menu contract; retain \texttt{null} when a price is not readable instead of guessing. &
+Visual AI and Text Pipeline converge at \texttt{normalize\_menu\_output}. \\
+A value may be absent, uncertain, stale, or explicitly verified. &
+Represent data state explicitly; do not convert missing evidence into a numeric zero or a verified claim. &
+Menu, review, route, and candidate contracts. \\
+Review manipulation can appear through several observable signals. &
+Combine text similarity, text-rating conflict, temporal bursts, and metadata anomalies; retain signal-level evidence for explanation. &
+Review Reliability analysis. \\
+External services may fail or return unusable output. &
+Validate external output and use a documented local or deterministic fallback where implemented; do not imply an untested fallback is operational. &
+AI-assisted parsing/ranking and route-provider integration. \\
+User feedback modifies a decision request repeatedly. &
+Represent refinements as explicit, bounded changes and preserve the decision history needed to explain the updated result. &
+Feedback refinement service. \\
 \bottomrule
 \end{tabularx}
-\caption{Functional decomposition of the Food Decision System.}
-\label{tab:decomposition}
+\caption{Patterns recognized across features and the corresponding reusable rules.}
+\label{tab:pattern-rules}
 \end{table}
 
-\reporttodo{For each subproblem, cite the implementation module and the test or evaluation evidence proving that its output contract is satisfied.}
-
-\subsection{Pattern Recognition}
-
-The team identified recurring structures and situations that can be handled consistently:
-
-\begin{itemize}
-  \item Direct Search and Recommendation share location, area, budget, filter, and consent fields.
-  \item Restaurant providers return different raw fields but can be normalized into one candidate contract.
-  \item Menu images contain recurring dish-name, variant, and price patterns despite different layouts.
-  \item Repeated review wording, text-rating conflict, posting bursts, extreme ratings, and metadata outliers form reusable reliability signals.
-  \item Missing prices, ratings, routes, or review evidence require the same rule: preserve unknown values rather than replacing them with zero.
-  \item External AI or routing failures require a controlled local or deterministic fallback.
-\end{itemize}
-
-\reporttodo{Add the final pattern-to-rule table and connect each rule to a business rule, algorithm, and test case.}
+For Menu OCR, the most important repeated structure is the output contract. Visual AI reads the image directly, while Text Pipeline first extracts text with Tesseract \texttt{vie+eng}. Both paths are normalized into \texttt{NormalizedMenu}. This means that later storage and menu-reading code does not need to know which OCR provider produced the draft.
 
 \subsection{Abstraction}
 
-The implementation keeps only attributes needed for the decision while hiding provider-specific details behind shared contracts:
+Abstraction keeps the information required for a decision while hiding implementation details that should not affect downstream modules. The shared models in \texttt{backend/app/data/contracts.py} define the boundary between feature modules.
 
 \begin{itemize}
-  \item \texttt{SearchContext}: request mode, query or preferences, location, area, budget, filters, and consent.
-  \item \texttt{RestaurantCandidate}: normalized restaurant identity, location, distance, menu match, rating, and warnings.
-  \item \texttt{NormalizedMenu}: menu items, variants, price information, confidence, and verification status.
-  \item \texttt{ReviewReliabilitySummary}: status, risk, methods, signals, evidence state, and cautious reasons.
-  \item \texttt{RankedResult}: ordered candidates, scores, explanations, used signals, and missing signals.
+  \item \texttt{SearchContext} represents the user's selected mode, query or preferences, location, search area, budget, filters, and consent. Downstream features consume a validated context rather than parsing raw UI fields independently.
+  \item \texttt{RestaurantCandidate} represents a normalized restaurant and its decision-relevant attributes. Provider-specific response fields are handled inside the provider adapter.
+  \item \texttt{NormalizedMenu} represents menu items, variants, prices or price ranges, confidence, source type, and verification status. The OCR implementation hides the differences between image-based recognition and text-based recognition.
+  \item \texttt{ReviewReliabilitySummary} represents the reliability status, risk signals, evidence state, and cautious reasons without exposing the internal details of each detector to the presentation layer.
+  \item \texttt{RankedResult} represents the ordered candidates, scores, explanations, and available or missing signals used to support the recommendation.
 \end{itemize}
 
-Raw provider payloads, UI-only state, and details unrelated to ranking are omitted from these models. This abstraction lets local data, Faculty AI, Tesseract, and external routing evolve without changing the complete user flow.
+This abstraction establishes two important boundaries. First, provider adapters translate external payloads into internal contracts, so a provider change does not require rewriting every consumer. Second, feature-specific uncertainty is preserved in the contract. For example, an unreadable OCR price remains \texttt{null}, and an OCR-generated menu remains \texttt{unverified} until a user completes the verification workflow. The system can therefore distinguish a value that is unknown from a value that is known to be zero or confirmed.
 
+The abstraction does not remove all provider-specific behavior. Image decoding, Tesseract execution, Faculty AI requests, and external routing remain inside their respective modules. It isolates those details behind stable inputs and outputs so that the rest of the application can operate on consistent data.
