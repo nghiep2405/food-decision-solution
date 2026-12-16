@@ -77,5 +77,127 @@ Route & On-demand OSRM route with geometry validation and Haversine fallback. & 
 \label{tab:feature-algorithms}
 \end{table}
 
-\reporttodo{Expand the algorithms owned by each member with exact inputs, decision rules, output contract, complexity where relevant, and one worked example.}
+\subsection{Menu OCR Algorithm}
+\label{subsec:menu-ocr}
 
+The Menu OCR feature converts an uploaded menu image into a structured, initially unverified menu. It provides two processing paths. The Visual AI path sends the image directly to Faculty AI. The Text Pipeline path extracts text locally with Tesseract using the \texttt{vie+eng} language configuration, then sends the extracted text to Faculty AI for structuring. Both paths converge at \texttt{normalize\_menu\_output}, so persistence and later menu retrieval consume the same \texttt{NormalizedMenu} contract.
+
+\paragraph{Input and validation.}
+The API accepts a restaurant identifier, an uploaded image, a selected OCR method, and an optional crop region. Before processing, it checks that the restaurant exists, the MIME type is JPEG, PNG, or WebP, the upload is non-empty and no larger than 10 MB, and the decoded image format matches the declared content type. If a crop is supplied, its coordinates are validated and the selected region is prepared before OCR. The endpoint also checks the required Faculty AI configuration. Invalid input is rejected with an appropriate HTTP error rather than being passed to the OCR model.
+
+\paragraph{Processing paths.}
+For Visual AI, the validated image is encoded and sent to the Faculty AI chat-completions endpoint with the \texttt{visual-v1} prompt. The prompt requests only visible menu information and explicitly instructs the model not to guess unreadable dish names or prices. For Text Pipeline, Tesseract first extracts Vietnamese and English text. An empty OCR result is treated as an error; otherwise, the text structurer sends it to Faculty AI using the text prompt. The two paths therefore differ in how text is obtained, but not in the structure expected by the normalizer.
+
+\paragraph{Normalization and output contract.}
+The model response must be a JSON object containing an \texttt{items} list. Each usable item has a non-empty \texttt{dishName}; its variants may contain an exact price or a valid minimum--maximum price range. The normalizer rejects invalid price types, avoids storing an exact price and a range simultaneously, and uses \texttt{null} when an exact price is not available. It creates a \texttt{NormalizedMenu} with item and variant identifiers, currency, confidence values when supplied, source type, and \texttt{unverified} status. The OCR response is a draft, not a verified menu.
+
+\paragraph{Manual verification and persistence.}
+The OCR endpoint stores the original image and a separate OCR run record, including method, model and prompt version, raw text when applicable, raw response, normalized output, latency, and status/error information. A user can review and edit the draft through the verification workflow. Verification checks that the submitted item and variant identifiers match the draft, validates names and prices, records field-level corrections, and creates a new verified menu version. The original OCR draft is not silently overwritten. A previously verified draft cannot be confirmed again.
+
+\paragraph{Failure states and limitations.}
+The endpoint rejects unsupported or mismatched image formats, empty files, oversized uploads, invalid crop regions, unknown restaurants, and missing Faculty AI configuration. During Text Pipeline execution, missing Tesseract or language data and empty extracted text are explicit errors. Invalid model JSON or a response without an \texttt{items} list is also rejected. The benchmark described below recorded four Text Pipeline failures on rotated images because Tesseract did not produce useful input. Although Text Pipeline is a proposed secondary option when Visual AI is unavailable, the benchmark did not test automatic Visual-to-Text switching; it must therefore be described as a proposed fallback policy, not a verified automatic behavior.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  node distance=6mm and 8mm,
+  block/.style={rectangle,rounded corners,draw=HCMUSBlue,fill=SoftBlue,minimum width=3.0cm,minimum height=0.85cm,align=center},
+  decision/.style={diamond,draw=DarkBlue,fill=SoftGray,aspect=2.0,align=center,inner sep=1.5pt},
+  line/.style={-{Latex[length=2mm]},thick,color=DarkBlue}
+]
+\node[block] (upload) {Upload image + restaurant ID};
+\node[block,below=of upload] (validate) {Validate restaurant, MIME, size,\\image bytes, and optional crop};
+\node[decision,below=of validate] (method) {Selected method?};
+\node[block,below left=of method,xshift=-7mm] (visual) {Visual AI:\\image to Faculty AI};
+\node[block,below right=of method,xshift=7mm] (tesseract) {Text Pipeline:\\Tesseract vie+eng};
+\node[block,below=17mm of method] (structure) {Faculty AI returns structured JSON};
+\node[block,below=of structure] (normalize) {Validate JSON and\\normalize menu output};
+\node[decision,below=of normalize] (valid) {Valid output?};
+\node[block,below left=of valid,xshift=-5mm] (error) {Record failure\\and return error};
+\node[block,below right=of valid,xshift=5mm] (draft) {Save OCR draft, raw evidence,\\latency, and unverified status};
+\node[block,below=of draft] (review) {User reviews and edits draft};
+\node[decision,below=of review] (confirm) {User confirms?};
+\node[block,below left=of confirm,xshift=-5mm] (pending) {Keep draft\\unverified};
+\node[block,below right=of confirm,xshift=5mm] (verified) {Create new verified version\\and correction audit};
+\draw[line] (upload) -- (validate);
+\draw[line] (validate) -- (method);
+\draw[line] (method) -- node[above left]{Visual} (visual);
+\draw[line] (method) -- node[above right]{Text} (tesseract);
+\draw[line] (visual) |- (structure);
+\draw[line] (tesseract) |- node[pos=0.25,right]{Text extracted} (structure);
+\draw[line] (structure) -- (normalize);
+\draw[line] (normalize) -- (valid);
+\draw[line] (valid) -- node[above left]{No} (error);
+\draw[line] (valid) -- node[above right]{Yes} (draft);
+\draw[line] (draft) -- (review);
+\draw[line] (review) -- (confirm);
+\draw[line] (confirm) -- node[above left]{No} (pending);
+\draw[line] (confirm) -- node[above right]{Yes} (verified);
+\end{tikzpicture}
+\caption{Menu OCR processing, shared normalization, and manual verification workflow.}
+\label{fig:menu-ocr-pipeline}
+\end{figure}
+
+\begin{lstlisting}[language=Python,caption={Menu OCR pseudocode based on the implemented processing flow.},label={lst:menu-ocr-pseudocode}]
+def process_menu_upload(restaurant_id, image, method, crop=None):
+    validate_restaurant(restaurant_id)
+    validate_image_type_size_and_content(image)
+    image_for_ocr = prepare_optional_crop(image, crop)
+    save_original_image_and_pending_run(image)
+
+    try:
+        if method == "visual":
+            raw_output = faculty_ai_read_image(image_for_ocr)
+            source = "ocr_visual"
+        else:
+            text = tesseract(image_for_ocr, languages="vie+eng")
+            if not text.strip():
+                raise OCRInputError("No text extracted")
+            raw_output = faculty_ai_structure_text(text)
+            source = "ocr_text_pipeline"
+
+        validate_json_object_and_items(raw_output)
+        menu_draft = normalize_menu_output(raw_output, source)
+        save_raw_evidence_and_unverified_draft(menu_draft)
+        return menu_draft
+    except OCROrProviderError as error:
+        record_failed_run(error)
+        raise
+
+def verify_menu_draft(draft, user_edits):
+    validate_item_and_variant_ids(draft, user_edits)
+    validate_names_and_prices(user_edits)
+    verified_version = create_new_verified_version(draft, user_edits)
+    record_field_level_corrections(draft, verified_version)
+    return verified_version
+\end{lstlisting}
+
+\subsubsection{OCR Evaluation and Method Selection}
+
+The final Faculty AI evaluation used 20 menu images: five development images and 15 holdout images. Four configurations were tested: Visual Full, Visual Crop, Text Full, and Text Crop, resulting in 80 independent runs. The configured model was \texttt{Qwen-27B}. The holdout results are summarized in Table~\ref{tab:ocr-holdout-results}.
+
+\begin{table}[H]
+\centering
+\scriptsize
+\begin{tabularx}{\textwidth}{L{2.0cm} C{1.45cm} C{1.55cm} C{1.35cm} C{1.0cm} C{1.65cm}}
+\toprule
+\textbf{Configuration} & \textbf{Common-target F1} & \textbf{Price accuracy} & \textbf{Valid JSON} & \textbf{Success} & \textbf{Mean latency} \\
+\midrule
+Visual Full & 96.30\% & 96.30\% & 100\% & 15/15 & 29,816.94 ms \\
+Visual Crop & \textbf{97.53\%} & \textbf{97.53\%} & 100\% & 15/15 & 26,971.33 ms \\
+Text Full & 84.72\% & 75.31\% & 86.67\% & 13/15 & 23,642.66 ms \\
+Text Crop & 84.93\% & 76.54\% & 86.67\% & 13/15 & 21,410.67 ms \\
+\bottomrule
+\end{tabularx}
+\caption{Faculty AI OCR results on the 15-image holdout set.}
+\label{tab:ocr-holdout-results}
+\end{table}
+
+Across all 20 images, common-target F1 was 96.30\% for Visual Full, 97.22\% for Visual Crop, 86.87\% for Text Full, and 87.00\% for Text Crop. There were 76 successful runs, four failed runs, and no fallback runs. All four failures occurred in the Text Pipeline configurations for the two rotated images (full and crop); the recorded cause was that Tesseract did not produce useful text before the AI structuring stage. The failures were not attributed to Faculty AI quota, timeout, or JSON errors.
+
+All 40 Visual AI outputs were manually reviewed. Visual Full required four total edits (0.20 per output on average), with a mean review time of 10.81 seconds. Visual Crop required two total edits (0.10 per output), with a mean review time of 7.75 seconds. Text Pipeline outputs were not fully reviewed manually, so the comparison should not be interpreted as equally complete human verification across all four configurations. The evaluation also recorded a small naming disagreement for \texttt{13\_low-light / visual-crop}: ``Cháo thịt băm'' versus ``Cháo thịt bằm''.
+
+Visual Crop achieved the strongest holdout metrics and the lowest manual-edit count among the two Visual AI configurations. However, the deployment decision was made from the development set before the holdout results were examined: Visual Full remains the default when a user uploads a complete menu image, while Visual Crop is used when the user explicitly selects a menu region. Text Full and Text Crop are secondary options when Visual AI is unavailable and require user checking. This benchmark does not establish API cost, performance on all real-world menu images, or a working automatic switch from Visual AI to Text Pipeline. These limitations are retained in the implementation decision rather than hidden by the higher holdout score.
+
+\paragraph{Reproducibility evidence.}
+The source records for this evaluation are stored in \path{docs/evaluation/final/FINAL03_OCR_Live_Faculty_AI_Evaluation.md}, with the run summary, manifest, manual-review CSV, and per-image raw runs under \path{docs/evaluation/final-03-menu-ocr/live-faculty-ai/}. The implementation is in \path{backend/app/features/menu/}; relevant automated tests include \path{test_menu_ocr.py}, \path{test_menu_ocr_fake_ai.py}, \path{test_menu_verification.py}, and \path{test_final03_integration.py}. The live benchmark is separate from the automated fake-client tests.
