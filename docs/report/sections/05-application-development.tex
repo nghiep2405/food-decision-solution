@@ -3,77 +3,135 @@
 
 \subsection{System Architecture}
 
-The prototype uses a browser frontend, a FastAPI backend~\cite{fastapi}, feature-level services and algorithms, provider adapters, repositories, and SQLite persistence. Menu OCR uses Tesseract~\cite{tesseract}; review analysis includes Isolation Forest~\cite{liu2008isolation}; and map/route functions build on OpenStreetMap and OSRM~\cite{openstreetmap,osrm}. The same REST contracts support both Direct Search and Personalized Recommendation.
+The prototype is implemented as a layered web application. The Vite frontend collects requests, maintains the current view state, and presents maps, ranked results, menus, routes, budgets, and review evidence. FastAPI~\cite{fastapi} routers validate REST requests and delegate them to feature services. Deterministic algorithms enforce geographic, budget, review, and ranking rules; the review pipeline includes Isolation Forest~\cite{liu2008isolation}. Provider adapters isolate Faculty AI, Tesseract~\cite{tesseract}, OpenStreetMap~\cite{openstreetmap}, and OSRM~\cite{osrm} from the business logic. Repository classes persist restaurants, menus, reviews, analysis runs, decision runs, and feedback in SQLite.
 
-\figureplaceholder{System architecture and data flow}{system-architecture.png}
+Direct Search and Personalized Recommendation use different input screens, but both produce a validated \texttt{SearchContext} and then enter the same discovery and recommendation pipeline. Optional provider failures are returned as unavailable evidence or handled by a deterministic fallback; they do not invalidate unrelated restaurant facts or terminate the entire decision flow.
+
+\begin{figure}[H]
+\centering
+\safeincludegraphics[width=0.96\textwidth]{figures/system-architecture.drawio.png}
+\caption{System architecture and shared decision flow. Direct Search and Personalized Recommendation converge on the same validated backend pipeline, while provider adapters and repositories isolate external services and persistence.}
+\label{fig:system-architecture}
+\end{figure}
 
 \begin{table}[H]
 \centering
 \small
-\begin{tabularx}{\textwidth}{L{3.2cm} L{4.4cm} Y}
+\begin{tabularx}{\textwidth}{L{3.0cm} L{4.4cm} Y}
 \toprule
 \textbf{Layer} & \textbf{Technology} & \textbf{Responsibility} \\
 \midrule
-Frontend & Vite, HTML, CSS, JavaScript, Leaflet/MapLibre & Collect input, manage view state, display maps, evidence, routes, menus, and refinement controls. \\
-Backend API & Python, FastAPI, Pydantic, Uvicorn & Validate API input, coordinate use cases, and return stable JSON contracts. \\
-Persistence & SQLite and repository classes & Store restaurants, menus, reviews, analysis runs, decision runs, and feedback. \\
-Menu processing & Tesseract \texttt{vie+eng} and Faculty AI & Extract menu text or visual structure, normalize prices, and support manual verification. \\
-Review analysis & TF-IDF, cosine similarity, Isolation Forest, Faculty AI & Detect explainable abnormal signals and produce cautious reasons. \\
-Recommendation & Deterministic scoring and constrained Faculty AI ranking & Apply business rules, rank candidates, validate model output, and provide fallback. \\
-Maps and routes & OpenStreetMap tiles and OSRM & Display the search area and compute an on-demand route to the selected restaurant. \\
-Runtime & Docker and Docker Compose & Package frontend, backend, Tesseract, configuration, and persistent data workflow. \\
+Frontend & Vite, HTML, CSS, JavaScript, Leaflet/MapLibre & Capture requests and present maps, menus, evidence, routes, budgets, and refinement controls. \\
+Backend API & Python, FastAPI, Pydantic, Uvicorn & Validate input, coordinate use cases, and expose stable JSON responses. \\
+Feature logic & Deterministic services and algorithms & Apply location, budget, review, filtering, scoring, and validation rules. \\
+Providers & Faculty AI, Tesseract, OpenStreetMap, OSRM & Parse requests, process menus, explain review signals, discover places, and calculate routes. \\
+Persistence & Repository classes and SQLite & Store domain data and execution records without exposing database details to the UI. \\
+Runtime & Docker and Docker Compose & Package the frontend, backend, Tesseract dependencies, configuration, and persistent data workflow. \\
 \bottomrule
 \end{tabularx}
-\caption{Main technologies used by the implemented prototype.}
+\caption{Main implementation layers of the prototype.}
 \label{tab:technology-stack}
 \end{table}
 
 \subsection{Shared Data Contracts}
 
-\reporttodo{Insert a compact contract diagram or table for SearchContext, RestaurantCandidate, NormalizedMenu, ReviewReliabilitySummary, and RankedResult. Explain null/unknown handling and provider independence.}
-
-\subsection{How to Run the Prototype}
-
-The repository includes Dockerfiles and a Compose configuration so that team members do not need to install Python, Node.js, or Tesseract separately.
-
-\begin{lstlisting}[language=bash,caption={Essential Docker commands for the prototype.}]
-# First build
-docker compose build
-
-# Seed the District 1 and District 5 dataset once
-docker compose run --rm backend python -m app.data.seed_db \
-  --fixture-root data/datasets/q1-q5-2026 --reset
-
-# Start and stop
-docker compose up -d
-docker compose down
-\end{lstlisting}
-
-The frontend is available at \url{http://127.0.0.1:5173/}; Swagger is available at \url{http://127.0.0.1:8000/docs}.
-
-\subsection{Representative Demonstration}
+Feature boundaries are connected through five shared contracts rather than provider-specific payloads.
 
 \begin{table}[H]
 \centering
-\begin{tabularx}{\textwidth}{L{3.3cm} Y}
+\small
+\begin{tabularx}{\textwidth}{L{4.7cm} L{3.4cm} Y}
 \toprule
-\textbf{Item} & \textbf{Demonstration content} \\
+\textbf{Contract} & \textbf{Main producer/consumer} & \textbf{Purpose} \\
 \midrule
-Entry mode & TBD: Direct Search or Personalized Recommendation \\
-Input & TBD: exact natural-language or structured request, location, area, budget, and preferences \\
-Observed output & TBD: candidate count, top-ranked restaurant, matching menu evidence, cost, review signals, and route \\
-Refinement & TBD: selected feedback and the resulting controlled change \\
-Evidence & TBD: video timestamp, screenshot, API response, or decision-run identifier \\
+\texttt{SearchContext} & Search, parser, and refinement $\rightarrow$ discovery and ranking & Holds the validated mode, query or preferences, location, area, budget, diners, filters, and consent. \\
+\texttt{RestaurantCandidate} & Discovery providers $\rightarrow$ filters, scoring, and UI & Gives local and external restaurants one normalized identity, location, and set of decision signals. \\
+\texttt{NormalizedMenu} & Stored menu or OCR $\rightarrow$ menu, budget, and ranking & Represents dishes, variants, prices, confidence, and verification state in one format. \\
+\texttt{ReviewReliabilitySummary} & Review service $\rightarrow$ ranking and review UI & Carries status, risk, methods, signals, evidence, and cautious explanations. \\
+\texttt{RankedResult} & Recommendation pipeline $\rightarrow$ results and refinement UI & Carries order, score, explanation, used and missing signals, and evidence summaries. \\
 \bottomrule
 \end{tabularx}
-\caption{Representative use case to reproduce in the report and video.}
+\caption{Shared contracts used across application features.}
+\label{tab:shared-contracts}
+\end{table}
+
+Missing values remain \texttt{null}, \texttt{unknown}, or \texttt{unverified}; the system does not convert absent evidence into a score of zero or a confirmed fact. Provider adapters convert external responses into these contracts, so the frontend does not depend on raw Faculty AI, OpenStreetMap, or OSRM payloads.
+
+\subsection{How to Run the Prototype}
+
+The repository includes Dockerfiles and a Compose configuration, allowing the application to run without installing Python, Node.js, or Tesseract directly on the host. The following commands are executed from the repository root after Docker Desktop is running.
+
+\begin{lstlisting}[language=bash,caption={Essential Docker commands for the prototype.}]
+# Build containers
+docker compose build
+
+# Recreate the District 1 and District 5 database
+docker compose run --rm backend python -m app.data.seed_db \
+  --fixture-root data/datasets/q1-q5-2026 --reset
+
+# Start, inspect, and stop
+docker compose up -d
+docker compose ps
+docker compose down
+\end{lstlisting}
+
+The frontend is available at \url{http://127.0.0.1:5173/}; Swagger at \url{http://127.0.0.1:8000/docs}; and the health endpoint at \url{http://127.0.0.1:8000/api/v1/health}. Faculty AI credentials are read from \texttt{backend/.env} and are not committed or shown in the report. The Quận 1--Quận 5 fixtures remain the reproducible source of the SQLite database, while the data directory is bind-mounted for persistence. Operational details are documented in \texttt{docs/DOCKER\_USAGE.md}.
+
+\subsection{Representative Demonstration}
+
+The recorded demonstration verifies both entry modes and the supporting evidence features. The complete recording is available in the \href{https://youtu.be/r52B3_p8zYI?si=-yf1e9mp2bsvu8UH}{Group 06 demonstration video}.
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{L{2.8cm} L{1.8cm} Y}
+\toprule
+\textbf{Stage} & \textbf{Video time} & \textbf{Observed evidence} \\
+\midrule
+Startup & 00:13--01:00 & Docker services start successfully; the backend becomes healthy and the frontend opens. \\
+Direct Search & 01:04--02:48 & The request \emph{``pizza quận 1''} is parsed as dish \emph{pizza}, area \emph{Quận 1}, and radius 1.2 km. The first result is Pizza 4P's -- Thủ Khoa Huân, shown at 0.19 km with an estimated two-minute route, average price of 186,400 VND, and a score of approximately 61/100. \\
+Evidence views & 02:48--04:45 & The user opens restaurant/menu details, selects menu evidence for budget calculation, and views Review Reliability signals derived from content similarity and metadata anomalies. \\
+Recommendation & 04:45--07:07 & The request \emph{``Tôi ăn cơm, quận 1''} produces an explained ranking. The visible top three are Bếp Mẹ In, Quán Bụi, and Phở Việt Nam; the user then opens Quán Bụi and its menu. \\
+Admin OCR & 07:08--08:38 & The administrator selects a restaurant and compares Visual AI with the Text Pipeline (Tesseract followed by Faculty AI structuring). The result is shown as an editable draft containing extracted dishes and prices. \\
+\bottomrule
+\end{tabularx}
+\caption{Observed stages in the submitted application demonstration.}
 \label{tab:demo-case}
 \end{table}
 
-\figureplaceholder{Home and mode selection}{ui-home.png}
-\figureplaceholder{Search or recommendation request}{ui-request.png}
-\figureplaceholder{Ranked results and explanation}{ui-results.png}
-\figureplaceholder{Menu, Review Reliability, route, or refinement evidence}{ui-evidence.png}
+The Direct Search result combines restaurant discovery, distance, route, price, and menu evidence without requiring the user to compare separate sources. The recommendation flow demonstrates that a natural-language preference is converted into the same validated context and ranked with explicit reasons. Budget calculation is deterministic and uses known menu prices. Review Reliability visualizes repeated-content and metadata-anomaly signals, while Faculty AI converts only those signals into cautious explanations. The route is requested from OSRM for the selected restaurant, and the UI also offers an external Google Maps direction link.
 
-\reporttodo{Use readable screenshots with a short caption describing what the figure proves. Do not add decorative screenshots without evidence value.}
+The OCR demonstration shows extraction and normalization, not automatic trust. Its output remains an editable draft so that a user can correct dishes or prices before a menu version is accepted. Algorithm accuracy and benchmark results are discussed in Sections~\ref{sec:algorithm} and~\ref{sec:testing}; this section focuses on the integrated application behavior.
+
+\begin{figure}[H]
+\centering
+\begin{minipage}[t]{0.49\textwidth}
+    \centering
+    \safeincludegraphics[width=\linewidth]{figures/ui-home.png}
+    \smallskip
+    \small (a) The home screen separates Direct Search from Personalized Recommendation.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.49\textwidth}
+    \centering
+    \safeincludegraphics[width=\linewidth]{figures/ui-request.png}
+    \smallskip
+    \small (b) The recommendation form converts a natural-language need into a reviewable context.
+\end{minipage}
+\caption{The two-stage request flow: select an entry mode, then provide and confirm decision context.}
+\label{fig:request-flow}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\safeincludegraphics[width=0.96\textwidth]{figures/ui-results.png}
+\caption{Ranked results expose restaurant order, distance, estimated price, matched dishes, and the evidence used in the recommendation instead of presenting an unexplained score.}
+\label{fig:ranked-results-ui}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\safeincludegraphics[width=0.96\textwidth]{figures/ui-evidence.png}
+\caption{Review Reliability separates repeated-content signals from metadata anomalies and visualizes the observable evidence without claiming reviewer intent.}
+\label{fig:review-evidence-ui}
+\end{figure}
 
