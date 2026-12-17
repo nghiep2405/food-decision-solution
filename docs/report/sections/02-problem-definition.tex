@@ -35,9 +35,9 @@ Request understanding \& discovery & Natural-language and form inputs produce a 
 Menu understanding & Supported menu images go through full or cropped OCR and manual review to create a \texttt{NormalizedMenu} version or a clear failure state. & Section~\ref{sec:testing} (FINAL-03 OCR benchmark, 20 images) \\
 Budget support & Selected dishes and variants calculate total cost, per-person cost, and budget difference deterministically without inventing prices or extra fees. & Section~\ref{sec:development} \& Section~\ref{sec:testing} (Integration \& E2E tests) \\
 Review Reliability & Repeated text and metadata anomalies are detected and summarized with careful, evidence-based explanations without claiming reviewer intent. & Section~\ref{sec:testing} (FINAL-04 evaluation, 24 live cases) \\
-Explainable recommendation & Eligible candidates are ranked with hard filters and hybrid scoring, reporting \texttt{usedSignals}, \texttt{missingSignals}, and deterministic fallback. & Section~\ref{sec:testing} (FINAL-05 evaluation, 24 dev \& 12 holdout contexts) \\
+Explainable recommendation & Eligible candidates are ranked with hard filters and deterministic ranking, with optional AI-assisted refinement, reporting \texttt{usedSignals}, \texttt{missingSignals}, and deterministic fallback. & Section~\ref{sec:testing} (FINAL-05 evaluation, 24 dev \& 12 holdout contexts) \\
 Routing \& iterative refinement & Selected restaurants show OSRM road routes (with Haversine fallback), and user feedback refines the current session while keeping data corrections \texttt{pending}. & Section~\ref{sec:development} \& Section~\ref{sec:testing} (FINAL-02 route tests \& E2E scenarios) \\
-Operational prototype & Frontend and backend run reliably via local setup or Docker Compose, with automated unit and integration tests passing. & Section~\ref{sec:development} (Architecture \& execution guide) \\
+Operational prototype & Frontend and backend can be run locally or through Docker Compose, with automated unit and integration tests passing. & Section~\ref{sec:development} (Architecture \& execution guide) \\
 \bottomrule
 \end{tabularx}
 \caption{Project goals, observable completion criteria, and evaluation evidence.}
@@ -49,7 +49,7 @@ Operational prototype & Frontend and backend run reliably via local setup or Doc
 To match the system demonstration in Section~\ref{sec:development}, consider a user looking for a meal in central Ho Chi Minh City:
 
 \begin{itemize}
-  \item \textbf{User Action:} The user chooses \textbf{Direct Search} (or types a request such as \textit{``Tìm quán bún bò cho 2 người quanh Quận 1, tầm 120k/người''}), confirms a search point in District~1 without enabling GPS, checks the extracted search fields, reviews the top restaurant's menu, budget fit, review reliability, and route, and sends refinement feedback if needed.
+  \item \textbf{User Action:} The user selects \textbf{Direct Search}, enters a request such as \textit{``Tìm quán bún bò cho 2 người quanh Quận 1, tầm 120k/người''}, selects a search point in District~1, sets a search radius of 5\,km and a minimum rating of 4.0 stars without enabling GPS, and confirms the extracted information before viewing the results.
   \item \textbf{System Input:} A validated \texttt{SearchContext} with \texttt{mode = "direct"}, \texttt{query = "bún bò"}, \texttt{searchCenter = (10.7693, 106.6992)}, circular \texttt{searchArea} (\texttt{radiusKm = 5.0}), \texttt{dinerCount = 2}, per-person budget of \texttt{120,000 VND} (\texttt{240,000 VND} total), minimum rating \texttt{4.0}, and privacy consent disabled for GPS and eating history (\texttt{locationGps = false}, \texttt{eatingHistory = false}).
   \item \textbf{System Processing:}
   \begin{enumerate}

@@ -7,7 +7,7 @@
 \begin{itemize}
   \item \textbf{Dataset and sample size:} 72 labeled Vietnamese requests: 48 development requests and 24 unseen requests. They cover direct search and recommendation modes, dishes, budgets, areas, diner counts, time, preferences, negation, and ambiguous wording.
 
-  \item \textbf{Metric and result:}
+  \item \textbf{Metrics and results on the 24 unseen requests:}
   \begin{center}
   \scriptsize
   \begin{tabularx}{\linewidth}{L{2.6cm} C{1.6cm} C{1.5cm} C{1.4cm} C{1.6cm} C{1.7cm}}
@@ -21,7 +21,7 @@
   \end{tabularx}
   \end{center}
 
-  \item \textbf{Meaning:} Always-AI produced the highest accuracy on the unseen set, while gated AI reduced mean latency to 965\,ms and still improved all accuracy measures over the rule parser. All approaches kept hallucinated fields at 0\%, so gating provides a practical speed--accuracy balance for production.
+  \item \textbf{Meaning:} Always-AI produced the highest accuracy on the unseen set, while gated AI reduced mean latency to 965\,ms and still improved all accuracy measures over the rule parser. No invented fields were detected in the final outputs on the unseen test set. Gated AI was therefore selected for the prototype as a trade-off between accuracy and response time.
 
   \item \textbf{Evidence of evaluation:} \href{https://github.com/nghiep2405/food-decision-solution/blob/main/docs/evaluation/final/FINAL01_Conversational_Parser_Live_Faculty_AI_Evaluation.md}{Conversational Request Parser evaluation report}.
 \end{itemize}
@@ -46,14 +46,14 @@
   \end{tabularx}
   \end{center}
 
-  \item \textbf{Meaning:} OSRM returned complete routes for all 20 pairs with sub-second mean latency, making on-demand routing suitable for a selected restaurant. The happy path is reliable, but the 0/20 live fallback observations mean Haversine fallback is supported by tests rather than a real provider outage in this benchmark.
+  \item \textbf{Meaning:} OSRM returned complete routes for all 20 pairs with sub-second mean latency, making on-demand routing suitable for a selected restaurant. All 20 live routing requests succeeded. Haversine fallback passed automated tests, but its behavior during an actual provider outage has not yet been evaluated.
 
   \item \textbf{Evidence of evaluation:} \href{https://github.com/nghiep2405/food-decision-solution/blob/main/docs/evaluation/final/FINAL02_OSM_Route_Evaluation.md}{OSM Route evaluation report}.
 \end{itemize}
 
 \subsubsection{Menu OCR and Live Faculty AI}
 \begin{itemize}
-  \item \textbf{Dataset and sample size:} 20 menu images, divided into 5 development and 15 holdout images. The set includes clear, multi-column, rotated, and low-light menus and evaluates both full-image and cropped-region input.
+  \item \textbf{Dataset and sample size:} 20 synthetic menu images, divided into 5 development and 15 holdout images. The set includes clear, multi-column, rotated, and low-light menus and evaluates both full-image and cropped-region input.
 
   \item \textbf{Metric and result:}
   \begin{center}
@@ -96,7 +96,7 @@
   \end{tabularx}
   \end{center}
 
-  \item \textbf{Meaning:} The deterministic detectors plus Faculty AI produced valid, non-accusatory explanations with no runtime fallback. The 12.5\% automated flags require human review because the checker may confuse a cited rating with an unsupported \texttt{extremeRating} signal; AI is therefore suitable for explanation, not for deciding reliability status.
+  \item \textbf{Meaning:} The deterministic detectors plus Faculty AI produced valid, non-accusatory explanations with no runtime fallback. The 12.5\% automated flags require human review because the checker may confuse a cited rating with an unsupported \texttt{extremeRating} signal; AI is retained as an explanation aid, while reliability status is determined by rule-based detectors.
 
   \item \textbf{Evidence of evaluation:} \href{https://github.com/nghiep2405/food-decision-solution/blob/main/docs/evaluation/final/FINAL04_Review_Reliability_Live_Faculty_AI_Evaluation.md}{Review Reliability evaluation report}.
 \end{itemize}
@@ -105,7 +105,7 @@
 \begin{itemize}
   \item \textbf{Dataset and sample size:} 24 development and 12 holdout recommendation contexts over a controlled restaurant set. The contexts vary location, dish, budget, preferences, and missing signals, and compare deterministic, agent-only, and hybrid ranking.
 
-  \item \textbf{Metric and result:}
+  \item \textbf{Metrics and results on the 12 holdout scenarios:}
   \begin{center}
   \scriptsize
   \begin{tabularx}{\linewidth}{L{3.6cm} C{2.3cm} C{2.3cm} C{2.3cm}}

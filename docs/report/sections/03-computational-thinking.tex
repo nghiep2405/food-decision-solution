@@ -33,12 +33,12 @@ Check review text and metadata for duplicate wording, text--rating conflicts, po
 F & Rank and explain results &
 Apply hard filters before scoring, rank eligible candidates using available signals, validate AI-assisted re-ranking, and keep a deterministic fallback. &
 \path{recommendation/}; tests: \path{test_recommendation.py}, \path{test_recommendation_rerank_v3.py}. \\
-G & Present and refine &
-Display ranked results and supporting evidence, then convert explicit user feedback into a bounded refinement without silently overwriting the original request. &
+G & Present, route, and refine &
+Display ranked restaurants and supporting evidence, provide directions on request, and refine results based on user feedback while preserving the original request. &
 \path{feedback_refinement/}, \path{results/}; tests: \path{test_feedback_refinement.py}. \\
 \bottomrule
 \end{tabularx}
-\caption{Functional decomposition, module ownership, and test evidence.}
+\caption{Functional decomposition, module responsibilities, and implementation evidence.}
 \label{tab:decomposition}
 \end{table}
 
@@ -93,4 +93,4 @@ Abstraction keeps the attributes needed for decision-making while hiding provide
   \item \texttt{RankedResult} stores ordered candidates, scores, explanations, used signals, and missing signals so the interface can explain every ranking transparently.
 \end{itemize}
 
-This separation creates two practical guarantees. First, changing an external provider only requires updating its adapter rather than rewriting downstream logic. Second, uncertainty stays visible across module boundaries: an unreadable OCR price remains \texttt{null}, and an OCR draft stays \texttt{unverified} until a human confirms it. Provider-specific work---image decoding, Tesseract execution, Faculty AI calls, and OSRM routing---still exists, but it is isolated inside dedicated modules behind predictable contracts.
+This separation offers two main benefits. First, changes to an external provider can often be handled within its adapter, reducing the need to modify downstream logic. Second, uncertainty stays visible across module boundaries: an unreadable OCR price remains \texttt{null}, and an OCR draft stays \texttt{unverified} until a human confirms it. Provider-specific work---image decoding, Tesseract execution, Faculty AI calls, and OSRM routing---still exists, but it is isolated inside dedicated modules behind predictable contracts.
