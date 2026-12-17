@@ -3,7 +3,7 @@
 
 \subsection{System Architecture}
 
-The prototype is implemented as a layered web application. The Vite frontend collects requests, maintains the current view state, and presents maps, ranked results, menus, routes, budgets, and review evidence. FastAPI~\cite{fastapi} routers validate REST requests and delegate them to feature services. Deterministic algorithms enforce geographic, budget, review, and ranking rules; the review pipeline includes Isolation Forest~\cite{liu2008isolation}. Provider adapters isolate Faculty AI, Tesseract~\cite{tesseract}, OpenStreetMap~\cite{openstreetmap}, and OSRM~\cite{osrm} from the business logic. Repository classes persist restaurants, menus, reviews, analysis runs, decision runs, and feedback in SQLite.
+The prototype is implemented as a layered web application. The Vite frontend collects requests, maintains the current view state, and presents maps, ranked results, menus, routes, budgets, and review evidence. FastAPI routers validate REST requests and delegate them to feature services. Deterministic algorithms enforce geographic, budget, review, and ranking rules, while provider adapters isolate Faculty AI, Tesseract, OpenStreetMap, and OSRM from the business logic. Repository classes persist restaurants, menus, reviews, analysis runs, decision runs, and feedback in SQLite.
 
 Direct Search and Personalized Recommendation use different input screens, but both produce a validated \texttt{SearchContext} and then enter the same discovery and recommendation pipeline. Optional provider failures are returned as unavailable evidence or handled by a deterministic fallback; they do not invalidate unrelated restaurant facts or terminate the entire decision flow.
 
@@ -101,7 +101,7 @@ Admin OCR & 07:08--08:38 & The administrator selects a restaurant and compares V
 
 The Direct Search result combines restaurant discovery, distance, route, price, and menu evidence without requiring the user to compare separate sources. The recommendation flow demonstrates that a natural-language preference is converted into the same validated context and ranked with explicit reasons. Budget calculation is deterministic and uses known menu prices. Review Reliability visualizes repeated-content and metadata-anomaly signals, while Faculty AI converts only those signals into cautious explanations. The route is requested from OSRM for the selected restaurant, and the UI also offers an external Google Maps direction link.
 
-The OCR demonstration shows extraction and normalization, not automatic trust. Its output remains an editable draft so that a user can correct dishes or prices before a menu version is accepted. Algorithm accuracy and benchmark results are discussed in Sections~\ref{sec:algorithm} and~\ref{sec:testing}; this section focuses on the integrated application behavior.
+The OCR demonstration shows extraction and normalization, not automatic trust. Its output remains an editable draft so that a user can correct dishes or prices before a menu version is accepted. Algorithm accuracy and benchmark results are discussed in Sections~\ref{sec:algorithm-design} and~\ref{sec:testing}; this section focuses on the integrated application behavior.
 
 \begin{figure}[H]
 \centering

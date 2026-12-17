@@ -4,10 +4,8 @@ $reportRoot = $PSScriptRoot
 $buildRoot = Join-Path $reportRoot 'build'
 New-Item -ItemType Directory -Force -Path $buildRoot | Out-Null
 
-foreach ($tool in @('pdflatex', 'bibtex')) {
-    if (-not (Get-Command $tool -ErrorAction SilentlyContinue)) {
-        throw "Missing $tool. Install TinyTeX, TeX Live, or MiKTeX and add it to PATH."
-    }
+if (-not (Get-Command 'pdflatex' -ErrorAction SilentlyContinue)) {
+    throw 'Missing pdflatex. Install TinyTeX, TeX Live, or MiKTeX and add it to PATH.'
 }
 
 function Invoke-PdfLatex {
@@ -25,10 +23,32 @@ function Invoke-PdfLatex {
 Push-Location -LiteralPath $reportRoot
 try {
     Invoke-PdfLatex
-    & bibtex build/main
-    if ($LASTEXITCODE -ne 0) {
-        throw "BibTeX failed. See $buildRoot\main.blg."
+
+    $auxPath = Join-Path $buildRoot 'main.aux'
+    $hasCitations = Select-String `
+        -LiteralPath $auxPath `
+        -SimpleMatch '\citation' `
+        -Quiet
+
+    if ($hasCitations) {
+        if (-not (Get-Command 'bibtex' -ErrorAction SilentlyContinue)) {
+            throw 'Missing bibtex. Install TinyTeX, TeX Live, or MiKTeX and add it to PATH.'
+        }
+
+        & bibtex build/main
+        if ($LASTEXITCODE -ne 0) {
+            throw "BibTeX failed. See $buildRoot\main.blg."
+        }
     }
+    else {
+        foreach ($staleFile in @('main.bbl', 'main.blg')) {
+            $stalePath = Join-Path $buildRoot $staleFile
+            if (Test-Path -LiteralPath $stalePath) {
+                Remove-Item -LiteralPath $stalePath -Force
+            }
+        }
+    }
+
     Invoke-PdfLatex
     Invoke-PdfLatex
     Copy-Item -LiteralPath (Join-Path $buildRoot 'main.pdf') `

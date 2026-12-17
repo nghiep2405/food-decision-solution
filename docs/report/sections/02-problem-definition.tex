@@ -22,7 +22,7 @@ The goal of this project is to build an end-to-end, explainable food-decision pr
   \item \textbf{Personalized Recommendation:} Turn natural-language requests or structured preferences into a validated \texttt{SearchContext}, then rank eligible restaurants using available signals and explicit user consent.
 \end{enumerate}
 
-Instead of guessing missing values or relying on opaque scores, the system makes uncertainty explicit (\texttt{null}, \texttt{unknown}, \texttt{unverified}, and \texttt{insufficient\_evidence}), applies deterministic hard filters, presents cautious review-reliability warnings, supports optional road routing, and allows session-level feedback refinement. Table~\ref{tab:project-goals} lists the observable completion criteria and where their evidence appears in Sections~\ref{sec:app-demo} and~\ref{sec:testing}.
+Instead of guessing missing values or relying on opaque scores, the system makes uncertainty explicit (\texttt{null}, \texttt{unknown}, \texttt{unverified}, and \texttt{insufficient\_evidence}), applies deterministic hard filters, presents cautious review-reliability warnings, supports optional road routing, and allows session-level feedback refinement. Table~\ref{tab:project-goals} lists the observable completion criteria and where their evidence appears in Sections~\ref{sec:development} and~\ref{sec:testing}.
 
 \begin{table}[H]
 \centering
@@ -33,11 +33,11 @@ Instead of guessing missing values or relying on opaque scores, the system makes
 \midrule
 Request understanding \& discovery & Natural-language and form inputs produce a validated \texttt{SearchContext}; returned candidates stay inside the confirmed area and keep missing fields explicit. & Section~\ref{sec:testing} (FINAL-01 \& District 1/5 dataset tests) \\
 Menu understanding & Supported menu images go through full or cropped OCR and manual review to create a \texttt{NormalizedMenu} version or a clear failure state. & Section~\ref{sec:testing} (FINAL-03 OCR benchmark, 20 images) \\
-Budget support & Selected dishes and variants calculate total cost, per-person cost, and budget difference deterministically without inventing prices or extra fees. & Section~\ref{sec:app-demo} \& Section~\ref{sec:testing} (Integration \& E2E tests) \\
+Budget support & Selected dishes and variants calculate total cost, per-person cost, and budget difference deterministically without inventing prices or extra fees. & Section~\ref{sec:development} \& Section~\ref{sec:testing} (Integration \& E2E tests) \\
 Review Reliability & Repeated text and metadata anomalies are detected and summarized with careful, evidence-based explanations without claiming reviewer intent. & Section~\ref{sec:testing} (FINAL-04 evaluation, 24 live cases) \\
 Explainable recommendation & Eligible candidates are ranked with hard filters and hybrid scoring, reporting \texttt{usedSignals}, \texttt{missingSignals}, and deterministic fallback. & Section~\ref{sec:testing} (FINAL-05 evaluation, 24 dev \& 12 holdout contexts) \\
-Routing \& iterative refinement & Selected restaurants show OSRM road routes (with Haversine fallback), and user feedback refines the current session while keeping data corrections \texttt{pending}. & Section~\ref{sec:app-demo} \& Section~\ref{sec:testing} (FINAL-02 route tests \& E2E scenarios) \\
-Operational prototype & Frontend and backend run reliably via local setup or Docker Compose, with automated unit and integration tests passing. & Section~\ref{sec:app-demo} (Architecture \& execution guide) \\
+Routing \& iterative refinement & Selected restaurants show OSRM road routes (with Haversine fallback), and user feedback refines the current session while keeping data corrections \texttt{pending}. & Section~\ref{sec:development} \& Section~\ref{sec:testing} (FINAL-02 route tests \& E2E scenarios) \\
+Operational prototype & Frontend and backend run reliably via local setup or Docker Compose, with automated unit and integration tests passing. & Section~\ref{sec:development} (Architecture \& execution guide) \\
 \bottomrule
 \end{tabularx}
 \caption{Project goals, observable completion criteria, and evaluation evidence.}
@@ -46,7 +46,7 @@ Operational prototype & Frontend and backend run reliably via local setup or Doc
 
 \subsection{Representative Use Case}
 
-To match the system demonstration in Section~\ref{sec:app-demo}, consider a user looking for a meal in central Ho Chi Minh City:
+To match the system demonstration in Section~\ref{sec:development}, consider a user looking for a meal in central Ho Chi Minh City:
 
 \begin{itemize}
   \item \textbf{User Action:} The user chooses \textbf{Direct Search} (or types a request such as \textit{``Tìm quán bún bò cho 2 người quanh Quận 1, tầm 120k/người''}), confirms a search point in District~1 without enabling GPS, checks the extracted search fields, reviews the top restaurant's menu, budget fit, review reliability, and route, and sends refinement feedback if needed.
