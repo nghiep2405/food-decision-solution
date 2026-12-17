@@ -1,137 +1,146 @@
 \section{Testing and Improvements}
 \label{sec:testing}
 
-\subsection{Evaluation Strategy}
-
-The evaluation plan separates deterministic unit tests, API and integration checks, offline algorithm benchmarks, live Faculty AI (\texttt{Qwen-27B}) runs, routing checks, and fallback scenarios. Every live evaluation states the model, prompt or configuration version, dataset origin and sample size, timeout and fallback policy, error/fallback rates, and practical limitations. When AI and deterministic results are comparable, the report explicitly avoids claiming AI superiority.
-
-\begin{table}[H]
-\centering
-\scriptsize
-\setlength{\tabcolsep}{3.5pt}
-\begin{tabularx}{\textwidth}{L{2.2cm} Y Y Y C{1.15cm}}
-\toprule
-\textbf{Test case} & \textbf{Input} & \textbf{Expected output} & \textbf{Observed output} & \textbf{Status} \\
-\midrule
-Direct Search valid request & Dish query (e.g., \textit{b\'un b\`o}), District 1/5 center \& radius, budget/diners & Candidates within area; dish evidence \& missing fields preserved & Candidates filtered by area/constraints; unknown fields marked explicitly & Pass \\
-Recommendation with missing data & Preference/cold-start context; candidate with missing price/hours/rating & Ranking uses available signals; missing values stay \texttt{null}/unknown, not zero & Deterministic/hybrid ranking with explicit \texttt{missingSignals} & Pass \\
-Invalid location or empty dish & Empty query in Direct Search or invalid coordinates & Validation error or mode prompt without external call & Rejected/guided before candidate retrieval; no external call & Pass \\
-Visual OCR & Menu image (full or cropped) via \texttt{POST /api/v1/menus/ocr} & Normalized menu items/prices or traceable failure; draft before verify & 15/15 holdout pass (Visual Full/Crop); manual review before active & Pass \\
-Text Pipeline OCR & Menu image via Tesseract (\texttt{vie+eng}) + Faculty AI & OCR text, normalized output, or traceable failure on bad/rotated input & 13/15 holdout pass; 4/80 total runs failed on rotated images (\texttt{11\_rotated}, \texttt{12\_rotated}) & Partial \\
-Repeated review content & Restaurant review set with near-duplicate texts (\texttt{cosine > 0.85}) & Similarity signal with related review identifiers & TF-IDF/cosine flags duplicate pairs with evidence & Pass \\
-Metadata anomaly & Reviews with burst timestamps, extreme ratings, or text--rating conflict & Interpretable flags and cautious non-accusatory explanation & Anomaly flags + \texttt{Qwen-27B} reasons (0\% banned motive claims) & Pass \\
-Faculty AI unavailable & Live AI timeout, error, or missing key across parser/ranking/explanation & Deterministic/rule fallback; no broken flow or fabricated IDs & Rule/deterministic fallback preserves flow; 0/24 error/fallback in FINAL-04 live run & Pass \\
-OSRM unavailable & Origin--destination pair when OSRM fails/times out & Restaurant remains visible with Haversine fallback warning & Unit/frontend fallback tests pass; live failure capture pending (0/20 live errors) & Partial \\
-Feedback/refinement & User session adjustment or data correction on a decision run & Session creates child run with patch; data correction stays \texttt{pending} & Session refinement updates context/run; shared data protected & Pass \\
-\bottomrule
-\end{tabularx}
-\caption{Representative and edge-case test evidence across the system. \emph{Partial} indicates passing automated checks with a documented real-world or live-failure limitation.}
-\label{tab:test-cases}
-\end{table}
-
-\subsection{Automated Test Evidence}
-
-Testing is anchored on the merged codebase at commit \texttt{0d26d7c} on \texttt{main} (recorded on 2026-12-15; contribution and Git evidence exported on 2026-12-16) and the 20-restaurant District 1 and District 5 dataset (10 restaurants per district, 0 invalid coordinates, 0 foreign-key errors):
-
-\begin{itemize}
-  \item \textbf{Backend test suite:} 177 automated backend tests passed following the Review Reliability and UI integration merge (including 16 route/endpoint tests verified on 2026-12-14).
-  \item \textbf{Frontend test suite and production build:} 46 automated frontend tests passed (including 9 targeted route/fallback tests verified on 2026-12-14), and the Vite production build succeeded.
-  \item \textbf{Repository and integration state:} Core feature branches and live evaluation integrations (\texttt{FINAL-01} through \texttt{FINAL-05}, OSM routes, Docker setup, and test isolation fixes such as \texttt{18438fc}) were merged onto \texttt{main} up to \texttt{0d26d7c} (2026-12-15). No code changes were made after this baseline for the submission freeze.
-\end{itemize}
-
 \subsection{Feature Evaluation Results}
 
-\subsubsection{FINAL-01: Conversational Request Parser and Live Faculty AI}
+\subsubsection{Conversational Request Parser and Live Faculty AI}
 \begin{itemize}
-  \item \textbf{Dataset and sample size:} 48 labeled Vietnamese requests (existing benchmark/split) plus 24 newly created test requests written before prompt \texttt{v2}, totaling 144 live evaluation runs across \texttt{v1} and \texttt{v2} (\texttt{Qwen-27B} via \texttt{api-fit.hcmus.edu.vn}, \texttt{temperature=0}, cache disabled).
-  \item \textbf{Method and baseline:} Compared \texttt{rule-parser-vi-v1} (\texttt{FakeRequestParserAgent}, $<2\,\text{ms}$) against raw Faculty AI output after schema validation and the production pipeline (\texttt{final01-parse-v2} with \texttt{AI\_PARSER\_POLICY=gated}, rule confidence threshold \texttt{0.80}, and rule fallback).
-  \item \textbf{Metric and result:} In \texttt{v1} (48 requests), live AI had 8,549\,ms mean latency (P95 13,507\,ms) and 21/48 requests exceeded the 8\,s timeout, yielding 50.00\% exact-context raw vs.\ 83.33\% in production (95.83\% mode accuracy, 97.05\% field F1, 0.00\% hallucinated fields). In \texttt{v2} (48 requests, mean AI latency 3,422\,ms, P95 5,104\,ms, 0/48 timeouts), \texttt{v2 gated} achieved 95.8\% exact-context, 97.9\% mode accuracy, 98.9\% field F1, 0.0\% hallucination, and 1,102\,ms end-to-end mean latency (calling AI on roughly 35--38\% of requests). On the 24 unseen requests, rule achieved 62.5\% exact-context (91.7\% mode, 91.8\% F1), \texttt{v2 always-AI + guardrail} reached 91.7\% exact-context (100.0\% mode, 98.2\% F1, 2,878\,ms), and \texttt{v2 gated} reached 75.0\% exact-context (95.8\% mode, 93.8\% F1, 965\,ms).
-  \item \textbf{Meaning:} Gating Faculty AI behind rule confidence keeps clear queries fast and accurate while allowing AI to assist ambiguous or out-of-dictionary wording without hallucinated fields.
-  \item \textbf{Limitation:} The 48-sentence set was previously used for error analysis and \texttt{v2} tuning (optimistic bias); the 24-sentence set is team-authored and small; single-run evaluation does not capture run-to-run variance.
-  \item \textbf{Implementation decision:} Adopt \texttt{final01-parse-v2} with \texttt{AI\_PARSER\_POLICY=gated} and deterministic rule fallback as default, while requiring explicit user confirmation/editing of \texttt{SearchContext} before search.
+  \item \textbf{Dataset and sample size:} 72 labeled Vietnamese requests: 48 development requests and 24 unseen requests. They cover direct search and recommendation modes, dishes, budgets, areas, diner counts, time, preferences, negation, and ambiguous wording.
+
+  \item \textbf{Metric and result:}
+  \begin{center}
+  \scriptsize
+  \begin{tabularx}{\linewidth}{L{2.6cm} C{1.6cm} C{1.5cm} C{1.4cm} C{1.6cm} C{1.7cm}}
+  \toprule
+  \textbf{Approach} & \textbf{Exact context} & \textbf{Mode acc.} & \textbf{Field F1} & \textbf{Invented fields} & \textbf{Mean latency} \\
+  \midrule
+  Rule parser & 62.5\% & 91.7\% & 91.8\% & 0.0\% & $<2$\,ms \\
+  Always AI + guardrail & \textbf{91.7\%} & \textbf{100.0\%} & \textbf{98.2\%} & 0.0\% & 2,878\,ms \\
+  Gated AI + fallback & 75.0\% & 95.8\% & 93.8\% & 0.0\% & 965\,ms \\
+  \bottomrule
+  \end{tabularx}
+  \end{center}
+
+  \item \textbf{Meaning:} Always-AI produced the highest accuracy on the unseen set, while gated AI reduced mean latency to 965\,ms and still improved all accuracy measures over the rule parser. All approaches kept hallucinated fields at 0\%, so gating provides a practical speed--accuracy balance for production.
+
+  \item \textbf{Evidence of evaluation:} \href{https://github.com/nghiep2405/food-decision-solution/blob/main/docs/evaluation/final/FINAL01_Conversational_Parser_Live_Faculty_AI_Evaluation.md}{Conversational Request Parser evaluation report}.
 \end{itemize}
 
-\subsubsection{FINAL-02: OSM Route and Haversine Fallback}
+\subsubsection{OSM Route and Haversine Fallback}
 \begin{itemize}
-  \item \textbf{Dataset and sample size:} 20 origin--destination pairs (\path{osm_final_cases.json}) across the 20-restaurant District 1 and District 5 dataset (5 D1$\to$D1, 5 D5$\to$D5, 5 D1$\to$D5, 5 D5$\to$D1), plus a separate pilot check excluded from final metrics.
-  \item \textbf{Method and baseline:} On-demand \texttt{POST /api/v1/routes/compute} (\texttt{DRIVE}) calling the OSRM public demo endpoint with polyline decoding, paired with Haversine straight-line fallback when routing fails.
-  \item \textbf{Metric and result:} 20/20 runs (100\%) returned \texttt{available} status with valid distance (550--5,243\,m, mean 2,441.05\,m), duration (59--445\,s, mean 227.85\,s), and valid polyline structure, matching expected status/provider 20/20 with 0 live errors/timeouts, 771.18\,ms mean latency, and 865.97\,ms P95 latency.
-  \item \textbf{Meaning:} On-demand OSRM routing is responsive ($<1.1\,\text{s}$) for single-restaurant navigation in District 1 and District 5 without querying every candidate card in bulk.
-  \item \textbf{Limitation:} Live fallback coverage was 0/20 because no live OSRM outage occurred during the benchmark; public OSRM offers no production SLA; polyline checks verify structure rather than full map-visual or live-traffic accuracy.
-  \item \textbf{Implementation decision:} Keep on-demand OSRM behind provider flags (\texttt{ENABLE\_OSRM\_ROUTES}, \texttt{OSRM\_API\_URL}, \texttt{ROUTES\_TIMEOUT\_SECONDS}) with Haversine fallback preserving restaurant results, and treat live fallback evidence as pending a controlled failure/UI capture.
+  \item \textbf{Dataset and sample size:} 20 origin--destination pairs built from 20 restaurants in Districts 1 and 5. The set contains routes within each district and routes between the two districts, with valid coordinates for every restaurant.
+
+  \item \textbf{Metric and result:}
+  \begin{center}
+  \small
+  \begin{tabularx}{0.82\linewidth}{L{5.7cm} Y}
+  \toprule
+  \textbf{Metric} & \textbf{Result} \\
+  \midrule
+  Successful routes & 20/20 (100\%) \\
+  Valid distance, duration, and geometry & 20/20 (100\%) \\
+  Mean / P95 latency & 771.18 / 865.97\,ms \\
+  Distance range & 550--5,243\,m \\
+  Live fallback observations & 0/20 \\
+  \bottomrule
+  \end{tabularx}
+  \end{center}
+
+  \item \textbf{Meaning:} OSRM returned complete routes for all 20 pairs with sub-second mean latency, making on-demand routing suitable for a selected restaurant. The happy path is reliable, but the 0/20 live fallback observations mean Haversine fallback is supported by tests rather than a real provider outage in this benchmark.
+
+  \item \textbf{Evidence of evaluation:} \href{https://github.com/nghiep2405/food-decision-solution/blob/main/docs/evaluation/final/FINAL02_OSM_Route_Evaluation.md}{OSM Route evaluation report}.
 \end{itemize}
 
-\subsubsection{FINAL-03: Menu OCR and Live Faculty AI}
-The Menu OCR evaluation compared Visual AI and the Tesseract-based Text Pipeline on 20 menu images (five development and 15 holdout), across four full/crop configurations and 80 independent runs with Faculty AI \texttt{Qwen-27B}.
+\subsubsection{Menu OCR and Live Faculty AI}
+\begin{itemize}
+  \item \textbf{Dataset and sample size:} 20 menu images, divided into 5 development and 15 holdout images. The set includes clear, multi-column, rotated, and low-light menus and evaluates both full-image and cropped-region input.
+
+  \item \textbf{Metric and result:}
+  \begin{center}
+  \scriptsize
+  \begin{tabularx}{\linewidth}{L{2.4cm} C{1.7cm} C{1.8cm} C{1.5cm} C{2cm}}
+  \toprule
+  \textbf{Configuration} & \textbf{Holdout F1} & \textbf{Price acc.} & \textbf{Success} & \textbf{Mean latency} \\
+  \midrule
+  Visual Full & 96.30\% & 96.30\% & 15/15 & 29,816.94\,ms \\
+  Visual Crop & \textbf{97.53\%} & \textbf{97.53\%} & 15/15 & 26,971.33\,ms \\
+  Text Full & 84.72\% & 75.31\% & 13/15 & 23,642.66\,ms \\
+  Text Crop & 84.93\% & 76.54\% & 13/15 & 21,410.67\,ms \\
+  \bottomrule
+  \end{tabularx}
+  \end{center}
+
+  \item \textbf{Meaning:} Visual AI was substantially more accurate than the Tesseract-based Text Pipeline for both dish names and prices. Visual Crop achieved the best F1 and price accuracy, while both Text Pipeline variants failed on two rotated images; therefore Visual AI is the stronger primary technique, with human verification before activation.
+
+  \item \textbf{Evidence of evaluation:} \href{https://github.com/nghiep2405/food-decision-solution/blob/main/docs/evaluation/final/FINAL03_OCR_Live_Faculty_AI_Evaluation.md}{Menu OCR evaluation report}.
+\end{itemize}
+
+\subsubsection{Review Reliability and Live Faculty AI}
+\begin{itemize}
+  \item \textbf{Dataset and sample size:} 24 controlled review cases, with 4 cases in each of six categories: normal, duplicate content, text--rating conflict, posting burst, metadata outlier, and insufficient evidence. Sixteen signal-bearing cases required AI explanations.
+
+  \item \textbf{Metric and result:}
+  \begin{center}
+  \small
+  \begin{tabularx}{0.84\linewidth}{L{6.1cm} Y}
+  \toprule
+  \textbf{Metric} & \textbf{Result} \\
+  \midrule
+  Valid JSON/schema & 24/24 (100\%) \\
+  Error or fallback & 0/24 (0\%) \\
+  Prohibited motive assertion & 0/24 (0\%) \\
+  Automated unsupported-claim flags & 3/24 (12.5\%) \\
+  Mean / P95 latency for all cases & 2,633.67 / 5,090.95\,ms \\
+  Mean latency for AI-called cases & 3,950.44\,ms \\
+  \bottomrule
+  \end{tabularx}
+  \end{center}
+
+  \item \textbf{Meaning:} The deterministic detectors plus Faculty AI produced valid, non-accusatory explanations with no runtime fallback. The 12.5\% automated flags require human review because the checker may confuse a cited rating with an unsupported \texttt{extremeRating} signal; AI is therefore suitable for explanation, not for deciding reliability status.
+
+  \item \textbf{Evidence of evaluation:} \href{https://github.com/nghiep2405/food-decision-solution/blob/main/docs/evaluation/final/FINAL04_Review_Reliability_Live_Faculty_AI_Evaluation.md}{Review Reliability evaluation report}.
+\end{itemize}
+
+\subsubsection{Recommendation Ranking and Live Faculty AI}
+\begin{itemize}
+  \item \textbf{Dataset and sample size:} 24 development and 12 holdout recommendation contexts over a controlled restaurant set. The contexts vary location, dish, budget, preferences, and missing signals, and compare deterministic, agent-only, and hybrid ranking.
+
+  \item \textbf{Metric and result:}
+  \begin{center}
+  \scriptsize
+  \begin{tabularx}{\linewidth}{L{3.6cm} C{2.3cm} C{2.3cm} C{2.3cm}}
+  \toprule
+  \textbf{Metric} & \textbf{Deterministic} & \textbf{Agent-only} & \textbf{Hybrid} \\
+  \midrule
+  nDCG@5 & 0.9565 & 0.9664 & \textbf{0.9677} \\
+  Precision@3 & 0.7500 & 0.7500 & 0.7500 \\
+  MRR & 1.0000 & 1.0000 & 1.0000 \\
+  Mean AI latency & --- & 6,467\,ms & 6,175\,ms \\
+  Hard violations & 0.0\% & 0.0\% & 0.0\% \\
+  nDCG@5 difference vs. deterministic & --- & +0.0099 & +0.0112 \\
+  \bottomrule
+  \end{tabularx}
+  \end{center}
+
+  \item \textbf{Meaning:} Hybrid achieved the highest nDCG@5 while preserving Precision@3, MRR, and zero hard violations. Its +0.0112 nDCG@5 gain was small and not statistically significant, while adding about 6.2 seconds of latency; therefore deterministic ranking should return first and hybrid AI should be used only for asynchronous refinement and explanations.
+
+  \item \textbf{Evidence of evaluation:} \href{https://github.com/nghiep2405/food-decision-solution/blob/main/docs/evaluation/final/FINAL05_Recommendation_Live_Faculty_AI_Evaluation.md}{Recommendation Ranking evaluation report}.
+\end{itemize}
+
+\subsection{Limitations and Improvements}
 
 \begin{table}[H]
 \centering
 \small
-\begin{tabularx}{\textwidth}{L{2.2cm} C{1.5cm} C{1.5cm} C{1.5cm} C{1.2cm} C{1.65cm} C{1.65cm}}
+\begin{tabularx}{\textwidth}{L{3.2cm} Y Y}
 \toprule
-\textbf{Configuration} & \textbf{Holdout F1} & \textbf{Price acc.} & \textbf{Valid JSON} & \textbf{Success} & \textbf{Mean lat.} & \textbf{P95 lat.} \\
+\textbf{Feature} & \textbf{Limitation} & \textbf{Improvement} \\
 \midrule
-Visual Full & 96.30\% & 96.30\% & 100\% & 15/15 & 29,816.94\,ms & 32,031.17\,ms \\
-Visual Crop & \textbf{97.53\%} & \textbf{97.53\%} & 100\% & 15/15 & 26,971.33\,ms & 31,821.25\,ms \\
-Text Full & 84.72\% & 75.31\% & 86.67\% & 13/15 & 23,642.66\,ms & 30,100.09\,ms \\
-Text Crop & 84.93\% & 76.54\% & 86.67\% & 13/15 & 21,410.67\,ms & 30,421.05\,ms \\
+Request parser & Gated AI is faster than always-AI but less accurate on the 24 unseen requests. & Expand real-user requests and tune the confidence threshold while retaining rule fallback and user confirmation. \\
+OSM routing & All 20 live routes succeeded, so no real provider failure exercised Haversine fallback. & Add a controlled timeout test and visually verify the fallback distance and map state. \\
+Menu OCR & The 20-image dataset is small; OCR takes 21--30 seconds, and Text Pipeline failed on rotated images. & Expand noisy/rotated data, add orientation preprocessing, run OCR asynchronously, and keep manual verification. \\
+Review Reliability & Three of 24 outputs were flagged by the heuristic claim checker and still require human interpretation. & Refine the checker, evaluate more realistic reviews, and keep deterministic signals as the decision source. \\
+Recommendation ranking & Hybrid gained only 0.0112 nDCG@5 without statistical significance and added about 6.2 seconds of latency. & Return deterministic ranking first and use hybrid AI asynchronously; validate it on larger, repeated holdout runs. \\
 \bottomrule
 \end{tabularx}
-\caption{Summary of FINAL-03 Menu OCR holdout results (15 holdout images across 80 total benchmark runs).}
-\label{tab:final03-ocr-summary}
 \end{table}
-
-\begin{itemize}
-  \item \textbf{Dataset and sample size:} 20 menu images (5 development, 15 holdout) evaluated across 4 configurations (\texttt{Visual Full}, \texttt{Visual Crop}, \texttt{Text Full}, \texttt{Text Crop}) in 80 independent runs using \texttt{Qwen-27B} with prompts \texttt{visual-v1} and \texttt{text-v1} (76 succeeded, 4 failed, 0 fallbacks).
-  \item \textbf{Method and baseline:} Direct multimodal image extraction (\texttt{Visual AI}) versus Tesseract (\texttt{vie+eng}) OCR followed by Faculty AI structuring (\texttt{Text Pipeline}), on full images and cropped regions, normalized via \texttt{normalize\_menu\_output()} into \texttt{NormalizedMenu}.
-  \item \textbf{Metric and result:} On the 15-image holdout set, \texttt{Visual Crop} reached 97.53\% common-target F1, 97.53\% price accuracy, 100\% valid JSON/normalization, 15/15 success, 26,971.33\,ms mean latency (31,821.25\,ms P95), and 0.10 average manual edits over 7.75\,s review time (20 reviewed runs); \texttt{Visual Full} reached 96.30\% F1, 96.30\% price accuracy, 100\% valid JSON/normalization, 15/15 success, 29,816.94\,ms mean latency (32,031.17\,ms P95), and 0.20 average edits over 10.81\,s (20 reviewed runs). \texttt{Text Full} and \texttt{Text Crop} reached 84.72\% and 84.93\% F1, 75.31\% and 76.54\% price accuracy, 86.67\% valid JSON/normalization, 13/15 success, and 21,410.67--23,642.66\,ms mean latency (P95 30,100.09\,ms and 30,421.05\,ms), with 4/80 total failures on rotated images (\texttt{11\_rotated}, \texttt{12\_rotated}) due to empty/unusable Tesseract output. Across all 20 images, common-target F1 was 96.30\%, 97.22\%, 86.87\%, and 87.00\%, respectively.
-  \item \textbf{Meaning:} Direct visual extraction with \texttt{Qwen-27B} outperforms the Tesseract-plus-LLM pipeline on items and prices in this dataset, and cropping further improves accuracy and lowers manual edits on selected regions.
-  \item \textbf{Limitation:} Small 20-image controlled dataset (15 holdout); API cost and broad real-world generalization are not established; manual review covered all 40 Visual AI runs but not Text Pipeline outputs in full; a minor naming difference (\textit{Cháo thịt băm} vs.\ \textit{Cháo thịt bằm}) occurred on \texttt{13\_low-light / visual-crop}; automatic Visual-to-Text switching was not tested.
-  \item \textbf{Implementation decision:} Keep \texttt{Visual Full} as the default for full menu uploads (chosen on development data before inspecting holdout), use \texttt{Visual Crop} when a region is explicitly cropped, treat \texttt{Text Full} and \texttt{Text Crop} as secondary options requiring manual review, and require human verification before activating any \texttt{menu\_versions} entry.
-\end{itemize}
-
-\subsubsection{FINAL-04: Review Reliability and Live Faculty AI}
-\begin{itemize}
-  \item \textbf{Dataset and sample size:} 24 controlled cases evenly split across 6 categories (\texttt{normal}, \texttt{duplicate}, \texttt{conflict}, \texttt{burst}, \texttt{outlier}, \texttt{insufficient\_evidence}; 4 cases each), where 16 cases carried detected signals requiring AI explanation and 8 (\texttt{normal} and \texttt{insufficient\_evidence}) resolved locally without calling the model (\texttt{Qwen-27B}, prompt \texttt{review-explanation-v1.0}, run \texttt{2026-12-14T04:20:34Z}).
-  \item \textbf{Method and baseline:} Deterministic detection (TF-IDF + cosine similarity at threshold \texttt{0.85}, Isolation Forest, and rules for \texttt{postingBurst}, \texttt{textRatingConflict}, \texttt{extremeRating}, and \texttt{metadataOutlier}) paired with \texttt{Qwen-27B} reason generation, compared against a deterministic local template baseline ($<2\,\text{ms}$, offline).
-  \item \textbf{Metric and result:} Across all 24 cases, valid JSON/schema was 100\% (24/24), errors/fallbacks were 0\% (0/24), prohibited motive assertions were 0\% (0/24), and overall mean latency was 2,633.67\,ms (P95 5,090.95\,ms), or 3,950.44\,ms mean (range 853.33--12,819.83\,ms) across the 16 signal-bearing cases. The automated claim checker flagged 12.5\% (3/24: \texttt{live-09}, \texttt{live-11}, \texttt{live-12}, all \texttt{conflict}) with \texttt{mentioned\_absent\_signal:extremeRating} because the model cited 1.0/5.0 ratings when explaining text--rating conflict.
-  \item \textbf{Meaning:} Faculty AI produces fluent, non-accusatory Vietnamese explanations from detected signals; the 12.5\% flag reflects a heuristic rule conflating rating citations with an \texttt{extremeRating} signal rather than proven fabrication.
-  \item \textbf{Limitation:} 24 controlled cases do not capture real-world slang or broad review distributions; single runs do not measure variance; heuristic factuality checks can over-flag; full HTTP response metadata (request ID, token counts) was not retained in public run artifacts.
-  \item \textbf{Implementation decision:} Keep deterministic algorithms as the sole decision source for reliability status and signals, call AI only when signals exist, retain schema/prohibited-term guardrails and local fallback, and refine the factuality checker in future iterations.
-\end{itemize}
-
-\subsubsection{FINAL-05: Recommendation Ranking and Live Faculty AI}
-\begin{itemize}
-  \item \textbf{Dataset and sample size:} 24 development contexts and 12 holdout contexts across 96 total evaluation runs (V2 holdout 24, V3 dev 24, V3 holdout 24) using \texttt{Qwen-27B} with cache disabled and single-run evaluation per context.
-  \item \textbf{Method and baseline:} Compared deterministic \texttt{mode\_adaptive\_v1} (and prior \texttt{FakeRecommendationAgent}) against \texttt{Qwen-27B} \texttt{agent\_only} and \texttt{hybrid} (\texttt{0.75} deterministic + \texttt{0.25} AI rank), evolving from V2 (all candidates) to V3 (top-8 candidates, up to top-5 selected with concise Vietnamese reasons).
-  \item \textbf{Metric and result:} On V3 holdout (12 contexts; 11 AI calls + 1 single-candidate skip per AI mode), \texttt{Deterministic} achieved nDCG@5 0.9565, Precision@3 0.7500, and MRR 1.0000; \texttt{Agent-only} achieved 0.9664, 0.7500, and 1.0000 (6,467\,ms mean AI latency, 9,753--10,027\,ms P95 across V3 modes); \texttt{Hybrid} achieved 0.9677 nDCG@5 (+0.0112 vs.\ deterministic, 95\% bootstrap CI \texttt{[-0.0009, +0.0345]}, sign-test $p=1.0$), 0.7500 Precision@3, and 1.0000 MRR (6,175\,ms mean AI latency), with 0\% hard violations, 0\% missing-signal errors, 0 out-of-top-8 IDs, 0/11 numeric claim errors, and 0\% fallback at 20\,s. V3 reduced hybrid mean/P95 latency from roughly 62\,s/120\,s (V2) to roughly 6.2\,s/9.8\,s.
-  \item \textbf{Meaning:} Hybrid V3 is \emph{not worse} than deterministic ranking on holdout and adds readable Vietnamese explanations under strict guardrails, but the small nDCG@5 gain is not statistically significant and dev vs.\ holdout results diverged.
-  \item \textbf{Limitation:} Small 12-context holdout on a controlled restaurant set; single run per context; qualitative claims still need manual review; refinement state is in-memory and not yet wired end-to-end in the frontend.
-  \item \textbf{Implementation decision:} Serve deterministic ranking immediately in the first response to protect latency, run \texttt{hybrid} V3 only asynchronously via progressive/refinement endpoints (\texttt{POST /api/v1/recommendations/progressive} and \texttt{GET /api/v1/recommendations/refinements/\{id\}}) with deterministic fallback, and do not claim statistical ranking superiority over deterministic scoring.
-\end{itemize}
-
-\subsection{Current Limitations and Pending Items}
-
-Relative to commit \texttt{0d26d7c} (2026-12-15), the following limitations and pending items apply:
-
-\begin{itemize}
-  \item \textbf{Geographic and Dataset Scope:} Local restaurant data covers 20 restaurants in District 1 and District 5; OCR (20 images) and Review Reliability (24 controlled cases) use small sets rather than city-wide, noisy real-world distributions.
-  \item \textbf{Live AI Latency and Non-Superiority on Ranking:} Live \texttt{Qwen-27B} calls take roughly 2.6--6.5\,s for text/ranking/explanation tasks and roughly 21--30\,s for menu OCR. Hybrid ranking is not proven statistically superior to deterministic ranking on holdout, which motivates gating, timeouts, and asynchronous execution.
-  \item \textbf{Incomplete Operational, Frontend Refinement, and Fallback Evidence:} OSRM routing succeeded on 20/20 live pairs but had no live failure sample (0/20 fallback coverage) and no visual map-pin/polyline checklist. Progressive refinement in FINAL-05 is in-memory and not yet wired into the frontend, and automatic Visual-to-Text switching in OCR was not exercised.
-  \item \textbf{Cautious Interpretation of Signals and Claims:} Review Reliability flags statistical and textual anomalies (\texttt{potentially\_suspicious}) rather than reviewer intent; heuristic claim checks (such as rating citations flagged as \texttt{extremeRating} in FINAL-04) still need human review.
-  \item \textbf{External Service Constraints:} Public OSRM and OpenStreetMap endpoints have no production SLAs, and estimated travel times do not reflect live traffic.
-  \item \textbf{Feedback Governance and Final QA:} User feedback refines the active session context while shared database corrections stay \texttt{pending} until verified. Any code changes after commit \texttt{0d26d7c} require re-running automated tests and builds.
-\end{itemize}
-
-\subsection{Improvements}
-
-\begin{itemize}
-  \item \textbf{Asynchronous AI Execution and Progressive UI Refinement:} \emph{Problem:} Live AI calls add multi-second latency (roughly 21--30\,s for OCR), and FINAL-05 refinement is currently in-memory without frontend polling. \emph{Evidence:} FINAL-01/04/05 live benchmarks and FINAL-05 backend progressive endpoints. \emph{Proposed change:} Persist refinement state cleanly, wire frontend progressive polling, and keep synchronous paths deterministic or gated. \emph{Expected benefit:} Protects first-result speed while delivering AI explanations progressively. \emph{Status:} Backend endpoints and parser gating are implemented; shared persistence and frontend wiring remain pending.
-  \item \textbf{Refined Factuality Checks and Reviewer Verification:} \emph{Problem:} Heuristic checking in FINAL-04 flagged rating citations as \texttt{extremeRating} (3/24 cases), and formal reviewer sign-off artifacts are still needed. \emph{Evidence:} FINAL-04 error analysis (\texttt{live-09}, \texttt{live-11}, \texttt{live-12}) and notes across FINAL-01/04/05. \emph{Proposed change:} Separate rating citations from absent \texttt{extremeRating} flags, record non-secret response metadata, and complete manual checks. \emph{Expected benefit:} Fewer false-positive warnings and stronger auditability. \emph{Status:} Pending / future work.
-  \item \textbf{Controlled Route Fallback Capture and Visual Map QA:} \emph{Problem:} OSRM had 0/20 live fallback cases and no visual pin/polyline checklist. \emph{Evidence:} FINAL-02 evaluation report. \emph{Proposed change:} Run a controlled timeout/unavailable test with UI screenshot capture and check map markers/polylines across routes. \emph{Expected benefit:} Empirical proof of Haversine fallback and map rendering. \emph{Status:} Pending / future work.
-  \item \textbf{Larger Labeled Datasets, Broader Coverage, and Verified Data Corrections:} \emph{Problem:} Small evaluation sets and District 1/5 scope limit generalization; raw user reports should not directly overwrite shared records. \emph{Evidence:} FINAL-01--05 limitations and scope boundaries. \emph{Proposed change:} Expand labeled datasets (including rotated/noisy menus and multi-run variance checks), grow verified local/OSM coverage, and add admin review for \texttt{pending} data corrections. \emph{Expected benefit:} More reliable metrics, broader coverage, and safer curation. \emph{Status:} Pending / future work.
-\end{itemize}
-
-\subsection{Conclusion}
-
-The prototype meets the core observable goals in Table~\ref{tab:project-goals} for a controlled District 1 and District 5 demonstration: Direct Search and Personalized Recommendation share one backend pipeline with explicit missing-data handling, manual OCR verification, non-accusatory review-reliability summaries, on-demand OSRM routing, session-level refinement, and passing automated test suites at commit \texttt{0d26d7c}. The strongest evidence is that deterministic rules, schema/ID guardrails, and fallbacks prevent fabricated data and broken flows when live \texttt{Qwen-27B} calls are slow or inputs are incomplete. Key limitations remain: AI models do not guarantee statistically better ranking than deterministic baselines while adding latency, evaluation sample sizes are small, and live OSRM fallback capture, frontend progressive refinement wiring, and refined factuality checks remain pending.
