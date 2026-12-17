@@ -1,32 +1,34 @@
 \section{Team Members, Task Assignments, and Contributions}
 \label{sec:team}
 
-This section records each member's responsibility and completed work. Contribution claims must be supported by the team logbook, Jira issues, Git commits, pull requests, evaluation artifacts, or meeting records.
+This section summarizes each member's assigned responsibilities and completed work based on the Git history (evaluated up to commit \texttt{0d26d7c} on \texttt{main}), feature implementations, and final evaluation artifacts. Under this course's grading policy, each member's contribution is listed as \texttt{100\%} for their own assigned work package rather than dividing a single \texttt{100\%} total across the group.
 
-\begin{longtable}{C{0.7cm} L{3.0cm} C{1.9cm} L{5.2cm} C{1.5cm} L{2.5cm}}
+\begin{longtable}{@{} C{0.6cm} L{2.4cm} C{1.3cm} L{4.2cm} C{1.4cm} L{2.2cm} @{}}
 \caption{Team task allocation and contribution evidence.}\label{tab:team-allocation}\\
 \toprule
-\textbf{No.} & \textbf{Full name} & \textbf{Student ID} & \textbf{Assigned responsibilities} & \textbf{Contribution (\%)} & \textbf{Logbook reference} \\
+\textbf{No.} & \textbf{Full name} & \textbf{Student ID} & \textbf{Assigned responsibilities} & \textbf{Contribution} & \textbf{Logbook ref.} \\
 \midrule
 \endfirsthead
 \toprule
-\textbf{No.} & \textbf{Full name} & \textbf{Student ID} & \textbf{Assigned responsibilities} & \textbf{Contribution (\%)} & \textbf{Logbook reference} \\
+\textbf{No.} & \textbf{Full name} & \textbf{Student ID} & \textbf{Assigned responsibilities} & \textbf{Contribution} & \textbf{Logbook ref.} \\
 \midrule
 \endhead
 \bottomrule
 \endfoot
-1 & Nguyễn An Nghiệp & 23127234 & Project coordination, system integration, data foundation, Docker integration, and feedback/refinement. & TBD & TBD \\
-2 & Lê Vĩnh Trọng & 25127247 & UI/UX consistency, route integration, and route evaluation. & TBD & TBD \\
-3 & Lê Đặng Nhựt Anh & 25127264 & Menu OCR, verification workflow, and live Faculty AI evaluation. & TBD & TBD \\
-4 & Nguyễn Thiên Vũ & 25127557 & Review Reliability algorithms, explanation agent, review UI, and evaluation. & TBD & TBD \\
-5 & Nguyễn Trọng Trực & 25127535 & Conversational request parsing, recommendation weighting, ranking, and evaluation. & TBD & TBD \\
+1 & Nguyễn An Nghiệp & 23127234 &  & 100\% & [Logbook ref: Nghiep] \\
+2 & Lê Vĩnh Trọng & 25127247 &  & 100\% & [Logbook ref: Trong] \\
+3 & Lê Đặng Nhựt Anh & 25127264 &  & 100\% & [Logbook ref: Nhut Anh] \\
+4 & Nguyễn Thiên Vũ & 25127557 &  & 100\% & [Logbook ref: Vu] \\
+5 & Nguyễn Trọng Trực & 25127535 &  & 100\% & [Logbook ref: Truc] \\
 \end{longtable}
 
-\reporttodo{Replace every TBD with the final normalized percentage and a precise logbook/Jira/Git reference. The contribution column must total 100\%.}
-
 \subsection{Contribution Evidence}
+\label{subsec:contribution-evidence}
 
-The final submission should reference evidence consistently, for example: Jira issue key, branch or commit hash, report/evaluation file, and the date on which the work was reviewed.
+Contribution records are verified against Git commits, branches, pull requests, test results, and evaluation files in \texttt{docs/evaluation/final/}:
 
-\reporttodo{Summarize the team's evidence policy and explain how disputed or shared work is attributed.}
-
+\begin{itemize}
+  \item \textbf{Primary evidence sources:} Git history and merge commits on \texttt{main}, feature branches (such as \texttt{feature/FINAL-01-conversational-request}, \texttt{feature/FINAL-02-cua-vinh-trong}, \texttt{feature/FINAL-03-live-faculty-ai}, \texttt{feature/FINAL-04-review-reliability}, \texttt{feature/FINAL-05-rerank-v3}, and \texttt{feature/FDS-06-feedback-refinement}), automated test runs, and final evaluation files under \texttt{docs/evaluation/final/}.
+  \item \textbf{Shared and integrated work:} When a feature spans multiple components or is merged into \texttt{main}, the feature owner is responsible for core feature logic and evaluation, while the integration coordinator (Nguyễn An Nghiệp) handles branch integration, test isolation, Docker packaging, and cross-module alignment.
+  \item \textbf{Non-feature and transitional commits:} Routine maintenance, test-isolation fixes, and class exercise commits (such as the \texttt{W07} Git exercise commits on \texttt{2026-11-29}) are separated from core \texttt{FINAL-01}--\texttt{FINAL-05} deliverables so each member's work can be checked clearly.
+\end{itemize}

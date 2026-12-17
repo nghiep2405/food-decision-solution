@@ -3,53 +3,63 @@
 
 \subsection{Context and Intended Users}
 
-Food-decision information is fragmented across map services, menu images, prices, ratings, and public reviews. Data may be incomplete, outdated, or uncertain, forcing users to compare multiple sources manually before deciding where and what to eat.
+Choosing where and what to eat often requires checking information scattered across digital maps, menu photos, price lists, star ratings, and user reviews. In practice, restaurant records are frequently incomplete, outdated, or uncertain: menus may exist only as multi-column images without structured prices, opening hours may be missing, or ratings may be skewed by repeated or conflicting reviews. Checking these sources manually takes time and increases the risk of picking a place that exceeds the user's budget or travel limits. In addition, users may not want to share GPS coordinates or may prefer to search around a chosen point on the map rather than their current location.
 
-The primary users are people who either know the dish they want to find or need a personalized restaurant recommendation based on location, budget, preferences, and dining context. Administrators use a separate workflow to acquire and verify menu information.
+The \textbf{Food Decision System} addresses this problem through a shared, location-aware decision workflow supporting two end-user modes and one administrative verification workflow:
+
+\begin{itemize}
+  \item \textbf{Direct Search Users:} People who already know what dish or food category they want (for example, \textit{bún bò}) and want to find reliable restaurants serving it within a confirmed area and budget.
+  \item \textbf{Personalized Recommendation Users:} People who have not decided what to eat and describe their preferences, occasion, group size, budget, or natural-language request to get ranked suggestions with clear reasons.
+  \item \textbf{Administrators and Data Verifiers:} Operators who upload menu images, run optical character recognition (OCR) with optional region cropping, review extracted dishes and prices, and approve verified menu versions while keeping past records intact.
+\end{itemize}
 
 \subsection{Project Goal and Scope}
 
-The Food Decision System aims to provide a location-aware, explainable decision pipeline that supports two entry modes:
+The goal of this project is to build an end-to-end, explainable food-decision prototype that serves both \textbf{Direct Search} and \textbf{Personalized Recommendation} through a single backend validation, enrichment, and ranking pipeline:
 
 \begin{enumerate}
-  \item \textbf{Direct Search:} find restaurants that can serve a requested dish in the confirmed search area.
-  \item \textbf{Personalized Recommendation:} rank suitable restaurants from user preferences, budget, location, and context.
+  \item \textbf{Direct Search:} Find and rank restaurants that offer a requested dish within the selected radius or map area.
+  \item \textbf{Personalized Recommendation:} Turn natural-language requests or structured preferences into a validated \texttt{SearchContext}, then rank eligible restaurants using available signals and explicit user consent.
 \end{enumerate}
 
-Both modes share the same backend recommendation pipeline after the request has been validated. The implemented system combines local restaurant data, menu OCR, deterministic budget calculation, Review Reliability analysis, explainable ranking, routing, and controlled feedback/refinement.
+Instead of guessing missing values or relying on opaque scores, the system makes uncertainty explicit (\texttt{null}, \texttt{unknown}, \texttt{unverified}, and \texttt{insufficient\_evidence}), applies deterministic hard filters, presents cautious review-reliability warnings, supports optional road routing, and allows session-level feedback refinement. Table~\ref{tab:project-goals} lists the observable completion criteria and where their evidence appears in Sections~\ref{sec:app-demo} and~\ref{sec:testing}.
 
 \begin{table}[H]
 \centering
 \small
-\begin{tabularx}{\textwidth}{L{3.8cm} Y L{3.0cm}}
+\begin{tabularx}{\textwidth}{L{3.5cm} Y L{3.3cm}}
 \toprule
 \textbf{Goal} & \textbf{Observable completion criterion} & \textbf{Evidence} \\
 \midrule
-Restaurant discovery & Returned candidates belong to the confirmed search area and preserve unknown data explicitly. & TBD \\
-Menu understanding & A supported menu image produces a normalized menu or a traceable failure state. & TBD \\
-Budget support & Selected items produce total, per-person cost, and budget difference without invented prices. & TBD \\
-Review Reliability & Repeated content and metadata anomalies are presented with cautious, evidence-based explanations. & TBD \\
-Recommendation & Valid candidates are ranked with reasons, used signals, missing signals, and deterministic fallback. & TBD \\
-Operational prototype & Frontend and backend run reproducibly through Docker Compose. & TBD \\
+Request understanding \& discovery & Natural-language and form inputs produce a validated \texttt{SearchContext}; returned candidates stay inside the confirmed area and keep missing fields explicit. & Section~\ref{sec:testing} (FINAL-01 \& District 1/5 dataset tests) \\
+Menu understanding & Supported menu images go through full or cropped OCR and manual review to create a \texttt{NormalizedMenu} version or a clear failure state. & Section~\ref{sec:testing} (FINAL-03 OCR benchmark, 20 images) \\
+Budget support & Selected dishes and variants calculate total cost, per-person cost, and budget difference deterministically without inventing prices or extra fees. & Section~\ref{sec:app-demo} \& Section~\ref{sec:testing} (Integration \& E2E tests) \\
+Review Reliability & Repeated text and metadata anomalies are detected and summarized with careful, evidence-based explanations without claiming reviewer intent. & Section~\ref{sec:testing} (FINAL-04 evaluation, 24 live cases) \\
+Explainable recommendation & Eligible candidates are ranked with hard filters and hybrid scoring, reporting \texttt{usedSignals}, \texttt{missingSignals}, and deterministic fallback. & Section~\ref{sec:testing} (FINAL-05 evaluation, 24 dev \& 12 holdout contexts) \\
+Routing \& iterative refinement & Selected restaurants show OSRM road routes (with Haversine fallback), and user feedback refines the current session while keeping data corrections \texttt{pending}. & Section~\ref{sec:app-demo} \& Section~\ref{sec:testing} (FINAL-02 route tests \& E2E scenarios) \\
+Operational prototype & Frontend and backend run reliably via local setup or Docker Compose, with automated unit and integration tests passing. & Section~\ref{sec:app-demo} (Architecture \& execution guide) \\
 \bottomrule
 \end{tabularx}
-\caption{Project goals and observable evaluation criteria.}
+\caption{Project goals, observable completion criteria, and evaluation evidence.}
 \label{tab:project-goals}
 \end{table}
 
 \subsection{Representative Use Case}
 
-\textbf{User action:} The user selects Direct Search or Personalized Recommendation, confirms a map center and search area, then enters a dish or relevant preferences and budget.
+To match the system demonstration in Section~\ref{sec:app-demo}, consider a user looking for a meal in central Ho Chi Minh City:
 
-\textbf{Input:} Search mode, location, search area, dish or preferences, budget, diner count, filters, and consent choices.
-
-\textbf{System processing:} Validate the request, retrieve candidates, enrich menu and review information, apply hard constraints, rank the remaining candidates, and produce explanations.
-
-\textbf{Output:} A ranked restaurant list with distance, matching dishes, estimated cost, review evidence, missing-data warnings, and a path to restaurant detail, route, budget, or refinement views.
-
-\reporttodo{Add one final end-to-end example with the exact sample input and observed output used in the demonstration video.}
+\begin{itemize}
+  \item \textbf{User Action:} The user chooses \textbf{Direct Search} (or types a request such as \textit{``Tìm quán bún bò cho 2 người quanh Quận 1, tầm 120k/người''}), confirms a search point in District~1 without enabling GPS, checks the extracted search fields, reviews the top restaurant's menu, budget fit, review reliability, and route, and sends refinement feedback if needed.
+  \item \textbf{System Input:} A validated \texttt{SearchContext} with \texttt{mode = "direct"}, \texttt{query = "bún bò"}, \texttt{searchCenter = (10.7693, 106.6992)}, circular \texttt{searchArea} (\texttt{radiusKm = 5.0}), \texttt{dinerCount = 2}, per-person budget of \texttt{120,000 VND} (\texttt{240,000 VND} total), minimum rating \texttt{4.0}, and privacy consent disabled for GPS and eating history (\texttt{locationGps = false}, \texttt{eatingHistory = false}).
+  \item \textbf{System Processing:}
+  \begin{enumerate}
+    \item \textit{Candidate Retrieval and Hard Filtering:} The backend queries local SQLite restaurant records (and optional OpenStreetMap candidates), computes Haversine distances from \texttt{searchCenter}, removes candidates outside the 5.0\,km radius or below a reliable 4.0 rating, and marks missing hours or unverified menus.
+    \item \textit{Enrichment:} Active \texttt{NormalizedMenu} data is matched to \textit{bún bò} items/variants to estimate cost per person, while \texttt{ReviewReliabilitySummary} summarizes text-similarity and metadata-anomaly signals.
+    \item \textit{Hybrid Ranking and Explanation:} Eligible candidates are scored using available signals without treating missing values as zero, optionally re-ranked by the Faculty AI ranking agent over valid candidate IDs, and returned with deterministic fallback support.
+  \end{enumerate}
+  \item \textbf{System Output:} A ranked list of restaurants showing distance, matched dishes, estimated cost per person and budget fit, review reliability warnings, explicit notices for missing data, and views for restaurant details, budget calculation, OSRM routing, and session refinement.
+\end{itemize}
 
 \subsection{Scope Boundaries}
 
-The final prototype focuses on the available District 1 and District 5 dataset. Payment, delivery, reservation, broad geographic coverage, and definitive claims about reviewer intent remain outside the project scope.
-
+The prototype covers the collected District~1 and District~5 restaurant dataset in Ho Chi Minh City (with optional on-demand OpenStreetMap discovery and OSRM routing). Online payment, food delivery, table booking, city-wide or nationwide coverage, cross-device accounts, and definitive claims about reviewer intent are outside the scope of this project.
