@@ -1,203 +1,450 @@
 \section{Algorithm Design}
-\label{sec:algorithm}
+\label{sec:algorithm-design}
 
-The main decision algorithm validates input before any ranking decision, separates mandatory constraints from soft scoring signals, and preserves an operational fallback when an external provider fails.
+\subsection{Menu OCR Algorithm}
+\label{subsec:menu-ocr-algorithm}
+
+The Menu OCR feature (subproblem C / \texttt{FINAL-03}) extracts structured menu items, variants, and prices from uploaded menu images and saves them as an unverified draft for human review. It supports two explicit paths---Visual AI (\texttt{ocr\_visual}) and a Tesseract-based Text Pipeline (\texttt{ocr\_text\_pipeline})---on either the full image or a user-selected crop region. Both paths converge on \texttt{normalize\_menu\_output()} and the shared \texttt{NormalizedMenu} contract.
+
+\paragraph{Input and output.}
+The upload request provides a target \texttt{restaurant\_id}, an image file, the chosen OCR method (Visual or Text Pipeline), and optional crop coordinates. Input validation checks that \texttt{restaurant\_id} exists, the file is non-empty and at most $10\,\text{MB}$, the image can be decoded, and the declared MIME type (JPEG, PNG, or WebP) matches the actual image content. If crop coordinates are supplied, they are validated and applied; otherwise the full image is used. The output is an unverified \texttt{NormalizedMenu} draft containing items, variants, exact or ranged prices, confidence, source type, and verification status. Unreadable prices remain \texttt{null} rather than being guessed.
+
+\subsubsection{Step 1: Run Preparation and Extraction Path}
+
+After confirming that Faculty AI is configured, the backend saves the original image and creates a pending OCR run record. Extraction then follows the selected method with no automatic switch between paths:
+\begin{itemize}
+  \item \textbf{Visual AI (\texttt{ocr\_visual}):} Sends the full or cropped image directly to Faculty AI (\texttt{Qwen-27B}, prompt \texttt{visual-v1}).
+  \item \textbf{Text Pipeline (\texttt{ocr\_text\_pipeline}):} Runs Tesseract with language pack \texttt{vie+eng} on the target image. If the extracted text is empty, the pipeline raises an OCR input error instead of calling the structurer on blank text. Otherwise, the text is sent to Faculty AI (\texttt{Qwen-27B}, prompt \texttt{text-v1}) to structure items and prices.
+\end{itemize}
+
+\subsubsection{Step 2: Normalization, Draft Persistence, and Verification}
+
+The model reply is validated as a JSON object containing an \texttt{items} list, then passed into \texttt{normalize\_menu\_output()} with the matching \texttt{source\_type} (\texttt{ocr\_visual} or \texttt{ocr\_text\_pipeline}). Raw model output, normalized JSON, latency, and the unverified draft are stored with the run record. If any OCR, provider, or validation step fails, the run is marked as failed with its error message and an error is returned.
+
+During human verification, the backend confirms that edited item and variant identifiers match the original draft, validates item names and exact or ranged prices, creates a new verified menu version, records field-level before/after diffs, and keeps the original OCR draft intact.
 
 \begin{figure}[H]
 \centering
 \begin{tikzpicture}[
-  node distance=7mm and 8mm,
-  block/.style={rectangle,rounded corners,draw=HCMUSBlue,fill=SoftBlue,minimum width=3.2cm,minimum height=0.9cm,align=center},
-  decision/.style={diamond,draw=DarkBlue,fill=SoftGray,aspect=2.2,align=center,inner sep=1.5pt},
+  node distance=5mm and 11mm,
+  block/.style={rectangle,rounded corners,draw=HCMUSBlue,fill=SoftBlue,minimum width=3.5cm,minimum height=0.76cm,align=center,font=\scriptsize},
+  outblock/.style={rectangle,rounded corners,draw=DarkBlue,fill=SoftGray,minimum width=3.5cm,minimum height=0.76cm,align=center,font=\scriptsize},
+  decision/.style={diamond,draw=DarkBlue,fill=SoftGray,aspect=2.1,align=center,inner sep=1.5pt,font=\scriptsize},
   line/.style={-{Latex[length=2mm]},thick,color=DarkBlue}
 ]
-\node[block] (request) {Receive user request};
-\node[decision,below=of request] (valid) {Valid?};
-\node[block,below left=of valid] (clarify) {Return validation or\\clarification state};
-\node[block,below right=of valid] (candidates) {Generate candidates};
-\node[block,below=of candidates] (enrich) {Enrich menu, budget,\\review, and distance};
-\node[block,below=of enrich] (filter) {Apply hard constraints};
-\node[block,below=of filter] (rank) {Score and rank available signals};
-\node[decision,below=of rank] (provider) {AI output valid?};
-\node[block,below left=of provider] (fallback) {Use deterministic fallback};
-\node[block,below right=of provider] (result) {Return ranked result\\and explanation};
-\draw[line] (request) -- (valid);
-\draw[line] (valid) -- node[above left]{No} (clarify);
-\draw[line] (valid) -- node[above right]{Yes} (candidates);
-\draw[line] (candidates) -- (enrich);
-\draw[line] (enrich) -- (filter);
-\draw[line] (filter) -- (rank);
-\draw[line] (rank) -- (provider);
-\draw[line] (provider) -- node[above left]{No} (fallback);
-\draw[line] (provider) -- node[above right]{Yes} (result);
-\draw[line] (fallback) |- (result);
+\node[block] (inp) {Menu upload: \texttt{restaurant\_id}, image,\\method (Visual / Text), optional crop};
+\node[block,below=of inp] (val) {Validate restaurant, JPEG/PNG/WebP ($\le 10\,\text{MB}$),\\actual format \& optional crop; save pending run};
+\node[decision,below=of val] (mode) {Selected\\method?};
+\node[block,left=11mm of mode,minimum width=3.0cm] (vis) {Visual AI (\texttt{ocr\_visual}):\\send image to Faculty AI};
+\node[block,right=11mm of mode,minimum width=3.0cm] (txt) {Text Pipeline: Tesseract\\\texttt{vie+eng} $\to$ Faculty AI};
+\node[decision,below=6mm of mode] (ok) {Text non-empty (if Text)\\\& valid \texttt{items} JSON?};
+\node[outblock,left=11mm of ok,minimum width=3.0cm] (err) {Record failed run \&\\error details; return error};
+\node[block,below=of ok] (norm) {\texttt{normalize\_menu\_output()} $\to$\\save raw evidence \& unverified draft};
+\node[outblock,below=of norm] (ver) {User review/edit $\to$ new verified\\menu version (keep draft + diffs)};
+
+\draw[line] (inp) -- (val);
+\draw[line] (val) -- (mode);
+\draw[line] (mode) -- node[above,font=\scriptsize]{Visual} (vis);
+\draw[line] (mode) -- node[above,font=\scriptsize]{Text} (txt);
+\draw[line] (vis) |- (ok);
+\draw[line] (txt) |- (ok);
+\draw[line] (ok) -- node[above,font=\scriptsize]{No} (err);
+\draw[line] (ok) -- node[right,font=\scriptsize]{Yes} (norm);
+\draw[line] (norm) -- (ver);
 \end{tikzpicture}
-\caption{High-level validation, ranking, and fallback algorithm.}
-\label{fig:main-algorithm}
+\caption{Menu OCR processing and verification pipeline. Visual AI and the Tesseract Text Pipeline are selected explicitly without automatic switching, and both converge on \texttt{normalize\_menu\_output()} before user verification.}
+\label{fig:menu-ocr-pipeline}
 \end{figure}
 
-\subsection{Core Pseudocode}
-
-\begin{lstlisting}[language=Python,caption={Provider-independent decision pipeline.},label={lst:decision-pipeline}]
-def decide(search_context):
-    validate(search_context)
-    candidates = candidate_provider.fetch(search_context)
-    candidates = keep_candidates_inside_confirmed_area(candidates)
-
-    enriched = enrich_available_menu_review_and_distance(candidates)
-    eligible = apply_hard_constraints(enriched, search_context)
-    deterministic_scores = score_only_available_signals(eligible)
+\begin{lstlisting}[language=Python,caption={Menu OCR upload processing and draft verification flow.},label={lst:menu-ocr-pseudocode}]
+def process_menu_upload(restaurant_id, image, method, optional_crop=None):
+    assert_restaurant_exists(restaurant_id)
+    validate_image(image, allowed_mime={"image/jpeg", "image/png", "image/webp"}, max_mb=10)
+    target_image = crop_image(image, optional_crop) if optional_crop else image
+    assert_faculty_ai_configured()
+    run_id = save_original_and_create_pending_run(restaurant_id, image, method, optional_crop)
 
     try:
-        agent_output = ranking_agent.rank(search_context, eligible)
-        validated = validate_allowed_ids_and_claims(agent_output, eligible)
-        return combine_and_explain(deterministic_scores, validated)
-    except ProviderOrValidationError:
-        return deterministic_fallback(deterministic_scores)
+        if method == "visual":
+            raw_reply = call_faculty_ai_visual(target_image, prompt_version="visual-v1")
+            source_type = "ocr_visual"
+        else:
+            extracted_text = run_tesseract(target_image, lang="vie+eng")
+            if not extracted_text.strip():
+                raise OcrInputError("Empty OCR text from image")
+            raw_reply = call_faculty_ai_text(extracted_text, prompt_version="text-v1")
+            source_type = "ocr_text_pipeline"
+
+        payload = parse_json_object_with_items(raw_reply)
+        menu = normalize_menu_output(payload, source_type=source_type)
+        save_run_success(run_id, raw_reply, menu, unverified_draft=True)
+        return menu
+    except Exception as exc:
+        save_run_failed(run_id, error=str(exc))
+        raise
+
+def verify_menu_draft(draft, user_edits):
+    assert_ids_match_draft(draft, user_edits)
+    validated_items = validate_names_and_prices(user_edits)  # missing stays null
+    diffs = compute_field_diffs(draft.items, validated_items)
+    return create_verified_menu_version(draft.id, validated_items, diffs, keep_draft=True)
 \end{lstlisting}
 
-\subsection{Feature Algorithms}
+\subsection{Review Reliability Algorithm}
+\label{subsec:review-reliability-algorithm}
+
+The Review Reliability feature (subproblem E / \texttt{FINAL-04}) analyzes restaurant reviews along two separate axes: \emph{reliability signals} (detecting textual, statistical, or metadata anomalies) and \emph{sentiment overview} (grouping reviews into \texttt{positive}, \texttt{negative}, and \texttt{suspicious} panels while keeping \texttt{neutral} or mixed reviews separate). Following business rule BR-06, the system reports cautious states (\texttt{normal}, \texttt{potentially\_suspicious}, or \texttt{insufficient\_evidence}) with observable evidence, and never asserts reviewer intent (such as fake or paid reviews).
+
+\paragraph{Input and output.}
+Reliability analysis (\texttt{POST /api/v1/reviews/analyze}) takes a \texttt{restaurantId} and a \texttt{method} (\texttt{textSimilarity}, \texttt{metadataAnomaly}, or \texttt{combined}). The 3-panel overview (\texttt{GET /api/v1/restaurants/\{restaurantId\}/reviews/overview}) takes \texttt{restaurantId} and a display \texttt{limit} ($1$--$20$, default $5$). Analysis returns a \texttt{ReviewAnalyzeResponse} (extending \texttt{ReviewReliabilitySummary}) with \texttt{status}, \texttt{riskLevel}, \texttt{confidence}, \texttt{reasons}, \texttt{methods}, \texttt{analyzedCount}, \texttt{evidenceStatus}, \texttt{analyzedAt}, \texttt{signals}, and \texttt{signalCounts}. The overview returns representative items for \texttt{positive}, \texttt{negative}, and \texttt{suspicious}, along with \texttt{neutralCount}, group \texttt{counts}, and \texttt{analysisSummary}.
+
+\subsubsection{Step 1: Evidence Sufficiency Check}
+
+Before running any detector or calling a language model, the service checks minimum evidence thresholds for the chosen method:
+\begin{itemize}
+  \item \textbf{\texttt{textSimilarity}:} at least $2$ reviews with non-empty text longer than $10$ characters.
+  \item \textbf{\texttt{metadataAnomaly}:} at least $4$ reviews with a valid \texttt{created\_at} timestamp.
+  \item \textbf{\texttt{combined}:} proceeds if at least one of the two checks above passes.
+\end{itemize}
+If the requirement is not met, the pipeline skips signal detection and model calls, returning \texttt{status = "insufficient\_evidence"}, \texttt{evidenceStatus = "insufficient\_evidence"}, \texttt{riskLevel = null}, and \texttt{confidence = null}. Runs are persisted only when \texttt{persist=True}, \texttt{analyzedCount > 0}, and the restaurant exists in the database.
+
+\subsubsection{Step 2: Deterministic Reliability Signal Detection}
+
+When evidence is sufficient, deterministic detectors run first to build structured signals:
+\begin{enumerate}
+  \item \textbf{Text similarity (\texttt{duplicateContent}).} Reviews longer than $10$ characters are lowercased, stripped of punctuation, and tokenized in Vietnamese with \texttt{pyvi} (\texttt{ViTokenizer}). Pairwise cosine similarity is computed over TF-IDF vectors; any pair above the threshold (default $0.85$) emits a \texttt{textSimilarity} signal containing \texttt{duplicateContent}, \texttt{reviewIds}, and \texttt{similarityPercent}.
+  \item \textbf{Metadata anomalies.} On reviews sorted by \texttt{created\_at} ($\ge 4$ items), the service computes inter-review time gaps in minutes and their median baseline:
+  \begin{itemize}
+    \item \texttt{postingBurst}: sliding-window check (default $10.0$ minutes, minimum $3$ reviews). For high-volume venues ($\ge 10$ timestamped reviews) whose baseline gap is already tight ($\le 10.0 / (k - 1)$ minutes), only intervals noticeably faster than the local median ($0.35 \times \text{median}$, floor $0.5$ minutes) are flagged.
+    \item \texttt{textRatingConflict}: flags mismatches between review text polarity and star rating (rating $\ge 4.0$ with negative cues only, or rating $\le 2.0$ with positive cues only), handling Vietnamese negation prefixes before sentiment words.
+    \item \texttt{extremeRating}: flags ratings of $1.0$ or $5.0$ when paired with a burst window or very short text ($< 15$ characters). Missing ratings stay \texttt{None} and are never imputed.
+    \item \texttt{metadataOutlier}: fits \texttt{IsolationForest(contamination="auto", random\_state=42)} on text length, rating (with a missingness indicator), conflict flag, and time gap as a secondary signal when no explicit rule flag fires, scaling the decision score to $[0.5, 0.95]$.
+  \end{itemize}
+\end{enumerate}
+
+\subsubsection{Step 3: Guarded Explanation and Sentiment Overview}
+
+If no signal fires, \texttt{status} is \texttt{"normal"}, \texttt{riskLevel} is \texttt{"low"}, and \texttt{confidence} is $0.85$. If one or more signals fire, \texttt{status} becomes \texttt{"potentially\_suspicious"}, \texttt{riskLevel} is \texttt{"high"} for $\ge 3$ signals (otherwise \texttt{"medium"}), and \texttt{confidence} is the rounded mean of signal scores.
+
+To generate \texttt{reasons}, \texttt{ReviewAgentProvider.summarize\_signals()} sends only the detected signal objects to the configured model (Faculty AI \texttt{Qwen-27B} or legacy endpoint). The reply is parsed as JSON, validated against \texttt{AgentExplanationSchema} (\texttt{reasons: list[str]}), and checked against banned motive terms (\texttt{giả mạo}, \texttt{fake}, \texttt{seeding}, \texttt{được thuê}, \texttt{phá quán}, \texttt{phá hoại}). If \texttt{USE\_FAKE\_AGENT=true}, credentials are missing, validation fails, a banned term appears, or a network/schema error occurs, the service falls back to \texttt{\_fake\_agent\_call()}, which formats deterministic explanations directly from the detected signals.
+
+For the 3-panel overview, \texttt{classify\_review\_sentiment()} classifies each review independently: mixed positive/negative cues or text--rating conflicts map to \texttt{"neutral"}. Reviews with strong suspicious evidence (\texttt{duplicateContent}, \texttt{textRatingConflict}, or \texttt{score >= 0.75}) are routed to \texttt{suspicious} and excluded from \texttt{positive} and \texttt{negative} panels, while \texttt{counts} preserves full totals and representative cards prioritize informative reviews ($\ge 20$ characters) with minimum length $10$ characters.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  node distance=5mm and 9mm,
+  block/.style={rectangle,rounded corners,draw=HCMUSBlue,fill=SoftBlue,minimum width=3.5cm,minimum height=0.76cm,align=center,font=\scriptsize},
+  outblock/.style={rectangle,rounded corners,draw=DarkBlue,fill=SoftGray,minimum width=3.5cm,minimum height=0.76cm,align=center,font=\scriptsize},
+  decision/.style={diamond,draw=DarkBlue,fill=SoftGray,aspect=2.1,align=center,inner sep=1.5pt,font=\scriptsize},
+  line/.style={-{Latex[length=2mm]},thick,color=DarkBlue}
+]
+\node[block] (inp) {Restaurant reviews + \texttt{method}\\(\texttt{textSimilarity} / \texttt{metadataAnomaly} / \texttt{combined})};
+\node[decision,below=of inp] (ev) {Sufficient\\evidence?};
+\node[outblock,left=9mm of ev,minimum width=2.9cm] (insuf) {\texttt{insufficient\_evidence}\\(\texttt{riskLevel=None}, no LLM)};
+\node[block,below=of ev] (det) {Deterministic detectors:\\TF-IDF + cosine ($>0.85$) \&\\burst / conflict / extreme / IF};
+\node[decision,below=of det] (sig) {Any signals\\detected?};
+\node[outblock,left=9mm of sig,minimum width=2.9cm] (norm) {\texttt{normal} (\texttt{low}, $0.85$)\\no LLM call needed};
+\node[block,below=of sig] (llm) {Summarize signals via LLM\\(\texttt{Qwen-27B}) + JSON schema check};
+\node[decision,below=of llm] (grd) {Valid schema \&\\no banned terms?};
+\node[block,right=10mm of grd,minimum width=2.9cm] (fb) {Local fallback\\(\texttt{\_fake\_agent\_call}) from\\signal evidence};
+\node[outblock,below=of grd] (out) {\texttt{potentially\_suspicious} +\\reasons, \texttt{signals}, 3-panel overview};
+
+\draw[line] (inp) -- (ev);
+\draw[line] (ev) -- node[above,font=\scriptsize]{No} (insuf);
+\draw[line] (ev) -- node[right,font=\scriptsize]{Yes} (det);
+\draw[line] (det) -- (sig);
+\draw[line] (sig) -- node[above,font=\scriptsize]{No} (norm);
+\draw[line] (sig) -- node[right,font=\scriptsize]{Yes} (llm);
+\draw[line] (llm) -- (grd);
+\draw[line] (grd) -- node[above,font=\scriptsize]{No} (fb);
+\draw[line] (grd) -- node[right,font=\scriptsize]{Yes} (out);
+\draw[line] (fb) |- (out);
+\end{tikzpicture}
+\caption{Review Reliability and 3-panel overview pipeline. Deterministic checks establish evidence and signals first; LLM explanations are guarded by schema and banned-term checks with local fallback.}
+\label{fig:review-reliability-pipeline}
+\end{figure}
+
+\begin{lstlisting}[language=Python,caption={Review Reliability analysis and guarded explanation flow.},label={lst:review-reliability-pseudocode}]
+def analyze_reviews(restaurant_id, method, persist=True):
+    reviews = load_reviews(restaurant_id)
+    can_text = method in ("textSimilarity", "combined") and count_text_gt(reviews, 10) >= 2
+    can_meta = method in ("metadataAnomaly", "combined") and count_with_timestamp(reviews) >= 4
+
+    if not (can_text or can_meta):
+        resp = make_insufficient_evidence_response(reviews, method)
+        if persist and len(reviews) > 0 and restaurant_exists(restaurant_id):
+            save_analysis_run(restaurant_id, method, resp)
+        return resp
+
+    signals = []
+    if can_text:
+        signals.extend(detect_text_similarity(reviews, threshold=0.85, min_len=10))
+    if can_meta:
+        signals.extend(detect_metadata_anomalies(reviews, window_min=10.0, min_count=3))
+
+    if not signals:
+        resp = make_normal_response(reviews, risk_level="low", confidence=0.85, reasons=[])
+    else:
+        reasons = summarize_signals_with_guardrails(signals)  # local fallback on error/ban
+        risk = "high" if len(signals) >= 3 else "medium"
+        conf = round(sum(s["score"] for s in signals) / len(signals), 2)
+        resp = make_suspicious_response(reviews, risk_level=risk, confidence=conf,
+                                        reasons=reasons, signals=signals)
+
+    if persist and len(reviews) > 0 and restaurant_exists(restaurant_id):
+        save_analysis_run(restaurant_id, method, resp)
+    return resp
+\end{lstlisting}
+
+\subsection{Recommendation Algorithm}
+\label{subsec:recommendation-algorithm}
+
+The Recommendation feature (subproblem F) turns a confirmed \texttt{SearchContext} into an ordered list of restaurants with explanations. One shared pipeline serves both Direct Search (user names a dish) and Personalized Recommendation (user specifies preferences, occasion, or cold start). The design separates three responsibilities: mandatory rules run deterministically first; eligible candidates are scored deterministically from available signals; and Faculty AI runs afterward over a closed list of candidates, subject to strict validation. If AI fails or its output is rejected, the deterministic order is returned unchanged.
+
+\paragraph{Input and output.}
+The input is a \texttt{SearchContext} containing the mode, optional query, search center, circular radius or bounding box, preferences (cuisines, flavors, occasion, history) with consent flags, budget and diner count, minimum rating, open-now flag, sort preference, and candidate source. The output is a \texttt{RankedResult} whose items include rank, score ($0$--$100$), short explanation, \texttt{signalsUsed} with normalized weights, \texttt{missingSignals}, budget summary, review-reliability summary, and \texttt{isUnverifiedAlternative}. Metadata records the effective source, whether AI ran, fallback reason, model/prompt/weight versions, latency, candidate counts before and after hard filtering, and any rejected AI identifiers.
+
+\subsubsection{Step 1: Candidate Generation}
+
+Candidates are fetched through a provider interface. The default local SQLite dataset (local-first) provides menus, prices, and reviews deep enough for reliable demos. External providers (OpenStreetMap/Overpass, or Google Places when enabled with an API key) can be selected explicitly. If an external provider fails, or Google Places returns no results in the area, the backend falls back to the local dataset and logs a warning in metadata. Every provider maps raw payloads into \texttt{RestaurantCandidate}, keeping later stages source-independent.
+
+Distances are recomputed per request with the Haversine formula from the confirmed search center rather than stored as static values. Travel time uses a simple $22\,\text{km/h}$ estimate until the user requests an OSRM route for a specific restaurant. When invoked from the feedback loop, restaurants explicitly excluded by the user are removed at this stage.
+
+\subsubsection{Step 2: Hard Filters}
+
+Hard filters execute before scoring or any AI call, so neither weights nor model output can restore a restaurant that breaks a mandatory rule. Filters run in a fixed sequence, recording the first rejection reason. Missing data is treated as unknown rather than zero or failure: candidates with missing rating, hours, or price are retained, flagged as unverified alternatives, and accompanied by warnings (Table~\ref{tab:rec-hard-filters}).
 
 \begin{table}[H]
 \centering
 \small
-\begin{tabularx}{\textwidth}{L{3.4cm} Y L{3.2cm}}
+\begin{tabularx}{\textwidth}{C{0.7cm} L{2.6cm} Y L{4.2cm}}
 \toprule
-\textbf{Feature} & \textbf{Main algorithm} & \textbf{Required evidence} \\
+\textbf{\#} & \textbf{Filter} & \textbf{Rejection rule} & \textbf{When data is missing} \\
 \midrule
-Geographic search & Circle/bounding-box validation and Haversine distance. & Boundary and invalid-coordinate tests \\
-Menu OCR & Visual AI, or Tesseract \texttt{vie+eng} followed by structured AI normalization. & OCR benchmark and verification examples \\
-Budget & Deterministic item subtotal, total, per-person cost, and budget difference. & Known, ranged, and missing-price cases \\
-Review Reliability & TF-IDF/cosine similarity plus Isolation Forest and interpretable metadata flags. & Labelled evaluation and signal examples \\
-Recommendation & Hard filters, normalized weighted score, constrained agent ranking, and deterministic fallback. & Weight evaluation and fallback cases \\
-Route & On-demand OSRM route with geometry validation and Haversine fallback. & Route evaluation and unavailable-provider case \\
+1 & Search area & Outside the radius (Haversine) or outside the bounding box. & Not applicable: coordinates are required. \\
+2 & Requested dish (Direct mode only) & No dish, restaurant-name, or all-token match for the query. A restaurant with only a related tag is kept only when it has no active menu. & No active menu: kept as an unverified alternative. In Recommendation mode the query is never a hard filter. \\
+3 & Minimum rating & Known rating lower than the requested minimum. & Unknown rating: kept, flagged. \\
+4 & Open now & Opening status is known to be closed. & Unknown status: kept, warning. \\
+5 & Budget per person & Representative price per person exceeds the budget; for a non-verified menu a 15\% tolerance is allowed ($\text{budget} \times 1.15$). & No price: kept, flagged; budget cannot be confirmed. \\
 \bottomrule
 \end{tabularx}
-\caption{Algorithms that require detailed explanation in the final report.}
-\label{tab:feature-algorithms}
+\caption{Deterministic hard filters applied before ranking.}
+\label{tab:rec-hard-filters}
 \end{table}
 
-\subsection{Menu OCR Algorithm}
-\label{subsec:menu-ocr}
+\subsubsection{Step 3: Deterministic Available-Signal Score}
 
-The Menu OCR feature converts an uploaded menu image into a structured, initially unverified menu. It provides two processing paths. The Visual AI path sends the image directly to Faculty AI. The Text Pipeline path extracts text locally with Tesseract using the \texttt{vie+eng} language configuration, then sends the extracted text to Faculty AI for structuring. Both paths converge at \texttt{normalize\_menu\_output}, so persistence and later menu retrieval consume the same \texttt{NormalizedMenu} contract.
+Each eligible candidate is evaluated using six soft signals normalized to $[0, 1]$. The first signal depends on mode: \texttt{dishRelevance} in Direct Search and \texttt{preferenceMatch} in Personalized Recommendation. Any signal that cannot be computed from real data is listed in \texttt{missingSignals} instead of being replaced with zero or an average (Table~\ref{tab:rec-soft-signals}).
 
-\paragraph{Input and validation.}
-The API accepts a restaurant identifier, an uploaded image, a selected OCR method, and an optional crop region. Before processing, it checks that the restaurant exists, the MIME type is JPEG, PNG, or WebP, the upload is non-empty and no larger than 10 MB, and the decoded image format matches the declared content type. If a crop is supplied, its coordinates are validated and the selected region is prepared before OCR. The endpoint also checks the required Faculty AI configuration. Invalid input is rejected with an appropriate HTTP error rather than being passed to the OCR model.
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{L{2.8cm} Y L{3.2cm}}
+\toprule
+\textbf{Signal} & \textbf{Computation} & \textbf{Missing when} \\
+\midrule
+\texttt{dishRelevance} (Direct) & Graded evidence for the requested dish: exact match on a verified menu 0.98, verified variant/token match 0.88, match on an unverified or outdated menu 0.70--0.76, restaurant name only 0.62, related tag only 0.42. & No query. \\
+\texttt{preferenceMatch} (Recommendation) & Weighted share of matched intents among those the user gave: soft query 1.0, cuisines 1.4, flavors 1.0 (partial credit), occasion 0.8, eating history 0.6; clamped to $[0.12, 1]$. Cuisines, flavors, and history are used only with consent. & Pure cold start: no intent at all. \\
+\texttt{distance} & $\max(0.05, \min(1, 1 - d / (1.25R)))$, where $d$ is the Haversine distance and $R$ the search radius. & No distance. \\
+\texttt{rating} & $(r - 2.5)/2.5$ clamped to $[0, 1]$, multiplied by $1.05$ (capped at 1) when there are at least 100 reviews. & No rating. \\
+\texttt{priceFit} & Whole cost range within budget: 0.95 (or 0.85 if far below budget); lower bound within $\text{budget} \times 1.15$: 0.58; above: 0.15. Multiplied by 0.85 when the price list is incomplete. & No budget or no price. \\
+\texttt{menuConfidence} & Verified 1.0, unverified 0.62, outdated 0.45, status unclear 0.50. & No menu evidence. \\
+\texttt{reviewReliability} & From the Review Reliability feature: low risk 0.95, medium 0.58, high 0.25. & Evidence insufficient or no analysis. \\
+\bottomrule
+\end{tabularx}
+\caption{Soft ranking signals and their missing-data rules.}
+\label{tab:rec-soft-signals}
+\end{table}
 
-\paragraph{Processing paths.}
-For Visual AI, the validated image is encoded and sent to the Faculty AI chat-completions endpoint with the \texttt{visual-v1} prompt. The prompt requests only visible menu information and explicitly instructs the model not to guess unreadable dish names or prices. For Text Pipeline, Tesseract first extracts Vietnamese and English text. An empty OCR result is treated as an error; otherwise, the text structurer sends it to Faculty AI using the text prompt. The two paths therefore differ in how text is obtained, but not in the structure expected by the normalizer.
+Let $A$ be the set of available signals for a candidate, $s_i$ the value of signal $i$, and $w_i$ its weight in the active profile. Available weights are renormalized so missing signals neither reward nor penalize the candidate:
+\begin{equation}
+  S_{\text{base}} = 100 \cdot \frac{\sum_{i \in A} w_i s_i}{\sum_{i \in A} w_i}.
+\end{equation}
+Two minor adjustments place complete and verified records slightly ahead of incomplete ones:
+\begin{equation}
+  S_{\text{det}} = \mathrm{clip}_{[0, 100]}\!\left(S_{\text{base}}\left(0.92 + 0.08\,\frac{|A|}{6}\right) - 3.5 \cdot \mathbb{I}[\text{unverified alternative}]\right).
+\end{equation}
+When no signal is available, $S_{\text{base}} = 50$. Candidates are sorted by descending $S_{\text{det}}$, breaking ties by verified status, shorter distance, and identifier for reproducibility. If the user explicitly sorts by distance, rating, or price, that sort overrides $S_{\text{det}}$.
 
-\paragraph{Normalization and output contract.}
-The model response must be a JSON object containing an \texttt{items} list. Each usable item has a non-empty \texttt{dishName}; its variants may contain an exact price or a valid minimum--maximum price range. The normalizer rejects invalid price types, avoids storing an exact price and a range simultaneously, and uses \texttt{null} when an exact price is not available. It creates a \texttt{NormalizedMenu} with item and variant identifiers, currency, confidence values when supplied, source type, and \texttt{unverified} status. The OCR response is a draft, not a verified menu.
+Weights are stored as versioned \texttt{WeightProfile} objects summing to $1$. The active strategy, \texttt{mode\_adaptive\_v1}, defines one profile per mode (Table~\ref{tab:rec-weights}), selected by grid search on 24 development contexts only. Direct Search emphasizes price fit and review reliability, whereas Personalized Recommendation places highest weight on preference match.
 
-\paragraph{Manual verification and persistence.}
-The OCR endpoint stores the original image and a separate OCR run record, including method, model and prompt version, raw text when applicable, raw response, normalized output, latency, and status/error information. A user can review and edit the draft through the verification workflow. Verification checks that the submitted item and variant identifiers match the draft, validates names and prices, records field-level corrections, and creates a new verified menu version. The original OCR draft is not silently overwritten. A previously verified draft cannot be confirmed again.
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{L{3.2cm} C{1.6cm} C{1.4cm} C{1.3cm} C{1.5cm} C{1.7cm} C{1.7cm}}
+\toprule
+\textbf{Profile} & \textbf{Relevance} & \textbf{Distance} & \textbf{Rating} & \textbf{Price fit} & \textbf{Menu conf.} & \textbf{Review rel.} \\
+\midrule
+\texttt{direct\_v1} & 0.24 & 0.14 & 0.12 & 0.20 & 0.10 & 0.20 \\
+\texttt{recommendation\_v1} & 0.38 & 0.14 & 0.12 & 0.14 & 0.10 & 0.12 \\
+\bottomrule
+\end{tabularx}
+\caption{Weights of the \texttt{mode\_adaptive\_v1} strategy. ``Relevance'' is \texttt{dishRelevance} in Direct mode and \texttt{preferenceMatch} in Recommendation mode.}
+\label{tab:rec-weights}
+\end{table}
 
-\paragraph{Failure states and limitations.}
-The endpoint rejects unsupported or mismatched image formats, empty files, oversized uploads, invalid crop regions, unknown restaurants, and missing Faculty AI configuration. During Text Pipeline execution, missing Tesseract or language data and empty extracted text are explicit errors. Invalid model JSON or a response without an \texttt{items} list is also rejected. The benchmark described below recorded four Text Pipeline failures on rotated images because Tesseract did not produce useful input. Although Text Pipeline is a proposed secondary option when Visual AI is unavailable, the benchmark did not test automatic Visual-to-Text switching; it must therefore be described as a proposed fallback policy, not a verified automatic behavior.
+Each item retains the reasons produced during scoring (such as distance or menu verification state), ensuring a deterministic explanation exists even without AI.
+
+\subsubsection{Step 4: Constrained Faculty AI Ranking}
+
+Faculty AI never accesses the full database or computes the displayed score. In the final design (\texttt{final05-rerank-v3}), only the deterministic top $K=8$ candidates are sent as compact fact records: identifier, name, distance, rating and review count, price per person, menu verification status, opening status, up to two matching dishes, up to four tags, and review risk level. Only user-consented preference fields are included (cuisines and flavors are omitted without consent). \texttt{Qwen-27B} is called with \texttt{temperature=0}, JSON output format, and a maximum of $320$ output tokens. The prompt instructs it to:
+\begin{itemize}
+  \item choose at most $N=5$ identifiers from the provided list in priority order without adding new restaurants;
+  \item in Direct mode, prioritize verified dish matches, then distance, price, and review reliability; in Recommendation mode, prioritize preference and occasion match (or distance, price, rating, and review reliability on cold start);
+  \item avoid promoting a restaurant solely for a high rating when review risk is medium/high or review count is low;
+  \item write one Vietnamese reason of at most $18$ words per restaurant using only provided numbers, noting when a menu is unverified or outdated;
+  \item return strictly \texttt{\{"order": [...], "why": \{id: reason\}\}}.
+\end{itemize}
+The AI step is skipped when fewer than two candidates remain or when the user selects a non-default sort order.
+
+\subsubsection{Step 5: Output Validation and Deterministic Fallback}
+
+Model output is treated as untrusted input and verified through four checks:
+\begin{enumerate}
+  \item \textbf{Closed candidate list.} Any ID outside the deterministic top-$8$ is rejected and recorded in \texttt{rejectedHallucinatedIds}; duplicates are removed and the list is truncated to five items. Items below rank $8$ keep their deterministic order.
+  \item \textbf{Score ownership.} The displayed score is always $S_{\text{det}}$. In hybrid mode, the top-$8$ are reordered by
+  \begin{equation}
+    \mathrm{key}(c) = (1 - \alpha) S_{\text{det}}(c) + \alpha S_{\text{AI}}(c), \qquad S_{\text{AI}}(c) = 100\left(1 - \frac{p_c}{K}\right),
+  \end{equation}
+  where $p_c$ is the zero-based position of $c$ in the AI order ($S_{\text{AI}}=0$ if omitted) and $\alpha = 0.25$. Ties keep deterministic order. In agent-only mode, chosen items follow the AI order, then remaining top-$8$ items follow deterministic order.
+  \item \textbf{Explanation fact check.} Each AI reason is checked for numeric claims (rating, distance in km/m, price, review count). Every number must match the restaurant's facts or the user's constraints; reasons with unsupported numbers are discarded in favor of deterministic explanations. For unverified alternatives, a caution note is appended if missing.
+  \item \textbf{Fallback.} Missing credentials, network failures, timeouts, or invalid JSON trigger an agent error. The refinement is marked \texttt{failed}, the deterministic list is preserved unchanged, and the failure reason is logged.
+\end{enumerate}
+Because hard filtering precedes the AI call and the model can only reorder supplied IDs, it cannot reintroduce any candidate violating a hard constraint.
+
+\subsubsection{Step 6: Progressive and Asynchronous Refinement}
+
+Because live AI re-ranking takes several seconds while deterministic scoring completes in milliseconds, the backend separates the initial response from optional AI refinement:
+\begin{enumerate}
+  \item \texttt{POST /api/v1/recommendations/progressive} runs Steps 1--3 deterministically and immediately returns the ranked list with a \texttt{refinementId} and status \texttt{pending} (or \texttt{skipped} if Step 4 is unnecessary).
+  \item Steps 4--5 run on a background worker pool ($2$ workers) with a $20$-second timeout.
+  \item Clients poll \texttt{GET /api/v1/recommendations/refinements/\{id\}}, receiving \texttt{pending}, \texttt{done} (validated list), \texttt{failed} (deterministic list plus reason), or \texttt{skipped}. Expired or unknown IDs return HTTP 404, and the client retains the deterministic list.
+\end{enumerate}
+Refinement states reside in an in-process store for $10$ minutes (up to $500$ entries). This mechanism is separate from user feedback refinement in subproblem G (\texttt{POST /api/v1/recommendations/refine}), which creates a child decision run from explicit user adjustments.
+
+\paragraph{Current integration status.}
+The progressive and refinement endpoints are implemented in the backend, covered by automated tests (\path{test_recommendation_rerank_v3.py}), and exercised in the live evaluation. However, the current frontend still calls the synchronous \texttt{POST /api/v1/recommendations/detailed} endpoint and does not yet poll \texttt{refinementId}. That endpoint runs the older full-candidate agent (\texttt{final05-rec-v2}) with a $10$-second timeout before returning \texttt{deterministic-fallback-v2} (which fell back in 91.7--100\% of v2 live runs at $10\,\text{s}$). Wiring the frontend results view to the progressive endpoint remains pending work.
 
 \begin{figure}[H]
 \centering
 \begin{tikzpicture}[
-  node distance=6mm and 8mm,
-  block/.style={rectangle,rounded corners,draw=HCMUSBlue,fill=SoftBlue,minimum width=3.0cm,minimum height=0.85cm,align=center},
-  decision/.style={diamond,draw=DarkBlue,fill=SoftGray,aspect=2.0,align=center,inner sep=1.5pt},
+  node distance=5.5mm and 10mm,
+  block/.style={rectangle,rounded corners,draw=HCMUSBlue,fill=SoftBlue,minimum width=3.8cm,minimum height=0.78cm,align=center,font=\scriptsize},
+  greenblock/.style={rectangle,rounded corners,draw=DarkBlue,fill=SoftGray,minimum width=3.8cm,minimum height=0.78cm,align=center,font=\scriptsize},
+  decision/.style={diamond,draw=DarkBlue,fill=SoftGray,aspect=2.1,align=center,inner sep=1.5pt,font=\scriptsize},
   line/.style={-{Latex[length=2mm]},thick,color=DarkBlue}
 ]
-\node[block] (upload) {Upload image + restaurant ID};
-\node[block,below=of upload] (validate) {Validate restaurant, MIME, size,\\image bytes, and optional crop};
-\node[decision,below=of validate] (method) {Selected method?};
-\node[block,below left=of method,xshift=-7mm] (visual) {Visual AI:\\image to Faculty AI};
-\node[block,below right=of method,xshift=7mm] (tesseract) {Text Pipeline:\\Tesseract vie+eng};
-\node[block,below=17mm of method] (structure) {Faculty AI returns structured JSON};
-\node[block,below=of structure] (normalize) {Validate JSON and\\normalize menu output};
-\node[decision,below=of normalize] (valid) {Valid output?};
-\node[block,below left=of valid,xshift=-5mm] (error) {Record failure\\and return error};
-\node[block,below right=of valid,xshift=5mm] (draft) {Save OCR draft, raw evidence,\\latency, and unverified status};
-\node[block,below=of draft] (review) {User reviews and edits draft};
-\node[decision,below=of review] (confirm) {User confirms?};
-\node[block,below left=of confirm,xshift=-5mm] (pending) {Keep draft\\unverified};
-\node[block,below right=of confirm,xshift=5mm] (verified) {Create new verified version\\and correction audit};
-\draw[line] (upload) -- (validate);
-\draw[line] (validate) -- (method);
-\draw[line] (method) -- node[above left]{Visual} (visual);
-\draw[line] (method) -- node[above right]{Text} (tesseract);
-\draw[line] (visual) |- (structure);
-\draw[line] (tesseract) |- node[pos=0.25,right]{Text extracted} (structure);
-\draw[line] (structure) -- (normalize);
-\draw[line] (normalize) -- (valid);
-\draw[line] (valid) -- node[above left]{No} (error);
-\draw[line] (valid) -- node[above right]{Yes} (draft);
-\draw[line] (draft) -- (review);
-\draw[line] (review) -- (confirm);
-\draw[line] (confirm) -- node[above left]{No} (pending);
-\draw[line] (confirm) -- node[above right]{Yes} (verified);
+\node[block] (ctx) {Confirmed \texttt{SearchContext}};
+\node[block,below=of ctx] (gen) {Candidate generation\\local SQLite (default) / external\\+ Haversine distance};
+\node[decision,below=of gen] (hard) {Hard filters\\pass?};
+\node[block,left=9mm of hard,minimum width=2.4cm] (rej) {Reject with\\reason};
+\node[block,below=of hard] (score) {Available-signal score\\\texttt{mode\_adaptive\_v1}, sort};
+\node[greenblock,below=of score] (first) {First response ($\approx 3\,\text{ms}$):\\deterministic list +\\\texttt{refinementId}};
+
+\node[decision,right=13mm of score] (need) {$\ge 2$ items and\\default sort?};
+\node[greenblock,right=8mm of need,minimum width=1.9cm] (skip) {\texttt{skipped}};
+\node[block,below=of need] (rerank) {Faculty AI re-rank\\top-8 facts $\to$ order ($\le 5$)\\+ Vietnamese reasons};
+\node[decision,below=of rerank] (valid) {Valid JSON\\in time?};
+\node[block,left=9mm of valid,minimum width=2.6cm] (fail) {\texttt{failed}: keep\\deterministic list};
+\node[block,below=of valid] (check) {Closed-list check, hybrid order\\$0.75\,S_{\text{det}} + 0.25\,S_{\text{AI}}$,\\fact-check reasons};
+\node[greenblock,below=of check] (done) {Refinement \texttt{done}};
+\node[block,below=of done] (poll) {Client polls\\\texttt{GET /refinements/\{id\}}};
+
+\draw[line] (ctx) -- (gen);
+\draw[line] (gen) -- (hard);
+\draw[line] (hard) -- node[above,font=\scriptsize]{No} (rej);
+\draw[line] (hard) -- node[right,font=\scriptsize]{Yes} (score);
+\draw[line] (score) -- (first);
+\draw[line,dashed] (score) -- node[above,font=\scriptsize]{background} (need);
+\draw[line] (need) -- node[above,font=\scriptsize]{No} (skip);
+\draw[line] (need) -- node[right,font=\scriptsize]{Yes} (rerank);
+\draw[line] (rerank) -- (valid);
+\draw[line] (valid) -- node[above,font=\scriptsize]{No} (fail);
+\draw[line] (valid) -- node[right,font=\scriptsize]{Yes} (check);
+\draw[line] (check) -- (done);
+\draw[line] (done) -- (poll);
+\draw[line] (fail) |- (poll);
 \end{tikzpicture}
-\caption{Menu OCR processing, shared normalization, and manual verification workflow.}
-\label{fig:menu-ocr-pipeline}
+\caption{Recommendation pipeline. The left lane returns the deterministic ranking immediately; the right lane runs Faculty AI refinement asynchronously, reorders only validated candidates, and falls back to the deterministic list on failure.}
+\label{fig:recommendation-pipeline}
 \end{figure}
 
-\begin{lstlisting}[language=Python,caption={Menu OCR pseudocode based on the implemented processing flow.},label={lst:menu-ocr-pseudocode}]
-def process_menu_upload(restaurant_id, image, method, crop=None):
-    validate_restaurant(restaurant_id)
-    validate_image_type_size_and_content(image)
-    image_for_ocr = prepare_optional_crop(image, crop)
-    save_original_image_and_pending_run(image)
+\begin{lstlisting}[language=Python,caption={Recommendation pipeline with progressive AI refinement.},label={lst:recommendation-pseudocode}]
+def recommend_progressive(ctx):
+    profile = resolve_weight_profile("mode_adaptive_v1", ctx.mode)
+    candidates = fetch_candidates(ctx)  # local-first; external error -> local fallback
+    eligible = []
+    for c in candidates:
+        c.distance_km = haversine(ctx.center, c.location)
+        decision = evaluate_hard_filters(c, ctx)  # area, dish (direct), rating, open, budget
+        if decision.passed:  # unknown value -> keep as unverified alternative
+            eligible.append(c.with_flags(decision))
 
+    ranked = []
+    for c in eligible:
+        signals, missing = compute_available_signals(c, ctx)  # never impute missing as 0
+        w = {k: profile.weight(k) for k in signals}
+        base = 100 * sum(w[k] * signals[k] for k in signals) / sum(w.values()) if signals else 50
+        score = base * (0.92 + 0.08 * len(signals) / 6) - (3.5 if c.unverified else 0)
+        ranked.append(Item(c, clip(score, 0, 100), reasons(signals), missing))
+    ranked = sort(ranked, key=(-score, unverified, distance, id))
+
+    if len(ranked) < 2 or ctx.sort_by != "recommended":
+        return Response(ranked, refinement_status="skipped")
+    refinement_id = new_id()
+    submit_background(refinement_id, lambda: refine(ctx, ranked, profile.agent_blend_alpha))
+    return Response(ranked, refinement_id, refinement_status="pending")
+
+def refine(ctx, ranked, alpha=0.25, K=8, N=5):
+    head, tail = ranked[:K], ranked[K:]
     try:
-        if method == "visual":
-            raw_output = faculty_ai_read_image(image_for_ocr)
-            source = "ocr_visual"
-        else:
-            text = tesseract(image_for_ocr, languages="vie+eng")
-            if not text.strip():
-                raise OCRInputError("No text extracted")
-            raw_output = faculty_ai_structure_text(text)
-            source = "ocr_text_pipeline"
-
-        validate_json_object_and_items(raw_output)
-        menu_draft = normalize_menu_output(raw_output, source)
-        save_raw_evidence_and_unverified_draft(menu_draft)
-        return menu_draft
-    except OCROrProviderError as error:
-        record_failed_run(error)
-        raise
-
-def verify_menu_draft(draft, user_edits):
-    validate_item_and_variant_ids(draft, user_edits)
-    validate_names_and_prices(user_edits)
-    verified_version = create_new_verified_version(draft, user_edits)
-    record_field_level_corrections(draft, verified_version)
-    return verified_version
+        reply = faculty_ai_rerank(ctx, compact_facts(head), timeout=20)
+    except (ProviderError, TimeoutError, InvalidJSON) as error:
+        return Refinement("failed", ranked, fallback_reason=error)
+    allowed = {item.id for item in head}
+    order = unique([i for i in reply.order if i in allowed])[:N]  # reject unknown IDs
+    def ai_score(item):
+        return 100 * (1 - order.index(item.id) / K) if item.id in order else 0
+    # Displayed score stays deterministic; only ordering blends AI rank
+    head = sorted(head, key=lambda it: -((1 - alpha) * it.score + alpha * ai_score(it)))
+    for item in head:
+        reason = reply.why.get(item.id)
+        if reason and numeric_claims_supported(reason, item, ctx):
+            item.explanation = reason
+    return Refinement("done", renumber(head + tail))
 \end{lstlisting}
 
-\subsubsection{OCR Evaluation and Method Selection}
+\subsubsection{Recommendation Evaluation and Deployment Decision}
 
-The final Faculty AI evaluation used 20 menu images: five development images and 15 holdout images. Four configurations were tested: Visual Full, Visual Crop, Text Full, and Text Crop, resulting in 80 independent runs. The configured model was \texttt{Qwen-27B}. The holdout results are summarized in Table~\ref{tab:ocr-holdout-results}.
+The evaluation uses 36 \texttt{SearchContext} cases (18 Direct, 18 Recommendation) over 18 restaurants: 24 development cases for weight selection and 12 holdout cases run once after freezing the configuration. Ranking quality is measured with nDCG@5, Precision@3, and MRR; safety is measured with hard-constraint violation rate, missing-signal error rate, out-of-list IDs, and incorrect numeric claims. Table~\ref{tab:rec-holdout-results} reports holdout results for \texttt{final05-rerank-v3} with live Faculty AI (\texttt{Qwen-27B}).
 
 \begin{table}[H]
 \centering
 \scriptsize
-\begin{tabularx}{\textwidth}{L{2.0cm} C{1.45cm} C{1.55cm} C{1.35cm} C{1.0cm} C{1.65cm}}
+\begin{tabularx}{\textwidth}{L{2.9cm} C{1.3cm} C{1.1cm} C{1.1cm} C{1.5cm} C{1.5cm} Y}
 \toprule
-\textbf{Configuration} & \textbf{Common-target F1} & \textbf{Price accuracy} & \textbf{Valid JSON} & \textbf{Success} & \textbf{Mean latency} \\
+\textbf{Configuration} & \textbf{nDCG@5} & \textbf{P@3} & \textbf{MRR} & \textbf{Hard violation} & \textbf{Fallback (20\,s)} & \textbf{AI latency mean / P95} \\
 \midrule
-Visual Full & 96.30\% & 96.30\% & 100\% & 15/15 & 29,816.94 ms \\
-Visual Crop & \textbf{97.53\%} & \textbf{97.53\%} & 100\% & 15/15 & 26,971.33 ms \\
-Text Full & 84.72\% & 75.31\% & 86.67\% & 13/15 & 23,642.66 ms \\
-Text Crop & 84.93\% & 76.54\% & 86.67\% & 13/15 & 21,410.67 ms \\
+Deterministic \texttt{mode\_adaptive\_v1} & 0.9565 & 0.7500 & 1.0000 & 0.0\% & -- & -- \\
+Agent-only (v3) & 0.9664 & 0.7500 & 1.0000 & 0.0\% & 0.0\% & 6,467 / 10,027\,ms \\
+Hybrid (v3, selected) & 0.9677 & 0.7500 & 1.0000 & 0.0\% & 0.0\% & 6,175 / 9,753\,ms \\
 \bottomrule
 \end{tabularx}
-\caption{Faculty AI OCR results on the 15-image holdout set.}
-\label{tab:ocr-holdout-results}
+\caption{Recommendation results on the 12-context holdout set (\texttt{FINAL-05 v3}, live Faculty AI).}
+\label{tab:rec-holdout-results}
 \end{table}
 
-Across all 20 images, common-target F1 was 96.30\% for Visual Full, 97.22\% for Visual Crop, 86.87\% for Text Full, and 87.00\% for Text Crop. There were 76 successful runs, four failed runs, and no fallback runs. All four failures occurred in the Text Pipeline configurations for the two rotated images (full and crop); the recorded cause was that Tesseract did not produce useful text before the AI structuring stage. The failures were not attributed to Faculty AI quota, timeout, or JSON errors.
+\paragraph{Meaning of the results.}
+Hybrid ranking scored $0.0112$ nDCG@5 above deterministic on holdout, driven by a single context ($\text{win/tie/loss} = 1/10/1$). The 95\% bootstrap confidence interval (\texttt{[-0.0009, +0.0345]}) includes $0$, and the sign-test gives $p=1.0$. On the development set, the difference was reversed ($\Delta=-0.0145$, interval also containing $0$). Therefore, the evidence shows only that hybrid ranking is \emph{not worse than} deterministic ranking, not that AI improves ordering. Likewise, tuned \texttt{mode\_adaptive\_v1} weights outperformed equal weights on development ($0.9599$ vs.\ $0.9444$) but tied on holdout ($0.9565$ vs.\ $0.9564$), so the profile is kept for interpretability and development behavior.
 
-All 40 Visual AI outputs were manually reviewed. Visual Full required four total edits (0.20 per output on average), with a mean review time of 10.81 seconds. Visual Crop required two total edits (0.10 per output), with a mean review time of 7.75 seconds. Text Pipeline outputs were not fully reviewed manually, so the comparison should not be interpreted as equally complete human verification across all four configurations. The evaluation also recorded a small naming disagreement for \texttt{13\_low-light / visual-crop}: ``Cháo thịt băm'' versus ``Cháo thịt bằm''.
+Guardrails performed as designed: 100\% of AI replies matched the JSON schema, zero out-of-list or duplicate IDs passed, and all 67 checked numeric claims (11 holdout, 56 development) matched input facts. Moving from v2 (all candidates) to v3 (top-8) reduced prompt size from roughly 3,100 to 810 tokens and cut hybrid mean latency from about 62\,s to 6.2\,s. Deterministic scoring averaged 3.24\,ms (P95 3.90\,ms).
 
-Visual Crop achieved the strongest holdout metrics and the lowest manual-edit count among the two Visual AI configurations. However, the deployment decision was made from the development set before the holdout results were examined: Visual Full remains the default when a user uploads a complete menu image, while Visual Crop is used when the user explicitly selects a menu region. Text Full and Text Crop are secondary options when Visual AI is unavailable and require user checking. This benchmark does not establish API cost, performance on all real-world menu images, or a working automatic switch from Visual AI to Text Pipeline. These limitations are retained in the implementation decision rather than hidden by the higher holdout score.
+\paragraph{Decision.}
+Deterministic \texttt{mode\_adaptive\_v1} ranking always serves the initial response. Hybrid v3 runs only asynchronously to add concise, fact-checked Vietnamese explanations without delaying first results or risking ranking quality. It is not used synchronously because development P95 latency (10.18\,s hybrid; 10.47\,s agent-only) exceeded the 10-second budget.
+
+\paragraph{Limitations.}
+The holdout set is small (12 contexts over 18 restaurants) and each configuration ran once per context. Automated checks verify numbers only; qualitative phrasing (such as ``low risk'') still needs human review. Refinement state is stored in process memory and is not yet wired into the frontend.
 
 \paragraph{Reproducibility evidence.}
-The source records for this evaluation are stored in \path{docs/evaluation/final/FINAL03_OCR_Live_Faculty_AI_Evaluation.md}, with the run summary, manifest, manual-review CSV, and per-image raw runs under \path{docs/evaluation/final-03-menu-ocr/live-faculty-ai/}. The implementation is in \path{backend/app/features/menu/}; relevant automated tests include \path{test_menu_ocr.py}, \path{test_menu_ocr_fake_ai.py}, \path{test_menu_verification.py}, and \path{test_final03_integration.py}. The live benchmark is separate from the automated fake-client tests.
+Summary results are recorded in \path{docs/evaluation/final/FINAL05_Recommendation_Live_Faculty_AI_Evaluation.md}, with raw runs under \path{docs/evaluation/final-05-recommendation-weights/live-faculty-ai-v3/}. Implementation resides in \path{backend/app/features/recommendation/}, covered by \path{test_recommendation.py} and \path{test_recommendation_rerank_v3.py}. Metrics can be recomputed offline via \texttt{python -m app.features.recommendation.evaluation.live\_faculty\_eval\_v3 --report-only} from \path{backend/}.
